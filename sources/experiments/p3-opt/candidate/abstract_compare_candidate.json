@@ -1,0 +1,483 @@
+{
+  "variant": "candidate",
+  "banks": [
+    {
+      "bank": 0,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 1,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 2,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 3,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 4,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 5,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 6,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 7,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 8,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 9,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 10,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 11,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 12,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 13,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 14,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 15,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 16,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 17,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 40156,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 18,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 36392,
+      "new_lib_bytes": 40156
+    },
+    {
+      "bank": 19,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 36392,
+      "new_lib_bytes": 36392
+    },
+    {
+      "bank": 20,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 40155,
+      "new_lib_bytes": 40155
+    },
+    {
+      "bank": 21,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 40155,
+      "new_lib_bytes": 40155
+    },
+    {
+      "bank": 22,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38273,
+      "new_lib_bytes": 38273
+    },
+    {
+      "bank": 23,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 40155,
+      "new_lib_bytes": 39214
+    },
+    {
+      "bank": 24,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 40155,
+      "new_lib_bytes": 40155
+    }
+  ],
+  "lef_sha_matches": 0,
+  "lib_sha_matches": 0,
+  "same_dimensions": 25
+}

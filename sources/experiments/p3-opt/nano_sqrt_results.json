@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "kind": "nano-conversation-host-reference-check",
+  "target_execution": false,
+  "image": "/mnt/c/Users/gg060/AppData/Local/Temp/opencode/gpu_nano/image.bin",
+  "question": "根号5=？",
+  "opt_flags": "-O3 -finline-functions -funroll-loops",
+  "stdout": [
+    "baseline_status=0 count=11 tokens=67,69,84,97,90,56,71,51,82,8,4",
+    "baseline_p1=1 p2=10 p3=36",
+    "status=0 count=11 tokens=67,69,84,97,90,56,71,51,82,8,4",
+    "p1=1 p2=10 p3=36 match=1"
+  ],
+  "stderr": "",
+  "note": "Host reference only; use the official CPU RTL Nano replay for target cycles/power."
+}

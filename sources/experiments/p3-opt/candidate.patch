@@ -1,0 +1,24 @@
+--- a/sources/integration/litex/bios/student_mini_session.c
++++ b/sources/integration/litex/bios/student_mini_session.c
+@@ -6,6 +6,9 @@
+ #include <generated/mem.h>
+ #include "init.h"
+ #include "../../../software/include/student_mini_scalar.h"
++#if defined(COURSE_CPU_P3_OPT)
++#include "../../../experiments/p3-opt/include/student_mini_scalar_p3_opt.h"
++#endif
+ 
+ static uint64_t counter(unsigned instructions) {
+     uint32_t hi,lo,again;
+@@ -50,7 +53,11 @@
+         student_mini_result result;
+         cpu_traffic_reset_write(1);cpu_traffic_reset_write(0);
+         uint64_t start=counter(0),inst=counter(1);
++#if defined(COURSE_CPU_P3_OPT)
++        student_mini_execute_opt(p,&result);
++#else
+         student_mini_execute(p,&result);
++#endif
+         if(result.status==6)result.status=dma_command(((const uint32_t *)p)[1],1);
+         uint64_t elapsed=counter(0)-start,instructions=counter(1)-inst;
+         cpu_traffic_capture_write(1);cpu_traffic_capture_write(0);

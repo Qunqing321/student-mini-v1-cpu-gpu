@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "kind": "cpu-p3-candidate-size-constrained",
+  "target_execution": true,
+  "note": "Host, RV32IM instruction-count and official VexRiscv RTL replay evidence. Candidate power and physical rebinding are not run yet.",
+  "rom_budget": {
+    "capacity_words": 12800,
+    "baseline_words": 12558,
+    "headroom_bytes": 968
+  },
+  "configuration": {
+    "scalar_defs": "-DP3_UNROLL=4 -DP3_SPLIT_GATE_UP=0 -DP3_LIB_Q5=0 -DP3_LIB_Q22=1",
+    "nano_defs": "-DNANO_LIB_Q5=1 -DNANO_LIB_Q22=0",
+    "compiler": "xpack riscv-none-elf-gcc 15.2.0",
+    "opt_level": "-Os"
+  },
+  "code_size_bytes": {
+    "compiler_gcc_15_2_0": {
+      "student_mini_scalar": {"baseline": 3232, "candidate": 3884, "delta": 652},
+      "student_mini_native_nano": {"baseline": 6300, "candidate": 6420, "delta": 120},
+      "operator_scalar": {"baseline": 9730, "candidate": 9698, "delta": -32},
+      "total_delta": 740,
+      "headroom_remaining": 228
+    },
+    "compiler_gcc_12_2_0": {
+      "student_mini_scalar_delta": 736,
+      "student_mini_native_nano_delta": 152,
+      "operator_scalar_delta": -40,
+      "total_delta": 848,
+      "headroom_remaining": 120
+    },
+    "real_bios_build": {
+      "note": "Built with the real LiteX/VexRiscv BIOS flow (GCC 15.2, -Os -g3 -fexceptions).",
+      "baseline_words": 12510,
+      "candidate_words": 12688,
+      "capacity_words": 12800,
+      "candidate_headroom_words": 112,
+      "recorded_baseline_words": 12558,
+      "candidate_delta_vs_recorded_baseline_words": 130,
+      "object_deltas_bytes": {"student_mini_scalar": 700, "student_mini_native_nano": 120, "operator_scalar": -28, "total": 792},
+      "fits_hardened_rom": true
+    },
+    "note": "The shipped LiteX BIOS uses -Os. Both compilers fit the 968 B headroom; the real bios.bin must still be asserted with check_rom_fit.py."
+  },
+  "instruction_count": {
+    "p3_operator_330_records": {
+      "baseline": 12622017,
+      "candidate": 7671677,
+      "reduction_percent": 39.22,
+      "speedup": 1.645,
+      "uart_checksum_match": true
+    },
+    "nano_conversation_weather": {
+      "baseline": 7237400,
+      "candidate": 6881719,
+      "reduction_percent": 4.91,
+      "speedup": 1.052,
+      "uart_checksum_match": true
+    }
+  },
+  "host_bit_exact": {
+    "records": 1000,
+    "p3_records": 330,
+    "baseline_vs_candidate_mismatches": 0,
+    "p3_golden_pass": 320,
+    "p3_golden_fail": 0,
+    "p3_unsupported_bus_injection": 10,
+    "nano_weather_match": true,
+    "nano_sqrt_match": true
+  },
+  "official_rtl_replay": {
+    "kind": "candidate-vexriscv-rtl-replay",
+    "target_execution": true,
+    "soc": "VexRiscv_Full_4k @ 1 MHz simulation, 100 MHz target, 25-bank ROM",
+    "records_compared": 1000,
+    "record_mismatches": 0,
+    "nano_tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+    "nano_token_match": true,
+    "candidate_mean_cycles": {"p1": 21269.4, "p2": 34121.4, "p3": 54882.5},
+    "delivered_baseline_mean_cycles": {"p1": 24506.2, "p2": 40836.5, "p3": 77619.5},
+    "cycle_reduction_percent": {"p1": 13.21, "p2": 16.44, "p3": 29.29}
+  },
+  "physical_impact": {
+    "changed_rom_banks": 25,
+    "unchanged_rom_banks": 0,
+    "words_per_bank": 512,
+    "synthesized_structure_same_banks": 0,
+    "synthesized_cell_delta_range": [-997, 881],
+    "candidate_bank_physical": {
+      "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + bundled sky130hd, NUM_CORES=2",
+      "banks": 25,
+      "banks_with_abstract": 25,
+      "banks_drc_zero": 25,
+      "banks_antenna_zero": 25,
+      "min_setup_ws_ns": 1.55714,
+      "min_hold_ws_ns": 3.2166,
+      "same_size_as_delivered": 25,
+      "same_pin_count_as_delivered": 25,
+      "pin_positions_match_delivered": 0,
+      "evidence": "sources/experiments/p3-opt/candidate/bank_physical_results.json"
+    },
+    "bank_rehardening_probe": {
+      "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + bundled sky130hd platform",
+      "bank": 0,
+      "same_macro_size": true,
+      "same_pin_count": true,
+      "lef_sha_match": false,
+      "pin_positions_differ": true,
+      "lib_bytes_equal": true,
+      "lib_sha_match": false,
+      "conclusion": "The local flow hardens all 25 banks DRC/antenna-clean, but does not reproduce the delivered abstracts: pin positions and timing differ, so the existing routed CPU top cannot be reused without a top re-run."
+    },
+    "top_blocker": "A fresh CPU top run needs the OpenRAM vortex_sp_32x1024_w4 LEF/LIB/GDS/Verilog and the pre-route mapped netlist; neither is in this package.",
+    "note": "The relinked BIOS shifts almost every word; yosys synthesis shows all 25 bank netlists differ structurally, so the hardened bank macros and the routed CPU top must be re-implemented, not reused."
+  },
+  "remaining": [
+    "Re-run the CPU top P&R/STA/DRC/antenna (blocked: OpenRAM vortex_sp_32x1024_w4 views and the pre-route mapped netlist are not in the package)",
+    "Gate-level power on the routed top with candidate activity (blocked by the same OpenRAM model and the activity-trace inputs)",
+    "Wire the candidate entry into release.json/candidates.json (baseline untouched)"
+  ]
+}

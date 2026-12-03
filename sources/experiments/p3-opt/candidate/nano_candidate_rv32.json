@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "kind": "nano-conversation-rv32im-instruction-count-proxy",
+  "target_execution": false,
+  "note": "Unicorn instruction count, not official CPU RTL cycles or power",
+  "image": "/mnt/d/student-mini-v1-cpu-gpu/sources/build/student-mini/selected-native-image/7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64/image.bin",
+  "question": "今天天气怎么样？",
+  "baseline_instructions": 7237400,
+  "candidate_instructions": 6881719,
+  "baseline_image_bytes": 25692,
+  "candidate_image_bytes": 25764,
+  "instruction_reduction_percent": 4.91,
+  "baseline_speedup": 1.052,
+  "baseline_uart_writes": [
+    [
+      0,
+      0
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      8,
+      3471692501
+    ],
+    [
+      12,
+      0
+    ]
+  ],
+  "candidate_uart_writes": [
+    [
+      0,
+      0
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      8,
+      3471692501
+    ],
+    [
+      12,
+      0
+    ]
+  ],
+  "uart_checksum_match": true
+}

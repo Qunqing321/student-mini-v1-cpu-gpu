@@ -1,0 +1,147 @@
+{
+  "variant": "baseline",
+  "banks": [
+    {
+      "bank": 0,
+      "new_lef_exists": true,
+      "new_lib_exists": true,
+      "lef_sha_match": false,
+      "old_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "new_lef": {
+        "width": 300.0,
+        "height": 300.0,
+        "pins": 44
+      },
+      "lib_sha_match": false,
+      "old_lib_bytes": 38274,
+      "new_lib_bytes": 38274
+    },
+    {
+      "bank": 1,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 2,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 3,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 4,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 5,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 6,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 7,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 8,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 9,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 10,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 11,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 12,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 13,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 14,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 15,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 16,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 17,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 18,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 19,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 20,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 21,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 22,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 23,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    },
+    {
+      "bank": 24,
+      "new_lef_exists": false,
+      "new_lib_exists": false
+    }
+  ],
+  "lef_sha_matches": 0,
+  "lib_sha_matches": 0,
+  "same_dimensions": 1
+}

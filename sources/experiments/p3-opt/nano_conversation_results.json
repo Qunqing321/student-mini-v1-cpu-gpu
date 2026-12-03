@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "kind": "nano-conversation-host-reference-check",
+  "target_execution": false,
+  "image": "/mnt/d/student-mini-v1-cpu-gpu/sources/build/student-mini/selected-native-image/7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64/image.bin",
+  "question": "今天天气怎么样？",
+  "opt_flags": "-O3 -finline-functions -funroll-loops",
+  "stdout": [
+    "baseline_status=0 count=11 tokens=67,69,84,97,90,56,71,51,82,8,4",
+    "baseline_p1=1 p2=10 p3=42",
+    "status=0 count=11 tokens=67,69,84,97,90,56,71,51,82,8,4",
+    "p1=1 p2=10 p3=42 match=1"
+  ],
+  "stderr": "",
+  "note": "Host reference only; use the official CPU RTL Nano replay for target cycles/power."
+}

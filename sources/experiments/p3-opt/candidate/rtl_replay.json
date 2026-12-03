@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "kind": "candidate-vexriscv-rtl-replay",
+  "target_execution": true,
+  "work": "/mnt/d/student-mini-v1-cpu-gpu-build/candidate-bios",
+  "baseline_records": 1000,
+  "baseline_complete_marker": true,
+  "native_complete_marker": true,
+  "record_mismatches": 0,
+  "mismatch_examples": [],
+  "nano_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_expected_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_token_match": true,
+  "candidate_cycles": {
+    "p1": {
+      "records": 330,
+      "mean_cycles": 21269.4,
+      "mean_instructions": 12468.8
+    },
+    "p2": {
+      "records": 340,
+      "mean_cycles": 34121.4,
+      "mean_instructions": 19557.4
+    },
+    "p3": {
+      "records": 330,
+      "mean_cycles": 54882.5,
+      "mean_instructions": 23051.7
+    }
+  },
+  "note": "Candidate cycles are the VexRiscv RTL replay of this build; baseline cycles remain the delivered records."
+}

@@ -1,0 +1,192 @@
+{
+  "banks": [
+    {
+      "bank": 0,
+      "baseline_cells": 2927,
+      "candidate_cells": 2906,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 1,
+      "baseline_cells": 2889,
+      "candidate_cells": 2897,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 2,
+      "baseline_cells": 2943,
+      "candidate_cells": 2881,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 3,
+      "baseline_cells": 2844,
+      "candidate_cells": 2829,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 4,
+      "baseline_cells": 3220,
+      "candidate_cells": 3161,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 5,
+      "baseline_cells": 2882,
+      "candidate_cells": 2952,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 6,
+      "baseline_cells": 2830,
+      "candidate_cells": 2913,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 7,
+      "baseline_cells": 2831,
+      "candidate_cells": 2779,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 8,
+      "baseline_cells": 2756,
+      "candidate_cells": 2757,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 9,
+      "baseline_cells": 2760,
+      "candidate_cells": 2717,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 10,
+      "baseline_cells": 2925,
+      "candidate_cells": 2808,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 11,
+      "baseline_cells": 2944,
+      "candidate_cells": 2896,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 12,
+      "baseline_cells": 2742,
+      "candidate_cells": 2845,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 13,
+      "baseline_cells": 3104,
+      "candidate_cells": 2936,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 14,
+      "baseline_cells": 2978,
+      "candidate_cells": 3005,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 15,
+      "baseline_cells": 2797,
+      "candidate_cells": 2746,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 16,
+      "baseline_cells": 2961,
+      "candidate_cells": 2998,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 17,
+      "baseline_cells": 3135,
+      "candidate_cells": 2865,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 18,
+      "baseline_cells": 3072,
+      "candidate_cells": 3212,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 19,
+      "baseline_cells": 3092,
+      "candidate_cells": 3097,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 20,
+      "baseline_cells": 982,
+      "candidate_cells": 1192,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 21,
+      "baseline_cells": 1219,
+      "candidate_cells": 1685,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 22,
+      "baseline_cells": 1558,
+      "candidate_cells": 561,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 23,
+      "baseline_cells": 689,
+      "candidate_cells": 1570,
+      "same_total": false,
+      "same_histogram": false
+    },
+    {
+      "bank": 24,
+      "baseline_cells": 867,
+      "candidate_cells": 1060,
+      "same_total": false,
+      "same_histogram": false
+    }
+  ],
+  "same_total_all": false,
+  "same_histogram_all": false,
+  "sample_histogram": {
+    "$_ANDNOT_": 120,
+    "$_AND_": 832,
+    "$_DFF_P_": 30,
+    "$_MUX_": 111,
+    "$_NAND_": 1448,
+    "$_NOR_": 40,
+    "$_NOT_": 16,
+    "$_ORNOT_": 137,
+    "$_OR_": 193
+  }
+}

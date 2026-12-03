@@ -1,0 +1,135 @@
+{
+  "baseline": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-bios/soc/software/bios/bios.bin",
+  "candidate": "/mnt/d/student-mini-v1-cpu-gpu-build/candidate-bios/soc/software/bios/bios.bin",
+  "baseline_words": 12510,
+  "candidate_words": 12688,
+  "banks": [
+    {
+      "bank": 0,
+      "changed_words": 21,
+      "changed": true
+    },
+    {
+      "bank": 1,
+      "changed_words": 81,
+      "changed": true
+    },
+    {
+      "bank": 2,
+      "changed_words": 82,
+      "changed": true
+    },
+    {
+      "bank": 3,
+      "changed_words": 150,
+      "changed": true
+    },
+    {
+      "bank": 4,
+      "changed_words": 64,
+      "changed": true
+    },
+    {
+      "bank": 5,
+      "changed_words": 299,
+      "changed": true
+    },
+    {
+      "bank": 6,
+      "changed_words": 511,
+      "changed": true
+    },
+    {
+      "bank": 7,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 8,
+      "changed_words": 511,
+      "changed": true
+    },
+    {
+      "bank": 9,
+      "changed_words": 511,
+      "changed": true
+    },
+    {
+      "bank": 10,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 11,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 12,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 13,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 14,
+      "changed_words": 511,
+      "changed": true
+    },
+    {
+      "bank": 15,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 16,
+      "changed_words": 511,
+      "changed": true
+    },
+    {
+      "bank": 17,
+      "changed_words": 510,
+      "changed": true
+    },
+    {
+      "bank": 18,
+      "changed_words": 511,
+      "changed": true
+    },
+    {
+      "bank": 19,
+      "changed_words": 508,
+      "changed": true
+    },
+    {
+      "bank": 20,
+      "changed_words": 509,
+      "changed": true
+    },
+    {
+      "bank": 21,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 22,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 23,
+      "changed_words": 512,
+      "changed": true
+    },
+    {
+      "bank": 24,
+      "changed_words": 393,
+      "changed": true
+    }
+  ],
+  "changed_banks": 25,
+  "unchanged_banks": 0
+}

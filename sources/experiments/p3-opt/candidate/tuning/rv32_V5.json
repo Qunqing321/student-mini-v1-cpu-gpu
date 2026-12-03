@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "kind": "rv32im-instruction-count-proxy",
+  "target_execution": false,
+  "note": "Unicorn instruction count, not official VexRiscv RTL cycles or power",
+  "compiler": "/home/qunqing/xpack-riscv/bin/riscv-none-elf-gcc",
+  "compiler_version": "riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "opt_flags": "-Os",
+  "defs": "-DP3_UNROLL=2 -DP3_SPLIT_GATE_UP=0 -DP3_LIB_Q5=0 -DP3_LIB_Q22=0",
+  "p3_records": 330,
+  "baseline_instructions": 12622017,
+  "candidate_instructions": 6872723,
+  "baseline_image_bytes": 22292,
+  "candidate_image_bytes": 23216,
+  "instruction_reduction_percent": 45.55,
+  "baseline_speedup": 1.837,
+  "baseline_uart_writes": [
+    [
+      0,
+      2245558578
+    ],
+    [
+      4,
+      330
+    ],
+    [
+      8,
+      0
+    ]
+  ],
+  "candidate_uart_writes": [
+    [
+      0,
+      2245558578
+    ],
+    [
+      4,
+      330
+    ],
+    [
+      8,
+      0
+    ]
+  ],
+  "uart_checksum_match": true
+}

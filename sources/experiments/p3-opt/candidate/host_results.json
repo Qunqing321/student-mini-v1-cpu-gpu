@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "kind": "candidate-host-reference-check",
+  "target_execution": false,
+  "defs": "-DP3_UNROLL=4 -DP3_SPLIT_GATE_UP=0 -DP3_LIB_Q5=0 -DP3_LIB_Q22=1",
+  "records": 1000,
+  "p3_records": 330,
+  "baseline_vs_candidate_mismatches": 0,
+  "p3_baseline_vs_candidate_mismatches": 0,
+  "p1p2_baseline_vs_candidate_mismatches": 0,
+  "p3_golden_pass": 320,
+  "p3_golden_fail": 0,
+  "p3_unsupported_bus_injection": 10,
+  "host_time_ms_baseline_p3": 2.365,
+  "host_time_ms_candidate_p3": 1.199,
+  "host_speedup_p3": 1.973,
+  "note": "Host reference only; use the official VexRiscv replay for RTL cycles/power.",
+  "mismatches": []
+}

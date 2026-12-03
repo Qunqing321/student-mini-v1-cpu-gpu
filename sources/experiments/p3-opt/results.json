@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "kind": "candidate-host-reference-check",
+  "target_execution": false,
+  "opt_flags": "-O3 -finline-functions -funroll-loops",
+  "records": 1000,
+  "p3_records": 330,
+  "baseline_vs_opt_mismatches": 0,
+  "p3_baseline_vs_opt_mismatches": 0,
+  "p1p2_baseline_vs_opt_mismatches": 0,
+  "p3_golden_pass": 320,
+  "p3_golden_fail": 0,
+  "p3_unsupported_bus_injection": 10,
+  "host_time_ms_baseline_p3": 0.743,
+  "host_time_ms_opt_p3": 0.504,
+  "host_speedup_p3": 1.473,
+  "note": "Host reference only; use the official VexRiscv replay for RTL cycles/power.",
+  "mismatches": []
+}

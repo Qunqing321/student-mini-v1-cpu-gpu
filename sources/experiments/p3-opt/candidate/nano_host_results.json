@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "kind": "nano-candidate-host-reference-check",
+  "target_execution": false,
+  "cases": [
+    {
+      "case": "weather",
+      "image": "/mnt/d/student-mini-v1-cpu-gpu/sources/build/student-mini/selected-native-image/7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "stdout": [
+        "status=0 count=11 tokens=67,69,84,97,90,56,71,51,82,8,4",
+        "p1=1 p2=10 p3=42"
+      ],
+      "stderr": "",
+      "match": true
+    },
+    {
+      "case": "sqrt",
+      "image": "/mnt/c/Users/gg060/AppData/Local/Temp/opencode/gpu_nano",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "stdout": [
+        "status=0 count=11 tokens=67,69,84,97,90,56,71,51,82,8,4",
+        "p1=1 p2=10 p3=36"
+      ],
+      "stderr": "",
+      "match": true
+    }
+  ],
+  "note": "Host reference only; use the official CPU RTL Nano replay for target cycles/power."
+}

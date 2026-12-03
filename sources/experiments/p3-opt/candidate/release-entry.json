@@ -1,0 +1,87 @@
+{
+  "status": "CANDIDATE_PARTIAL",
+  "kind": "cpu-p3-size-constrained-candidate-release-entry",
+  "baseline_unchanged": true,
+  "candidate": {
+    "platform": "cpu",
+    "operator": "p3",
+    "layer": "algorithm",
+    "source": "sources/experiments/p3-opt/candidate"
+  },
+  "gates": {
+    "candidate-host-bit-exact": true,
+    "candidate-rom-fits-hardened-block": true,
+    "candidate-rtl-replay": true,
+    "candidate-bank-physical": true,
+    "candidate-top-physical": false,
+    "candidate-power": false
+  },
+  "rom": {
+    "status": "PASS",
+    "rows": [
+      {
+        "bios": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-bios/soc/software/bios/bios.bin",
+        "bytes": 50040,
+        "words": 12510,
+        "capacity_words": 12800,
+        "baseline_words": 12558,
+        "headroom_words": 290,
+        "delta_words_vs_baseline": -48,
+        "fits_hardened_rom": true
+      },
+      {
+        "bios": "/mnt/d/student-mini-v1-cpu-gpu-build/candidate-bios/soc/software/bios/bios.bin",
+        "bytes": 50752,
+        "words": 12688,
+        "capacity_words": 12800,
+        "baseline_words": 12558,
+        "headroom_words": 112,
+        "delta_words_vs_baseline": 130,
+        "fits_hardened_rom": true
+      }
+    ]
+  },
+  "banks": {
+    "banks_with_abstract": 25,
+    "banks_drc_zero": 25,
+    "banks_antenna_zero": 25,
+    "min_setup_ws_ns": 1.55714,
+    "min_hold_ws_ns": 3.2166,
+    "pin_positions_match_delivered": 0
+  },
+  "host_and_rv32": {
+    "instruction_reduction_p3_percent": 39.22,
+    "instruction_reduction_conversation_percent": 4.91
+  },
+  "rtl_replay": {
+    "target_execution": true,
+    "record_mismatches": 0,
+    "nano_token_match": true,
+    "candidate_cycles": {
+      "p1": {
+        "records": 330,
+        "mean_cycles": 21269.4,
+        "mean_instructions": 12468.8
+      },
+      "p2": {
+        "records": 340,
+        "mean_cycles": 34121.4,
+        "mean_instructions": 19557.4
+      },
+      "p3": {
+        "records": 330,
+        "mean_cycles": 54882.5,
+        "mean_instructions": 23051.7
+      }
+    }
+  },
+  "not_run": [
+    "candidate-top-physical",
+    "candidate-power"
+  ],
+  "disclosures": [
+    "Baseline records, golden data, physical results and release.json are unchanged.",
+    "The one-hour target is not retroactively achievable and is not claimed.",
+    "Candidate power and physical rebinding are separate steps and are not claimed until they run."
+  ]
+}
