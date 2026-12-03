@@ -99,6 +99,22 @@
       "pin_positions_match_delivered": 0,
       "evidence": "sources/experiments/p3-opt/candidate/bank_physical_results.json"
     },
+    "candidate_top_physical": {
+      "status": "PASS",
+      "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd; OpenRAM 1.2.50 sky130 SRAM",
+      "sram": {"macro": "vortex_sp_32x1024_w4", "width_um": 698.51, "height_um": 665.42, "pins": 94, "power_pins": ["vccd1", "vssd1"]},
+      "setup_ws_ns": 0.339698,
+      "hold_ws_ns": 0.319438,
+      "fmax_hz": 103516000.0,
+      "drc_errors": 0,
+      "antenna_violating_nets": 0,
+      "antenna_violating_pins": 0,
+      "power_total_vectorless": 969469000.0,
+      "instance_area_um2": 8938110.0,
+      "stdcells": 269555,
+      "baseline": {"setup_ws_ns": 0.0648086, "hold_ws_ns": 0.325232, "power_total_vectorless": 959292000.0, "instance_area_um2": 8915120.0, "stdcells": 270293},
+      "evidence": "sources/experiments/p3-opt/candidate/top_physical_results.json"
+    },
     "bank_rehardening_probe": {
       "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + bundled sky130hd platform",
       "bank": 0,
@@ -108,14 +124,13 @@
       "pin_positions_differ": true,
       "lib_bytes_equal": true,
       "lib_sha_match": false,
-      "conclusion": "The local flow hardens all 25 banks DRC/antenna-clean, but does not reproduce the delivered abstracts: pin positions and timing differ, so the existing routed CPU top cannot be reused without a top re-run."
+      "conclusion": "The local flow hardens all 25 banks DRC/antenna-clean; the delivered top could not be reused because the pin positions differ, so a new top was built."
     },
-    "top_blocker": "A fresh CPU top run needs the OpenRAM vortex_sp_32x1024_w4 LEF/LIB/GDS/Verilog and the pre-route mapped netlist; neither is in this package.",
-    "note": "The relinked BIOS shifts almost every word; yosys synthesis shows all 25 bank netlists differ structurally, so the hardened bank macros and the routed CPU top must be re-implemented, not reused."
+    "top_blocker": "Resolved by rebuilding the CPU top with the regenerated OpenRAM macro and the 25 candidate banks.",
+    "note": "The relinked BIOS shifts almost every word; all 25 bank netlists differ structurally, so the candidate uses a new bank set and a new routed top."
   },
   "remaining": [
-    "Re-run the CPU top P&R/STA/DRC/antenna (blocked: OpenRAM vortex_sp_32x1024_w4 views and the pre-route mapped netlist are not in the package)",
-    "Gate-level power on the routed top with candidate activity (blocked by the same OpenRAM model and the activity-trace inputs)",
+    "30-seed gate-level activity power replay on the rebuilt top (needs the activity-trace harness inputs)",
     "Wire the candidate entry into release.json/candidates.json (baseline untouched)"
   ]
 }

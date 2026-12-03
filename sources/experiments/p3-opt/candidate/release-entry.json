@@ -13,7 +13,7 @@
     "candidate-rom-fits-hardened-block": true,
     "candidate-rtl-replay": true,
     "candidate-bank-physical": true,
-    "candidate-top-physical": false,
+    "candidate-top-physical": true,
     "candidate-power": false
   },
   "rom": {
@@ -49,6 +49,15 @@
     "min_hold_ws_ns": 3.2166,
     "pin_positions_match_delivered": 0
   },
+  "top": {
+    "status": "PASS",
+    "setup_ws_ns": 0.339698,
+    "hold_ws_ns": 0.319438,
+    "drc_errors": 0,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0,
+    "power_total_vectorless": 969469000.0
+  },
   "host_and_rv32": {
     "instruction_reduction_p3_percent": 39.22,
     "instruction_reduction_conversation_percent": 4.91
@@ -76,7 +85,6 @@
     }
   },
   "not_run": [
-    "candidate-top-physical",
     "candidate-power"
   ],
   "disclosures": [

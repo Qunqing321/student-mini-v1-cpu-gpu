@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "kind": "candidate-cpu-top-physical-rebuild",
+  "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd; OpenRAM 1.2.50 sky130 macro",
+  "sram": {
+    "macro": "vortex_sp_32x1024_w4",
+    "word_size": 32,
+    "num_words": 1024,
+    "write_size": 8,
+    "ports": "1r1w",
+    "width_um": 698.51,
+    "height_um": 665.42,
+    "pins": 94,
+    "power_pins": [
+      "vccd1",
+      "vssd1"
+    ]
+  },
+  "candidate": {
+    "setup_ws_ns": 0.339698,
+    "hold_ws_ns": 0.319438,
+    "fmax_hz": 103516000.0,
+    "drc_errors": 0,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0,
+    "power_total_vectorless": 969469000.0,
+    "instance_area_um2": 8938110.0,
+    "stdcells": 269555
+  },
+  "baseline": {
+    "setup_ws_ns": 0.0648086,
+    "hold_ws_ns": 0.325232,
+    "drc_errors": 0,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0,
+    "power_total_vectorless": 959292000.0,
+    "instance_area_um2": 8915120.0,
+    "stdcells": 270293.0
+  },
+  "note": "Vectorless OpenROAD power estimate; the 30-seed gate-level activity power has not been replayed for the candidate."
+}

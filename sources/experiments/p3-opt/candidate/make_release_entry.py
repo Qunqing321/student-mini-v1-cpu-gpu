@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--replay", type=Path, default=HERE / "rtl_replay.json")
     parser.add_argument("--rom-fit", type=Path, default=Path("/mnt/d/student-mini-v1-cpu-gpu-build/rom_fit.json"))
     parser.add_argument("--banks", type=Path, default=HERE / "bank_physical_results.json")
+    parser.add_argument("--top", type=Path, default=HERE / "top_physical_results.json")
     parser.add_argument("--output", type=Path, default=HERE / "release-entry.json")
     args = parser.parse_args()
 
@@ -35,6 +36,7 @@ def main():
     replay = load(args.replay)
     rom = load(args.rom_fit)
     banks = load(args.banks)
+    top = load(args.top)
 
     gates = {
         "candidate-host-bit-exact": bool(results and results.get("status") == "PASS"),
@@ -43,7 +45,7 @@ def main():
         "candidate-bank-physical": bool(banks and banks.get("banks_drc_zero") == 25
                                        and banks.get("banks_antenna_zero") == 25
                                        and banks.get("banks_with_abstract") == 25),
-        "candidate-top-physical": False,
+        "candidate-top-physical": bool(top and top.get("status") == "PASS"),
         "candidate-power": False,
     }
     entry = {
@@ -65,6 +67,15 @@ def main():
             "min_setup_ws_ns": (banks or {}).get("min_setup_ws_ns"),
             "min_hold_ws_ns": (banks or {}).get("min_hold_ws_ns"),
             "pin_positions_match_delivered": 0,
+        },
+        "top": {
+            "status": (top or {}).get("status"),
+            "setup_ws_ns": (top or {}).get("candidate", {}).get("setup_ws_ns"),
+            "hold_ws_ns": (top or {}).get("candidate", {}).get("hold_ws_ns"),
+            "drc_errors": (top or {}).get("candidate", {}).get("drc_errors"),
+            "antenna_violating_nets": (top or {}).get("candidate", {}).get("antenna_violating_nets"),
+            "antenna_violating_pins": (top or {}).get("candidate", {}).get("antenna_violating_pins"),
+            "power_total_vectorless": (top or {}).get("candidate", {}).get("power_total_vectorless"),
         },
         "host_and_rv32": {
             "instruction_reduction_p3_percent": (results or {}).get("instruction_count", {}).get("p3_operator_330_records", {}).get("reduction_percent"),

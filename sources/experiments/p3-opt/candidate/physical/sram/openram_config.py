@@ -1,0 +1,17 @@
+word_size = 32
+num_words = 1024
+write_size = 8
+num_rw_ports = 0
+num_r_ports = 1
+num_w_ports = 1
+tech_name = "sky130"
+nominal_corner_only = True
+route_supplies = "ring"
+check_lvsdrc = False
+uniquify = True
+use_conda = False
+use_nix = False
+num_threads = 2
+analytical_delay = True
+output_name = "vortex_sp_32x1024_w4"
+output_path = "/home/qunqing/oram-work/macro/vortex_sp_32x1024_w4"

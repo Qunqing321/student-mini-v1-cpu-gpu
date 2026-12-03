@@ -10,7 +10,9 @@
 > It has now passed the **official VexRiscv RTL replay**: 1000/1000 records
 > bit-exact, Nano tokens identical, P3 mean cycles **77,619.5 → 54,882.5
 > (−29.3%)**, and its BIOS fits the hardened ROM with 112 words spare.
-> See `candidate/README.md` and `candidate/results.json`.
+> The candidate ROM banks and a rebuilt CPU top (regenerated OpenRAM SRAM +
+> 25 banks) also pass: **DRC 0, antenna 0, setup +0.34 ns, hold +0.32 ns**
+> at 100 MHz.  See `candidate/README.md` and `candidate/results.json`.
 
 This directory is a **candidate experiment** for the CPU P3 (MoE expert FFN)
 operator. It does not modify the frozen baseline

@@ -218,36 +218,58 @@ Evidence: `bank_physical_results.json`, `abstract_compare_candidate.json`.
 
 Because the pin positions differ from the delivered abstracts, these banks are
 valid macros but are **not drop-in compatible** with the existing routed CPU
-top; a top re-run is still required.
+top; a new top was therefore built (below).
+
+### Candidate SRAM + top rebuild (done here)
+
+The CPU top uses **12 instances of one OpenRAM macro**, `vortex_sp_32x1024_w4`
+(32-bit, 1024 words, 4 write-mask bits, 1 write + 1 read port).  It was
+regenerated with OpenRAM 1.2.50 on the sky130 PDK:
+
+| item | value |
+|---|---|
+| macro size | **698.51 × 665.42 µm** |
+| pins / power pins | 94 / `vccd1`, `vssd1` |
+| OpenRAM flow | magic + netgen + ngspice + sky130, analytical timing |
+
+The top was rebuilt with OpenROAD 26Q2 + ORFS 2026-05-13, using
+`6_final.v` as the gate netlist, the 6 new SRAM views and the 25 candidate
+ROM banks, at the delivered 5200×4600 floorplan.
+
+| check | candidate | delivered baseline |
+|---|---:|---:|
+| setup worst slack | **+0.3397 ns** | +0.0648 ns |
+| hold worst slack | **+0.3194 ns** | +0.3252 ns |
+| Fmax | **103.5 MHz** | — |
+| detailed-route DRC | **0** | 0 |
+| antenna violating nets / pins | **0 / 0** | 0 / 0 |
+| vectorless power | 969.47 | 959.29 (same units) |
+| instance area | 8,938,110 µm² | 8,915,120 µm² |
+| stdcells | 269,555 | 270,293 |
+
+The antenna repair needed the fill cells removed first (ORFS writes 1.8 M
+fill cells into `5_route.odb`); after that, one default round reached 0/0.
+
+Evidence: `top_physical_results.json`; SRAM views in `physical/sram/`.
+The vectorless power is **not** the 30-seed gate-level activity power.
 
 ## Remaining for full physical delivery
 
-The candidate still needs its own power and physical rebinding.  The relinked
-BIOS shifts almost every word: **all 25 ROM banks change** (about 500 of 512
-words each).  Yosys synthesis of the regenerated banks confirms that **every
-bank netlist differs structurally** (cell-count deltas up to ~1,000), so the
-hardened macros and the routed CPU top must be re-implemented, not reused.
+The candidate banks and top are now implemented and pass DRC/antenna/timing.
+What remains is the **30-seed gate-level activity power** and wiring the
+candidate into the release files:
 
-1. ~~re-harden the 25 ROM-bank macros~~ — **done here** (25/25 DRC/antenna
-   clean, setup ≥ +1.56 ns);
-2. re-run the CPU top P&R, then STA/DRC/antenna — **blocked**: the OpenRAM
-   `vortex_sp_32x1024_w4` LEF/LIB/GDS/Verilog and the pre-route mapped netlist
-   are not in this package;
-3. gate-level power on the routed top with candidate activity — **blocked** by
-   the same missing OpenRAM model and the activity-trace inputs;
-4. a separate candidate entry in `release.json` / `data/candidates.json`; the
+1. gate-level power replay on the rebuilt top with candidate activity — needs
+   the activity-trace harness inputs (loader/ROM/SDRAM images and the mapped
+   replay binary are not in this package);
+2. a separate candidate entry in `release.json` / `data/candidates.json`; the
    baseline release stays unchanged.
 
-Evidence: `bank_diff.json` (25/25 banks change), `bank_synth.json`
-(25/25 bank netlists structurally different), and `abstract_compare_baseline.json`
-(a re-hardened bank has the same 300×300 size and 44 pins but **different pin
-positions and timing**, so the delivered top cannot accept it).
+Evidence: `bank_diff.json` (25/25 banks change), `bank_synth.json`,
+`bank_physical_results.json`, `abstract_compare_baseline.json`, and
+`top_physical_results.json`.
 
-This needs a pinned EDA stack that is **not** in this package: OpenROAD + ORFS
-+ sky130hd PDK, the OpenRAM SRAM model/lib, and the activity-trace replay
-inputs.  A local attempt was made with OpenROAD 26Q2 + ORFS 2026-05-13 + the
-bundled sky130hd platform; it runs the bank flow but does not reproduce the
-delivered abstracts, which is expected because the original `orfs-clean-aabf2a`
-version is not available.  The fresh top run additionally needs the OpenRAM
-`vortex_sp_32x1024_w4` LEF/LIB/GDS/Verilog and the pre-route mapped netlist,
-neither of which is shipped here.
+The local EDA stack used: OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd,
+OpenRAM 1.2.50 with magic/netgen/ngspice.  The delivered `orfs-clean-aabf2a`
+version was not available, so this is a new implementation, not a bit-exact
+reproduction of the delivered physical views.
