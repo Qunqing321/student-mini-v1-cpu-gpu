@@ -1,5 +1,5 @@
 {
-  "status": "CANDIDATE_PARTIAL",
+  "status": "CANDIDATE_READY",
   "kind": "cpu-p3-size-constrained-candidate-release-entry",
   "baseline_unchanged": true,
   "candidate": {
@@ -14,7 +14,7 @@
     "candidate-rtl-replay": true,
     "candidate-bank-physical": true,
     "candidate-top-physical": true,
-    "candidate-power": false
+    "candidate-power": true
   },
   "rom": {
     "status": "PASS",
@@ -84,12 +84,63 @@
       }
     }
   },
-  "not_run": [
-    "candidate-power"
-  ],
+  "not_run": [],
   "disclosures": [
     "Baseline records, golden data, physical results and release.json are unchanged.",
-    "The one-hour target is not retroactively achievable and is not claimed.",
-    "Candidate power and physical rebinding are separate steps and are not claimed until they run."
-  ]
+    "The one-hour target and the resources-limits gate are not claimed.",
+    "Candidate power uses routed-netlist SAIF activity; output equivalence of the ASIC power-up state is not claimed; candidate-rtl-replay is the functional gate.",
+    "Verilator 5.050 was used for the candidate boundary trace build; the frozen flow pins 5.040. The boundary netlist itself is traced with the reference SDRAM model.",
+    "Gatesim uses physical/sram/vortex_sp_32x1024_w4_cycle.v for the SRAM interface; the OpenRAM behavioural view stalls Verilator 5.050. The routed netlist and power Liberty are the regenerated OpenRAM macro."
+  ],
+  "candidate_power": {
+    "status": "PASS",
+    "kind": "candidate-cpu-gate-activity-power",
+    "records": 30,
+    "seeds_per_operator": 10,
+    "window": "traffic-counter release to capture",
+    "corner": {
+      "process": "sky130hd tt",
+      "voltage_v": 1.8,
+      "temperature_c": 25,
+      "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
+    },
+    "frequency_hz": 100000000,
+    "summary_mean_mw": {
+      "p1": 178.7979134326779,
+      "p2": 178.79814741874367,
+      "p3": 178.8035550326786
+    },
+    "baseline_mean_mw": {
+      "p1": 180.29675245740847,
+      "p2": 180.78779445909186,
+      "p3": 184.02566716287117
+    },
+    "delta_vs_baseline_percent": {
+      "p1": -0.8313178159349579,
+      "p2": -1.1005427917858692,
+      "p3": -2.8377085711477275
+    },
+    "mean_energy_j": {
+      "p1": 2.2577887906895548e-05,
+      "p2": 2.253554833527821e-05,
+      "p3": 7.038780892174503e-05
+    },
+    "baseline_mean_energy_j": {
+      "p1": 3.080990096890817e-05,
+      "p2": 3.106428011180126e-05,
+      "p3": 9.875284760294614e-05
+    },
+    "energy_delta_percent": {
+      "p1": -26.718726133913783,
+      "p2": -27.455108394039364,
+      "p3": -28.723261525832577
+    },
+    "outputs_compared": false,
+    "functional_gate": "rtl_replay.json",
+    "flow": "candidate routed top (6_final.v) + 25 routed candidate ROM banks, OpenROAD 26Q2 report_power with SPEF, tt 25 C 1.8 V",
+    "evidence": "power_activity_results.json",
+    "note": "SAIF is the candidate routed netlist activity over the candidate traffic-counter windows; gatesim uses the cycle-accurate vortex_sp_32x1024_w4_cycle.v SRAM interface view while the routed netlist and power Liberty remain the regenerated OpenRAM macro. The routed netlist power-up UART/DFI pins differ from the RTL, so output equivalence is not claimed here; the official RTL replay is the functional gate.",
+    "sram_simulation_model": "sources/experiments/p3-opt/candidate/physical/sram/vortex_sp_32x1024_w4_cycle.v",
+    "window_offset_note": "Window length minus the firmware counter is 93 or 94 cycles (one-cycle instrumentation variation); both values are within the 0..128 bound."
+  }
 }

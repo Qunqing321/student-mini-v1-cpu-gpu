@@ -253,21 +253,67 @@ fill cells into `5_route.odb`); after that, one default round reached 0/0.
 Evidence: `top_physical_results.json`; SRAM views in `physical/sram/`.
 The vectorless power is **not** the 30-seed gate-level activity power.
 
-## Remaining for full physical delivery
+## Candidate 30-seed gate-level activity power
 
-The candidate banks and top are now implemented and pass DRC/antenna/timing.
-What remains is the **30-seed gate-level activity power** and wiring the
-candidate into the release files:
+The candidate now has its own 30-record gate-level activity power run on the
+**rebuilt routed top** (no baseline power number is reused):
 
-1. gate-level power replay on the rebuilt top with candidate activity — needs
-   the activity-trace harness inputs (loader/ROM/SDRAM images and the mapped
-   replay binary are not in this package);
-2. a separate candidate entry in `release.json` / `data/candidates.json`; the
-   baseline release stays unchanged.
+1. the candidate boundary netlist runs the complete candidate firmware with the
+   executed reference SDRAM model and the generated `.init` images; the
+   transcript is normal (`STUDENT_CPU_DMA_PROBE status=0`, all measured records
+   `status=0`) and the CPU traffic-counter markers define the windows;
+2. the recorded DFI/serial input trace is replayed on the routed candidate top
+   plus the 25 routed candidate ROM banks and the regenerated OpenRAM SRAM
+   interface, using the cycle-accurate
+   `physical/sram/vortex_sp_32x1024_w4_cycle.v` gatesim view (the OpenRAM
+   behavioural view stalls Verilator 5.050); each traffic-counter window becomes
+   a SAIF of the **routed netlist's own switching**;
+3. OpenROAD 26Q2 `report_power` runs on the routed `6_final.odb` with its SDC
+   and extracted SPEF at `sky130hd tt, 25 C, 1.8 V`, for the top and each of the
+   25 banks; the per-record total is top + 25 banks.
+
+| operator | candidate mean | baseline reference | delta | candidate mean energy | baseline energy | energy delta |
+|---|---:|---:|---:|---:|---:|---:|
+| P1 (10 seeds) | **178.798 mW** | 180.297 mW | **−0.83%** | **22.58 µJ** | 30.81 µJ | **−26.72%** |
+| P2 (10 seeds) | **178.798 mW** | 180.788 mW | **−1.10%** | **22.54 µJ** | 31.06 µJ | **−27.46%** |
+| P3 (10 seeds) | **178.804 mW** | 184.026 mW | **−2.84%** | **70.39 µJ** | 98.75 µJ | **−28.72%** |
+
+The average power is close to flat across the three operators because clock and
+sequential power dominate; the candidate's main power benefit is the shorter
+measured window (energy).  The top contributes about 170.49 mW and the 25 ROM
+banks about 8.31 mW.  The ROM banks are idle during the measurement windows
+(their address/data pins are constant; the firmware runs from on-chip SRAM), so
+their power is clock tree + leakage + pin switching; this is why the candidate
+bank total is below the delivered baseline's bank total.
+
+The SAIF pins are 98.76% annotated (the remaining pins are antenna diodes).  The
+regenerated OpenRAM internal power is not used (the analytical model is not
+characterised); pin switching and leakage are retained, as in the delivered
+baseline flow.
+
+**Disclosure:** the ASIC netlist has no FPGA-style register initial values, so
+its power-up UART/DFI pin state is not bit-identical to the RTL reference.  The
+power run therefore measures the routed netlist's own activity over the
+candidate traffic-counter windows and does **not** claim a routed-netlist
+port-by-port output comparison; the official candidate VexRiscv RTL replay
+(`rtl_replay.json`, 0/1000 record mismatches, matching Nano tokens) remains the
+functional gate.  The candidate boundary trace was built with Verilator 5.050
+(the frozen flow pins 5.040); the boundary netlist itself is traced with the
+executed reference SDRAM model.
+
+Evidence: `power_activity_results.json` (30 records, per-record begin/end,
+toggles, top/bank split, annotation, energy).
+
+## Remaining for full delivery
+
+The candidate banks, rebuilt top and 30-seed power run are complete.  The
+remaining release step is to wire this independent candidate entry into the
+top-level `release.json` / `data/candidates.json` without changing any baseline
+field.
 
 Evidence: `bank_diff.json` (25/25 banks change), `bank_synth.json`,
-`bank_physical_results.json`, `abstract_compare_baseline.json`, and
-`top_physical_results.json`.
+`bank_physical_results.json`, `abstract_compare_baseline.json`,
+`top_physical_results.json`, and `power_activity_results.json`.
 
 The local EDA stack used: OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd,
 OpenRAM 1.2.50 with magic/netgen/ngspice.  The delivered `orfs-clean-aabf2a`
