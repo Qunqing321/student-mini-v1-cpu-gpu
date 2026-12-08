@@ -1,0 +1,775 @@
+{
+  "schema_version": 1,
+  "kind": "cpu-p3-sqrt8-8token-a1-build",
+  "generated_at": "2026-12-08",
+  "image": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/inputs/sqrt8/image.bin",
+    "bytes": 1066432,
+    "sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3"
+  },
+  "image_manifest": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/inputs/sqrt8/manifest.json",
+    "bytes": 6117,
+    "sha256": "3ffabb141420db6cb72b56b4c668b3373e82454c9e708e43ac619048b6a5c7ad"
+  },
+  "bios": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/software/bios/bios.bin",
+    "bytes": 50840,
+    "sha256": "af2c1d5f5e8acceca1a4a11b6e0f201672386dc1c9389b1c40a7baf8aef13045"
+  },
+  "sim_rom": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/gateware/sim_rom.init",
+    "bytes": 114390,
+    "sha256": "6d106fc282a6b5995cf41cae51626332a7b66481384e3b29bad22b171a5650c7"
+  },
+  "top_netlist": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/top_final.v",
+    "bytes": 10063305,
+    "sha256": "61fae7826ea8a187a77044acdb06fa795c14851279d8ad6025fdc05ecaeeb32a"
+  },
+  "gatesim_program": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim/program/program.txt",
+    "bytes": 4630886,
+    "sha256": "462cddadeb0de0c4a7c64f6841931756c9260177fd4a85fc7edde7a9a349ff2d"
+  },
+  "gatesim_saifmap": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim/program/saifmap.txt",
+    "bytes": 6385906,
+    "sha256": "b5109edbadbe57b81916ee8975b977c17dc50fc4934b0db77435af39254a20bf"
+  },
+  "gatesim_summary": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim/program/summary.json",
+    "bytes": 3835,
+    "sha256": "0e55282c2a1d828b045d0db9b96542b384786dba3754fbcc901c7333dcde0a89"
+  },
+  "stimulus": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim-synth/port-trace-full-markers.txt",
+    "bytes": 1527478,
+    "sha256": "51b4c347d635744ff7df629d87a6cb6ff2f248262bea73817bde789fa54d8f08"
+  },
+  "sdram_init": [
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/gateware/sim_mem_1.init",
+      "bytes": 1554432,
+      "sha256": "aa0e61756f9f061f0f3e136bcbdeabe3234fc7b5fb1ffd6889568a094e4b642d"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/gateware/sim_mem_2.init",
+      "bytes": 1554432,
+      "sha256": "b5a62116545f906db3d346047458262bcd948dee694826418a1fe0bf2430698a"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/gateware/sim_mem_3.init",
+      "bytes": 1546776,
+      "sha256": "1a067a9f1e6f102a84efe4819db602775fa19979504ca15201df9145cc275da8"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/gateware/sim_mem_4.init",
+      "bytes": 1537536,
+      "sha256": "3ed809603caccaa90dc6a402fe4addf667c9b95cb5ae3735a97a623064e73787"
+    }
+  ],
+  "banks": [
+    {
+      "name": "student_mini_cpu_rom_bank_00",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_00/sqrt8/6_final.v",
+        "bytes": 261876,
+        "sha256": "0190e6049ff90bfd6bee93846725c6e8f73a78c02efa0104fdc56864e2504d1c"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_00/sqrt8/6_final.def",
+        "bytes": 4186134,
+        "sha256": "13f93a5c8c8f4eb01b7f3ab71bcc47ca35ab6d9d3e709ed8d19ce87418b9d89e"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_00/sqrt8/student_mini_cpu_rom_bank_00.lef",
+        "bytes": 7688,
+        "sha256": "a6f53f87d57bd72978542654e6e47d59bb5ef5e634a27eb27319b0d0172ec853"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_00/sqrt8/student_mini_cpu_rom_bank_00_typ.lib",
+        "bytes": 38274,
+        "sha256": "4430f10806ecf75ed8c22a7f78ac12c17069a4b5762cd791e24a8c568166a449"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.63014,
+      "hold_ws_ns": 3.30602
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_01",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_01/sqrt8/6_final.v",
+        "bytes": 261068,
+        "sha256": "69457544d24ddc17a037c90b659a10638b6bed4d43f65dae71e1febac1ff5f9a"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_01/sqrt8/6_final.def",
+        "bytes": 4249195,
+        "sha256": "70058b7cff3119700a262b9b844231f04b8bab1153784cf18b4f6f869b74c839"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_01/sqrt8/student_mini_cpu_rom_bank_01.lef",
+        "bytes": 7661,
+        "sha256": "68211b3dfafe220484bad2f6bf09dc4f6acfdabe3f9a05e7569d14f1ddf29c11"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_01/sqrt8/student_mini_cpu_rom_bank_01_typ.lib",
+        "bytes": 38274,
+        "sha256": "d2a15e89e30d078ade40f3a8d20b3cf997f60e96d8d54e5de68fb5496048eab1"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.44243,
+      "hold_ws_ns": 3.27767
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_02",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_02/sqrt8/6_final.v",
+        "bytes": 268685,
+        "sha256": "3e99e0631b16f87e25019fe9177673e87c13fcf6082de7a96714976eac1236ce"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_02/sqrt8/6_final.def",
+        "bytes": 4259178,
+        "sha256": "a04642836a43f62e655387c2e478cb00324a3a03154ca72d6a2bb4dad2f1f566"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_02/sqrt8/student_mini_cpu_rom_bank_02.lef",
+        "bytes": 7676,
+        "sha256": "4d404039abeb4a02600cc9b18e9e1f4842566b517bbf7f0256a76aea921b2401"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_02/sqrt8/student_mini_cpu_rom_bank_02_typ.lib",
+        "bytes": 38274,
+        "sha256": "8e3b8a191a3618bc13eb8bbbca6630b3c46356fe33a8d3bb5b447872435c8e10"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.37661,
+      "hold_ws_ns": 3.31431
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_03",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_03/sqrt8/6_final.v",
+        "bytes": 264239,
+        "sha256": "f6047031d580bbec2c1f233eaf5e7a8ba0324881cd8a211936f381a045127534"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_03/sqrt8/6_final.def",
+        "bytes": 4215809,
+        "sha256": "6ba136f8384626c1d254293e9e11786f53eaa5d343e609e42300932d6facfcbf"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_03/sqrt8/student_mini_cpu_rom_bank_03.lef",
+        "bytes": 7678,
+        "sha256": "8aec7b3523a55ff58ab1f343dc90223b848654fdac43a6c7276cff74f9cf8207"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_03/sqrt8/student_mini_cpu_rom_bank_03_typ.lib",
+        "bytes": 38274,
+        "sha256": "1aabe2966a35ec659793c1f9200e1ddc2d2c6f0e6713b89ccd410356ea49fa41"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.8492,
+      "hold_ws_ns": 3.31305
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_04",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_04/sqrt8/6_final.v",
+        "bytes": 278173,
+        "sha256": "32abf119b801428738a90b5be240af9ef9dc7ac378632f36c255364adc53b9d8"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_04/sqrt8/6_final.def",
+        "bytes": 4603207,
+        "sha256": "4ae347c13adf367f2045ae81170af2345fde3712c4918327f28f4714f4687c79"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_04/sqrt8/student_mini_cpu_rom_bank_04.lef",
+        "bytes": 7680,
+        "sha256": "a8445fe0826df58aa0c096866b450701ec81ed9aa710d4b7332d35f62f35e36f"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_04/sqrt8/student_mini_cpu_rom_bank_04_typ.lib",
+        "bytes": 38274,
+        "sha256": "f7ba00c7f84045d1e408e5b9bbfeb1ad0e0c0755495b71b6d14339a0449dd731"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.47184,
+      "hold_ws_ns": 3.2664
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_05",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_05/sqrt8/6_final.v",
+        "bytes": 258837,
+        "sha256": "e98133762bc29a9d91da24648f3872abcfb620427955ff128a1627451403bebc"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_05/sqrt8/6_final.def",
+        "bytes": 4169937,
+        "sha256": "002a45704a15ffd6971525342f3ba69ee679b37fa3ebabfbca4d47d180c671e8"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_05/sqrt8/student_mini_cpu_rom_bank_05.lef",
+        "bytes": 7678,
+        "sha256": "27f1d80986ac4dd8b62201a65ae8a214037e9fd2317003efbff33c979163fee5"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_05/sqrt8/student_mini_cpu_rom_bank_05_typ.lib",
+        "bytes": 38274,
+        "sha256": "b5b8206e549e01a4ba4725a0e90846e0681c15b7d7aeac8e16d097a9845a5e47"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.70302,
+      "hold_ws_ns": 3.22756
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_06",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_06/sqrt8/6_final.v",
+        "bytes": 263189,
+        "sha256": "bb8e162c83c15fff476df313e90903ada8836c9f3c97ecab811a7ac48eff1ce6"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_06/sqrt8/6_final.def",
+        "bytes": 4526262,
+        "sha256": "7c4e3573d25506f101c739d65083e509b38eb9c3a8983b4d1a19296a020584e8"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_06/sqrt8/student_mini_cpu_rom_bank_06.lef",
+        "bytes": 7683,
+        "sha256": "bcc6045b5a3d61d88aa4cc22800ed955dea01aa44a0cd980842f26477f229d84"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_06/sqrt8/student_mini_cpu_rom_bank_06_typ.lib",
+        "bytes": 38274,
+        "sha256": "cb2049606cb8ae274c7df11e67d8c114b5ea79e2ad5f465222f2f0329e959726"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 1.78152,
+      "hold_ws_ns": 3.46043
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_07",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_07/sqrt8/6_final.v",
+        "bytes": 255137,
+        "sha256": "ee5de9ff5548029e38930cf526103b746ec87afe671cd66cd88e6fa31e4a1322"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_07/sqrt8/6_final.def",
+        "bytes": 4191643,
+        "sha256": "9cb7586f9ea5bc56798f54f9b4f6fce162c7dab95347f447f259012b3e970c40"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_07/sqrt8/student_mini_cpu_rom_bank_07.lef",
+        "bytes": 7695,
+        "sha256": "778ffc39bfca1c1705d5608dadce3036b29eb6805b7625d2fe297b16afa18df1"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_07/sqrt8/student_mini_cpu_rom_bank_07_typ.lib",
+        "bytes": 38274,
+        "sha256": "51be7d8f9327064600b17a7d41e05e4751224622dfb7be885650a5e738b54480"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.27791,
+      "hold_ws_ns": 3.28362
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_08",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_08/sqrt8/6_final.v",
+        "bytes": 251741,
+        "sha256": "17153700f68eedd6ed0a9ae3ed0e3cdcd31c1bc9a69bf1827d40a89209267c96"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_08/sqrt8/6_final.def",
+        "bytes": 4057633,
+        "sha256": "e071b37da8941bf6b3ee45bbb6161330d1dae2add1a3ddc06a4903607097a1dc"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_08/sqrt8/student_mini_cpu_rom_bank_08.lef",
+        "bytes": 7681,
+        "sha256": "9988872ef25df9f2338b9504ffc35e2c3c4cb87137eca6be4377beb707cd2754"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_08/sqrt8/student_mini_cpu_rom_bank_08_typ.lib",
+        "bytes": 38274,
+        "sha256": "691025874b031065cce82833c7bcfb7792c7af65942ae70e36824506c3e7951b"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 3.09928,
+      "hold_ws_ns": 3.26316
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_09",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_09/sqrt8/6_final.v",
+        "bytes": 250238,
+        "sha256": "d21a10dbd2d193d177399d497b9b083a398fdcd0fb983a91ed859522b6f70c07"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_09/sqrt8/6_final.def",
+        "bytes": 4140915,
+        "sha256": "9e357ddcccd4263518ebf3594ec07ef6f3d08ba77fed14e976ea454bfd47d320"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_09/sqrt8/student_mini_cpu_rom_bank_09.lef",
+        "bytes": 7672,
+        "sha256": "b21c2cdfad69103d0bda41fc1c453527fd452d3313bdfbf4af0925808c3e5268"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_09/sqrt8/student_mini_cpu_rom_bank_09_typ.lib",
+        "bytes": 38274,
+        "sha256": "1fb3c050015e29f04eff612f0b5e9d25d8d2e89da612c9fae42f3d253c63592e"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.7992,
+      "hold_ws_ns": 3.33333
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_10",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_10/sqrt8/6_final.v",
+        "bytes": 252760,
+        "sha256": "d7ee59e787441782a08733d8dbcc4d175c973547fa0f3348d95f106707954f2e"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_10/sqrt8/6_final.def",
+        "bytes": 4158963,
+        "sha256": "b1cb92344e9db8bfb3a2c1266bdc93942d5909b2d4d206d4c3042ef7f0c01f49"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_10/sqrt8/student_mini_cpu_rom_bank_10.lef",
+        "bytes": 7673,
+        "sha256": "2d886d85587704d89be1a485656871d90968f5b9ae28dded1566b2475d363a61"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_10/sqrt8/student_mini_cpu_rom_bank_10_typ.lib",
+        "bytes": 38274,
+        "sha256": "da12aa7721cc0c8c871450cf8f8b2cc061624ed820ed2da727794fb8d671e970"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.35088,
+      "hold_ws_ns": 3.33742
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_11",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_11/sqrt8/6_final.v",
+        "bytes": 256180,
+        "sha256": "7d7e6cb40533da5592a1153e1366f7ec6a462b91fb72f2fed71c491cde76909e"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_11/sqrt8/6_final.def",
+        "bytes": 4220313,
+        "sha256": "4197a52b01c8a65fad4483f2acccc7fece1ca4cb9b61af391c74290d48d3721b"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_11/sqrt8/student_mini_cpu_rom_bank_11.lef",
+        "bytes": 7674,
+        "sha256": "7d14c276fe8ca96e4369e4cc97c0de7d1a12c20935df3bcc49778b1f9f018144"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_11/sqrt8/student_mini_cpu_rom_bank_11_typ.lib",
+        "bytes": 38274,
+        "sha256": "cdd6785f89579485cab789b82029d0b3fadba23348f28f2b078ec7890d5fb765"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.93908,
+      "hold_ws_ns": 3.38151
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_12",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_12/sqrt8/6_final.v",
+        "bytes": 252094,
+        "sha256": "ba3c695b7b0aee840be2c77f0375451fe8d404331990641e79ee42be39b1c123"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_12/sqrt8/6_final.def",
+        "bytes": 4188047,
+        "sha256": "874ac4039ae64eaab866d30855fff635ad3227cb6038ff485b23cf0f871f62e9"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_12/sqrt8/student_mini_cpu_rom_bank_12.lef",
+        "bytes": 7677,
+        "sha256": "fe53e586001a5d9c9cd8f71c2a1da2f3a3120e1d5b5b1ef4ef8940eaa201d352"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_12/sqrt8/student_mini_cpu_rom_bank_12_typ.lib",
+        "bytes": 38274,
+        "sha256": "652bbd9efcfb425de2426c0876696ec0520ad82cce7e33d497302acbd321e968"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.72927,
+      "hold_ws_ns": 3.25869
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_13",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_13/sqrt8/6_final.v",
+        "bytes": 272592,
+        "sha256": "36137e6204951c1e9767007cb854b79c5ee8c0bb0cbef4cf2bd3b5958450f711"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_13/sqrt8/6_final.def",
+        "bytes": 4625741,
+        "sha256": "8a053573e47c8ad8fa1a68d280bbf63bb84230e822c2d490ca4854c14d453819"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_13/sqrt8/student_mini_cpu_rom_bank_13.lef",
+        "bytes": 7681,
+        "sha256": "a1445aacb36066aaade24be80fa5923c201c383edf9f4b9da221574c4646dce4"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_13/sqrt8/student_mini_cpu_rom_bank_13_typ.lib",
+        "bytes": 38274,
+        "sha256": "473cefeb85ac7f6ee77c278924803ba59f60c9d957c6d2b260c64695ad8b7d6b"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.94223,
+      "hold_ws_ns": 3.34088
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_14",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_14/sqrt8/6_final.v",
+        "bytes": 280435,
+        "sha256": "ee86c5ff6b1470df2c3b51b2041a5d8a2783159105a431495df4dbf4a8998ae4"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_14/sqrt8/6_final.def",
+        "bytes": 4552864,
+        "sha256": "70fa3de11bf02fc465349abbfbcab93fb26d98a65c52fb9e53f25a8b219d31fa"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_14/sqrt8/student_mini_cpu_rom_bank_14.lef",
+        "bytes": 7683,
+        "sha256": "454aefc2e70bdd8f871263fb2b142c18880cf82a169b77ca73b6cd2311171b5d"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_14/sqrt8/student_mini_cpu_rom_bank_14_typ.lib",
+        "bytes": 38274,
+        "sha256": "ca29ca979d51773ae3e7bd7e43d63fcd1353ee1dd8236fe7232fafefa120ad93"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.16945,
+      "hold_ws_ns": 3.26313
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_15",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_15/sqrt8/6_final.v",
+        "bytes": 259798,
+        "sha256": "fdff36316f76dc7d54fc7500e727a86c9afc92c1eb0e1a0f9358e6092789281c"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_15/sqrt8/6_final.def",
+        "bytes": 4198041,
+        "sha256": "552f99ce9a6f1b7819d05b230afa2e62c0d8a278286724e8695aa437efd3d053"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_15/sqrt8/student_mini_cpu_rom_bank_15.lef",
+        "bytes": 7679,
+        "sha256": "db57c5ec4f372b01faabb8e7346eab6072ce8752a787eb1d25628f9444275fdd"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_15/sqrt8/student_mini_cpu_rom_bank_15_typ.lib",
+        "bytes": 38274,
+        "sha256": "09c3e3f91dcb35b327102567a196d59fe968c1c49b8874209de0bdb3e43a40f2"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.62189,
+      "hold_ws_ns": 3.21291
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_16",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_16/sqrt8/6_final.v",
+        "bytes": 254529,
+        "sha256": "6361d2793b286ac382b7ede0fbba9e1c9626895ae3a4b28335c084e1fd01e0d8"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_16/sqrt8/6_final.def",
+        "bytes": 4215732,
+        "sha256": "0c7f20f929a79b4e77aee27cc807f14994f2bfbdabbda128468bda8de088e60b"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_16/sqrt8/student_mini_cpu_rom_bank_16.lef",
+        "bytes": 7690,
+        "sha256": "82e4195483176f2f53e89799c69acf1534a196747330aabf7e64a401087efad6"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_16/sqrt8/student_mini_cpu_rom_bank_16_typ.lib",
+        "bytes": 38274,
+        "sha256": "6026895171f414cb82b5511ca70fefda3eed809e4917b6c66ba59280b60605a0"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.40727,
+      "hold_ws_ns": 3.31093
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_17",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_17/sqrt8/6_final.v",
+        "bytes": 259207,
+        "sha256": "dd4dd2e42d6979a5e146620a2716f35cf135f20c93efa523221ba07e10931df2"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_17/sqrt8/6_final.def",
+        "bytes": 4264255,
+        "sha256": "24b3b0e01d9fcb668c89e26a01e827e1d4163b409eeb526d2f589535fa1b3d27"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_17/sqrt8/student_mini_cpu_rom_bank_17.lef",
+        "bytes": 7680,
+        "sha256": "c256deea6443ecc285114644f810328dcbfd11d696e80d7d698cbf71e6f8ce9b"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_17/sqrt8/student_mini_cpu_rom_bank_17_typ.lib",
+        "bytes": 38274,
+        "sha256": "c121cb36f555695af0fa65307fb7c5e834469a3d5cbed0656d3572ebc3374fd4"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.80934,
+      "hold_ws_ns": 3.24094
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_18",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_18/sqrt8/6_final.v",
+        "bytes": 270408,
+        "sha256": "2ba48cd6be5720e9fd1b31e237cdcd19884f2adce2618c384b2faaa281c40c50"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_18/sqrt8/6_final.def",
+        "bytes": 4433255,
+        "sha256": "a68fe44f597a6599886d8b1bbe72b935639fd352f9755fe48ee0edb61cd159ab"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_18/sqrt8/student_mini_cpu_rom_bank_18.lef",
+        "bytes": 7676,
+        "sha256": "640fe7d11169bb01512ae69244e51f9318b38e44cbca80c66abc5af9c91c81de"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_18/sqrt8/student_mini_cpu_rom_bank_18_typ.lib",
+        "bytes": 40156,
+        "sha256": "2c87dfaa46cca3c0a6df116671590fa06e1949a618b3440a41911385cceb8f3f"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.36494,
+      "hold_ws_ns": 3.3211
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_19",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_19/sqrt8/6_final.v",
+        "bytes": 271252,
+        "sha256": "2707d8a1f3c39d09c05bb370451f54740dc15b3217370670ef25a2fb85593be9"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_19/sqrt8/6_final.def",
+        "bytes": 4312479,
+        "sha256": "80de0edd94bf6b6124addce1865714404dd7ebad2f30a2977a718cb84eb796cd"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_19/sqrt8/student_mini_cpu_rom_bank_19.lef",
+        "bytes": 7669,
+        "sha256": "5d750a7e8099bb16cde0ae2106d3fd7d03e1dda9c625cc88fd9d5595d67e8b39"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_19/sqrt8/student_mini_cpu_rom_bank_19_typ.lib",
+        "bytes": 38274,
+        "sha256": "e274024bf2a415c88d691f292a7c35a30cc252330cff5a88d6fcb4e68cda588c"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 2.75745,
+      "hold_ws_ns": 3.41418
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_20",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_20/sqrt8/6_final.v",
+        "bytes": 94237,
+        "sha256": "0c959c435d36246f318dbef52b710d2f30fe4e7cd547c6728a7db9dee3f0a4f1"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_20/sqrt8/6_final.def",
+        "bytes": 2178130,
+        "sha256": "b51341d0619b5cb7a1b9eb38ef44293f7ab273c844b7c14755f45f2a77663da5"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_20/sqrt8/student_mini_cpu_rom_bank_20.lef",
+        "bytes": 7684,
+        "sha256": "4695e1d97901dbe266c2b63f79644d42351ed950daaceda15f12d52c76bdc26e"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_20/sqrt8/student_mini_cpu_rom_bank_20_typ.lib",
+        "bytes": 40155,
+        "sha256": "45cb197ea68ecb1c175877683d0188523f2801207bb0f73565e4bb815ef27493"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 3.57432,
+      "hold_ws_ns": 3.28609
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_21",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_21/sqrt8/6_final.v",
+        "bytes": 118219,
+        "sha256": "9eedafc5807de550e2c85ec28c39b873efb032b1cc52814ffde52ca9d3b44b83"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_21/sqrt8/6_final.def",
+        "bytes": 2430000,
+        "sha256": "83bde9f560b10d9c283a482a0d4015ef35a11e5f97afa5aa923780626f42b889"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_21/sqrt8/student_mini_cpu_rom_bank_21.lef",
+        "bytes": 7686,
+        "sha256": "7208315bcafa786f471d3e07a7269f3ad373727636ebbce0dc441dcaeec83101"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_21/sqrt8/student_mini_cpu_rom_bank_21_typ.lib",
+        "bytes": 40155,
+        "sha256": "ebe6857019295023f70788673afd1be18074356d91b960783ff7e7c176a6fbe3"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 3.48616,
+      "hold_ws_ns": 3.38929
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_22",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_22/sqrt8/6_final.v",
+        "bytes": 103919,
+        "sha256": "d470171c309d36df5c1c1027c7c6d1cd53ad887b1c541dd6ab171719ad190eb9"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_22/sqrt8/6_final.def",
+        "bytes": 2285088,
+        "sha256": "b80e38d6245c47bdb1d656a387fc00af7ee67c00fa86d643bcf921c27615e90d"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_22/sqrt8/student_mini_cpu_rom_bank_22.lef",
+        "bytes": 7680,
+        "sha256": "26ad4ccadf2ff4ce03b6ecfb595196d825fc149aa9f739811a4e00177371057b"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_22/sqrt8/student_mini_cpu_rom_bank_22_typ.lib",
+        "bytes": 38273,
+        "sha256": "d521b6dcd8ae09f63889c3a4ecbc4da37f7caafd86d4f8b84803c73869ed45e7"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 3.49307,
+      "hold_ws_ns": 3.30956
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_23",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_23/sqrt8/6_final.v",
+        "bytes": 89620,
+        "sha256": "38d31dad337d14b4c60a47d228577134e0609406f217e771010a5402177dd686"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_23/sqrt8/6_final.def",
+        "bytes": 2129143,
+        "sha256": "d75da75d8b39d3322ce3994132005f017dc2e21abc6976e26a0bd58e5e8c3b32"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_23/sqrt8/student_mini_cpu_rom_bank_23.lef",
+        "bytes": 7673,
+        "sha256": "bd960becbece5120d1d2528acbdb7077945c1e2594139ddf8eff98888641259d"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_23/sqrt8/student_mini_cpu_rom_bank_23_typ.lib",
+        "bytes": 40155,
+        "sha256": "b56157a06a55581788a6961b84b372cc87ce4bd53a45020f35b2548c355b0f54"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 3.58077,
+      "hold_ws_ns": 3.36081
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_24",
+      "verilog": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_24/sqrt8/6_final.v",
+        "bytes": 165614,
+        "sha256": "abcdbd093c749115db69afc695ba79ab3bcec9ab8077b0a9d59625d806409279"
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_24/sqrt8/6_final.def",
+        "bytes": 2955247,
+        "sha256": "7c18a11f89f6905126a4d6f84c14f162060daf309696adb458a16dc2cacc43eb"
+      },
+      "lef": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_24/sqrt8/student_mini_cpu_rom_bank_24.lef",
+        "bytes": 7671,
+        "sha256": "8be0a5a660b13c26806e1df4140a738c5bfb03d56380920d5a114b9862068671"
+      },
+      "lib": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_24/sqrt8/student_mini_cpu_rom_bank_24_typ.lib",
+        "bytes": 40156,
+        "sha256": "13744d8c9792e8ea03c6bfdf0fa3d19b3e9a37e28aa07b9067e744f78f6f4d52"
+      },
+      "route_drc": 0.0,
+      "route_antenna_nets": 0.0,
+      "route_antenna_pins": 0.0,
+      "setup_ws_ns": 3.42937,
+      "hold_ws_ns": 3.32153
+    }
+  ],
+  "note": "8-token root5 A1 build: 25 routed 8-token ROM banks + the existing candidate routed top netlist; the top-level physical route/GDS was not re-run after the bank pinout changed."
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "kind": "cpu-p3-sqrt8-8token-rom-bank-physical",
+  "candidate": "current cpu-p3 candidate, 8-token root5 image",
+  "question": "根号5=？",
+  "prompt_token_count": 8,
+  "image": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/inputs/sqrt8/image.bin",
+    "bytes": 1066432,
+    "sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3"
+  },
+  "bios": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/software/bios/bios.bin",
+    "bytes": 50840,
+    "words": 12710,
+    "capacity_words": 12800,
+    "sha256": "af2c1d5f5e8acceca1a4a11b6e0f201672386dc1c9389b1c40a7baf8aef13045"
+  },
+  "rom_init": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/gateware/sim_rom.init",
+    "bytes": 114390,
+    "sha256": "6d106fc282a6b5995cf41cae51626332a7b66481384e3b29bad22b171a5650c7"
+  },
+  "banks": {
+    "count": 25,
+    "route_drc_errors": 0,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0,
+    "setup_ws_min_ns": 1.78152,
+    "hold_ws_min_ns": 3.21291,
+    "manifest": "sqrt8_build_manifest.json",
+    "note": "All 25 8-token ROM banks completed the sky130hd ORFS flow at 10 ns with zero detailed-route DRC/antenna and positive setup/hold. The top-level physical route/GDS was not re-run after the bank pinout changed."
+  },
+  "gatesim": {
+    "program": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim/program/program.txt",
+    "program_bytes": 4630886,
+    "program_sha256": "462cddadeb0de0c4a7c64f6841931756c9260177fd4a85fc7edde7a9a349ff2d",
+    "summary_sha256": "0e55282c2a1d828b045d0db9b96542b384786dba3754fbcc901c7333dcde0a89",
+    "nets": 148275,
+    "elements": 129940,
+    "flops": 17808,
+    "macros": 12,
+    "stimulus": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim-synth/port-trace-full-markers.txt",
+    "stimulus_sha256": "51b4c347d635744ff7df629d87a6cb6ff2f248262bea73817bde789fa54d8f08"
+  },
+  "a1": {
+    "status": "RUNNING",
+    "note": "The 8-token root5 A1 gatesim run is in progress; timestamps and tokens are written under /mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim/a1/."
+  },
+  "disclosures": [
+    "The 8-token banks are routed; the top-level candidate physical route and GDS remain the 11-token candidate artifacts because the new bank pinout would require a top re-route.",
+    "The A1 host time is gatesim wall-clock time, not silicon or RTL latency.",
+    "The 8-token question is outside the model's frozen test set; the generated tokens are reported as measured, not as a quality claim."
+  ]
+}
