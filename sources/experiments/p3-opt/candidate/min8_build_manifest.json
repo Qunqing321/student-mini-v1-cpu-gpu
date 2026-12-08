@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "kind": "cpu-p3-root5-8token-minimal-diff-a1-build",
+  "candidate_bios": {
+    "bytes": 50752,
+    "sha256": "7fcdabe32c1496a605bef2291c67809655c021f0c6006bd5cfba360c016c75dd"
+  },
+  "min8_bios": {
+    "bytes": 50752,
+    "sha256": "421a85817e52ebcb6660a9c91f220d73a4c59c0b05706c001e49946cb8612de8"
+  },
+  "patch": {
+    "offset": 15584,
+    "old": "li a4,11",
+    "new": "li a4,8",
+    "instruction_hex": "00800713"
+  },
+  "image": {
+    "bytes": 1066432,
+    "sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3"
+  },
+  "top_netlist": {
+    "bytes": 10063305,
+    "sha256": "61fae7826ea8a187a77044acdb06fa795c14851279d8ad6025fdc05ecaeeb32a"
+  },
+  "program": {
+    "bytes": 4633180,
+    "sha256": "dd25bb8cae4e900053cd5a98e8bc1484088ef61f6d557fc3a55c6bea73d7d0ad"
+  },
+  "program_summary": {
+    "top": "cpu_student_mini_physical_top_asic",
+    "nets": 148450,
+    "elements": 130119,
+    "flops": 17804,
+    "macros": 12,
+    "macro_instances": [
+      {
+        "name": "VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "VexRiscv.RegFilePlugin_regFile.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "VexRiscv.RegFilePlugin_regFile.1.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "VexRiscv.dataCache_1.ways_0_data_merged.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "VexRiscv.dataCache_1.ways_0_tags.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "data_mem_quad0.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "data_mem_quad1.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "data_mem_quad2.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "data_mem_quad3.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "sram.0.0.storage",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "sram.0.1.storage",
+        "model": "vortex_sp_32x1024_w4"
+      }
+    ],
+    "instances_simulated": 110350,
+    "physical_only_cells": {},
+    "max_level": 26,
+    "undriven_nets": 0,
+    "undriven_examples": [],
+    "ports": {
+      "asic_reset_i": {
+        "direction": "input",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_act_n": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_cas_n": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_cke": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_cs_n": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_odt": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_ras_n": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_rddata_en": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_rddata_valid": {
+        "direction": "input",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_reset_n": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_we_n": {
+        "direction": "output",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_wrdata_en": {
+        "direction": "output",
+        "width": 1
+      },
+      "serial_sink_ready": {
+        "direction": "output",
+        "width": 1
+      },
+      "serial_sink_valid": {
+        "direction": "input",
+        "width": 1
+      },
+      "serial_source_ready": {
+        "direction": "input",
+        "width": 1
+      },
+      "serial_source_valid": {
+        "direction": "output",
+        "width": 1
+      },
+      "sim_trace": {
+        "direction": "output",
+        "width": 1
+      },
+      "sys_clk": {
+        "direction": "input",
+        "width": 1
+      },
+      "build_soc_coursesimsoc_dfi_p0_address": {
+        "direction": "output",
+        "width": 13
+      },
+      "build_soc_coursesimsoc_dfi_p0_bank": {
+        "direction": "output",
+        "width": 2
+      },
+      "build_soc_coursesimsoc_dfi_p0_rddata": {
+        "direction": "input",
+        "width": 128
+      },
+      "build_soc_coursesimsoc_dfi_p0_wrdata": {
+        "direction": "output",
+        "width": 128
+      },
+      "build_soc_coursesimsoc_dfi_p0_wrdata_mask": {
+        "direction": "output",
+        "width": 16
+      },
+      "serial_sink_data": {
+        "direction": "input",
+        "width": 8
+      },
+      "serial_source_data": {
+        "direction": "output",
+        "width": 8
+      }
+    }
+  },
+  "stimulus": {
+    "bytes": 1527478,
+    "sha256": "51b4c347d635744ff7df629d87a6cb6ff2f248262bea73817bde789fa54d8f08"
+  },
+  "banks": [
+    {
+      "name": "student_mini_cpu_rom_bank_00",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 257104,
+        "sha256": "6e494bcd8ea0c1dc763aa4955e0d6f7ec8ccbfd154fc574c24422583d7c7f011"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_01",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 267583,
+        "sha256": "4f58ce576736d079baee7bc26f8c2410871ab0218688c42eeef84cf853db6c30"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_02",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 268756,
+        "sha256": "4484b397af72223094a923a8eef452ac39ab6c74f4c27f8404a87981574f519c"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_03",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 263778,
+        "sha256": "170bec16a341e59700aab990a66de5f6389840ae9716e3a0df6cd5242b44224a"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_04",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 290255,
+        "sha256": "6fbb5cd6fdc0aa762864aaf00ddd73d4719ee25869c7e947f8ddc3aff6940cc6"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_05",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 270654,
+        "sha256": "c0ad8719cf8a996402009268fc7ddaa3ed6bf1d70ac29b125065302ed28d3eee"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_06",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 264308,
+        "sha256": "d464081b486db3b964fdfd286f7e20e36d4ae5cb8a78aa285ade8bd5a49f74df"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_07",
+      "source": "min8",
+      "verilog": {
+        "bytes": 252242,
+        "sha256": "f44d000bf4762f653500c3a7c78bb234b788acc73528006bee659d960a0bdbeb"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_08",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 253789,
+        "sha256": "67d5f36aca03c435ddb82b541dfa4cf0fabd9d74ed3f1115e290c3554f88e775"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_09",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 252002,
+        "sha256": "7254a99bc64b6394867b21bd260a828dec37d9c1270a549a963ead641d43ef80"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_10",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 253622,
+        "sha256": "a136a4c3fe063ed86f69d2391180b1756bc0c1c16d6653d009a2efb8363f6a71"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_11",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 261871,
+        "sha256": "f8809eac3014c99a39124760fab833a2181fa4a376abd3a7eee18783571e5e1c"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_12",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 266375,
+        "sha256": "bc7921b7217234baaee93dff7ed648ef1651aa08bcdb7d4e674e70825c6dcdc8"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_13",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 265419,
+        "sha256": "ebfbea523529034f4338a374c08547dba2b67f5a4ba52a8f5602bdd63341b383"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_14",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 278130,
+        "sha256": "3df51088201030b7a0cc4cc8f9dea0705f73f7272a3cb7cbe45f97e4d60f0fb6"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_15",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 247226,
+        "sha256": "7d47ff3c3c838a8549733e8266890d5db9cdd78724649fc9c0934947700c807b"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_16",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 267583,
+        "sha256": "4ebe8fbb0a3cafb1fdde91cdd50dcc4d2924206924d3e3e5cfa89c4634be0b53"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_17",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 265846,
+        "sha256": "3ef1cf7a3622d9a51572fbd5de78ed158b200647f28abf0daaa80200653c2ace"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_18",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 274719,
+        "sha256": "5b474d381e82dabbb47bdbe1ed8c2dcdf2d03722b4b6a221402a71df897b2119"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_19",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 284250,
+        "sha256": "36b7fc1cc0cd0d95c32ff41eb62a278a40ef7ab13dadf8f93947ca0c73f6cc89"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_20",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 102105,
+        "sha256": "51bdc1901b4f3240aeb35b2a3019f8746704ab536be34cb8ce4b8874f0cd5d29"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_21",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 153081,
+        "sha256": "04a95365e957143278bc55c6d596ed48a532c0c08722b8d2519e0274238ee17e"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_22",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 43784,
+        "sha256": "e69955496a9b8e9326d8221f5124c500f353a19217690a082f473a0e0a6d591e"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_23",
+      "source": "candidate",
+      "verilog": {
+        "bytes": 119278,
+        "sha256": "69d9155bb4d817ee186f68adff181ce9f382495d828827cc19f815bfcc1ba127"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_24",
+      "source": "min8",
+      "verilog": {
+        "bytes": 98523,
+        "sha256": "c11629c70d829b1b2c75a5a675254793524f49fa92bdab39344985b7c74cf18f"
+      }
+    }
+  ],
+  "note": "Minimal-diff 8-token BIOS: candidate code layout, one prompt-count immediate patched, CRC recomputed. Only banks 7 and 24 changed and were re-routed; the other 23 candidate routed banks are reused."
+}

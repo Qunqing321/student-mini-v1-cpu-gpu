@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "kind": "cpu-p3-root5-8token-min8-rom-bank-physical",
+  "candidate": "current cpu-p3 candidate, minimal-diff 8-token root5 BIOS",
+  "question": "根号5=？",
+  "prompt_token_count": 8,
+  "bios_patch": {
+    "source": "candidate 11-token BIOS",
+    "offset": 15584,
+    "old_instruction": "li a4,11",
+    "new_instruction": "li a4,8",
+    "instruction_hex": "00800713",
+    "crc_recomputed": true,
+    "note": "The candidate BIOS code layout is preserved; only the prompt-count immediate and the BIOS CRC change. Banks 0-6 and 8-23 are bit-identical to the candidate; banks 7 and 24 differ."
+  },
+  "image": {
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/inputs/sqrt8/image.bin",
+    "bytes": 1066432,
+    "sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3"
+  },
+  "banks": {
+    "count": 25,
+    "reused_candidate_routed": 23,
+    "newly_routed": 2,
+    "newly_routed_metrics": {
+      "student_mini_cpu_rom_bank_07": {"route_drc_errors": 0, "setup_ws_ns": 2.44862, "hold_ws_ns": 3.35771},
+      "student_mini_cpu_rom_bank_24": {"route_drc_errors": 0, "setup_ws_ns": 3.64903, "hold_ws_ns": 3.16688}
+    },
+    "manifest": "min8_build_manifest.json"
+  },
+  "gatesim": {
+    "program": "/mnt/d/student-mini-v1-cpu-gpu-build/min8-gatesim/program/program.txt",
+    "program_bytes": 4633180,
+    "nets": 148450,
+    "elements": 130119,
+    "flops": 17804,
+    "macros": 12,
+    "stimulus": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim-synth/port-trace-full-markers.txt"
+  },
+  "a1": {
+    "status": "RUNNING",
+    "note": "The minimal-diff 8-token A1 gatesim run is in progress under /mnt/d/student-mini-v1-cpu-gpu-build/min8-gatesim/a1/."
+  },
+  "disclosures": [
+    "The A1 gate netlist uses 23 candidate routed banks plus the two re-routed minimal-diff banks 7 and 24. The top-level physical route/GDS remains the 11-token candidate artifact; the bank pinout for banks 7/24 changed.",
+    "A1 host time is gatesim wall-clock time, not silicon or RTL latency.",
+    "The 8-token question is outside the model's frozen test set; generated tokens are reported as measured, not as a quality claim."
+  ]
+}
