@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "kind": "cpu-p3-a1-backend-response-host-time",
+  "session": {
+    "question": "今天天气怎么样？",
+    "prompt_tokens": 11,
+    "generated_tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+    "status": 0,
+    "p1_calls": 1,
+    "p2_calls": 10,
+    "p3_calls": 42,
+    "note": "This is the 11-token NanoChat session used by the accepted candidate A1 evidence. The 8-token 根号5=？ question remains an instruction-count proxy and was not rerun for A1."
+  },
+  "measurement": {
+    "definition": "host wall-clock seconds between the newline of STUDENT_NATIVE_CPU_BEGIN and the newline of STUDENT_NATIVE_CPU_COMPLETE (candidate label NANO_END) in the gatesim transcript",
+    "host_time_proxy": true,
+    "not_silicon_latency": true,
+    "not_rtl_latency": true,
+    "gatesim": "gatesim_timing_sdram2 --timing-only --sdram-model <baseline-official-boundary-ref-trace>",
+    "outputs_compared": false,
+    "checked_cycles": 0,
+    "note": "The A1 host time is the wall time of the routed-netlist gate-level simulator. The candidate A1 used boundary-trace replay; the baseline A1 used the delivered routed top with the live SDRAM model. The two host runs are not a clean CPU-latency comparison; the cycle counts are also reported."
+  },
+  "candidate": {
+    "implementation": "candidate routed top + 25 routed candidate ROM banks",
+    "source": "sources/experiments/p3-opt/candidate",
+    "trace": "candidate boundary-netlist trace replay with the reference SDRAM model",
+    "begin": {
+      "cycle": 110935502,
+      "host_seconds": 28730.406925350,
+      "label": "NANO_BEGIN"
+    },
+    "end": {
+      "cycle": 133764404,
+      "host_seconds": 35207.406811418,
+      "label": "NANO_END"
+    },
+    "host_seconds": 6476.999886068,
+    "cycles": 22828902,
+    "nano_compute_cycles": 13005848,
+    "status": 0,
+    "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+    "evidence": [
+      "/mnt/d/student-mini-v1-cpu-gpu-build/candidate-gate-power-final/candidate-timing-boundary/timestamps.txt",
+      "/mnt/d/student-mini-v1-cpu-gpu-build/candidate-activity/console.log",
+      "sources/experiments/p3-opt/candidate/rtl_replay.json",
+      "sources/experiments/p3-opt/candidate/power_activity_results.json"
+    ],
+    "sha256": {
+      "timestamps": "e35eab77e0fdd35a291634062be37e4d85e9b3b78f52453ee936fa000f48da28",
+      "console": "14ab43f3ed23702314a2c7f8486184055307653b70eb5cf894c1ec454c310589",
+      "rtl_replay": "8c0fec5242eeb0648e6db80bbd4e398b0f13dd280e6a047c8bb685d56bf0c816",
+      "power_activity_results": "1bf7417626e4861f58af466ca2b96b247c78662f3553371fccc975658c604e15"
+    }
+  },
+  "baseline": {
+    "implementation": "delivered routed baseline top cpu_student_mini_physical_top_asic + 25 delivered routed ROM banks",
+    "top_netlist": {
+      "gz": "physical/cpu/top/6_final.v.gz",
+      "gz_sha256": "71446592b6272c16ecf4fc8a7f15633b40d60be022e3585144b35209457084f0",
+      "decompressed": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/top.v",
+      "decompressed_sha256": "61fae7826ea8a187a77044acdb06fa795c14851279d8ad6025fdc05ecaeeb32a"
+    },
+    "rom": {
+      "recorded_baseline_words": 12558,
+      "dumped_bank_words": 12800,
+      "source": "25 delivered routed ROM banks dumped with the sky130 functional cell models; official 12,558-word baseline record reconstructed",
+      "dump": "/mnt/d/student-mini-v1-cpu-gpu-build/rom_dump2.txt",
+      "dump_sha256": "bee4f7eb52e921eb190c9231cc1fc9f283ab52cec09024317457e157c108a4ab"
+    },
+    "trace": {
+      "functional": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-official-boundary-ref-trace/console.log",
+      "functional_sha256": "74914beb75d7ea280c4984cc21a0eb198a5adfc005cbf959a6d6c1357179a2a9",
+      "extended_input": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-official-boundary-ref-trace/port-trace-inputs-extended.txt",
+      "extended_input_sha256": "44a6502c59a4e97e8844c6dcb68521fd73565ade5393c2d106768393f05c4348",
+      "reference_result": "official RTL/boundary reference: DMA_PROBE status=0, 1000 records, prompt_tokens=11, status=0, count=11, matching tokens"
+    },
+    "begin": {
+      "cycle": 92906894,
+      "host_seconds": 46603.242476160,
+      "label": "NANO_BEGIN"
+    },
+    "end": {
+      "cycle": 110712740,
+      "host_seconds": 55042.498174791,
+      "label": "NANO_COMPLETE"
+    },
+    "host_seconds": 8439.255698631,
+    "cycles": 17805846,
+    "nano_compute_cycles": 12581881,
+    "status": 0,
+    "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+    "evidence": [
+      "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/baseline-timing-live-sdram-ext/timestamps.txt",
+      "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/baseline-timing-live-sdram-ext/run.log",
+      "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/baseline-timing-live-sdram-ext/gatesim.json"
+    ],
+    "sha256": {
+      "timestamps": "9ac1f58bea08f0fec8d09e24ed9d8f5022395eedde1a70103be13971fc0ea16b",
+      "run_log": "c577d669fe483a3fcc25f08420eecca8a29d2494174fdbf95527b5d8891efd93",
+      "gatesim_json": "bf55859b9a992769e57bd515ec907ee371084249a30a8b5ce76f349c7e279f3a"
+    },
+    "gate_program": {
+      "program": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/program/program.txt",
+      "program_sha256": "5e23431378211495d6c989b311623d50f5a651e884c89138333aaeac5092ed11",
+      "summary": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/program/summary.json",
+      "summary_sha256": "5681966ba2c0ec15e0358841cd4eeb9d851db6304b5446ca170dda066ccb3108",
+      "bankset_sha256": "2c527b1c4af429b9a1bb529a6cfaf9dc34bca0081bef80d005a076729e6b8927",
+      "delivered_bank_gz_set_sha256": "39fbc44db2a1f51f0b1b7fc8da16b46cefa0608aac7104cef7b7fadc0c6d0f96"
+    }
+  },
+  "comparison": {
+    "baseline_over_candidate_host_seconds_ratio": 1.30296,
+    "candidate_host_faster_percent": 23.25,
+    "candidate_over_baseline_cycles_ratio": 1.28208,
+    "candidate_cycles_more_percent": 28.21,
+    "baseline_host_cycles_per_second": 2110.0,
+    "candidate_host_cycles_per_second": 3524.6,
+    "note": "The candidate wins the A1 host-time metric, but loses the cycle metric. The host-time difference is dominated by the simulator's per-cycle cost (candidate trace replay without the live SDRAM model, baseline live SDRAM model) and by different input paths; it is not a silicon or RTL latency result. The candidate's measured delivery advantage remains power/energy."
+  },
+  "functional": {
+    "dma_probe": "status=0 bytes=0:64",
+    "benchmark_records": 1000,
+    "benchmark_expected_fault_records": 30,
+    "benchmark_expected_fault_status": 5,
+    "benchmark_expected_fault_groups": [[290, 299], [620, 629], [950, 959]],
+    "nano_prompt_tokens": 11,
+    "nano_status": 0,
+    "nano_tokens_match": true,
+    "nano_calls": "p1=1 p2=10 p3=42",
+    "live_sdram_model_validation": {
+      "cycles": 103431206,
+      "mismatches": 0,
+      "log": "/mnt/d/student-mini-v1-cpu-gpu-build/sdram_model_test2.log",
+      "log_sha256": "2191643549a880e7dd7ecad0cc21bfde44c5f037b29963b0486dbe11b96e194f",
+      "model": "/mnt/d/student-mini-v1-cpu-gpu-build/sdram_model.h",
+      "model_sha256": "f62092bdb5094ae6f4894b6ef27174205fe001b01c3e72fdfd1f1ff4a44b0968",
+      "gatesim_source": "/mnt/d/student-mini-v1-cpu-gpu-build/gatesim_timing_sdram2.cpp",
+      "gatesim_source_sha256": "6bce0e58732fd3d2717ab7988f71cd324a11fb5ccd908cf0012cda117e47d665"
+    },
+    "official_boundary_reference": "prompt_tokens=11, status=0, count=11, tokens 67,69,84,97,90,56,71,51,82,8,4"
+  },
+  "disclosures": [
+    "A1 host time is the gatesim's host wall-clock time, not silicon latency and not RTL cycle latency.",
+    "The candidate A1 used candidate boundary-trace replay without a live SDRAM model; the baseline A1 used the delivered routed top with the validated live SDRAM model. The host-time comparison is therefore not a clean CPU performance comparison; both host seconds and cycle counts are reported.",
+    "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%).",
+    "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The 8-token 根号5=？ session remains an instruction-count proxy and was not rerun for A1.",
+    "The baseline A1 uses the official delivered ROM reconstructed from the 25 delivered routed ROM banks and a live SDRAM model validated 0 mismatches over the 103,431,206-cycle official boundary trace. The delivered routed top's own UART transcript is the A1 functional gate for the baseline; the gatesim output comparison is disabled (--timing-only, checked_cycles=0).",
+    "The 30 expected fault-injection benchmark records (ordinals 290-299, 620-629, 950-959) carry status=5 in both the official boundary console and the delivered routed top run; the remaining 970 records carry status=0.",
+    "A1 timestamps are single-run host measurements; host load may affect the wall-clock values.",
+    "The one-hour target and the resource-limits gate are not claimed."
+  ]
+}

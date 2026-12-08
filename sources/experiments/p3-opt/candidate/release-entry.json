@@ -14,7 +14,8 @@
     "candidate-rtl-replay": true,
     "candidate-bank-physical": true,
     "candidate-top-physical": true,
-    "candidate-power": true
+    "candidate-power": true,
+    "a1-backend-response-time": true
   },
   "rom": {
     "status": "PASS",
@@ -90,7 +91,11 @@
     "The one-hour target and the resources-limits gate are not claimed.",
     "Candidate power uses routed-netlist SAIF activity; output equivalence of the ASIC power-up state is not claimed; candidate-rtl-replay is the functional gate.",
     "Verilator 5.050 was used for the candidate boundary trace build; the frozen flow pins 5.040. The boundary netlist itself is traced with the reference SDRAM model.",
-    "Gatesim uses physical/sram/vortex_sp_32x1024_w4_cycle.v for the SRAM interface; the OpenRAM behavioural view stalls Verilator 5.050. The routed netlist and power Liberty are the regenerated OpenRAM macro."
+    "Gatesim uses physical/sram/vortex_sp_32x1024_w4_cycle.v for the SRAM interface; the OpenRAM behavioural view stalls Verilator 5.050. The routed netlist and power Liberty are the regenerated OpenRAM macro.",
+    "A1 host time is gatesim wall-clock time, not silicon or RTL latency. The candidate A1 used boundary-trace replay; the baseline A1 used the delivered routed top with a live SDRAM model, so the host-time comparison is not a clean CPU-latency comparison; cycles are also reported.",
+    "The baseline A1 uses the official delivered 12,558-word ROM reconstructed from the 25 delivered routed ROM banks; the live SDRAM model matches the official boundary trace with 0 mismatches over 103,431,206 cycles. The delivered routed top's own UART transcript is the baseline A1 functional gate.",
+    "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The 8-token 根号5=？ session remains an instruction-count proxy.",
+    "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured advantage remains power/energy (-26.7% to -28.7%)."
   ],
   "candidate_power": {
     "status": "PASS",
@@ -142,5 +147,39 @@
     "note": "SAIF is the candidate routed netlist activity over the candidate traffic-counter windows; gatesim uses the cycle-accurate vortex_sp_32x1024_w4_cycle.v SRAM interface view while the routed netlist and power Liberty remain the regenerated OpenRAM macro. The routed netlist power-up UART/DFI pins differ from the RTL, so output equivalence is not claimed here; the official RTL replay is the functional gate.",
     "sram_simulation_model": "sources/experiments/p3-opt/candidate/physical/sram/vortex_sp_32x1024_w4_cycle.v",
     "window_offset_note": "Window length minus the firmware counter is 93 or 94 cycles (one-cycle instrumentation variation); both values are within the 0..128 bound."
+  },
+  "qa_response": {
+    "status": "PASS",
+    "kind": "cpu-p3-a1-backend-response-host-time",
+    "session": "11-token NanoChat conversation (今天天气怎么样？)",
+    "baseline": {
+      "host_seconds": 8439.255698631,
+      "cycles": 17805846,
+      "nano_compute_cycles": 12581881,
+      "status": 0,
+      "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+    },
+    "candidate": {
+      "host_seconds": 6476.999886068,
+      "cycles": 22828902,
+      "nano_compute_cycles": 13005848,
+      "status": 0,
+      "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+    },
+    "comparison": {
+      "candidate_host_faster_percent": 23.25,
+      "candidate_cycles_more_percent": 28.21,
+      "note": "A1 host time is gatesim wall-clock time, not silicon/RTL latency; the candidate used boundary-trace replay and the baseline used the delivered routed top with a live SDRAM model."
+    },
+    "functional": {
+      "live_sdram_model_validation": "0 mismatches / 103,431,206 cycles",
+      "dma_probe": "status=0",
+      "benchmark_records": 1000,
+      "expected_fault_records": 30,
+      "nano_status": 0,
+      "tokens_match": true
+    },
+    "evidence": "qa_response_results.json",
+    "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); the A1 result does not claim a cycle-latency speedup. The 8-token 根号5=？ session remains an instruction-count proxy."
   }
 }

@@ -304,12 +304,57 @@ executed reference SDRAM model.
 Evidence: `power_activity_results.json` (30 records, per-record begin/end,
 toggles, top/bank split, annotation, energy).
 
+## A1 backend response time (routed gatesim)
+
+The baseline A1 run is complete. The official 12,558-word baseline ROM was
+recovered from the 25 delivered routed ROM banks (12,800 words dumped with the
+sky130 functional cell models). A live 4-bank SDRAM model, initialized from the
+existing `sim_mem_1..4.init` images, lets the delivered routed baseline top
+execute the full firmware; the model reproduces the official boundary trace's
+`dfi_p0_rddata`/`rddata_valid` with **0 mismatches over 103,431,206 cycles**.
+
+The delivered routed baseline top then runs to
+`STUDENT_CPU_COMPLETE count=1000` (`DMA_PROBE status=0`; the 30 expected
+fault-injection records at 290–299, 620–629 and 950–959 carry `status=5`, the
+other 970 carry `status=0`) and to the Nano completion
+(`prompt_tokens=11`, `status=0`, count=11, tokens
+`67,69,84,97,90,56,71,51,82,8,4`).
+
+| A1 item | baseline | candidate |
+|---|---:|---:|
+| Nano begin cycle | 92,906,894 | 110,935,502 |
+| Nano begin host | 46,603.242476 s | 28,730.406925 s |
+| Nano end cycle | 110,712,740 | 133,764,404 |
+| Nano end host | 55,042.498175 s | 35,207.406811 s |
+| **A1 host time** | **8,439.255699 s** | **6,477.000 s** |
+| **A1 cycles** | **17,805,846** | **22,828,902** |
+| Nano compute cycles | 12,581,881 | 13,005,848 |
+| Nano status / tokens | 0 / match | 0 / match |
+
+The candidate's A1 host time is **23.25% lower**, but its Nano window is
+**28.21% more cycles** than the baseline. The host-time difference is dominated
+by the simulator's per-cycle cost: the candidate run used boundary-trace replay
+(no live SDRAM model), while the baseline run used the delivered routed top
+with the validated live SDRAM model. **A1 host time is gatesim wall-clock time,
+not silicon or RTL latency**; the cycle counts are also reported. The
+candidate's measured delivery advantage remains power/energy (−26.7% to
+−28.7%), not cycle latency.
+
+The A1 session is the **11-token NanoChat conversation** (question
+`今天天气怎么样？`) used by the accepted candidate A1. The 8-token `根号5=？`
+session remains an instruction-count proxy and was not rerun for A1.
+
+Evidence: `qa_response_results.json`; baseline timestamps in
+`/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/baseline-timing-live-sdram-ext/`;
+live-model validation in `sdram_model_test2.log` (0 mismatches / 103,431,206
+cycles).
+
 ## Remaining for full delivery
 
-The candidate banks, rebuilt top and 30-seed power run are complete.  The
-remaining release step is to wire this independent candidate entry into the
-top-level `release.json` / `data/candidates.json` without changing any baseline
-field.
+The candidate banks, rebuilt top, 30-seed power run and A1 response-time run
+are complete.  The remaining release step is to wire this independent candidate
+entry into the top-level `release.json` / `data/candidates.json` without
+changing any baseline field.
 
 Evidence: `bank_diff.json` (25/25 banks change), `bank_synth.json`,
 `bank_physical_results.json`, `abstract_compare_baseline.json`,
