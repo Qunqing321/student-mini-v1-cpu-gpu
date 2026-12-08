@@ -1,0 +1,399 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+    DATABASE MICRONS 1000 ;
+END UNITS
+
+MACRO student_mini_cpu_rom_bank_22
+  FOREIGN student_mini_cpu_rom_bank_22 0 0 ;
+  CLASS BLOCK ;
+  SIZE 300 BY 300 ;
+  PIN address[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  106.88 0 107.02 0.485 ;
+    END
+  END address[0]
+  PIN address[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  103.2 0 103.34 0.485 ;
+    END
+  END address[1]
+  PIN address[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  74.68 0 74.82 0.485 ;
+    END
+  END address[2]
+  PIN address[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  75.6 0 75.74 0.485 ;
+    END
+  END address[3]
+  PIN address[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  72.84 0 72.98 0.485 ;
+    END
+  END address[4]
+  PIN address[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  114.24 0 114.38 0.485 ;
+    END
+  END address[5]
+  PIN address[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  222.8 0 222.94 0.485 ;
+    END
+  END address[6]
+  PIN address[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  220.96 0 221.1 0.485 ;
+    END
+  END address[7]
+  PIN address[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  220.04 0 220.18 0.485 ;
+    END
+  END address[8]
+  PIN data[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  113.32 0 113.46 0.485 ;
+    END
+  END data[0]
+  PIN data[10]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  214.52 0 214.66 0.485 ;
+    END
+  END data[10]
+  PIN data[11]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  227.4 0 227.54 0.485 ;
+    END
+  END data[11]
+  PIN data[12]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  234.76 0 234.9 0.485 ;
+    END
+  END data[12]
+  PIN data[13]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  229.24 0 229.38 0.485 ;
+    END
+  END data[13]
+  PIN data[14]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  232 0 232.14 0.485 ;
+    END
+  END data[14]
+  PIN data[15]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  121.6 0 121.74 0.485 ;
+    END
+  END data[15]
+  PIN data[16]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  112.4 0 112.54 0.485 ;
+    END
+  END data[16]
+  PIN data[17]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  163 0 163.14 0.485 ;
+    END
+  END data[17]
+  PIN data[18]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  194.28 0 194.42 0.485 ;
+    END
+  END data[18]
+  PIN data[19]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  195.2 0 195.34 0.485 ;
+    END
+  END data[19]
+  PIN data[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  150.12 0 150.26 0.485 ;
+    END
+  END data[1]
+  PIN data[20]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  228.32 0 228.46 0.485 ;
+    END
+  END data[20]
+  PIN data[21]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  108.72 0 108.86 0.485 ;
+    END
+  END data[21]
+  PIN data[22]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  235.68 0 235.82 0.485 ;
+    END
+  END data[22]
+  PIN data[23]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  243.04 0 243.18 0.485 ;
+    END
+  END data[23]
+  PIN data[24]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  240.28 0 240.42 0.485 ;
+    END
+  END data[24]
+  PIN data[25]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  233.84 0 233.98 0.485 ;
+    END
+  END data[25]
+  PIN data[26]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  237.52 0 237.66 0.485 ;
+    END
+  END data[26]
+  PIN data[27]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  232.92 0 233.06 0.485 ;
+    END
+  END data[27]
+  PIN data[28]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  238.44 0 238.58 0.485 ;
+    END
+  END data[28]
+  PIN data[29]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  230.16 0 230.3 0.485 ;
+    END
+  END data[29]
+  PIN data[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  128.96 0 129.1 0.485 ;
+    END
+  END data[2]
+  PIN data[30]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  242.12 0 242.26 0.485 ;
+    END
+  END data[30]
+  PIN data[31]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  57.2 0 57.34 0.485 ;
+    END
+  END data[31]
+  PIN data[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  186.92 0 187.06 0.485 ;
+    END
+  END data[3]
+  PIN data[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  239.36 0 239.5 0.485 ;
+    END
+  END data[4]
+  PIN data[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  186 0 186.14 0.485 ;
+    END
+  END data[5]
+  PIN data[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  236.6 0 236.74 0.485 ;
+    END
+  END data[6]
+  PIN data[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  231.08 0 231.22 0.485 ;
+    END
+  END data[7]
+  PIN data[8]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  241.2 0 241.34 0.485 ;
+    END
+  END data[8]
+  PIN data[9]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  217.28 0 217.42 0.485 ;
+    END
+  END data[9]
+  PIN sys_clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  102.28 0 102.42 0.485 ;
+    END
+  END sys_clk
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met4 ;
+        RECT  267.15 10.64 268.75 288.56 ;
+        RECT  240.01 10.64 241.61 288.56 ;
+        RECT  212.87 10.64 214.47 288.56 ;
+        RECT  185.73 10.64 187.33 288.56 ;
+        RECT  158.59 10.64 160.19 288.56 ;
+        RECT  131.45 10.64 133.05 288.56 ;
+        RECT  104.31 10.64 105.91 288.56 ;
+        RECT  77.17 10.64 78.77 288.56 ;
+        RECT  50.03 10.64 51.63 288.56 ;
+        RECT  22.89 10.64 24.49 288.56 ;
+    END
+  END VSS
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met4 ;
+        RECT  280.72 10.64 282.32 288.56 ;
+        RECT  253.58 10.64 255.18 288.56 ;
+        RECT  226.44 10.64 228.04 288.56 ;
+        RECT  199.3 10.64 200.9 288.56 ;
+        RECT  172.16 10.64 173.76 288.56 ;
+        RECT  145.02 10.64 146.62 288.56 ;
+        RECT  117.88 10.64 119.48 288.56 ;
+        RECT  90.74 10.64 92.34 288.56 ;
+        RECT  63.6 10.64 65.2 288.56 ;
+        RECT  36.46 10.64 38.06 288.56 ;
+    END
+  END VDD
+  OBS
+    LAYER nwell ;
+     RECT  10.12 0 289.8 288.56 ;
+    LAYER pwell ;
+     RECT  10.12 0 289.8 288.56 ;
+    LAYER li1 ;
+     RECT  10.12 0 289.8 288.56 ;
+    LAYER met1 ;
+     RECT  10.12 0 289.8 288.56 ;
+    LAYER met2 ;
+     RECT  10.12 0 289.8 288.56 ;
+    LAYER met3 ;
+     RECT  10.12 0 289.8 288.56 ;
+    LAYER met4 ;
+     RECT  10.12 0 289.8 288.56 ;
+  END
+END student_mini_cpu_rom_bank_22
+END LIBRARY

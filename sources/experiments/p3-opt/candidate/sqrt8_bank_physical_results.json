@@ -30,6 +30,7 @@
     "setup_ws_min_ns": 1.78152,
     "hold_ws_min_ns": 3.21291,
     "manifest": "sqrt8_build_manifest.json",
+    "abstracts": "physical/banks_sqrt8/manifest.json",
     "note": "All 25 8-token ROM banks completed the sky130hd ORFS flow at 10 ns with zero detailed-route DRC/antenna and positive setup/hold. The top-level physical route/GDS was not re-run after the bank pinout changed."
   },
   "gatesim": {

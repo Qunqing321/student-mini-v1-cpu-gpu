@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "kind": "cpu-p3-sqrt8-8token-bank-abstracts",
+  "banks": [
+    {
+      "name": "student_mini_cpu_rom_bank_00",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_00/student_mini_cpu_rom_bank_00.lef",
+        "bytes": 7688,
+        "sha256": "a6f53f87d57bd72978542654e6e47d59bb5ef5e634a27eb27319b0d0172ec853"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_00/student_mini_cpu_rom_bank_00_typ.lib",
+        "bytes": 38274,
+        "sha256": "4430f10806ecf75ed8c22a7f78ac12c17069a4b5762cd791e24a8c568166a449"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_01",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_01/student_mini_cpu_rom_bank_01.lef",
+        "bytes": 7661,
+        "sha256": "68211b3dfafe220484bad2f6bf09dc4f6acfdabe3f9a05e7569d14f1ddf29c11"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_01/student_mini_cpu_rom_bank_01_typ.lib",
+        "bytes": 38274,
+        "sha256": "d2a15e89e30d078ade40f3a8d20b3cf997f60e96d8d54e5de68fb5496048eab1"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_02",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_02/student_mini_cpu_rom_bank_02.lef",
+        "bytes": 7676,
+        "sha256": "4d404039abeb4a02600cc9b18e9e1f4842566b517bbf7f0256a76aea921b2401"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_02/student_mini_cpu_rom_bank_02_typ.lib",
+        "bytes": 38274,
+        "sha256": "8e3b8a191a3618bc13eb8bbbca6630b3c46356fe33a8d3bb5b447872435c8e10"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_03",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_03/student_mini_cpu_rom_bank_03.lef",
+        "bytes": 7678,
+        "sha256": "8aec7b3523a55ff58ab1f343dc90223b848654fdac43a6c7276cff74f9cf8207"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_03/student_mini_cpu_rom_bank_03_typ.lib",
+        "bytes": 38274,
+        "sha256": "1aabe2966a35ec659793c1f9200e1ddc2d2c6f0e6713b89ccd410356ea49fa41"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_04",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_04/student_mini_cpu_rom_bank_04.lef",
+        "bytes": 7680,
+        "sha256": "a8445fe0826df58aa0c096866b450701ec81ed9aa710d4b7332d35f62f35e36f"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_04/student_mini_cpu_rom_bank_04_typ.lib",
+        "bytes": 38274,
+        "sha256": "f7ba00c7f84045d1e408e5b9bbfeb1ad0e0c0755495b71b6d14339a0449dd731"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_05",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_05/student_mini_cpu_rom_bank_05.lef",
+        "bytes": 7678,
+        "sha256": "27f1d80986ac4dd8b62201a65ae8a214037e9fd2317003efbff33c979163fee5"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_05/student_mini_cpu_rom_bank_05_typ.lib",
+        "bytes": 38274,
+        "sha256": "b5b8206e549e01a4ba4725a0e90846e0681c15b7d7aeac8e16d097a9845a5e47"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_06",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_06/student_mini_cpu_rom_bank_06.lef",
+        "bytes": 7683,
+        "sha256": "bcc6045b5a3d61d88aa4cc22800ed955dea01aa44a0cd980842f26477f229d84"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_06/student_mini_cpu_rom_bank_06_typ.lib",
+        "bytes": 38274,
+        "sha256": "cb2049606cb8ae274c7df11e67d8c114b5ea79e2ad5f465222f2f0329e959726"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_07",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_07/student_mini_cpu_rom_bank_07.lef",
+        "bytes": 7695,
+        "sha256": "778ffc39bfca1c1705d5608dadce3036b29eb6805b7625d2fe297b16afa18df1"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_07/student_mini_cpu_rom_bank_07_typ.lib",
+        "bytes": 38274,
+        "sha256": "51be7d8f9327064600b17a7d41e05e4751224622dfb7be885650a5e738b54480"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_08",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_08/student_mini_cpu_rom_bank_08.lef",
+        "bytes": 7681,
+        "sha256": "9988872ef25df9f2338b9504ffc35e2c3c4cb87137eca6be4377beb707cd2754"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_08/student_mini_cpu_rom_bank_08_typ.lib",
+        "bytes": 38274,
+        "sha256": "691025874b031065cce82833c7bcfb7792c7af65942ae70e36824506c3e7951b"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_09",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_09/student_mini_cpu_rom_bank_09.lef",
+        "bytes": 7672,
+        "sha256": "b21c2cdfad69103d0bda41fc1c453527fd452d3313bdfbf4af0925808c3e5268"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_09/student_mini_cpu_rom_bank_09_typ.lib",
+        "bytes": 38274,
+        "sha256": "1fb3c050015e29f04eff612f0b5e9d25d8d2e89da612c9fae42f3d253c63592e"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_10",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_10/student_mini_cpu_rom_bank_10.lef",
+        "bytes": 7673,
+        "sha256": "2d886d85587704d89be1a485656871d90968f5b9ae28dded1566b2475d363a61"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_10/student_mini_cpu_rom_bank_10_typ.lib",
+        "bytes": 38274,
+        "sha256": "da12aa7721cc0c8c871450cf8f8b2cc061624ed820ed2da727794fb8d671e970"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_11",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_11/student_mini_cpu_rom_bank_11.lef",
+        "bytes": 7674,
+        "sha256": "7d14c276fe8ca96e4369e4cc97c0de7d1a12c20935df3bcc49778b1f9f018144"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_11/student_mini_cpu_rom_bank_11_typ.lib",
+        "bytes": 38274,
+        "sha256": "cdd6785f89579485cab789b82029d0b3fadba23348f28f2b078ec7890d5fb765"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_12",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_12/student_mini_cpu_rom_bank_12.lef",
+        "bytes": 7677,
+        "sha256": "fe53e586001a5d9c9cd8f71c2a1da2f3a3120e1d5b5b1ef4ef8940eaa201d352"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_12/student_mini_cpu_rom_bank_12_typ.lib",
+        "bytes": 38274,
+        "sha256": "652bbd9efcfb425de2426c0876696ec0520ad82cce7e33d497302acbd321e968"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_13",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_13/student_mini_cpu_rom_bank_13.lef",
+        "bytes": 7681,
+        "sha256": "a1445aacb36066aaade24be80fa5923c201c383edf9f4b9da221574c4646dce4"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_13/student_mini_cpu_rom_bank_13_typ.lib",
+        "bytes": 38274,
+        "sha256": "473cefeb85ac7f6ee77c278924803ba59f60c9d957c6d2b260c64695ad8b7d6b"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_14",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_14/student_mini_cpu_rom_bank_14.lef",
+        "bytes": 7683,
+        "sha256": "454aefc2e70bdd8f871263fb2b142c18880cf82a169b77ca73b6cd2311171b5d"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_14/student_mini_cpu_rom_bank_14_typ.lib",
+        "bytes": 38274,
+        "sha256": "ca29ca979d51773ae3e7bd7e43d63fcd1353ee1dd8236fe7232fafefa120ad93"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_15",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_15/student_mini_cpu_rom_bank_15.lef",
+        "bytes": 7679,
+        "sha256": "db57c5ec4f372b01faabb8e7346eab6072ce8752a787eb1d25628f9444275fdd"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_15/student_mini_cpu_rom_bank_15_typ.lib",
+        "bytes": 38274,
+        "sha256": "09c3e3f91dcb35b327102567a196d59fe968c1c49b8874209de0bdb3e43a40f2"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_16",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_16/student_mini_cpu_rom_bank_16.lef",
+        "bytes": 7690,
+        "sha256": "82e4195483176f2f53e89799c69acf1534a196747330aabf7e64a401087efad6"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_16/student_mini_cpu_rom_bank_16_typ.lib",
+        "bytes": 38274,
+        "sha256": "6026895171f414cb82b5511ca70fefda3eed809e4917b6c66ba59280b60605a0"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_17",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_17/student_mini_cpu_rom_bank_17.lef",
+        "bytes": 7680,
+        "sha256": "c256deea6443ecc285114644f810328dcbfd11d696e80d7d698cbf71e6f8ce9b"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_17/student_mini_cpu_rom_bank_17_typ.lib",
+        "bytes": 38274,
+        "sha256": "c121cb36f555695af0fa65307fb7c5e834469a3d5cbed0656d3572ebc3374fd4"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_18",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_18/student_mini_cpu_rom_bank_18.lef",
+        "bytes": 7676,
+        "sha256": "640fe7d11169bb01512ae69244e51f9318b38e44cbca80c66abc5af9c91c81de"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_18/student_mini_cpu_rom_bank_18_typ.lib",
+        "bytes": 40156,
+        "sha256": "2c87dfaa46cca3c0a6df116671590fa06e1949a618b3440a41911385cceb8f3f"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_19",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_19/student_mini_cpu_rom_bank_19.lef",
+        "bytes": 7669,
+        "sha256": "5d750a7e8099bb16cde0ae2106d3fd7d03e1dda9c625cc88fd9d5595d67e8b39"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_19/student_mini_cpu_rom_bank_19_typ.lib",
+        "bytes": 38274,
+        "sha256": "e274024bf2a415c88d691f292a7c35a30cc252330cff5a88d6fcb4e68cda588c"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_20",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_20/student_mini_cpu_rom_bank_20.lef",
+        "bytes": 7684,
+        "sha256": "4695e1d97901dbe266c2b63f79644d42351ed950daaceda15f12d52c76bdc26e"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_20/student_mini_cpu_rom_bank_20_typ.lib",
+        "bytes": 40155,
+        "sha256": "45cb197ea68ecb1c175877683d0188523f2801207bb0f73565e4bb815ef27493"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_21",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_21/student_mini_cpu_rom_bank_21.lef",
+        "bytes": 7686,
+        "sha256": "7208315bcafa786f471d3e07a7269f3ad373727636ebbce0dc441dcaeec83101"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_21/student_mini_cpu_rom_bank_21_typ.lib",
+        "bytes": 40155,
+        "sha256": "ebe6857019295023f70788673afd1be18074356d91b960783ff7e7c176a6fbe3"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_22",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_22/student_mini_cpu_rom_bank_22.lef",
+        "bytes": 7680,
+        "sha256": "26ad4ccadf2ff4ce03b6ecfb595196d825fc149aa9f739811a4e00177371057b"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_22/student_mini_cpu_rom_bank_22_typ.lib",
+        "bytes": 38273,
+        "sha256": "d521b6dcd8ae09f63889c3a4ecbc4da37f7caafd86d4f8b84803c73869ed45e7"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_23",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_23/student_mini_cpu_rom_bank_23.lef",
+        "bytes": 7673,
+        "sha256": "bd960becbece5120d1d2528acbdb7077945c1e2594139ddf8eff98888641259d"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_23/student_mini_cpu_rom_bank_23_typ.lib",
+        "bytes": 40155,
+        "sha256": "b56157a06a55581788a6961b84b372cc87ce4bd53a45020f35b2548c355b0f54"
+      }
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_24",
+      "lef": {
+        "path": "student_mini_cpu_rom_bank_24/student_mini_cpu_rom_bank_24.lef",
+        "bytes": 7671,
+        "sha256": "8be0a5a660b13c26806e1df4140a738c5bfb03d56380920d5a114b9862068671"
+      },
+      "lib": {
+        "path": "student_mini_cpu_rom_bank_24/student_mini_cpu_rom_bank_24_typ.lib",
+        "bytes": 40156,
+        "sha256": "13744d8c9792e8ea03c6bfdf0fa3d19b3e9a37e28aa07b9067e744f78f6f4d52"
+      }
+    }
+  ]
+}
