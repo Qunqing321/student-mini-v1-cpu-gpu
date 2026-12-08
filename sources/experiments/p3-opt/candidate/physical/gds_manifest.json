@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "status": "GENERATED",
+  "candidate": "cpu-p3 current candidate (not the report C1 cpu-p3-cfu-w8a8)",
+  "generated_at": "2026-12-08",
+  "tool": "KLayout 0.30.0",
+  "flow": "ORFS flow/util/def2stream.py; tech file generated from platforms/sky130hd/sky130hd.lyt",
+  "inputs": {
+    "std_gds": {
+      "path": "/home/qunqing/.ciel/ciel/sky130/versions/120b0bd69c745825a0b8b76f364043a1cd08bb6a/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds",
+      "bytes": 4180692,
+      "sha256": "fbc707ee83616bb997a01140b77f5152ef3ac907f2f9de4df491327faa5ecd3b"
+    },
+    "sram_gds": {
+      "path": "/home/qunqing/oram-work/macro/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4.gds",
+      "bytes": 9205350,
+      "sha256": "39c8beb9ccbcb8560180cfd98cf163b9f712f5e55dd20db153f2d0f6b98903e4"
+    },
+    "top_def": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/rebuild2/6_final.def",
+    "bank_defs": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_%02d/candidate/6_final.def"
+  },
+  "top": {
+    "name": "cpu_student_mini_physical_top_asic",
+    "path": "/mnt/d/student-mini-v1-cpu-gpu-build/gds-candidate/top/cpu_student_mini_physical_top_asic.gds",
+    "bytes": 243621362,
+    "sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
+    "bbox_um": [
+      0,
+      0,
+      5200,
+      4600
+    ],
+    "cells": 417,
+    "instances": 951391,
+    "bank_instances": 25,
+    "sram_instances": 12
+  },
+  "banks": [
+    {
+      "bytes": 4210514,
+      "sha256": "b3ded6ecc8a09ef23bb2a8b0a4517a26734c561b0171e3344008d8513ca8711b",
+      "name": "student_mini_cpu_rom_bank_00"
+    },
+    {
+      "bytes": 4368198,
+      "sha256": "d17a853d58fb597c0dcf2fa9919bb165219135dc1a1c62a6e66cc1cc394adf17",
+      "name": "student_mini_cpu_rom_bank_01"
+    },
+    {
+      "bytes": 4231228,
+      "sha256": "00b27f9cbf39f12a9f198f19985762c4cd1381c83c91718062fb1a7e674fcfb1",
+      "name": "student_mini_cpu_rom_bank_02"
+    },
+    {
+      "bytes": 4214784,
+      "sha256": "db431af898738641c028be62c97a2b0da300a7119c9fff249d6a068e44b4e91e",
+      "name": "student_mini_cpu_rom_bank_03"
+    },
+    {
+      "bytes": 4563024,
+      "sha256": "9bf0cd762647cc4e6acdef4fbb0465d29306b6ecbdc3a7ae4254748fa0965400",
+      "name": "student_mini_cpu_rom_bank_04"
+    },
+    {
+      "bytes": 4246844,
+      "sha256": "0f02fa1100601b56a0727aa56f1c7a74f6a9849eaae1759880917d43161ac4ed",
+      "name": "student_mini_cpu_rom_bank_05"
+    },
+    {
+      "bytes": 4328390,
+      "sha256": "16af09edbaf855abd7747e2f8745e8832120cec5883372f532c70a04c0563926",
+      "name": "student_mini_cpu_rom_bank_06"
+    },
+    {
+      "bytes": 4322710,
+      "sha256": "14f0ac7f2b164c699e5fddd32815807b20c512be6ae1ca2fa531eb735f34edb8",
+      "name": "student_mini_cpu_rom_bank_07"
+    },
+    {
+      "bytes": 4026462,
+      "sha256": "fe2e6345f9ae894368028f44932d9872900d39a473064a1b24b73313d664a1ba",
+      "name": "student_mini_cpu_rom_bank_08"
+    },
+    {
+      "bytes": 4077190,
+      "sha256": "e40daddd9bc16de5018d2e2ee0b91debfc60b0caa8a1eba14b7446a4e1cb7f9d",
+      "name": "student_mini_cpu_rom_bank_09"
+    },
+    {
+      "bytes": 4104542,
+      "sha256": "1204cba94b7e72a3fd84034e9a4096fbfa62b99332c6d7e06f7e493c6a0f8687",
+      "name": "student_mini_cpu_rom_bank_10"
+    },
+    {
+      "bytes": 4098066,
+      "sha256": "9c0bedbe3420eaaad62fb4543510a415ebe9ae7941e777125b4f102158037843",
+      "name": "student_mini_cpu_rom_bank_11"
+    },
+    {
+      "bytes": 4272686,
+      "sha256": "37b9ccbcef69e3a84547c7c6bb53dfea1ba2bd23467a07ea26493000abdbd3aa",
+      "name": "student_mini_cpu_rom_bank_12"
+    },
+    {
+      "bytes": 4414998,
+      "sha256": "46a8ee3e921a03fc6ca876ed529e5ef8fc44a99403dbc022dc80e79895d513ef",
+      "name": "student_mini_cpu_rom_bank_13"
+    },
+    {
+      "bytes": 4310180,
+      "sha256": "466f362d8854a41da80a3f678e464bb890e2eabeeb926ef07e53a4fc4c6ad7b4",
+      "name": "student_mini_cpu_rom_bank_14"
+    },
+    {
+      "bytes": 3840502,
+      "sha256": "6c97b65c2f7e5f457071bab4edda952f6e07df16bdeb278d47a4c2da927ff528",
+      "name": "student_mini_cpu_rom_bank_15"
+    },
+    {
+      "bytes": 4144468,
+      "sha256": "ac65280e174483cdb054186f97fabd638cd4b1c46f5410b2e88d49e8736996ae",
+      "name": "student_mini_cpu_rom_bank_16"
+    },
+    {
+      "bytes": 4332810,
+      "sha256": "515670de75363aa9c10b5bcffb703e109829ef9b7307d13510cbe82e0a272d7a",
+      "name": "student_mini_cpu_rom_bank_17"
+    },
+    {
+      "bytes": 4274976,
+      "sha256": "82ae070098d2b22f7d605cc0bb7297cd34abb318759d6775145b48b2d4d08d52",
+      "name": "student_mini_cpu_rom_bank_18"
+    },
+    {
+      "bytes": 4458424,
+      "sha256": "434d1533e5ff42c91a60e58cd658f2dc3dea83eceed84ade1ea09c015e19688a",
+      "name": "student_mini_cpu_rom_bank_19"
+    },
+    {
+      "bytes": 2399314,
+      "sha256": "e74d9d542f458536993b7d2b0bf97563967e22eaac73e964eaa7bc84f757a614",
+      "name": "student_mini_cpu_rom_bank_20"
+    },
+    {
+      "bytes": 2824568,
+      "sha256": "a0f2796a6e91f238ebac70b9ffab595b358c13cf77aaf9c570da24dbf98c0140",
+      "name": "student_mini_cpu_rom_bank_21"
+    },
+    {
+      "bytes": 1818934,
+      "sha256": "c027bd285750edf794572c6f0bc3bd1857b97387b53789dc3c70ab6f8f8ef024",
+      "name": "student_mini_cpu_rom_bank_22"
+    },
+    {
+      "bytes": 2496644,
+      "sha256": "8d578d619d58cc8c7021f74ff533d41c6b91459602e052d9af3cb74894dccd12",
+      "name": "student_mini_cpu_rom_bank_23"
+    },
+    {
+      "bytes": 2377032,
+      "sha256": "da62f662129afab1db20d097e48f34ee10d7d17b2655f2700c1dbf47957b2680",
+      "name": "student_mini_cpu_rom_bank_24"
+    }
+  ],
+  "validation": [
+    "def2stream: All LEF cells have matching GDS/OAS cells",
+    "def2stream: No orphan cells in the final layout",
+    "KLayout top-cell bbox matches DEF DIEAREA (5200 x 4600 um)",
+    "Top GDS contains 25 bank macros and 12 SRAM macros"
+  ],
+  "note": "GDS files are kept in the build directory, not committed, because the top stream is 243,621,362 bytes. No new DRC/LVS was run on the stream; routed-stage DRC/antenna are recorded in top_physical_results.json."
+}

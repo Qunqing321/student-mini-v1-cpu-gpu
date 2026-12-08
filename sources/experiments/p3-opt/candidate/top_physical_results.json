@@ -37,5 +37,29 @@
     "instance_area_um2": 8915120.0,
     "stdcells": 270293.0
   },
+  "gds": {
+    "status": "GENERATED",
+    "generated_at": "2026-12-08",
+    "tool": "KLayout 0.30.0",
+    "flow": "ORFS flow/util/def2stream.py with the sky130hd KLayout tech file",
+    "top": {
+      "name": "cpu_student_mini_physical_top_asic",
+      "sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
+      "bytes": 243621362,
+      "bbox_um": [0, 0, 5200, 4600],
+      "cells": 417,
+      "instances": 951391,
+      "bank_instances": 25,
+      "sram_instances": 12
+    },
+    "bank_count": 25,
+    "manifest": "physical/gds_manifest.json",
+    "validation": [
+      "def2stream reported all LEF cells have matching GDS/OAS cells and no orphan cells",
+      "KLayout top-cell bbox matches the DEF DIEAREA (5200 x 4600 um)",
+      "top GDS contains 25 ROM bank macros and 12 SRAM macros"
+    ],
+    "note": "GDS files are kept in the build directory (top 243,621,362 bytes) and are not committed. No new DRC/LVS was run on the stream; the routed-stage DRC/antenna results above are unchanged."
+  },
   "note": "Vectorless OpenROAD power estimate; the 30-seed gate-level activity power has not been replayed for the candidate."
 }

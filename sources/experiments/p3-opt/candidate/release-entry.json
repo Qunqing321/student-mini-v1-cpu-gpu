@@ -98,7 +98,7 @@
     "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured advantage remains power/energy (-26.7% to -28.7%).",
     "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
     "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
-    "The current environment has no KLayout binary; no GDS was generated. The report's no-GDS limitation remains for the C1; a GDS for the current candidate would require installing/pinning KLayout and the sky130 tech.",
+    "GDS was generated for the current candidate (KLayout 0.30.0 + ORFS def2stream.py): 25 bank streams and a top stream whose bbox matches the 5200 x 4600 um DEF die. The top stream is 243,621,362 bytes and is kept in the build directory, not committed; no new DRC/LVS was run on the stream. The report's C1 cpu-p3-cfu-w8a8 remains a separate candidate with its own no-GDS limitation.",
     "The 8-token 根号5=？ A1 is not included. Its prompt token count is compiled into the BIOS/ROM, so a new 8-token A1 would require rebuilding the candidate BIOS, its 25 ROM banks and the routed top; the measured A1 remains the 11-token weather session."
   ],
   "candidate_power": {
@@ -187,7 +187,17 @@
       "source": "rtl_replay.json",
       "note": "Operator-level RTL cycles; the report's 44% function-level profiling remains approximate."
     },
-    "gds": {"status": "NOT_GENERATED", "reason": "KLayout not installed in the current environment"},
+    "gds": {
+      "status": "GENERATED",
+      "tool": "KLayout 0.30.0",
+      "flow": "ORFS def2stream.py",
+      "top_sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
+      "top_bytes": 243621362,
+      "top_bbox_um": [0, 0, 5200, 4600],
+      "bank_count": 25,
+      "manifest": "physical/gds_manifest.json",
+      "note": "Current candidate only; GDS kept in the build directory and not committed. No new DRC/LVS on the stream; routed-stage DRC/antenna remain 0. The report C1 cpu-p3-cfu-w8a8 still has its own no-GDS limitation."
+    },
     "functional": {
       "live_sdram_model_validation": "0 mismatches / 103,431,206 cycles",
       "dma_probe": "status=0",

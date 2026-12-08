@@ -197,10 +197,25 @@
     "note": "Operator-level RTL cycles. The report's 44% function-level software-division profiling remains rv32_prof.py approximate; this does not fill the C1 function-level gap. The candidate's operator kernels are faster, but the Nano E2E is slower."
   },
   "gds": {
-    "status": "NOT_GENERATED",
-    "reason": "No KLayout binary in the current WSL/Windows environment; the candidate physical evidence ends at routed DEF/ODB/SPEF, and the report's no-GDS limitation remains.",
-    "tools": {"klayout": false},
-    "next": "Install/pin KLayout + sky130 tech and run the ORFS finish/GDS step for the candidate top and 25 banks; this would be the current candidate, not the report's C1."
+    "status": "GENERATED",
+    "candidate": "current candidate, not the report C1 cpu-p3-cfu-w8a8",
+    "generated_at": "2026-12-08",
+    "tool": "KLayout 0.30.0",
+    "flow": "ORFS flow/util/def2stream.py with the sky130hd KLayout tech file",
+    "top": {
+      "name": "cpu_student_mini_physical_top_asic",
+      "sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
+      "bytes": 243621362,
+      "bbox_um": [0, 0, 5200, 4600],
+      "cells": 417,
+      "instances": 951391,
+      "bank_instances": 25,
+      "sram_instances": 12
+    },
+    "bank_count": 25,
+    "manifest": "physical/gds_manifest.json",
+    "validation": "def2stream found matching GDS for every LEF cell and no orphan cells; top bbox matches the DEF DIEAREA; 25 bank and 12 SRAM macros are present",
+    "note": "The GDS artifacts live in /mnt/d/student-mini-v1-cpu-gpu-build/gds-candidate and are not committed (top stream is 243,621,362 bytes). No new DRC/LVS was run on the stream; the routed-stage DRC/antenna results remain those in top_physical_results.json."
   },
   "disclosures": [
     "A1 host time is the gatesim's host wall-clock time, not silicon latency and not RTL cycle latency.",
@@ -213,7 +228,7 @@
     "The one-hour target and the resource-limits gate are not claimed.",
     "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz from the same session; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
     "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
-    "The current environment has no KLayout binary; no GDS was generated. The report's no-GDS limitation remains for the C1; a GDS for the current candidate would require installing/pinning KLayout and the sky130 tech.",
+    "GDS was generated for the current candidate (KLayout 0.30.0 + ORFS def2stream.py): 25 bank streams and a top stream whose bbox matches the 5200 x 4600 um DEF die. The top stream is 243,621,362 bytes and is kept in the build directory, not committed; no new DRC/LVS was run on the stream. The report's C1 cpu-p3-cfu-w8a8 remains a separate candidate with its own no-GDS limitation.",
     "The 8-token 根号5=？ A1 is not included. Its prompt token count is compiled into the BIOS/ROM, so a new 8-token A1 would require rebuilding the candidate BIOS, its 25 ROM banks and the routed top; the measured A1 remains the 11-token weather session.",
     "The report's C1 CPU remains a separate candidate and is already PROMOTE; these additions complete the current candidate's A1/profiling evidence, not the C1 SAIF/RTL-ITL/GDS gaps."
   ]

@@ -269,7 +269,17 @@
       "source": "rtl_replay.json",
       "note": "Operator-level RTL cycles; the report's 44% function-level profiling remains approximate."
     },
-    "gds": {"status": "NOT_GENERATED", "reason": "KLayout not installed in the current environment"},
+    "gds": {
+      "status": "GENERATED",
+      "tool": "KLayout 0.30.0",
+      "flow": "ORFS def2stream.py",
+      "top_sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
+      "top_bytes": 243621362,
+      "top_bbox_um": [0, 0, 5200, 4600],
+      "bank_count": 25,
+      "manifest": "physical/gds_manifest.json",
+      "note": "Current candidate only; GDS kept in the build directory and not committed. No new DRC/LVS on the stream; routed-stage DRC/antenna remain 0. The report C1 cpu-p3-cfu-w8a8 still has its own no-GDS limitation."
+    },
     "comparison": {
       "candidate_host_faster_percent": 23.25,
       "candidate_cycles_more_percent": 28.21,

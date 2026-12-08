@@ -359,10 +359,17 @@ The operator kernels are faster, but the Nano E2E is slower; the report's 44%
 function-level software-division profiling remains `rv32_prof.py` approximate
 and is not replaced for the C1.
 
-No GDS was generated: the current environment has no KLayout binary; the
-candidate physical evidence ends at routed DEF/ODB/SPEF, and the report's
-no-GDS limitation remains. An 8-token `根号5=？` A1 would require rebuilding the
-candidate BIOS, its 25 ROM banks and the routed top (the prompt token count is
+GDS was generated for the current candidate with KLayout 0.30.0 and ORFS
+`def2stream.py`: 25 bank streams and a top stream. `def2stream` reported matching
+GDS for every LEF cell and no orphan cells; the top bbox is 5200 × 4600 µm
+(matching the DEF die) and contains 25 bank macros and 12 SRAM macros. The top
+stream is 243,621,362 bytes, SHA-256
+`dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4`; the
+artifacts live in `/mnt/d/student-mini-v1-cpu-gpu-build/gds-candidate/` and are
+not committed. No new DRC/LVS was run on the stream; the routed-stage DRC/antenna
+results remain 0. The report's C1 `cpu-p3-cfu-w8a8` remains a separate candidate
+with its own no-GDS limitation. An 8-token `根号5=？` A1 would require rebuilding
+the candidate BIOS, its 25 ROM banks and the routed top (the prompt token count is
 compiled into the ROM), so it is not included; the measured A1 remains the
 11-token weather session.
 
@@ -387,14 +394,15 @@ cycles).
 
 ## Remaining for full delivery
 
-The candidate banks, rebuilt top, 30-seed power run and A1 response-time run
-are complete.  The remaining release step is to wire this independent candidate
-entry into the top-level `release.json` / `data/candidates.json` without
-changing any baseline field.
+The candidate banks, rebuilt top, 25 bank GDS streams + top GDS, 30-seed power
+run and A1 response-time run are complete.  The remaining release step is to wire
+this independent candidate entry into the top-level `release.json` /
+`data/candidates.json` without changing any baseline field.
 
 Evidence: `bank_diff.json` (25/25 banks change), `bank_synth.json`,
 `bank_physical_results.json`, `abstract_compare_baseline.json`,
-`top_physical_results.json`, and `power_activity_results.json`.
+`top_physical_results.json`, `physical/gds_manifest.json`, and
+`power_activity_results.json`.
 
 The local EDA stack used: OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd,
 OpenRAM 1.2.50 with magic/netgen/ngspice.  The delivered `orfs-clean-aabf2a`
