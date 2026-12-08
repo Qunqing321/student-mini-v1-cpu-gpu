@@ -141,6 +141,67 @@
     },
     "official_boundary_reference": "prompt_tokens=11, status=0, count=11, tokens 67,69,84,97,90,56,71,51,82,8,4"
   },
+  "latency": {
+    "definition": "TTFT/ITL/TPOT/E2E from the firmware mcycle counters; ms at 100 MHz (the report's hardware-time basis). These are hardware-time metrics, not the A1 gatesim host time.",
+    "baseline_live": {
+      "ttft_cycles": 4301185,
+      "ttft_ms": 43.012,
+      "itl_cycles": [748547, 765551, 780503, 797446, 819318, 837308, 854606, 875226, 891612, 910280],
+      "itl_ms": [7.485, 7.656, 7.805, 7.974, 8.193, 8.373, 8.546, 8.752, 8.916, 9.103],
+      "itl_mean_cycles": 828039.7,
+      "itl_mean_ms": 8.280,
+      "e2e_status_cycles": 12581881,
+      "e2e_ms": 125.819,
+      "e2e_token_cycles": 12581582
+    },
+    "candidate": {
+      "ttft_cycles": 4077428,
+      "ttft_ms": 40.774,
+      "itl_cycles": [783540, 808103, 828869, 850885, 880595, 905941, 929213, 956288, 979418, 1005356],
+      "itl_ms": [7.835, 8.081, 8.289, 8.509, 8.806, 9.059, 9.292, 9.563, 9.794, 10.054],
+      "itl_mean_cycles": 892820.8,
+      "itl_mean_ms": 8.928,
+      "e2e_status_cycles": 13005848,
+      "e2e_ms": 130.058,
+      "e2e_token_cycles": 13005636
+    },
+    "reference": {
+      "ttft_cycles": 4088885,
+      "ttft_ms": 40.889,
+      "itl_cycles": [720699, 737528, 752054, 768622, 790316, 808011, 824983, 845246, 861431, 879832],
+      "itl_ms": [7.207, 7.375, 7.521, 7.686, 7.903, 8.080, 8.250, 8.452, 8.614, 8.798],
+      "itl_mean_cycles": 798872.2,
+      "itl_mean_ms": 7.989,
+      "e2e_status_cycles": 12077850,
+      "e2e_ms": 120.779,
+      "e2e_token_cycles": 12077607
+    },
+    "note": "The candidate's TTFT is faster, but its mean ITL/TPOT and compute E2E are slower than the baseline live and the reference. The A1 host-time advantage is a gatesim host artifact; the hardware-time E2E is slower. The report's CPU C1 120.39 -> 107.28 ms is a different candidate and not this result."
+  },
+  "rtl_operator_profiling": {
+    "basis": "official VexRiscv RTL replay for the candidate; delivered baseline records for baseline; 1000/1000; 0 record mismatches",
+    "baseline": {
+      "p1": {"records": 330, "mean_cycles": 24506.2, "total_cycles": 8087046.0, "share_percent": 16.995},
+      "p2": {"records": 340, "mean_cycles": 40836.5, "total_cycles": 13884410.0, "share_percent": 29.178},
+      "p3": {"records": 330, "mean_cycles": 77619.5, "total_cycles": 25614435.0, "share_percent": 53.828},
+      "total_cycles": 47585891.0
+    },
+    "candidate": {
+      "p1": {"records": 330, "mean_cycles": 21269.4, "total_cycles": 7018902.0, "share_percent": 19.109},
+      "p2": {"records": 340, "mean_cycles": 34121.4, "total_cycles": 11601276.0, "share_percent": 31.584},
+      "p3": {"records": 330, "mean_cycles": 54882.5, "total_cycles": 18111225.0, "share_percent": 49.307},
+      "total_cycles": 36731403.0
+    },
+    "speedup": {"p1": 1.15218, "p2": 1.19680, "p3": 1.41429, "total": 1.29551},
+    "source": ["rtl_replay.json", "README baseline means / delivered records"],
+    "note": "Operator-level RTL cycles. The report's 44% function-level software-division profiling remains rv32_prof.py approximate; this does not fill the C1 function-level gap. The candidate's operator kernels are faster, but the Nano E2E is slower."
+  },
+  "gds": {
+    "status": "NOT_GENERATED",
+    "reason": "No KLayout binary in the current WSL/Windows environment; the candidate physical evidence ends at routed DEF/ODB/SPEF, and the report's no-GDS limitation remains.",
+    "tools": {"klayout": false},
+    "next": "Install/pin KLayout + sky130 tech and run the ORFS finish/GDS step for the candidate top and 25 banks; this would be the current candidate, not the report's C1."
+  },
   "disclosures": [
     "A1 host time is the gatesim's host wall-clock time, not silicon latency and not RTL cycle latency.",
     "The candidate A1 used candidate boundary-trace replay without a live SDRAM model; the baseline A1 used the delivered routed top with the validated live SDRAM model. The host-time comparison is therefore not a clean CPU performance comparison; both host seconds and cycle counts are reported.",
@@ -149,6 +210,11 @@
     "The baseline A1 uses the official delivered ROM reconstructed from the 25 delivered routed ROM banks and a live SDRAM model validated 0 mismatches over the 103,431,206-cycle official boundary trace. The delivered routed top's own UART transcript is the A1 functional gate for the baseline; the gatesim output comparison is disabled (--timing-only, checked_cycles=0).",
     "The 30 expected fault-injection benchmark records (ordinals 290-299, 620-629, 950-959) carry status=5 in both the official boundary console and the delivered routed top run; the remaining 970 records carry status=0.",
     "A1 timestamps are single-run host measurements; host load may affect the wall-clock values.",
-    "The one-hour target and the resource-limits gate are not claimed."
+    "The one-hour target and the resource-limits gate are not claimed.",
+    "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz from the same session; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
+    "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
+    "The current environment has no KLayout binary; no GDS was generated. The report's no-GDS limitation remains for the C1; a GDS for the current candidate would require installing/pinning KLayout and the sky130 tech.",
+    "The 8-token 根号5=？ A1 is not included. Its prompt token count is compiled into the BIOS/ROM, so a new 8-token A1 would require rebuilding the candidate BIOS, its 25 ROM banks and the routed top; the measured A1 remains the 11-token weather session.",
+    "The report's C1 CPU remains a separate candidate and is already PROMOTE; these additions complete the current candidate's A1/profiling evidence, not the C1 SAIF/RTL-ITL/GDS gaps."
   ]
 }

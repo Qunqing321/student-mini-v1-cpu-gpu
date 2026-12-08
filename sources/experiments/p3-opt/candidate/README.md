@@ -331,6 +331,41 @@ other 970 carry `status=0`) and to the Nano completion
 | Nano compute cycles | 12,581,881 | 13,005,848 |
 | Nano status / tokens | 0 / match | 0 / match |
 
+Hardware-time latency from the firmware mcycle counters (100 MHz; not the A1
+gatesim host time):
+
+| latency item | baseline live | candidate | reference |
+|---|---:|---:|---:|
+| TTFT | 43.012 ms | 40.774 ms | 40.889 ms |
+| TPOT (mean ITL) | 8.280 ms | 8.928 ms | 7.989 ms |
+| E2E compute | 125.819 ms | 130.058 ms | 120.779 ms |
+| ITL range | 7.485–9.103 ms | 7.835–10.054 ms | 7.207–8.798 ms |
+
+The candidate's TTFT is faster, but its decode ITL/TPOT and compute E2E are
+slower. The A1 host-time advantage is a gatesim host artifact; the hardware-time
+E2E is 3.37% higher than the baseline live. The report's CPU C1 120.39 →
+107.28 ms is a different candidate and not this result.
+
+RTL operator profiling (official VexRiscv RTL replay; 1000/1000; 0 mismatches):
+
+| operator | baseline mean cycles | candidate mean cycles | speedup |
+|---|---:|---:|---:|
+| P1 | 24,506.2 | 21,269.4 | 1.152× |
+| P2 | 40,836.5 | 34,121.4 | 1.197× |
+| P3 | 77,619.5 | 54,882.5 | 1.414× |
+| total | 47.586M | 36.731M | 1.296× |
+
+The operator kernels are faster, but the Nano E2E is slower; the report's 44%
+function-level software-division profiling remains `rv32_prof.py` approximate
+and is not replaced for the C1.
+
+No GDS was generated: the current environment has no KLayout binary; the
+candidate physical evidence ends at routed DEF/ODB/SPEF, and the report's
+no-GDS limitation remains. An 8-token `根号5=？` A1 would require rebuilding the
+candidate BIOS, its 25 ROM banks and the routed top (the prompt token count is
+compiled into the ROM), so it is not included; the measured A1 remains the
+11-token weather session.
+
 The candidate's A1 host time is **23.25% lower**, but its Nano window is
 **28.21% more cycles** than the baseline. The host-time difference is dominated
 by the simulator's per-cycle cost: the candidate run used boundary-trace replay
@@ -342,7 +377,8 @@ candidate's measured delivery advantage remains power/energy (−26.7% to
 
 The A1 session is the **11-token NanoChat conversation** (question
 `今天天气怎么样？`) used by the accepted candidate A1. The 8-token `根号5=？`
-session remains an instruction-count proxy and was not rerun for A1.
+session would require rebuilding the candidate BIOS/ROM banks/top and is not
+included in this A1.
 
 Evidence: `qa_response_results.json`; baseline timestamps in
 `/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/baseline-timing-live-sdram-ext/`;

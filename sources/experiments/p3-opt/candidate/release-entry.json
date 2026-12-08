@@ -95,7 +95,11 @@
     "A1 host time is gatesim wall-clock time, not silicon or RTL latency. The candidate A1 used boundary-trace replay; the baseline A1 used the delivered routed top with a live SDRAM model, so the host-time comparison is not a clean CPU-latency comparison; cycles are also reported.",
     "The baseline A1 uses the official delivered 12,558-word ROM reconstructed from the 25 delivered routed ROM banks; the live SDRAM model matches the official boundary trace with 0 mismatches over 103,431,206 cycles. The delivered routed top's own UART transcript is the baseline A1 functional gate.",
     "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The 8-token 根号5=？ session remains an instruction-count proxy.",
-    "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured advantage remains power/energy (-26.7% to -28.7%)."
+    "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured advantage remains power/energy (-26.7% to -28.7%).",
+    "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
+    "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
+    "The current environment has no KLayout binary; no GDS was generated. The report's no-GDS limitation remains for the C1; a GDS for the current candidate would require installing/pinning KLayout and the sky130 tech.",
+    "The 8-token 根号5=？ A1 is not included. Its prompt token count is compiled into the BIOS/ROM, so a new 8-token A1 would require rebuilding the candidate BIOS, its 25 ROM banks and the routed top; the measured A1 remains the 11-token weather session."
   ],
   "candidate_power": {
     "status": "PASS",
@@ -169,8 +173,21 @@
     "comparison": {
       "candidate_host_faster_percent": 23.25,
       "candidate_cycles_more_percent": 28.21,
-      "note": "A1 host time is gatesim wall-clock time, not silicon/RTL latency; the candidate used boundary-trace replay and the baseline used the delivered routed top with a live SDRAM model."
+      "candidate_hardware_e2e_slower_percent": 3.37,
+      "note": "A1 host time is gatesim wall-clock time, not silicon/RTL latency; the candidate used boundary-trace replay and the baseline used the delivered routed top with a live SDRAM model. The candidate's hardware-time E2E is slower; the host-time advantage is a simulator artifact."
     },
+    "latency": {
+      "basis": "firmware mcycle, 100 MHz; not the A1 host time",
+      "baseline_live": {"ttft_ms": 43.012, "tpot_ms": 8.280, "e2e_ms": 125.819},
+      "candidate": {"ttft_ms": 40.774, "tpot_ms": 8.928, "e2e_ms": 130.058},
+      "reference": {"ttft_ms": 40.889, "tpot_ms": 7.989, "e2e_ms": 120.779}
+    },
+    "rtl_operator_profiling": {
+      "speedup": {"p1": 1.15218, "p2": 1.19680, "p3": 1.41429, "total": 1.29551},
+      "source": "rtl_replay.json",
+      "note": "Operator-level RTL cycles; the report's 44% function-level profiling remains approximate."
+    },
+    "gds": {"status": "NOT_GENERATED", "reason": "KLayout not installed in the current environment"},
     "functional": {
       "live_sdram_model_validation": "0 mismatches / 103,431,206 cycles",
       "dma_probe": "status=0",
@@ -180,6 +197,6 @@
       "tokens_match": true
     },
     "evidence": "qa_response_results.json",
-    "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); the A1 result does not claim a cycle-latency speedup. The 8-token 根号5=？ session remains an instruction-count proxy."
+    "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); its hardware-time Nano E2E is 130.058 ms vs 125.819 ms baseline (slower), and the A1 host-time advantage is a gatesim host artifact. The 8-token 根号5=？ session remains an instruction-count proxy."
   }
 }
