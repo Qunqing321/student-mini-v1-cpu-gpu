@@ -44,3 +44,11 @@ PROMOTE/package integration.
 token-exact Nano sessions and 1000/1000 bit-exact records, i.e. the Nano
 2-point band.  See `candidate_cfu/README.md`; its physical re-signoff is still
 pending.
+
+**Better path found:** the same Nano gain does **not** require the CFU core.
+`sources/experiments/p3-opt/candidate_nano_sw/` keeps the delivered VexRiscv
+core and changes only firmware/ROM (full 16x16 Nano expert, `-O2`,
+`--gc-sections`).  It reaches **9,530,542 vs 12,581,881 cycles (-24.25%)**,
+12/12 token-exact Nano, 12,000 record checks with 0 mismatch, and P3 operator
+gain +28.51%.  This candidate avoids the cache-macro CFU physical blocker:
+only the 25 ROM-bank contents change, and the CPU top can be reused.
