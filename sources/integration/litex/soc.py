@@ -703,7 +703,10 @@ def build_soc(
             # accepting a constant-zero architectural counter.
             self.timer0.add_uptime(width=64)
             if student_mini_image is not None:
-                self.cpu.use_external_variant(str(ROOT / "build/vexriscv-profiles/VexRiscv_Full_4k.v"))
+                variant = Path(os.environ.get(
+                    "COURSE_VEXRISCV_VARIANT",
+                    str(ROOT / "build/vexriscv-profiles/VexRiscv_Full_4k.v")))
+                self.cpu.use_external_variant(str(variant))
                 self.add_constant("COURSE_STUDENT_MINI_COUNT",student_mini_count)
             self.add_constant("COURSE_TARGET_CLOCK_HZ", 100_000_000)
             self.add_constant("COURSE_DRAM_BYTES", 256 * 1024 * 1024)

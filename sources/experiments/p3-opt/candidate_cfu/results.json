@@ -1,0 +1,17 @@
+{
+ "status": "CANDIDATE_READY_RTL",
+ "kind": "cpu-p3-cfu-nano-candidate",
+ "platform": "cpu",
+ "operator": "p3",
+ "layer": "microarchitecture+algorithm",
+ "rtl_records": "1000/1000",
+ "rtl_nano": "12/12",
+ "record_checks": 12000,
+ "record_mismatches": 0,
+ "operator_geometric_gain_percent": 44.66,
+ "nano_e2e_reduction_percent": 30.54,
+ "rom_words": 12434,
+ "rom_capacity": 12800,
+ "physical_status": "NOT_RUN_FOR_CFU",
+ "evidence": "sources/experiments/p3-opt/candidate_cfu/nano12/result.json"
+}

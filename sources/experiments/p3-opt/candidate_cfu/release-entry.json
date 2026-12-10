@@ -1,0 +1,33 @@
+{
+ "status": "CANDIDATE_READY_RTL",
+ "kind": "cpu-p3-cfu-nano-release-entry",
+ "platform": "cpu",
+ "operator": "p3",
+ "layer": "microarchitecture+algorithm",
+ "rtl_records": "1000/1000",
+ "rtl_nano": "12/12",
+ "record_checks": 12000,
+ "record_mismatches": 0,
+ "operator_geometric_gain_percent": 44.66,
+ "nano_e2e_reduction_percent": 30.54,
+ "rom_words": 12434,
+ "rom_capacity": 12800,
+ "physical_status": "NOT_RUN_FOR_CFU",
+ "evidence": "sources/experiments/p3-opt/candidate_cfu/nano12/result.json",
+ "gates": {
+  "candidate_rtl_records_1000": true,
+  "candidate_nano_12": true,
+  "candidate_rom_fits": true,
+  "candidate_bank_physical": false,
+  "candidate_top_physical": false,
+  "candidate_power": false,
+  "candidate_gate_1000": false,
+  "promote": false
+ },
+ "disclosures": [
+  "RTL only: CFU core and new ROM content need new physical synthesis, place-and-route, STA, DRC/antenna and power.",
+  "The delivered software candidate physical views are not reused for the CFU core.",
+  "Nano gain is measured on the candidate RTL against the delivered baseline live run: 125.819 -> 87.388 ms.",
+  "The 12 frozen Nano sessions are token-exact; 12,000 record checks are bit-exact."
+ ]
+}

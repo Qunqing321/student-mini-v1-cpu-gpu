@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "kind": "cpu-p3-cfu-nano-candidate-rtl",
+  "target_execution": true,
+  "platform": "cpu",
+  "source": "sources/experiments/p3-opt/candidate_cfu",
+  "core": "VexRiscv FullCfu (custom-0 CFU, earlyBranch) + Q511/RQ8 unit",
+  "firmware": "candidate P3 scalar + full Nano expert (-O2) + CFU; 12,434 ROM words; -ffunction-sections/--gc-sections",
+  "sessions": [
+    {
+      "index": 0,
+      "question": "你好呀",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "actual_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 3112109,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q00-console.log",
+      "console_sha256": "ae395118e7616214d5fe466b8f106aa9745fe59e4a66162c8c7b4bd5719b15c9"
+    },
+    {
+      "index": 1,
+      "question": "早上好",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "actual_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 3103368,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q01-console.log",
+      "console_sha256": "bd5cb0517300b693c2e3335f27a69a48a1b71bf5bd58c1c9a9a5f7bbd194f86c"
+    },
+    {
+      "index": 2,
+      "question": "嗨",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "actual_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 2546344,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q02-console.log",
+      "console_sha256": "f02911db7850fecea78f333384816342c8ffcd4b0fc2338eff5a171a10b9ffa7"
+    },
+    {
+      "index": 3,
+      "question": "你叫什么",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 4973675,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q03-console.log",
+      "console_sha256": "57f86d80c48ac554a0d87eecde917e5a44802d5ba7a35128621242fd050a23ea"
+    },
+    {
+      "index": 4,
+      "question": "你是谁呀",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 4977334,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q04-console.log",
+      "console_sha256": "6d88dd31426a01cae0e91845a7cbfa2c2b79b97a7084f8c127691e97c66636a6"
+    },
+    {
+      "index": 5,
+      "question": "介绍自己",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 4978017,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q05-console.log",
+      "console_sha256": "773a2069bbc6d381160424be252cee92684233a49d58170b0332bd88f87923cd"
+    },
+    {
+      "index": 6,
+      "question": "今天天气怎么样？",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 8738839,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q06-console.log",
+      "console_sha256": "e846723bc78bd8bae8c0cc4f8831e5c79935278245e106bcbf9631740d92938d"
+    },
+    {
+      "index": 7,
+      "question": "今天会下雨吗？",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 8354324,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q07-console.log",
+      "console_sha256": "4c15c3288d885c76ba9e3e5337d46cee8dfae046962265fb7a611f1402c39916"
+    },
+    {
+      "index": 8,
+      "question": "现在冷不冷？",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 7968139,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q08-console.log",
+      "console_sha256": "ef847e0b8299d3e41156a838671fbe19bde6093ea1001679f09c362fd9ae472b"
+    },
+    {
+      "index": 9,
+      "question": "一加一等于几？",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 4773939,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q09-console.log",
+      "console_sha256": "6a6d2e1bb359eb50b65666e0be0124013dfe4374049cd65d6c935ab0e80143c1"
+    },
+    {
+      "index": 10,
+      "question": "1+1是多少？",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 4774602,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q10-console.log",
+      "console_sha256": "89d5efe175b3e3bd550f53795d9ddac084dd60e5aac2a741af198f41df7abd5b"
+    },
+    {
+      "index": 11,
+      "question": "一加一？",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "cycles": 3892270,
+      "console": "sources/experiments/p3-opt/candidate_cfu/nano12/q11-console.log",
+      "console_sha256": "57b1e5bc915f39a9d3e550d830d75ed0dd2f99ed0ac1246f007f6fdcac3a656b"
+    }
+  ],
+  "summary": {
+    "sessions": 12,
+    "token_exact": 12,
+    "record_checks": 12000,
+    "record_mismatches": 0
+  },
+  "operator_cycles": {
+    "p1": {
+      "baseline": 24506.2,
+      "candidate": 20870.1,
+      "speedup": 1.1742
+    },
+    "p2": {
+      "baseline": 40836.5,
+      "candidate": 33683.4,
+      "speedup": 1.2124
+    },
+    "p3": {
+      "baseline": 77619.5,
+      "candidate": 36498.3,
+      "speedup": 2.1267
+    },
+    "geometric_speedup": 1.4466,
+    "geometric_gain_percent": 44.66
+  },
+  "nano_cycles": {
+    "weather_baseline": 12581881,
+    "weather_candidate": 8738839,
+    "reduction_percent": 30.54,
+    "baseline_e2e_ms": 125.819,
+    "candidate_e2e_ms": 87.388,
+    "primary_metric": "P3 full session E2E"
+  },
+  "bindings": {
+    "data/nano/sessions.json": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+    "data/records/cpu.jsonl": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6",
+    "inputs.bin": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "candidate/vpath/student_mini_scalar.c": "0f850c660eaeb83a1f0e6def7b17dd9c04bb014a1fc6a2f8a0be03e342a01b6a",
+    "candidate/vpath/student_mini_native_nano.c": "430cf066da1e7053a58fe6ed24098251bcef7c0f78d6de439bdd7a8baa566951",
+    "candidate/vpath/operator_scalar.c": "2a9566af28f316919a559e27d37275ce3aabf9c3002781b81c058ad32a1d8449",
+    "candidate/bios/Makefile": "1df5b3f05b3171964ee10db50c67bf64a1436c150387d83d42a5d5ce8e0f4c76",
+    "VexRiscv_Full_4k_cfu.v": "16a8f5ce2844b7e28db0e2ad3f4a95c90d533063f75b46de5a55cca9d3221ac7",
+    "VexRiscv_Full_4k_cfu_core.v": "3938fdf798030f04bccdf1aadaace5886ff4e2f6e98e6621d3e8ea483d6fc597",
+    "soc.py": "f1c6212c779decf6d16b6ce4f49543d92dddea198b593235bd0ab1556cf0a4d3",
+    "bios.bin": "96df5362fc856bce68274e5a36bf9241c81b397c70d67cff7e59c8be71da53c4",
+    "sim_rom.init": "b1dae5433aa3c7b53088e14df40802970d521e874b6a14b72cba36a13683405c"
+  },
+  "note": "RTL evidence only: 1000/1000 records and 12/12 frozen Nano tokens; physical re-signoff for the CFU core/ROM content is still required.",
+  "physical_status": "NOT_RUN_FOR_CFU"
+}
