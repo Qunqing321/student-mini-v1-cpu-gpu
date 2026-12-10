@@ -37,3 +37,10 @@ Recommendation for score: keep the current candidate's 12/12 Nano correctness
 and power evidence, accept Nano gain 0/2 unless the CFU route is explicitly
 funded, and spend the remaining effort on the gate-level 1000-record replay and
 PROMOTE/package integration.
+
+**Update:** the CFU route was funded and implemented in
+`sources/experiments/p3-opt/candidate_cfu/`.  The CFU candidate reaches
+8,738,839 vs 12,581,881 cycles on the weather session (-30.54%) with 12/12
+token-exact Nano sessions and 1000/1000 bit-exact records, i.e. the Nano
+2-point band.  See `candidate_cfu/README.md`; its physical re-signoff is still
+pending.
