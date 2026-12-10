@@ -63,6 +63,7 @@ def main() -> int:
     parser.add_argument("--trace", type=Path, default=BUILD / "nanosw-run/weather/port-trace-inputs.txt")
     parser.add_argument("--console", type=Path, default=BUILD / "nanosw-run/weather/console.log")
     parser.add_argument("--output", type=Path, default=REPO / "sources/experiments/p3-opt/candidate_nano_sw/power_activity_results.json")
+    parser.add_argument("--power-only", action="store_true", help="reuse the completed 30-window replay and only run OpenROAD power")
     args = parser.parse_args()
 
     top_dir = FLOW / "results/sky130hd" / TOP / "nanosw"
@@ -95,21 +96,26 @@ def main() -> int:
     work = BUILD / "nanosw-gate-power"
     work.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
-    engine = gp.build_engine(work)
-    program = gp.compile_netlist(work, top_v, TOP, [SRAM], work / "compile.log",
-                                 modules=[f"{bank['module']}={bank['files']['v']}" for bank in banks])
     sim_dir = work / "replay"
-    sim_dir.mkdir(exist_ok=True)
-    command = [str(engine), str(program / "program.txt"), str(program / "saifmap.txt"), str(args.trace), str(sim_dir),
-               "--windows", ",".join(map(str, WINDOWS)), "--stop", "--mismatch-log", "200"]
-    with (sim_dir / "gatesim.log").open("w") as log:
-        code = subprocess.call(command, stdout=log, stderr=subprocess.STDOUT,
-                               timeout=6 * 3600)
-    sim = json.loads((sim_dir / "gatesim.json").read_text())
-    print("replay exit", code, "cycles", sim.get("cycles"), "windows", len(sim.get("windows", [])))
-    if code or len(sim.get("windows", [])) != 30:
-        raise SystemExit("30-window gate replay did not complete")
-    windows = {w["index"]: w for w in sim["windows"]}
+    if args.power_only:
+        program = json.loads((work / "program/summary.json").read_text())
+        sim = json.loads((sim_dir / "gatesim.json").read_text())
+        windows = {w["index"]: w for w in sim["windows"]}
+    else:
+        engine = gp.build_engine(work)
+        program = gp.compile_netlist(work, top_v, TOP, [SRAM], work / "compile.log",
+                                     modules=[f"{bank['module']}={bank['files']['v']}" for bank in banks])
+        sim_dir.mkdir(exist_ok=True)
+        command = [str(engine), str(program / "program.txt"), str(program / "saifmap.txt"), str(args.trace), str(sim_dir),
+                   "--windows", ",".join(map(str, WINDOWS)), "--stop", "--mismatch-log", "200"]
+        with (sim_dir / "gatesim.log").open("w") as log:
+            code = subprocess.call(command, stdout=log, stderr=subprocess.STDOUT,
+                                   timeout=6 * 3600)
+        sim = json.loads((sim_dir / "gatesim.json").read_text())
+        print("replay exit", code, "cycles", sim.get("cycles"), "windows", len(sim.get("windows", [])))
+        if code or len(sim.get("windows", [])) != 30:
+            raise SystemExit("30-window gate replay did not complete")
+        windows = {w["index"]: w for w in sim["windows"]}
     offsets = set()
     for w in workloads:
         window = windows[w["ordinal"] + 1]
@@ -121,6 +127,11 @@ def main() -> int:
     items = []
     for w in workloads:
         out = work / f"{w['operator']}-seed{w['seed']:02d}"
+        if args.power_only:
+            if not (out / "window.saif").is_file():
+                raise SystemExit(f"missing SAIF window {out / 'window.saif'}")
+            items.append(out)
+            continue
         out.mkdir(exist_ok=True)
         source = sim_dir / f"window-{w['ordinal'] + 1}.saif"
         if not source.is_file():

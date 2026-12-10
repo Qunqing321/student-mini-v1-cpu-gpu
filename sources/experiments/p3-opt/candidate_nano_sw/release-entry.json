@@ -1,5 +1,5 @@
 {
-  "status": "CANDIDATE_PROMOTE_PENDING_POWER",
+  "status": "PROMOTE",
   "kind": "cpu-p3-nano-sw-release-entry",
   "baseline_unchanged": true,
   "candidate": {
@@ -23,8 +23,8 @@
     "candidate_bank_physical": true,
     "candidate_top_physical": true,
     "candidate_gate_1000": true,
-    "candidate_power": false,
-    "promote": false
+    "candidate_power": true,
+    "promote": true
   },
   "rom": {
     "status": "PASS",
@@ -74,7 +74,11 @@
       "instances": 2131484,
       "bank_instances": 25,
       "sram_instances": 12
-    }
+    },
+    "netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
+    "spef_sha256": "be426603df956f34480ea7518ba460d88ce021bbbb44472bcb39446d7435641d",
+    "sdc_sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f",
+    "def_sha256": "8bbb748e3bfed598d0180c42d8b6d9a9b84d60a72438d452f6f119e479169a57"
   },
   "rtl_replay": {
     "target_execution": true,
@@ -191,8 +195,94 @@
     }
   },
   "power": {
-    "status": "PENDING",
-    "evidence": "power_activity_results.json"
+    "status": "PASS",
+    "kind": "candidate-nanosw-cpu-gate-activity-power",
+    "records": 30,
+    "seeds_per_operator": 10,
+    "corner": {
+      "process": "sky130hd tt",
+      "voltage_v": 1.8,
+      "temperature_c": 25,
+      "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
+    },
+    "frequency_hz": 100000000,
+    "summary_mean_mw": {
+      "p1": 178.01968944735205,
+      "p2": 178.01726021756267,
+      "p3": 178.02731292798495
+    },
+    "baseline_mean_mw": {
+      "p1": 180.29675245740847,
+      "p2": 180.78779445909186,
+      "p3": 184.02566716287117
+    },
+    "delta_vs_baseline_percent": {
+      "p1": -1.2629528702100912,
+      "p2": -1.5324785889547978,
+      "p3": -3.2595204393838184
+    },
+    "mean_energy_j": {
+      "p1": 2.239968364868872e-05,
+      "p2": 2.2439794872000136e-05,
+      "p3": 5.906020330036919e-05
+    },
+    "annotation_percent_min": 98.74454619552189,
+    "vectorless_report": {
+      "status": "PASS",
+      "groups": {
+        "Sequential": {
+          "internal_w": 0.076,
+          "switching_w": 0.000764,
+          "leakage_w": 1.55e-07,
+          "total_w": 0.0768
+        },
+        "Combinational": {
+          "internal_w": 0.00222,
+          "switching_w": 0.00452,
+          "leakage_w": 1.22e-07,
+          "total_w": 0.00674
+        },
+        "Clock": {
+          "internal_w": 0.0467,
+          "switching_w": 0.038,
+          "leakage_w": 3.47e-08,
+          "total_w": 0.0847
+        },
+        "Macro": {
+          "internal_w": 969000000.0,
+          "switching_w": 0.0,
+          "leakage_w": 0.000422,
+          "total_w": 969000000.0
+        },
+        "Total": {
+          "internal_w": 969000000.0,
+          "switching_w": 0.0433,
+          "leakage_w": 0.000422,
+          "total_w": 969000000.0
+        }
+      },
+      "stdcell_clock_total_mw": 168.24,
+      "macro_internal_note": "OpenRAM analytical internal power is uncharacterised (9.69e8 W in the report); excluded."
+    },
+    "evidence": "power_activity_results.json",
+    "baseline_mean_energy_j": {
+      "p1": 3.080990096890817e-05,
+      "p2": 3.106428011180126e-05,
+      "p3": 9.875284760294614e-05
+    },
+    "energy_delta_percent": {
+      "p1": -27.297125455569066,
+      "p2": -27.763351375796727,
+      "p3": -40.19392378655092
+    },
+    "nano_energy_estimate": {
+      "basis": "P3 mean routed-gate power over the full-session E2E time; estimate, not a separate Nano SAIF window",
+      "baseline_ms": 125.819,
+      "candidate_ms": 95.305,
+      "baseline_mj": 22.399218485286138,
+      "candidate_mj": 16.966893058601606,
+      "reduction_percent": -24.252298937362394
+    }
   },
   "score": {
     "operator_gain_percent": 28.51,
@@ -200,9 +290,9 @@
     "nano_reduction_percent": 24.25,
     "nano_points": 2,
     "attribution_points": 2,
-    "promotion_points": 0,
-    "side_effects_points": 0,
-    "note": "power and promotion gates pending"
+    "promotion_points": 2,
+    "side_effects_points": 1,
+    "total": 10
   },
   "disclosures": [
     "No CPU core RTL, ISA or cache change. Only firmware/ROM contents plus the physical re-hardening of the 25 ROM banks and the top reroute to their new pin positions.",

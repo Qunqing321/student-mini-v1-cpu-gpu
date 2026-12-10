@@ -56,7 +56,18 @@ Evidence: `physical/bank_physical_results.json`,
 
 The 30 P1/P2/P3 traffic-counter windows are replayed on the routed top
 (`nanosw_power.py`) and reported by OpenROAD `report_power`; results are in
-`power_activity_results.json`.  Traffic over the 1000 records:
+`power_activity_results.json`.  Mean routed-gate power and energy:
+
+| operator | candidate mW | baseline mW | delta | candidate energy | baseline energy | delta |
+|---|---:|---:|---:|---:|---:|---:|
+| P1 | 178.020 | 180.297 | -1.26% | 22.40 uJ | 30.81 uJ | -27.30% |
+| P2 | 178.017 | 180.788 | -1.53% | 22.44 uJ | 31.06 uJ | -27.76% |
+| P3 | 178.027 | 184.026 | -3.26% | 59.06 uJ | 98.75 uJ | -40.19% |
+
+Minimum SAIF annotation is **98.74%**.  Using the P3 mean power over the
+full-session times, the Nano energy estimate is **22.40 mJ -> 16.97 mJ
+(-24.25%)**; this is an estimate, not a separate Nano SAIF window.  Traffic
+over the 1000 records:
 
 | counter | baseline | candidate | delta |
 |---|---:|---:|---:|
