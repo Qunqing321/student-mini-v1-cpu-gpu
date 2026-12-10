@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "summary": {
+    "sessions": 12,
+    "token_exact": 12,
+    "record_checks": 12000,
+    "record_mismatches": 0
+  },
+  "sessions": [
+    {
+      "index": 0,
+      "question": "你好呀",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 1,
+      "question": "早上好",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 2,
+      "question": "嗨",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 3,
+      "question": "你叫什么",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 4,
+      "question": "你是谁呀",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 5,
+      "question": "介绍自己",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 6,
+      "question": "今天天气怎么样？",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 7,
+      "question": "今天会下雨吗？",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 8,
+      "question": "现在冷不冷？",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 9,
+      "question": "一加一等于几？",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 10,
+      "question": "1+1是多少？",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    },
+    {
+      "index": 11,
+      "question": "一加一？",
+      "record_lines": 1000,
+      "record_mismatches": 0,
+      "token_match": true
+    }
+  ]
+}

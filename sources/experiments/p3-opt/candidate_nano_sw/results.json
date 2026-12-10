@@ -1,0 +1,18 @@
+{
+ "status": "CANDIDATE_READY_RTL",
+ "kind": "cpu-p3-nano-sw-candidate",
+ "platform": "cpu",
+ "operator": "p3",
+ "layer": "algorithm+runtime",
+ "rtl_records": "1000/1000",
+ "rtl_nano": "12/12",
+ "record_checks": 12000,
+ "record_mismatches": 0,
+ "operator_geometric_gain_percent": 28.51,
+ "nano_e2e_reduction_percent": 24.25,
+ "rom_words": 12420,
+ "rom_capacity": 12800,
+ "hardware_changed": false,
+ "physical_status": "BANKS_TOP_PENDING",
+ "evidence": "sources/experiments/p3-opt/candidate_nano_sw/nano12/result.json"
+}

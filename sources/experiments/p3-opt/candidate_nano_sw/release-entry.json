@@ -1,0 +1,33 @@
+{
+ "status": "CANDIDATE_READY_RTL",
+ "kind": "cpu-p3-nano-sw-release-entry",
+ "platform": "cpu",
+ "operator": "p3",
+ "layer": "algorithm+runtime",
+ "rtl_records": "1000/1000",
+ "rtl_nano": "12/12",
+ "record_checks": 12000,
+ "record_mismatches": 0,
+ "operator_geometric_gain_percent": 28.51,
+ "nano_e2e_reduction_percent": 24.25,
+ "rom_words": 12420,
+ "rom_capacity": 12800,
+ "hardware_changed": false,
+ "physical_status": "BANKS_TOP_PENDING",
+ "evidence": "sources/experiments/p3-opt/candidate_nano_sw/nano12/result.json",
+ "gates": {
+  "candidate_rtl_records_1000": true,
+  "candidate_nano_12": true,
+  "candidate_rom_fits": true,
+  "candidate_bank_physical": false,
+  "candidate_top_physical": false,
+  "candidate_power": false,
+  "candidate_gate_1000": false,
+  "promote": false
+ },
+ "disclosures": [
+  "No CPU hardware change; only ROM contents/firmware change.",
+  "25 ROM banks are being re-hardened; top STA/DRC/power and gate 1000 remain.",
+  "Nano gain is RTL hardware-time cycles vs delivered baseline: 125.819 -> 95.305 ms."
+ ]
+}
