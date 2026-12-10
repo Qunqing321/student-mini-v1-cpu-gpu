@@ -428,9 +428,11 @@ gate netlist; gate-level 12-session evidence is still separate.
 ## Remaining for full delivery
 
 The candidate banks, rebuilt top, 25 bank GDS streams + top GDS, 30-seed power
-run and A1 response-time run are complete.  The remaining release step is to wire
-this independent candidate entry into the top-level `release.json` /
-`data/candidates.json` without changing any baseline field.
+run, A1 response-time run and 12 frozen Nano sessions are complete.  The
+remaining correctness step is a routed-gate replay of the full 1000-record
+baseline; the remaining release step is to wire this independent candidate
+entry into the top-level `release.json` / `data/candidates.json` without
+changing any baseline field.
 
 Evidence: `bank_diff.json` (25/25 banks change), `bank_synth.json`,
 `bank_physical_results.json`, `abstract_compare_baseline.json`,
