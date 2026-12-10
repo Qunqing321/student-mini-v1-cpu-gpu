@@ -94,12 +94,12 @@
     "Gatesim uses physical/sram/vortex_sp_32x1024_w4_cycle.v for the SRAM interface; the OpenRAM behavioural view stalls Verilator 5.050. The routed netlist and power Liberty are the regenerated OpenRAM macro.",
     "A1 host time is gatesim wall-clock time, not silicon or RTL latency. The candidate A1 used boundary-trace replay; the baseline A1 used the delivered routed top with a live SDRAM model, so the host-time comparison is not a clean CPU-latency comparison; cycles are also reported.",
     "The baseline A1 uses the official delivered 12,558-word ROM reconstructed from the 25 delivered routed ROM banks; the live SDRAM model matches the official boundary trace with 0 mismatches over 103,431,206 cycles. The delivered routed top's own UART transcript is the baseline A1 functional gate.",
-    "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The 8-token 根号5=？ session remains an instruction-count proxy.",
+    "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The v2 BIOS reads the prompt length from the image at runtime; the 8-token 根号5=？ image passes the Vsim reference (prompt_tokens=8, tokens 67,69,84,97,90,56,71,51,82,8,4, p3=36), but the routed gate-level netlist completed 200M cycles without NANO_BEGIN, so no 8-token A1 host time is claimed.",
     "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured advantage remains power/energy (-26.7% to -28.7%).",
     "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
     "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
     "GDS was generated for the current candidate (KLayout 0.30.0 + ORFS def2stream.py): 25 bank streams and a top stream whose bbox matches the 5200 x 4600 um DEF die. The top stream is 243,621,362 bytes and is kept in the build directory, not committed; no new DRC/LVS was run on the stream. The report's C1 cpu-p3-cfu-w8a8 remains a separate candidate with its own no-GDS limitation.",
-    "The 8-token 根号5=？ A1 is not included. Its prompt token count is compiled into the BIOS/ROM, so a new 8-token A1 would require rebuilding the candidate BIOS, its 25 ROM banks and the routed top; the measured A1 remains the 11-token weather session."
+    "The 8-token 根号5=？ A1 remains a disclosed gap. The Vsim reference passes, but the routed gate-level netlist did not reach the Nano session with the same image; no 8-token A1 host time or tokens are claimed from the gate run."
   ],
   "candidate_power": {
     "status": "PASS",

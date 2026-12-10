@@ -10,7 +10,7 @@
     "p1_calls": 1,
     "p2_calls": 10,
     "p3_calls": 42,
-    "note": "This is the 11-token NanoChat session used by the accepted candidate A1 evidence. The 8-token 根号5=？ question remains an instruction-count proxy and was not rerun for A1."
+    "note": "This is the 11-token NanoChat session used by the accepted candidate A1 evidence. The v2 BIOS reads the prompt length from the image at runtime; the 8-token 根号5=？ image passes the Vsim reference, but the routed gate-level netlist completed 200M cycles without NANO_BEGIN, so no 8-token A1 host time is claimed."
   },
   "measurement": {
     "definition": "host wall-clock seconds between the newline of STUDENT_NATIVE_CPU_BEGIN and the newline of STUDENT_NATIVE_CPU_COMPLETE (candidate label NANO_END) in the gatesim transcript",
@@ -221,7 +221,7 @@
     "A1 host time is the gatesim's host wall-clock time, not silicon latency and not RTL cycle latency.",
     "The candidate A1 used candidate boundary-trace replay without a live SDRAM model; the baseline A1 used the delivered routed top with the validated live SDRAM model. The host-time comparison is therefore not a clean CPU performance comparison; both host seconds and cycle counts are reported.",
     "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%).",
-    "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The 8-token 根号5=？ session remains an instruction-count proxy and was not rerun for A1.",
+    "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The v2 BIOS reads the prompt length from the image at runtime; the 8-token 根号5=？ image was exercised in the Vsim reference (prompt_tokens=8, tokens 67,69,84,97,90,56,71,51,82,8,4, p3=36), but the routed gate-level netlist completed 200M cycles without NANO_BEGIN, so no 8-token A1 host time is claimed.",
     "The baseline A1 uses the official delivered ROM reconstructed from the 25 delivered routed ROM banks and a live SDRAM model validated 0 mismatches over the 103,431,206-cycle official boundary trace. The delivered routed top's own UART transcript is the A1 functional gate for the baseline; the gatesim output comparison is disabled (--timing-only, checked_cycles=0).",
     "The 30 expected fault-injection benchmark records (ordinals 290-299, 620-629, 950-959) carry status=5 in both the official boundary console and the delivered routed top run; the remaining 970 records carry status=0.",
     "A1 timestamps are single-run host measurements; host load may affect the wall-clock values.",
@@ -229,7 +229,7 @@
     "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz from the same session; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
     "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
     "GDS was generated for the current candidate (KLayout 0.30.0 + ORFS def2stream.py): 25 bank streams and a top stream whose bbox matches the 5200 x 4600 um DEF die. The top stream is 243,621,362 bytes and is kept in the build directory, not committed; no new DRC/LVS was run on the stream. The report's C1 cpu-p3-cfu-w8a8 remains a separate candidate with its own no-GDS limitation.",
-    "The 8-token 根号5=？ A1 is not included. Its prompt token count is compiled into the BIOS/ROM, so a new 8-token A1 would require rebuilding the candidate BIOS, its 25 ROM banks and the routed top; the measured A1 remains the 11-token weather session.",
+    "The 8-token 根号5=？ A1 remains a disclosed gap. The Vsim reference passes, but the routed gate-level netlist did not reach the Nano session with the same image; no 8-token A1 host time or tokens are claimed from the gate run.",
     "The report's C1 CPU remains a separate candidate and is already PROMOTE; these additions complete the current candidate's A1/profiling evidence, not the C1 SAIF/RTL-ITL/GDS gaps."
   ]
 }

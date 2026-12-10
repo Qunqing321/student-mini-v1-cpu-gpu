@@ -368,10 +368,11 @@ stream is 243,621,362 bytes, SHA-256
 artifacts live in `/mnt/d/student-mini-v1-cpu-gpu-build/gds-candidate/` and are
 not committed. No new DRC/LVS was run on the stream; the routed-stage DRC/antenna
 results remain 0. The report's C1 `cpu-p3-cfu-w8a8` remains a separate candidate
-with its own no-GDS limitation. An 8-token `根号5=？` A1 would require rebuilding
-the candidate BIOS, its 25 ROM banks and the routed top (the prompt token count is
-compiled into the ROM), so it is not included; the measured A1 remains the
-11-token weather session.
+with its own no-GDS limitation. An 8-token `根号5=？` A1 was attempted: the
+LiteX/Vsim session passes with `prompt_tokens=8` and tokens
+`67,69,84,97,90,56,71,51,82,8,4`, but the routed gate-level netlist completed
+200M cycles without `NANO_BEGIN`; no 8-token A1 host time is claimed. The
+measured A1 remains the 11-token weather session.
 
 The candidate's A1 host time is **23.25% lower**, but its Nano window is
 **28.21% more cycles** than the baseline. The host-time difference is dominated
@@ -384,8 +385,9 @@ candidate's measured delivery advantage remains power/energy (−26.7% to
 
 The A1 session is the **11-token NanoChat conversation** (question
 `今天天气怎么样？`) used by the accepted candidate A1. The 8-token `根号5=？`
-session would require rebuilding the candidate BIOS/ROM banks/top and is not
-included in this A1.
+session was exercised in the Vsim reference, but the routed gate-level netlist
+did not reach the Nano session with the same image; the 8-token A1 remains a
+disclosed gap.
 
 Evidence: `qa_response_results.json`; baseline timestamps in
 `/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/baseline-timing-live-sdram-ext/`;

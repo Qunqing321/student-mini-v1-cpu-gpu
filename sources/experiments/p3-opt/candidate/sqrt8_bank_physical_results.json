@@ -46,8 +46,8 @@
     "stimulus_sha256": "51b4c347d635744ff7df629d87a6cb6ff2f248262bea73817bde789fa54d8f08"
   },
   "a1": {
-    "status": "RUNNING",
-    "note": "The 8-token root5 A1 gatesim run is in progress; timestamps and tokens are written under /mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim/a1/."
+    "status": "FAILED",
+    "note": "The full 8-token BIOS routed-gatesim attempts (25-bank and minimal-diff variants) did not reach NANO_BEGIN within 200M cycles. The LiteX/Vsim 8-token session passes (prompt_tokens=8, tokens 67,69,84,97,90,56,71,51,82,8,4, p3=36), so the image/BIOS are valid at RTL; the routed gate-level netlist diverges with this image. No 8-token A1 host time is claimed."
   },
   "disclosures": [
     "The 8-token banks are routed; the top-level candidate physical route and GDS remain the 11-token candidate artifacts because the new bank pinout would require a top re-route.",

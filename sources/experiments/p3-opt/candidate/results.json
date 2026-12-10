@@ -295,6 +295,6 @@
       "tokens_match": true
     },
     "evidence": "qa_response_results.json",
-    "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); its hardware-time Nano E2E is 130.058 ms vs 125.819 ms baseline (slower), and the A1 host-time advantage is a gatesim host artifact. The 8-token 根号5=？ session remains an instruction-count proxy."
+    "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); its hardware-time Nano E2E is 130.058 ms vs 125.819 ms baseline (slower), and the A1 host-time advantage is a gatesim host artifact. The 8-token 根号5=？ image passes the Vsim reference, but the routed gate-level netlist completed 200M cycles without NANO_BEGIN; no 8-token A1 host time is claimed."
   }
 }

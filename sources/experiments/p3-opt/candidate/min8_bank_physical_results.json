@@ -39,8 +39,8 @@
     "stimulus": "/mnt/d/student-mini-v1-cpu-gpu-build/sqrt8-gatesim-synth/port-trace-full-markers.txt"
   },
   "a1": {
-    "status": "RUNNING",
-    "note": "The minimal-diff 8-token A1 gatesim run is in progress under /mnt/d/student-mini-v1-cpu-gpu-build/min8-gatesim/a1/."
+    "status": "FAILED",
+    "note": "The candidate 8-token gatesim replay completed 200,000,000 cycles without NANO_BEGIN/NANO_COMPLETE. The LiteX/Vsim 8-token session passes (prompt_tokens=8, tokens 67,69,84,97,90,56,71,51,82,8,4, p3=36), so the image/BIOS are valid at RTL; the routed gate-level netlist does not reach the Nano session with this image. No 8-token A1 host time is claimed."
   },
   "disclosures": [
     "The A1 gate netlist uses 23 candidate routed banks plus the two re-routed minimal-diff banks 7 and 24. The top-level physical route/GDS remains the 11-token candidate artifact; the bank pinout for banks 7/24 changed.",
