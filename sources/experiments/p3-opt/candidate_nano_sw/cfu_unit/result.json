@@ -1,8 +1,0 @@
-{
- "kind": "cfu-q511-rq8-unit-test",
- "vectors": 87,
- "errors": 0,
- "runner": "iverilog 14",
- "note": "Q5 and Q22 vectors including negative/positive/saturation",
- "status": "PASS"
-}
