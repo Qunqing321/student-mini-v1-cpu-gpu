@@ -53,6 +53,15 @@ do not apply.  This candidate is therefore `CANDIDATE_READY_RTL`, not a
 PROMOTE or physical PASS.  Gate-level 1000-record replay and 30-seed power need
 the new physical netlist.
 
+The 25 CFU ROM banks are being re-hardened from `banks-cfu/` (bank 00 already
+completes with the standard bank flow).  The remaining physical blocker is the
+**CPU core boundary**: the RTL CFU core uses internal cache arrays, while the
+routed candidate top uses 12 OpenRAM cache macros and the mapped boundary
+`mapped.v`.  A physical CFU top must regenerate that cache-macro boundary with
+the Q511/RQ8 unit; the report's C1 cache-macro source is not present in this
+repository.  Until that boundary is rebuilt, the RTL evidence above is the
+scoreable part and the physical/promotion gates stay open.
+
 ## Build
 
 ```bash
