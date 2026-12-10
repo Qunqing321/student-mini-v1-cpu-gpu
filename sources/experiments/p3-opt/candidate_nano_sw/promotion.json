@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "platform": "cpu",
+  "operator": "p3",
+  "candidate_id": "cpu-p3-nano-sw",
+  "parent": "baseline:cpu/p3",
+  "parent_implementation": "cpu",
+  "parent_core": "VexRiscv_Full_4k",
+  "parent_core_sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc",
+  "parent_bios_words": 12558,
+  "candidate_bios_words": 12420,
+  "layer": "algorithm+runtime",
+  "change": "firmware/ROM only; CPU core RTL/ISA unchanged",
+  "status": "PENDING_POWER",
+  "gates": {
+    "candidate_rtl_records_1000": true,
+    "candidate_nano_12_sessions": true,
+    "candidate_rom_fits_hardened_block": true,
+    "candidate_bank_physical": true,
+    "candidate_top_physical": true,
+    "candidate_gate_1000": true,
+    "candidate_power": false,
+    "promote": false
+  },
+  "score": {
+    "operator_gain_percent": 28.51,
+    "operator_points": 3,
+    "nano_reduction_percent": 24.25,
+    "nano_points": 2,
+    "attribution_points": 2,
+    "promotion_points": 0,
+    "side_effects_points": 0,
+    "note": "power and promotion gates pending"
+  },
+  "evidence": {
+    "results": "results.json",
+    "rtl": "nano12/result.json",
+    "gate": "gate_1000_results.json",
+    "bank_physical": "physical/bank_physical_results.json",
+    "top_physical": "physical/top_physical_results.json",
+    "power": "power_activity_results.json",
+    "gds": "physical/gds_manifest.json"
+  },
+  "note": "Direct parent is the delivered baseline CPU package; no intermediate candidate."
+}

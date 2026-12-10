@@ -50,5 +50,10 @@ pending.
 core and changes only firmware/ROM (full 16x16 Nano expert, `-O2`,
 `--gc-sections`).  It reaches **9,530,542 vs 12,581,881 cycles (-24.25%)**,
 12/12 token-exact Nano, 12,000 record checks with 0 mismatch, and P3 operator
-gain +28.51%.  This candidate avoids the cache-macro CFU physical blocker:
-only the 25 ROM-bank contents change, and the CPU top can be reused.
+gain +28.51%.  This candidate avoids the cache-macro CFU physical blocker.
+The 25 ROM banks were re-hardened (new pin positions) and the CPU top was
+rerouted to those abstracts; the final top is DRC 0 / antenna 0 with setup
++0.290 ns and hold +0.202 ns.  A full-SoC mapped gate netlist with the same 25
+ROM banks replays all 1000 records and the 11-token weather Nano with 0
+mismatches.  See `candidate_nano_sw/README.md`, `physical/*.json` and
+`gate_1000_results.json`.

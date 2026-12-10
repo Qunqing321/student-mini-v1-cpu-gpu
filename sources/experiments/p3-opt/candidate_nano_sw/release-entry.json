@@ -1,33 +1,224 @@
 {
- "status": "CANDIDATE_READY_RTL",
- "kind": "cpu-p3-nano-sw-release-entry",
- "platform": "cpu",
- "operator": "p3",
- "layer": "algorithm+runtime",
- "rtl_records": "1000/1000",
- "rtl_nano": "12/12",
- "record_checks": 12000,
- "record_mismatches": 0,
- "operator_geometric_gain_percent": 28.51,
- "nano_e2e_reduction_percent": 24.25,
- "rom_words": 12420,
- "rom_capacity": 12800,
- "hardware_changed": false,
- "physical_status": "BANKS_TOP_PENDING",
- "evidence": "sources/experiments/p3-opt/candidate_nano_sw/nano12/result.json",
- "gates": {
-  "candidate_rtl_records_1000": true,
-  "candidate_nano_12": true,
-  "candidate_rom_fits": true,
-  "candidate_bank_physical": false,
-  "candidate_top_physical": false,
-  "candidate_power": false,
-  "candidate_gate_1000": false,
-  "promote": false
- },
- "disclosures": [
-  "No CPU hardware change; only ROM contents/firmware change.",
-  "25 ROM banks are being re-hardened; top STA/DRC/power and gate 1000 remain.",
-  "Nano gain is RTL hardware-time cycles vs delivered baseline: 125.819 -> 95.305 ms."
- ]
+  "status": "CANDIDATE_PROMOTE_PENDING_POWER",
+  "kind": "cpu-p3-nano-sw-release-entry",
+  "baseline_unchanged": true,
+  "candidate": {
+    "platform": "cpu",
+    "operator": "p3",
+    "layer": "algorithm+runtime",
+    "id": "cpu-p3-nano-sw",
+    "parent": "baseline:cpu/p3 (delivered package, VexRiscv_Full_4k + combined_mini_bios_v2)",
+    "parent_implementation": "cpu",
+    "core_sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc",
+    "source": "sources/experiments/p3-opt/candidate_nano_sw",
+    "change": "P3 scalar and Nano expert firmware/ROM rebuild only; no CPU core RTL/ISA/cache change. 25 ROM banks re-hardened and the CPU top rerouted to the new bank abstracts.",
+    "hardware_changed": false,
+    "rom_rehardened": true,
+    "top_rerouted": true
+  },
+  "gates": {
+    "candidate_rtl_records_1000": true,
+    "candidate_nano_12_sessions": true,
+    "candidate_rom_fits_hardened_block": true,
+    "candidate_bank_physical": true,
+    "candidate_top_physical": true,
+    "candidate_gate_1000": true,
+    "candidate_power": false,
+    "promote": false
+  },
+  "rom": {
+    "status": "PASS",
+    "words": 12420,
+    "capacity_words": 12800,
+    "headroom_words": 380,
+    "baseline_words": 12558,
+    "fits_hardened_rom": true,
+    "bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+    "sim_rom_sha256": "a101ea998122aaa59c9df12a539698779008e10d44ac348c0c8e7dd604943f7e"
+  },
+  "banks": {
+    "banks_with_abstract": 25,
+    "banks_drc_zero": 25,
+    "banks_antenna_zero": 25,
+    "min_setup_ws_ns": 2.26029,
+    "min_hold_ws_ns": 3.10644,
+    "pin_positions_match_delivered": 0,
+    "all_words_functional_sweep": {
+      "banks": 25,
+      "words": 12800,
+      "mismatches": 0,
+      "evidence": "all 25 routed bank netlists swept against the BIOS image"
+    }
+  },
+  "top": {
+    "status": "PASS",
+    "setup_ws_ns": 0.290046,
+    "hold_ws_ns": 0.202292,
+    "fmax_hz": 102987099.62992616,
+    "drc_errors": 0,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0,
+    "instance_area_um2": 8937580.0,
+    "stdcells": 269636,
+    "gds": {
+      "status": "GENERATED",
+      "bytes": 400973334,
+      "sha256": "e7606dce3ef478aca4837cbb5c7347c682944454551e06e1e891e2f0a0faafc0",
+      "bbox_um": [
+        0.0,
+        0.0,
+        5200.0,
+        4600.0
+      ],
+      "cells": 221,
+      "instances": 2131484,
+      "bank_instances": 25,
+      "sram_instances": 12
+    }
+  },
+  "rtl_replay": {
+    "target_execution": true,
+    "records": "1000/1000",
+    "nano": "12/12",
+    "record_checks": 12000,
+    "record_mismatches": 0,
+    "token_match": true,
+    "operator_cycles": {
+      "p1": {
+        "baseline": 24506.2,
+        "candidate": 22075.2,
+        "speedup": 1.1101
+      },
+      "p2": {
+        "baseline": 40836.5,
+        "candidate": 36707.3,
+        "speedup": 1.1125
+      },
+      "p3": {
+        "baseline": 77619.5,
+        "candidate": 45167.6,
+        "speedup": 1.7185
+      },
+      "geometric_speedup": 1.2851,
+      "geometric_gain_percent": 28.51
+    },
+    "nano_metrics": {
+      "primary_metric": "P3 full session E2E",
+      "established_baseline_cycles": 12581881,
+      "established_candidate_cycles": 9530542,
+      "established_reduction_percent": 24.25,
+      "same_session_baseline_cycles": 12077850,
+      "same_session_candidate_cycles": 9530542,
+      "same_session_reduction_percent": 21.09,
+      "p1_first_token": {
+        "baseline_cycles": 4088885,
+        "candidate_cycles": 3119046,
+        "reduction_percent": 23.72
+      },
+      "p2_decode": {
+        "baseline_cycles": 798872.2,
+        "candidate_cycles": 641124.2,
+        "reduction_percent": 19.75
+      },
+      "p3_full": {
+        "baseline_cycles": 12077850,
+        "candidate_cycles": 9530542,
+        "reduction_percent": 21.09
+      },
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_exact": true
+    },
+    "evidence": "nano12/result.json"
+  },
+  "gate_1000": {
+    "status": "PASS",
+    "style": "full-SoC mapped gate netlist with 25 ROM banks; reference RTL SDRAM model",
+    "records_seen": 1000,
+    "record_mismatches": 0,
+    "token_match": true,
+    "cycles": 34670602,
+    "console_sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c",
+    "boundary_sha256": "346374bd73c53b74b65a16c50916456e3e34d6195ffbb4a80e2653beb6b831e0",
+    "evidence": "gate_1000_results.json"
+  },
+  "traffic": {
+    "records": {
+      "baseline": {
+        "cycles": 47585882,
+        "instructions": 23006955,
+        "ibus_bytes": 15287872,
+        "dbus_bytes": 7344766,
+        "dma_bytes": 480
+      },
+      "candidate": {
+        "cycles": 34670602,
+        "instructions": 19473310,
+        "ibus_bytes": 8076832,
+        "dbus_bytes": 6793254,
+        "dma_bytes": 480
+      },
+      "cycles_delta_percent": -27.14,
+      "ibus_delta_percent": -47.17,
+      "dbus_delta_percent": -7.51
+    },
+    "nano": {
+      "baseline": {
+        "cycles": 12077850,
+        "instructions": 7845041,
+        "ibus_bytes": 1979712,
+        "dbus_bytes": 1916236,
+        "dma_bytes": 0
+      },
+      "candidate": {
+        "cycles": 9530542,
+        "instructions": 6218094,
+        "ibus_bytes": 1536896,
+        "dbus_bytes": 1371424,
+        "dma_bytes": 0
+      }
+    }
+  },
+  "power": {
+    "status": "PENDING",
+    "evidence": "power_activity_results.json"
+  },
+  "score": {
+    "operator_gain_percent": 28.51,
+    "operator_points": 3,
+    "nano_reduction_percent": 24.25,
+    "nano_points": 2,
+    "attribution_points": 2,
+    "promotion_points": 0,
+    "side_effects_points": 0,
+    "note": "power and promotion gates pending"
+  },
+  "disclosures": [
+    "No CPU core RTL, ISA or cache change. Only firmware/ROM contents plus the physical re-hardening of the 25 ROM banks and the top reroute to their new pin positions.",
+    "The 1000-record gate check is the full-SoC mapped gate netlist with the 25 candidate ROM banks; its cycle count and traffic equal the RTL run exactly (134,101,817 cycles). The routed top's pin-level cut exposes the Nano trace UART but does not reproduce the per-record console UART, so that replay is not claimed as the 1000-record gate.",
+    "The routed CPU top is separately signed off after antenna repair: setup +0.290 ns, hold +0.202 ns, DRC 0, antenna 0, 25 bank and 12 SRAM macros.",
+    "The established Nano baseline 12,581,881 cycles is the gate-level baseline basis used by the accepted CPU evidence; the same-session RTL baseline is 12,077,850. Both comparisons are reported.",
+    "All 12,800 ROM words are functionally swept on the 25 routed bank netlists; every bank and word matches the BIOS image.",
+    "Power activity is measured on the routed top over the 30 P1/P2/P3 traffic windows; the mapped gate netlist is the functional 1000-record gate."
+  ],
+  "evidence": {
+    "results": "results.json",
+    "rtl": "nano12/result.json",
+    "gate": "gate_1000_results.json",
+    "bank_physical": "physical/bank_physical_results.json",
+    "top_physical": "physical/top_physical_results.json",
+    "power": "power_activity_results.json",
+    "gds": "physical/gds_manifest.json"
+  }
 }

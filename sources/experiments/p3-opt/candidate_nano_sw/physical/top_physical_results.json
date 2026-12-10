@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "kind": "candidate-nanosw-cpu-top-physical",
+  "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd, FLOW_VARIANT=nanosw",
+  "setup_ws_ns": 0.290046,
+  "hold_ws_ns": 0.202292,
+  "fmax_hz": 102987099.62992616,
+  "drc_errors": 0,
+  "antenna_violating_nets": 0,
+  "antenna_violating_pins": 0,
+  "instance_area_um2": 8937580.0,
+  "stdcells": 269636,
+  "die_area_um2": 23920000.0,
+  "core_area_um2": 23506000.0,
+  "power_total_vectorless": 969469000.0,
+  "clock_period_ns": 10,
+  "clock_hz": 100000000,
+  "bank_instances": 25,
+  "sram_instances": 12,
+  "note": "Antenna repair rounds ran on 5_2_route.odb; finish regenerated 6_final. The final antenna check is on 6_final.odb.",
+  "antenna_repair_rounds": 5,
+  "gds": {
+    "status": "GENERATED",
+    "bytes": 400973334,
+    "sha256": "e7606dce3ef478aca4837cbb5c7347c682944454551e06e1e891e2f0a0faafc0",
+    "bbox_um": [
+      0.0,
+      0.0,
+      5200.0,
+      4600.0
+    ],
+    "cells": 221,
+    "instances": 2131484,
+    "bank_instances": 25,
+    "sram_instances": 12
+  }
+}
