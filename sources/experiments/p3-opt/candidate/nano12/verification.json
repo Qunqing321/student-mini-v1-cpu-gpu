@@ -1,0 +1,318 @@
+{
+ "schema_version": 1,
+ "status": "PASS",
+ "sessions": [
+  {
+   "index": 0,
+   "question": "你好呀",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    23,
+    52,
+    109,
+    4
+   ],
+   "token_actual": [
+    23,
+    52,
+    109,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q00-console.log"
+  },
+  {
+   "index": 1,
+   "question": "早上好",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    23,
+    52,
+    109,
+    4
+   ],
+   "token_actual": [
+    23,
+    52,
+    109,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q01-console.log"
+  },
+  {
+   "index": 2,
+   "question": "嗨",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    23,
+    52,
+    109,
+    4
+   ],
+   "token_actual": [
+    23,
+    52,
+    109,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q02-console.log"
+  },
+  {
+   "index": 3,
+   "question": "你叫什么",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    67,
+    73,
+    58,
+    30,
+    68,
+    8,
+    4
+   ],
+   "token_actual": [
+    67,
+    73,
+    58,
+    30,
+    68,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q03-console.log"
+  },
+  {
+   "index": 4,
+   "question": "你是谁呀",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    67,
+    73,
+    58,
+    30,
+    68,
+    8,
+    4
+   ],
+   "token_actual": [
+    67,
+    73,
+    58,
+    30,
+    68,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q04-console.log"
+  },
+  {
+   "index": 5,
+   "question": "介绍自己",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    67,
+    73,
+    58,
+    30,
+    68,
+    8,
+    4
+   ],
+   "token_actual": [
+    67,
+    73,
+    58,
+    30,
+    68,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q05-console.log"
+  },
+  {
+   "index": 6,
+   "question": "今天天气怎么样？",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ],
+   "token_actual": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q06-console.log"
+  },
+  {
+   "index": 7,
+   "question": "今天会下雨吗？",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ],
+   "token_actual": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q07-console.log"
+  },
+  {
+   "index": 8,
+   "question": "现在冷不冷？",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ],
+   "token_actual": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q08-console.log"
+  },
+  {
+   "index": 9,
+   "question": "一加一等于几？",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    92,
+    16,
+    15,
+    8,
+    4
+   ],
+   "token_actual": [
+    92,
+    16,
+    15,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q09-console.log"
+  },
+  {
+   "index": 10,
+   "question": "1+1是多少？",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    92,
+    16,
+    15,
+    8,
+    4
+   ],
+   "token_actual": [
+    92,
+    16,
+    15,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q10-console.log"
+  },
+  {
+   "index": 11,
+   "question": "一加一？",
+   "record_lines": 1000,
+   "record_mismatches": 0,
+   "token_expected": [
+    92,
+    16,
+    15,
+    8,
+    4
+   ],
+   "token_actual": [
+    92,
+    16,
+    15,
+    8,
+    4
+   ],
+   "token_match": true,
+   "console": "sources/experiments/p3-opt/candidate/nano12/q11-console.log"
+  }
+ ],
+ "summary": {
+  "sessions": 12,
+  "record_checks": 12000,
+  "record_mismatches": 0,
+  "token_exact": 12
+ }
+}

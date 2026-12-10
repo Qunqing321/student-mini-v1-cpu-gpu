@@ -1,212 +1,269 @@
 {
-  "status": "CANDIDATE_READY",
-  "kind": "cpu-p3-size-constrained-candidate-release-entry",
-  "baseline_unchanged": true,
-  "candidate": {
-    "platform": "cpu",
-    "operator": "p3",
-    "layer": "algorithm",
-    "source": "sources/experiments/p3-opt/candidate"
-  },
-  "gates": {
-    "candidate-host-bit-exact": true,
-    "candidate-rom-fits-hardened-block": true,
-    "candidate-rtl-replay": true,
-    "candidate-bank-physical": true,
-    "candidate-top-physical": true,
-    "candidate-power": true,
-    "a1-backend-response-time": true
-  },
-  "rom": {
-    "status": "PASS",
-    "rows": [
-      {
-        "bios": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-bios/soc/software/bios/bios.bin",
-        "bytes": 50040,
-        "words": 12510,
-        "capacity_words": 12800,
-        "baseline_words": 12558,
-        "headroom_words": 290,
-        "delta_words_vs_baseline": -48,
-        "fits_hardened_rom": true
-      },
-      {
-        "bios": "/mnt/d/student-mini-v1-cpu-gpu-build/candidate-bios/soc/software/bios/bios.bin",
-        "bytes": 50752,
-        "words": 12688,
-        "capacity_words": 12800,
-        "baseline_words": 12558,
-        "headroom_words": 112,
-        "delta_words_vs_baseline": 130,
-        "fits_hardened_rom": true
-      }
-    ]
-  },
-  "banks": {
-    "banks_with_abstract": 25,
-    "banks_drc_zero": 25,
-    "banks_antenna_zero": 25,
-    "min_setup_ws_ns": 1.55714,
-    "min_hold_ws_ns": 3.2166,
-    "pin_positions_match_delivered": 0
-  },
-  "top": {
-    "status": "PASS",
-    "setup_ws_ns": 0.339698,
-    "hold_ws_ns": 0.319438,
-    "drc_errors": 0,
-    "antenna_violating_nets": 0,
-    "antenna_violating_pins": 0,
-    "power_total_vectorless": 969469000.0
-  },
-  "host_and_rv32": {
-    "instruction_reduction_p3_percent": 39.22,
-    "instruction_reduction_conversation_percent": 4.91
-  },
-  "rtl_replay": {
-    "target_execution": true,
-    "record_mismatches": 0,
-    "nano_token_match": true,
-    "candidate_cycles": {
-      "p1": {
-        "records": 330,
-        "mean_cycles": 21269.4,
-        "mean_instructions": 12468.8
-      },
-      "p2": {
-        "records": 340,
-        "mean_cycles": 34121.4,
-        "mean_instructions": 19557.4
-      },
-      "p3": {
-        "records": 330,
-        "mean_cycles": 54882.5,
-        "mean_instructions": 23051.7
-      }
-    }
-  },
-  "not_run": [],
-  "disclosures": [
-    "Baseline records, golden data, physical results and release.json are unchanged.",
-    "The one-hour target and the resources-limits gate are not claimed.",
-    "Candidate power uses routed-netlist SAIF activity; output equivalence of the ASIC power-up state is not claimed; candidate-rtl-replay is the functional gate.",
-    "Verilator 5.050 was used for the candidate boundary trace build; the frozen flow pins 5.040. The boundary netlist itself is traced with the reference SDRAM model.",
-    "Gatesim uses physical/sram/vortex_sp_32x1024_w4_cycle.v for the SRAM interface; the OpenRAM behavioural view stalls Verilator 5.050. The routed netlist and power Liberty are the regenerated OpenRAM macro.",
-    "A1 host time is gatesim wall-clock time, not silicon or RTL latency. The candidate A1 used boundary-trace replay; the baseline A1 used the delivered routed top with a live SDRAM model, so the host-time comparison is not a clean CPU-latency comparison; cycles are also reported.",
-    "The baseline A1 uses the official delivered 12,558-word ROM reconstructed from the 25 delivered routed ROM banks; the live SDRAM model matches the official boundary trace with 0 mismatches over 103,431,206 cycles. The delivered routed top's own UART transcript is the baseline A1 functional gate.",
-    "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The v2 BIOS reads the prompt length from the image at runtime; the 8-token 根号5=？ image passes the Vsim reference (prompt_tokens=8, tokens 67,69,84,97,90,56,71,51,82,8,4, p3=36), but the routed gate-level netlist completed 200M cycles without NANO_BEGIN, so no 8-token A1 host time is claimed.",
-    "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured advantage remains power/energy (-26.7% to -28.7%).",
-    "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
-    "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
-    "GDS was generated for the current candidate (KLayout 0.30.0 + ORFS def2stream.py): 25 bank streams and a top stream whose bbox matches the 5200 x 4600 um DEF die. The top stream is 243,621,362 bytes and is kept in the build directory, not committed; no new DRC/LVS was run on the stream. The report's C1 cpu-p3-cfu-w8a8 remains a separate candidate with its own no-GDS limitation.",
-    "The 8-token 根号5=？ A1 remains a disclosed gap. The Vsim reference passes, but the routed gate-level netlist did not reach the Nano session with the same image; no 8-token A1 host time or tokens are claimed from the gate run."
-  ],
-  "candidate_power": {
-    "status": "PASS",
-    "kind": "candidate-cpu-gate-activity-power",
-    "records": 30,
-    "seeds_per_operator": 10,
-    "window": "traffic-counter release to capture",
-    "corner": {
-      "process": "sky130hd tt",
-      "voltage_v": 1.8,
-      "temperature_c": 25,
-      "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
-    },
-    "frequency_hz": 100000000,
-    "summary_mean_mw": {
-      "p1": 178.7979134326779,
-      "p2": 178.79814741874367,
-      "p3": 178.8035550326786
-    },
-    "baseline_mean_mw": {
-      "p1": 180.29675245740847,
-      "p2": 180.78779445909186,
-      "p3": 184.02566716287117
-    },
-    "delta_vs_baseline_percent": {
-      "p1": -0.8313178159349579,
-      "p2": -1.1005427917858692,
-      "p3": -2.8377085711477275
-    },
-    "mean_energy_j": {
-      "p1": 2.2577887906895548e-05,
-      "p2": 2.253554833527821e-05,
-      "p3": 7.038780892174503e-05
-    },
-    "baseline_mean_energy_j": {
-      "p1": 3.080990096890817e-05,
-      "p2": 3.106428011180126e-05,
-      "p3": 9.875284760294614e-05
-    },
-    "energy_delta_percent": {
-      "p1": -26.718726133913783,
-      "p2": -27.455108394039364,
-      "p3": -28.723261525832577
-    },
-    "outputs_compared": false,
-    "functional_gate": "rtl_replay.json",
-    "flow": "candidate routed top (6_final.v) + 25 routed candidate ROM banks, OpenROAD 26Q2 report_power with SPEF, tt 25 C 1.8 V",
-    "evidence": "power_activity_results.json",
-    "note": "SAIF is the candidate routed netlist activity over the candidate traffic-counter windows; gatesim uses the cycle-accurate vortex_sp_32x1024_w4_cycle.v SRAM interface view while the routed netlist and power Liberty remain the regenerated OpenRAM macro. The routed netlist power-up UART/DFI pins differ from the RTL, so output equivalence is not claimed here; the official RTL replay is the functional gate.",
-    "sram_simulation_model": "sources/experiments/p3-opt/candidate/physical/sram/vortex_sp_32x1024_w4_cycle.v",
-    "window_offset_note": "Window length minus the firmware counter is 93 or 94 cycles (one-cycle instrumentation variation); both values are within the 0..128 bound."
-  },
-  "qa_response": {
-    "status": "PASS",
-    "kind": "cpu-p3-a1-backend-response-host-time",
-    "session": "11-token NanoChat conversation (今天天气怎么样？)",
-    "baseline": {
-      "host_seconds": 8439.255698631,
-      "cycles": 17805846,
-      "nano_compute_cycles": 12581881,
-      "status": 0,
-      "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
-    },
-    "candidate": {
-      "host_seconds": 6476.999886068,
-      "cycles": 22828902,
-      "nano_compute_cycles": 13005848,
-      "status": 0,
-      "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
-    },
-    "comparison": {
-      "candidate_host_faster_percent": 23.25,
-      "candidate_cycles_more_percent": 28.21,
-      "candidate_hardware_e2e_slower_percent": 3.37,
-      "note": "A1 host time is gatesim wall-clock time, not silicon/RTL latency; the candidate used boundary-trace replay and the baseline used the delivered routed top with a live SDRAM model. The candidate's hardware-time E2E is slower; the host-time advantage is a simulator artifact."
-    },
-    "latency": {
-      "basis": "firmware mcycle, 100 MHz; not the A1 host time",
-      "baseline_live": {"ttft_ms": 43.012, "tpot_ms": 8.280, "e2e_ms": 125.819},
-      "candidate": {"ttft_ms": 40.774, "tpot_ms": 8.928, "e2e_ms": 130.058},
-      "reference": {"ttft_ms": 40.889, "tpot_ms": 7.989, "e2e_ms": 120.779}
-    },
-    "rtl_operator_profiling": {
-      "speedup": {"p1": 1.15218, "p2": 1.19680, "p3": 1.41429, "total": 1.29551},
-      "source": "rtl_replay.json",
-      "note": "Operator-level RTL cycles; the report's 44% function-level profiling remains approximate."
-    },
-    "gds": {
-      "status": "GENERATED",
-      "tool": "KLayout 0.30.0",
-      "flow": "ORFS def2stream.py",
-      "top_sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
-      "top_bytes": 243621362,
-      "top_bbox_um": [0, 0, 5200, 4600],
-      "bank_count": 25,
-      "manifest": "physical/gds_manifest.json",
-      "note": "Current candidate only; GDS kept in the build directory and not committed. No new DRC/LVS on the stream; routed-stage DRC/antenna remain 0. The report C1 cpu-p3-cfu-w8a8 still has its own no-GDS limitation."
-    },
-    "functional": {
-      "live_sdram_model_validation": "0 mismatches / 103,431,206 cycles",
-      "dma_probe": "status=0",
-      "benchmark_records": 1000,
-      "expected_fault_records": 30,
-      "nano_status": 0,
-      "tokens_match": true
-    },
-    "evidence": "qa_response_results.json",
-    "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); its hardware-time Nano E2E is 130.058 ms vs 125.819 ms baseline (slower), and the A1 host-time advantage is a gatesim host artifact. The 8-token 根号5=？ session remains an instruction-count proxy."
+ "status": "CANDIDATE_READY",
+ "kind": "cpu-p3-size-constrained-candidate-release-entry",
+ "baseline_unchanged": true,
+ "candidate": {
+  "platform": "cpu",
+  "operator": "p3",
+  "layer": "algorithm",
+  "source": "sources/experiments/p3-opt/candidate"
+ },
+ "gates": {
+  "candidate-host-bit-exact": true,
+  "candidate-rom-fits-hardened-block": true,
+  "candidate-rtl-replay": true,
+  "candidate-bank-physical": true,
+  "candidate-top-physical": true,
+  "candidate-power": true,
+  "a1-backend-response-time": true,
+  "candidate-nano-12-sessions": true
+ },
+ "rom": {
+  "status": "PASS",
+  "rows": [
+   {
+    "bios": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-bios/soc/software/bios/bios.bin",
+    "bytes": 50040,
+    "words": 12510,
+    "capacity_words": 12800,
+    "baseline_words": 12558,
+    "headroom_words": 290,
+    "delta_words_vs_baseline": -48,
+    "fits_hardened_rom": true
+   },
+   {
+    "bios": "/mnt/d/student-mini-v1-cpu-gpu-build/candidate-bios/soc/software/bios/bios.bin",
+    "bytes": 50752,
+    "words": 12688,
+    "capacity_words": 12800,
+    "baseline_words": 12558,
+    "headroom_words": 112,
+    "delta_words_vs_baseline": 130,
+    "fits_hardened_rom": true
+   }
+  ]
+ },
+ "banks": {
+  "banks_with_abstract": 25,
+  "banks_drc_zero": 25,
+  "banks_antenna_zero": 25,
+  "min_setup_ws_ns": 1.55714,
+  "min_hold_ws_ns": 3.2166,
+  "pin_positions_match_delivered": 0
+ },
+ "top": {
+  "status": "PASS",
+  "setup_ws_ns": 0.339698,
+  "hold_ws_ns": 0.319438,
+  "drc_errors": 0,
+  "antenna_violating_nets": 0,
+  "antenna_violating_pins": 0,
+  "power_total_vectorless": 969469000.0
+ },
+ "host_and_rv32": {
+  "instruction_reduction_p3_percent": 39.22,
+  "instruction_reduction_conversation_percent": 4.91
+ },
+ "rtl_replay": {
+  "target_execution": true,
+  "record_mismatches": 0,
+  "nano_token_match": true,
+  "candidate_cycles": {
+   "p1": {
+    "records": 330,
+    "mean_cycles": 21269.4,
+    "mean_instructions": 12468.8
+   },
+   "p2": {
+    "records": 340,
+    "mean_cycles": 34121.4,
+    "mean_instructions": 19557.4
+   },
+   "p3": {
+    "records": 330,
+    "mean_cycles": 54882.5,
+    "mean_instructions": 23051.7
+   }
   }
+ },
+ "not_run": [],
+ "disclosures": [
+  "Baseline records, golden data, physical results and release.json are unchanged.",
+  "The one-hour target and the resources-limits gate are not claimed.",
+  "Candidate power uses routed-netlist SAIF activity; output equivalence of the ASIC power-up state is not claimed; candidate-rtl-replay is the functional gate.",
+  "Verilator 5.050 was used for the candidate boundary trace build; the frozen flow pins 5.040. The boundary netlist itself is traced with the reference SDRAM model.",
+  "Gatesim uses physical/sram/vortex_sp_32x1024_w4_cycle.v for the SRAM interface; the OpenRAM behavioural view stalls Verilator 5.050. The routed netlist and power Liberty are the regenerated OpenRAM macro.",
+  "A1 host time is gatesim wall-clock time, not silicon or RTL latency. The candidate A1 used boundary-trace replay; the baseline A1 used the delivered routed top with a live SDRAM model, so the host-time comparison is not a clean CPU-latency comparison; cycles are also reported.",
+  "The baseline A1 uses the official delivered 12,558-word ROM reconstructed from the 25 delivered routed ROM banks; the live SDRAM model matches the official boundary trace with 0 mismatches over 103,431,206 cycles. The delivered routed top's own UART transcript is the baseline A1 functional gate.",
+  "The A1 session is the 11-token NanoChat conversation used by the accepted candidate A1. The v2 BIOS reads the prompt length from the image at runtime; the 8-token 根号5=？ image passes the Vsim reference (prompt_tokens=8, tokens 67,69,84,97,90,56,71,51,82,8,4, p3=36), but the routed gate-level netlist completed 200M cycles without NANO_BEGIN, so no 8-token A1 host time is claimed.",
+  "The candidate's Nano window is 22,828,902 cycles versus the baseline's 17,805,846 cycles; the candidate is 28.21% higher in cycles. The A1 result does not claim a cycle-latency speedup; the candidate's measured advantage remains power/energy (-26.7% to -28.7%).",
+  "The A1 latency metrics are firmware mcycle hardware-time values at 100 MHz; the candidate's TTFT is faster but its ITL/TPOT and compute E2E are slower than the baseline live. The A1 host-time advantage is a gatesim host artifact.",
+  "The RTL operator profiling is operator-level only; the report's 44% function-level software-division profiling remains approximate (rv32_prof.py) and is not replaced for the C1.",
+  "GDS was generated for the current candidate (KLayout 0.30.0 + ORFS def2stream.py): 25 bank streams and a top stream whose bbox matches the 5200 x 4600 um DEF die. The top stream is 243,621,362 bytes and is kept in the build directory, not committed; no new DRC/LVS was run on the stream. The report's C1 cpu-p3-cfu-w8a8 remains a separate candidate with its own no-GDS limitation.",
+  "The 8-token 根号5=？ A1 remains a disclosed gap. The Vsim reference passes, but the routed gate-level netlist did not reach the Nano session with the same image; no 8-token A1 host time or tokens are claimed from the gate run."
+ ],
+ "candidate_power": {
+  "status": "PASS",
+  "kind": "candidate-cpu-gate-activity-power",
+  "records": 30,
+  "seeds_per_operator": 10,
+  "window": "traffic-counter release to capture",
+  "corner": {
+   "process": "sky130hd tt",
+   "voltage_v": 1.8,
+   "temperature_c": 25,
+   "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
+  },
+  "frequency_hz": 100000000,
+  "summary_mean_mw": {
+   "p1": 178.7979134326779,
+   "p2": 178.79814741874367,
+   "p3": 178.8035550326786
+  },
+  "baseline_mean_mw": {
+   "p1": 180.29675245740847,
+   "p2": 180.78779445909186,
+   "p3": 184.02566716287117
+  },
+  "delta_vs_baseline_percent": {
+   "p1": -0.8313178159349579,
+   "p2": -1.1005427917858692,
+   "p3": -2.8377085711477275
+  },
+  "mean_energy_j": {
+   "p1": 2.2577887906895548e-05,
+   "p2": 2.253554833527821e-05,
+   "p3": 7.038780892174503e-05
+  },
+  "baseline_mean_energy_j": {
+   "p1": 3.080990096890817e-05,
+   "p2": 3.106428011180126e-05,
+   "p3": 9.875284760294614e-05
+  },
+  "energy_delta_percent": {
+   "p1": -26.718726133913783,
+   "p2": -27.455108394039364,
+   "p3": -28.723261525832577
+  },
+  "outputs_compared": false,
+  "functional_gate": "rtl_replay.json",
+  "flow": "candidate routed top (6_final.v) + 25 routed candidate ROM banks, OpenROAD 26Q2 report_power with SPEF, tt 25 C 1.8 V",
+  "evidence": "power_activity_results.json",
+  "note": "SAIF is the candidate routed netlist activity over the candidate traffic-counter windows; gatesim uses the cycle-accurate vortex_sp_32x1024_w4_cycle.v SRAM interface view while the routed netlist and power Liberty remain the regenerated OpenRAM macro. The routed netlist power-up UART/DFI pins differ from the RTL, so output equivalence is not claimed here; the official RTL replay is the functional gate.",
+  "sram_simulation_model": "sources/experiments/p3-opt/candidate/physical/sram/vortex_sp_32x1024_w4_cycle.v",
+  "window_offset_note": "Window length minus the firmware counter is 93 or 94 cycles (one-cycle instrumentation variation); both values are within the 0..128 bound."
+ },
+ "qa_response": {
+  "status": "PASS",
+  "kind": "cpu-p3-a1-backend-response-host-time",
+  "session": "11-token NanoChat conversation (今天天气怎么样？)",
+  "baseline": {
+   "host_seconds": 8439.255698631,
+   "cycles": 17805846,
+   "nano_compute_cycles": 12581881,
+   "status": 0,
+   "tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ]
+  },
+  "candidate": {
+   "host_seconds": 6476.999886068,
+   "cycles": 22828902,
+   "nano_compute_cycles": 13005848,
+   "status": 0,
+   "tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ]
+  },
+  "comparison": {
+   "candidate_host_faster_percent": 23.25,
+   "candidate_cycles_more_percent": 28.21,
+   "candidate_hardware_e2e_slower_percent": 3.37,
+   "note": "A1 host time is gatesim wall-clock time, not silicon/RTL latency; the candidate used boundary-trace replay and the baseline used the delivered routed top with a live SDRAM model. The candidate's hardware-time E2E is slower; the host-time advantage is a simulator artifact."
+  },
+  "latency": {
+   "basis": "firmware mcycle, 100 MHz; not the A1 host time",
+   "baseline_live": {
+    "ttft_ms": 43.012,
+    "tpot_ms": 8.28,
+    "e2e_ms": 125.819
+   },
+   "candidate": {
+    "ttft_ms": 40.774,
+    "tpot_ms": 8.928,
+    "e2e_ms": 130.058
+   },
+   "reference": {
+    "ttft_ms": 40.889,
+    "tpot_ms": 7.989,
+    "e2e_ms": 120.779
+   }
+  },
+  "rtl_operator_profiling": {
+   "speedup": {
+    "p1": 1.15218,
+    "p2": 1.1968,
+    "p3": 1.41429,
+    "total": 1.29551
+   },
+   "source": "rtl_replay.json",
+   "note": "Operator-level RTL cycles; the report's 44% function-level profiling remains approximate."
+  },
+  "gds": {
+   "status": "GENERATED",
+   "tool": "KLayout 0.30.0",
+   "flow": "ORFS def2stream.py",
+   "top_sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
+   "top_bytes": 243621362,
+   "top_bbox_um": [
+    0,
+    0,
+    5200,
+    4600
+   ],
+   "bank_count": 25,
+   "manifest": "physical/gds_manifest.json",
+   "note": "Current candidate only; GDS kept in the build directory and not committed. No new DRC/LVS on the stream; routed-stage DRC/antenna remain 0. The report C1 cpu-p3-cfu-w8a8 still has its own no-GDS limitation."
+  },
+  "functional": {
+   "live_sdram_model_validation": "0 mismatches / 103,431,206 cycles",
+   "dma_probe": "status=0",
+   "benchmark_records": 1000,
+   "expected_fault_records": 30,
+   "nano_status": 0,
+   "tokens_match": true
+  },
+  "evidence": "qa_response_results.json",
+  "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); its hardware-time Nano E2E is 130.058 ms vs 125.819 ms baseline (slower), and the A1 host-time advantage is a gatesim host artifact. The 8-token 根号5=？ session remains an instruction-count proxy."
+ },
+ "nano_12_sessions": {
+  "status": "PASS",
+  "sessions": 12,
+  "token_exact": 12,
+  "baseline_1000_complete": 12,
+  "record_checks": 12000,
+  "record_mismatches": 0,
+  "backend": "vexriscv-rtl",
+  "evidence": "sources/experiments/p3-opt/candidate/nano12/result.json"
+ }
 }

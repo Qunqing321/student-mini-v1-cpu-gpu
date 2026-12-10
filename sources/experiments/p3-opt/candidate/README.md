@@ -394,6 +394,37 @@ Evidence: `qa_response_results.json`; baseline timestamps in
 live-model validation in `sdram_model_test2.log` (0 mismatches / 103,431,206
 cycles).
 
+## 12 frozen Nano sessions (candidate RTL)
+
+All 12 frozen Nano questions from `data/nano/sessions.json` were replayed on
+the candidate VexRiscv RTL with the same candidate ROM; only the external SDRAM
+image changed.  Every run also completed the full 1000-record baseline
+(`STUDENT_CPU_COMPLETE count=1000`).  Tokens match the frozen golden
+**12/12**, and all 12 Nano sessions complete.  The 12 consoles were
+independently re-parsed against `data/records/cpu.jsonl`: **12,000 record
+checks, 0 status/bit/selection mismatches**, and **12/12 token-exact Nano
+sessions** (`nano12/verification.json`).
+
+| # | question | generated tokens | result |
+|---:|---|---|---|
+| 0 | 你好呀 | 23,52,109,4 | PASS |
+| 1 | 早上好 | 23,52,109,4 | PASS |
+| 2 | 嗨 | 23,52,109,4 | PASS |
+| 3 | 你叫什么 | 67,73,58,30,68,8,4 | PASS |
+| 4 | 你是谁呀 | 67,73,58,30,68,8,4 | PASS |
+| 5 | 介绍自己 | 67,73,58,30,68,8,4 | PASS |
+| 6 | 今天天气怎么样？ | 67,69,84,97,90,56,71,51,82,8,4 | PASS |
+| 7 | 今天会下雨吗？ | 67,69,84,97,90,56,71,51,82,8,4 | PASS |
+| 8 | 现在冷不冷？ | 67,69,84,97,90,56,71,51,82,8,4 | PASS |
+| 9 | 一加一等于几？ | 92,16,15,8,4 | PASS |
+| 10 | 1+1是多少？ | 92,16,15,8,4 | PASS |
+| 11 | 一加一？ | 92,16,15,8,4 | PASS |
+
+Evidence: `nano12/result.json` and the 12 `nano12/qNN-console.log`
+transcripts (each with `STUDENT_CPU_COMPLETE count=1000` and the matching
+Nano tokens).  The candidate replay ran on the VexRiscv RTL, not the routed
+gate netlist; gate-level 12-session evidence is still separate.
+
 ## Remaining for full delivery
 
 The candidate banks, rebuilt top, 25 bank GDS streams + top GDS, 30-seed power

@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "kind": "candidate-cpu-nano-12-sessions",
+  "target_execution": true,
+  "platform": "cpu",
+  "backend": "vexriscv-rtl",
+  "source": "sources/experiments/p3-opt/candidate",
+  "firmware": "candidate v2 BIOS/ROM (question-independent prompt length); external SDRAM image changed per question",
+  "sessions": [
+    {
+      "index": 0,
+      "question": "你好呀",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "actual_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q00-console.log",
+        "sha256": "fc8dddccdf0f4c34043734a0f8227e8c45d4f4ae06dfa394cb28b90a0e52c6a4",
+        "bytes": 215401
+      },
+      "image_manifest": "c1ac1a38ed6d80d2b6ac0040aa8c8183718f65e2911223ed0e7fe82518796267",
+      "image_sha256": "8f27d85e2e1c9abd62415c42e7e65bdac3d34589de6c91a33a3e7240dd8606c0"
+    },
+    {
+      "index": 1,
+      "question": "早上好",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "actual_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q01-console.log",
+        "sha256": "62e81e18450638cdbabf7f957173ff095f10930d4467292027eb91ddab127e93",
+        "bytes": 215401
+      },
+      "image_manifest": "38ec2b13e65e56d8ed277ee6482b84d6aa4dbd384d95319304094dd3f54434d2",
+      "image_sha256": "7a231e329ed220b90d6ad8640d825e1a98e7c43de970d160a3ff266eb8861157"
+    },
+    {
+      "index": 2,
+      "question": "嗨",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "actual_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q02-console.log",
+        "sha256": "0735eedcbebe314aaa19958cfcdddbaab417cdca75ebe246c2962f989c5453fe",
+        "bytes": 215401
+      },
+      "image_manifest": "29518faffda7a1c39d1fb268c97a839a6574c84a46321412f56c481ec988e769",
+      "image_sha256": "916941cb2e26280e30be46a82e9769bdd68fa7a44d641171ee16af2da3b34fda"
+    },
+    {
+      "index": 3,
+      "question": "你叫什么",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q03-console.log",
+        "sha256": "fcd079817e8f218c13c164d8001cb1332b5fadbc0c80bd6f3cc734149ac1a4d5",
+        "bytes": 219707
+      },
+      "image_manifest": "9697f29c52ae410b65f9657cc12d0e034096bd2aa91b14de238de81f446e3d35",
+      "image_sha256": "4db433925cc2ba45974dbe54b5332d55754b96b2740051b0e9b642685c72dd78"
+    },
+    {
+      "index": 4,
+      "question": "你是谁呀",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q04-console.log",
+        "sha256": "50f9e8bfd49a2a114dcdd36674bdfbdfbdcaad2ee515d9238a214c008803d7e1",
+        "bytes": 219707
+      },
+      "image_manifest": "9eb6a129fbbaec1f7f53c26ed6a8e8bdf1ed0673c4f1ac440f2450460c1c2ec0",
+      "image_sha256": "018d6b5a10b135e4237572979d05b74b1e48f5d0da72d6d65de00580571f133f"
+    },
+    {
+      "index": 5,
+      "question": "介绍自己",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q05-console.log",
+        "sha256": "daa70c4b499c5b846c4c1e9d3abeccd3550956fba16482c346ff180c72c42824",
+        "bytes": 219707
+      },
+      "image_manifest": "ba8b27e199ae9f67e4582b8857211db5b7cb0d85eb3bf75a5f87f0c4aa5cb094",
+      "image_sha256": "949f39d138c41884a55b20aa5aec12eb214d29940ea3bfb3bb59f4439e24a47c"
+    },
+    {
+      "index": 6,
+      "question": "今天天气怎么样？",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q06-console.log",
+        "sha256": "14ab43f3ed23702314a2c7f8486184055307653b70eb5cf894c1ec454c310589",
+        "bytes": 225464
+      },
+      "image_manifest": "1c098fdc76b3fb3ae6eb788487f66bcf8cf7273ab8763e018f79709ee9de7b58",
+      "image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96"
+    },
+    {
+      "index": 7,
+      "question": "今天会下雨吗？",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q07-console.log",
+        "sha256": "888415b27292a4a1299fe342bda07a831af31a42f63e702e6d7a670b180f6692",
+        "bytes": 225463
+      },
+      "image_manifest": "d9ffe6aa5168e59d8807f1f44b5857e230e408a74b39976cc73ce86c606d3cab",
+      "image_sha256": "2b9df4e33f76f4b72ebf4898ed5fab4bb4f126daa804f4c3ef1a18218100cae4"
+    },
+    {
+      "index": 8,
+      "question": "现在冷不冷？",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q08-console.log",
+        "sha256": "959de8679fd9d9d16e70687ca028e36dc0bf53698395c965a00a79c89d3bd264",
+        "bytes": 225460
+      },
+      "image_manifest": "c89ac9895841bed42e25a685c931f4725eda005bf0277a1a162be8e96d83197c",
+      "image_sha256": "69ec337087c32a541cb484ea5469529803adc0754d7403774da493d72767aba2"
+    },
+    {
+      "index": 9,
+      "question": "一加一等于几？",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q09-console.log",
+        "sha256": "a798c054f032b3e67437ec9a02dafff94614efed13e095ccdec5cd7f6ca750f7",
+        "bytes": 216836
+      },
+      "image_manifest": "bdb8841b79a11a8fdfd4c668cf45143c77ef5f46021896aa2416a0bd719aee0e",
+      "image_sha256": "6c51d6680ed34474bfe9a2267ecddeca2c492724faa857044ab1ee9d6067f5f5"
+    },
+    {
+      "index": 10,
+      "question": "1+1是多少？",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q10-console.log",
+        "sha256": "5855f0fd5ba66ba6e63e54065e0597abd450f29bcf732d11732847af2e9bfaa2",
+        "bytes": 216836
+      },
+      "image_manifest": "b0054502ded59172eb42076e83173c12ed878394a1a210f51bc20c3aa1d3a10e",
+      "image_sha256": "273538f160b6289b351f70f649d647df4e67690bb5fca590b4476cb5a385657f"
+    },
+    {
+      "index": 11,
+      "question": "一加一？",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "actual_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "baseline_1000_complete": true,
+      "nano_complete": true,
+      "console": {
+        "path": "sources/experiments/p3-opt/candidate/nano12/q11-console.log",
+        "sha256": "057cc8459aa254e4bba8cb8607c8063eda57b055445b54c17ed6346c3036d058",
+        "bytes": 216835
+      },
+      "image_manifest": "c6e01083a82e0cbe00bc26476ef6e531b881799b3c655ff2d6f973a0b9310073",
+      "image_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04"
+    }
+  ],
+  "summary": {
+    "sessions": 12,
+    "token_exact": 12,
+    "baseline_1000_complete": 12,
+    "nano_complete": 12,
+    "record_checks": 12000,
+    "record_mismatches": 0
+  },
+  "note": "All 12 frozen Nano questions were executed on the candidate VexRiscv RTL with the same candidate ROM. Each run also executed the full 1000-record baseline and reached STUDENT_CPU_COMPLETE count=1000. Only the external SDRAM image changed. Tokens match data/nano/sessions.json exactly.",
+  "evidence_dir": "sources/experiments/p3-opt/candidate/nano12",
+  "verification": {
+    "path": "sources/experiments/p3-opt/candidate/nano12/verification.json",
+    "sha256": "5f82805a25170a86840d4bfc61c2eeeeb55cc60622773718aa78eec670b28a60",
+    "script": "sources/experiments/p3-opt/candidate/nano12/verify_consoles.py",
+    "script_sha256": "380c199236d710fc14e2ecb1ed3d9188496afab64c88e3ef2207363077e45611"
+  },
+  "bindings": {
+    "data/nano/sessions.json": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45",
+    "data/records/cpu.jsonl": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6",
+    "inputs.bin": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "candidate/vpath/student_mini_scalar.c": "0f850c660eaeb83a1f0e6def7b17dd9c04bb014a1fc6a2f8a0be03e342a01b6a",
+    "candidate/vpath/student_mini_native_nano.c": "0d9e8cbc4a410b37fe4171aca986272e7e7eb1251c3b418239e800968df90233",
+    "candidate/vpath/operator_scalar.c": "040481f93883d8a415bd2e0c10764afbaa17c9e258d3de2d59276027c75e0cb2",
+    "candidate/bios/Makefile": "51a3ebfbfc934dba897b1709998d891f07dd91097b84e260b1deda32b6b5a30d",
+    "candidate-bios/sim_rom.init": "735d7004512d81f83b967a56383d1e9a7ab592f29b823f8ce799fecdef124171",
+    "candidate-bios/sim_sram.init": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

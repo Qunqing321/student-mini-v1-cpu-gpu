@@ -1,300 +1,356 @@
 {
-  "status": "PASS",
-  "kind": "cpu-p3-candidate-size-constrained",
-  "target_execution": true,
-  "note": "Host, RV32IM, official VexRiscv RTL replay, bank/top physical and 30-seed gate-level activity power evidence.",
-  "rom_budget": {
-    "capacity_words": 12800,
-    "baseline_words": 12558,
-    "headroom_bytes": 968
+ "status": "PASS",
+ "kind": "cpu-p3-candidate-size-constrained",
+ "target_execution": true,
+ "note": "Host, RV32IM, official VexRiscv RTL replay, bank/top physical and 30-seed gate-level activity power evidence.",
+ "rom_budget": {
+  "capacity_words": 12800,
+  "baseline_words": 12558,
+  "headroom_bytes": 968
+ },
+ "configuration": {
+  "scalar_defs": "-DP3_UNROLL=4 -DP3_SPLIT_GATE_UP=0 -DP3_LIB_Q5=0 -DP3_LIB_Q22=1",
+  "nano_defs": "-DNANO_LIB_Q5=1 -DNANO_LIB_Q22=0",
+  "compiler": "xpack riscv-none-elf-gcc 15.2.0",
+  "opt_level": "-Os"
+ },
+ "code_size_bytes": {
+  "compiler_gcc_15_2_0": {
+   "student_mini_scalar": {
+    "baseline": 3232,
+    "candidate": 3884,
+    "delta": 652
+   },
+   "student_mini_native_nano": {
+    "baseline": 6300,
+    "candidate": 6420,
+    "delta": 120
+   },
+   "operator_scalar": {
+    "baseline": 9730,
+    "candidate": 9698,
+    "delta": -32
+   },
+   "total_delta": 740,
+   "headroom_remaining": 228
   },
-  "configuration": {
-    "scalar_defs": "-DP3_UNROLL=4 -DP3_SPLIT_GATE_UP=0 -DP3_LIB_Q5=0 -DP3_LIB_Q22=1",
-    "nano_defs": "-DNANO_LIB_Q5=1 -DNANO_LIB_Q22=0",
-    "compiler": "xpack riscv-none-elf-gcc 15.2.0",
-    "opt_level": "-Os"
+  "compiler_gcc_12_2_0": {
+   "student_mini_scalar_delta": 736,
+   "student_mini_native_nano_delta": 152,
+   "operator_scalar_delta": -40,
+   "total_delta": 848,
+   "headroom_remaining": 120
   },
-  "code_size_bytes": {
-    "compiler_gcc_15_2_0": {
-      "student_mini_scalar": {
-        "baseline": 3232,
-        "candidate": 3884,
-        "delta": 652
-      },
-      "student_mini_native_nano": {
-        "baseline": 6300,
-        "candidate": 6420,
-        "delta": 120
-      },
-      "operator_scalar": {
-        "baseline": 9730,
-        "candidate": 9698,
-        "delta": -32
-      },
-      "total_delta": 740,
-      "headroom_remaining": 228
-    },
-    "compiler_gcc_12_2_0": {
-      "student_mini_scalar_delta": 736,
-      "student_mini_native_nano_delta": 152,
-      "operator_scalar_delta": -40,
-      "total_delta": 848,
-      "headroom_remaining": 120
-    },
-    "real_bios_build": {
-      "note": "Built with the real LiteX/VexRiscv BIOS flow (GCC 15.2, -Os -g3 -fexceptions).",
-      "baseline_words": 12510,
-      "candidate_words": 12688,
-      "capacity_words": 12800,
-      "candidate_headroom_words": 112,
-      "recorded_baseline_words": 12558,
-      "candidate_delta_vs_recorded_baseline_words": 130,
-      "object_deltas_bytes": {
-        "student_mini_scalar": 700,
-        "student_mini_native_nano": 120,
-        "operator_scalar": -28,
-        "total": 792
-      },
-      "fits_hardened_rom": true
-    },
-    "note": "The shipped LiteX BIOS uses -Os. Both compilers fit the 968 B headroom; the real bios.bin must still be asserted with check_rom_fit.py."
+  "real_bios_build": {
+   "note": "Built with the real LiteX/VexRiscv BIOS flow (GCC 15.2, -Os -g3 -fexceptions).",
+   "baseline_words": 12510,
+   "candidate_words": 12688,
+   "capacity_words": 12800,
+   "candidate_headroom_words": 112,
+   "recorded_baseline_words": 12558,
+   "candidate_delta_vs_recorded_baseline_words": 130,
+   "object_deltas_bytes": {
+    "student_mini_scalar": 700,
+    "student_mini_native_nano": 120,
+    "operator_scalar": -28,
+    "total": 792
+   },
+   "fits_hardened_rom": true
   },
-  "instruction_count": {
-    "p3_operator_330_records": {
-      "baseline": 12622017,
-      "candidate": 7671677,
-      "reduction_percent": 39.22,
-      "speedup": 1.645,
-      "uart_checksum_match": true
-    },
-    "nano_conversation_weather": {
-      "baseline": 7237400,
-      "candidate": 6881719,
-      "reduction_percent": 4.91,
-      "speedup": 1.052,
-      "uart_checksum_match": true
-    }
+  "note": "The shipped LiteX BIOS uses -Os. Both compilers fit the 968 B headroom; the real bios.bin must still be asserted with check_rom_fit.py."
+ },
+ "instruction_count": {
+  "p3_operator_330_records": {
+   "baseline": 12622017,
+   "candidate": 7671677,
+   "reduction_percent": 39.22,
+   "speedup": 1.645,
+   "uart_checksum_match": true
   },
-  "host_bit_exact": {
-    "records": 1000,
-    "p3_records": 330,
-    "baseline_vs_candidate_mismatches": 0,
-    "p3_golden_pass": 320,
-    "p3_golden_fail": 0,
-    "p3_unsupported_bus_injection": 10,
-    "nano_weather_match": true,
-    "nano_sqrt_match": true
-  },
-  "official_rtl_replay": {
-    "kind": "candidate-vexriscv-rtl-replay",
-    "target_execution": true,
-    "soc": "VexRiscv_Full_4k @ 1 MHz simulation, 100 MHz target, 25-bank ROM",
-    "records_compared": 1000,
-    "record_mismatches": 0,
-    "nano_tokens": [
-      67,
-      69,
-      84,
-      97,
-      90,
-      56,
-      71,
-      51,
-      82,
-      8,
-      4
-    ],
-    "nano_token_match": true,
-    "candidate_mean_cycles": {
-      "p1": 21269.4,
-      "p2": 34121.4,
-      "p3": 54882.5
-    },
-    "delivered_baseline_mean_cycles": {
-      "p1": 24506.2,
-      "p2": 40836.5,
-      "p3": 77619.5
-    },
-    "cycle_reduction_percent": {
-      "p1": 13.21,
-      "p2": 16.44,
-      "p3": 29.29
-    }
-  },
-  "physical_impact": {
-    "changed_rom_banks": 25,
-    "unchanged_rom_banks": 0,
-    "words_per_bank": 512,
-    "synthesized_structure_same_banks": 0,
-    "synthesized_cell_delta_range": [
-      -997,
-      881
-    ],
-    "candidate_bank_physical": {
-      "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + bundled sky130hd, NUM_CORES=2",
-      "banks": 25,
-      "banks_with_abstract": 25,
-      "banks_drc_zero": 25,
-      "banks_antenna_zero": 25,
-      "min_setup_ws_ns": 1.55714,
-      "min_hold_ws_ns": 3.2166,
-      "same_size_as_delivered": 25,
-      "same_pin_count_as_delivered": 25,
-      "pin_positions_match_delivered": 0,
-      "evidence": "sources/experiments/p3-opt/candidate/bank_physical_results.json"
-    },
-    "candidate_top_physical": {
-      "status": "PASS",
-      "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd; OpenRAM 1.2.50 sky130 SRAM",
-      "sram": {
-        "macro": "vortex_sp_32x1024_w4",
-        "width_um": 698.51,
-        "height_um": 665.42,
-        "pins": 94,
-        "power_pins": [
-          "vccd1",
-          "vssd1"
-        ]
-      },
-      "setup_ws_ns": 0.339698,
-      "hold_ws_ns": 0.319438,
-      "fmax_hz": 103516000.0,
-      "drc_errors": 0,
-      "antenna_violating_nets": 0,
-      "antenna_violating_pins": 0,
-      "power_total_vectorless": 969469000.0,
-      "instance_area_um2": 8938110.0,
-      "stdcells": 269555,
-      "baseline": {
-        "setup_ws_ns": 0.0648086,
-        "hold_ws_ns": 0.325232,
-        "power_total_vectorless": 959292000.0,
-        "instance_area_um2": 8915120.0,
-        "stdcells": 270293
-      },
-      "evidence": "sources/experiments/p3-opt/candidate/top_physical_results.json"
-    },
-    "bank_rehardening_probe": {
-      "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + bundled sky130hd platform",
-      "bank": 0,
-      "same_macro_size": true,
-      "same_pin_count": true,
-      "lef_sha_match": false,
-      "pin_positions_differ": true,
-      "lib_bytes_equal": true,
-      "lib_sha_match": false,
-      "conclusion": "The local flow hardens all 25 banks DRC/antenna-clean; the delivered top could not be reused because the pin positions differ, so a new top was built."
-    },
-    "top_blocker": "Resolved by rebuilding the CPU top with the regenerated OpenRAM macro and the 25 candidate banks.",
-    "note": "The relinked BIOS shifts almost every word; all 25 bank netlists differ structurally, so the candidate uses a new bank set and a new routed top."
-  },
-  "remaining": [
-    "Wire the candidate entry into release.json / data/candidates.json without touching baseline fields."
-  ],
-  "candidate_gate_activity_power": {
-    "status": "PASS",
-    "kind": "candidate-cpu-gate-activity-power",
-    "flow": "candidate routed top 6_final.v + 25 routed candidate ROM banks + regenerated OpenRAM SRAM; OpenROAD 26Q2 report_power with SPEF; tt 25 C 1.8 V",
-    "records": 30,
-    "seeds_per_operator": 10,
-    "window": "traffic-counter release to capture",
-    "window_instrumentation_cycles": [
-      93,
-      94
-    ],
-    "mean_total_mw": {
-      "p1": 178.7979134326779,
-      "p2": 178.79814741874367,
-      "p3": 178.8035550326786
-    },
-    "baseline_mean_total_mw": {
-      "p1": 180.29675245740847,
-      "p2": 180.78779445909186,
-      "p3": 184.02566716287117
-    },
-    "delta_vs_baseline_percent": {
-      "p1": -0.8313178159349579,
-      "p2": -1.1005427917858692,
-      "p3": -2.8377085711477275
-    },
-    "mean_energy_j": {
-      "p1": 2.2577887906895548e-05,
-      "p2": 2.253554833527821e-05,
-      "p3": 7.038780892174503e-05
-    },
-    "baseline_mean_energy_j": {
-      "p1": 3.080990096890817e-05,
-      "p2": 3.106428011180126e-05,
-      "p3": 9.875284760294614e-05
-    },
-    "energy_delta_percent": {
-      "p1": -26.718726133913783,
-      "p2": -27.455108394039364,
-      "p3": -28.723261525832577
-    },
-    "min_annotation_percent": 98.75875847508661,
-    "outputs_compared": false,
-    "functional_gate": "official_rtl_replay",
-    "evidence": "power_activity_results.json",
-    "note": "SAIF is the candidate routed netlist activity over the candidate traffic-counter windows; gatesim uses the cycle-accurate vortex_sp_32x1024_w4_cycle.v SRAM interface view; the routed netlist and power Liberty are the regenerated OpenRAM macro. ASIC power-up UART/DFI state is not bit-identical to RTL, so the routed netlist output comparison is not claimed. Candidate RTL replay remains the functional gate.",
-    "sram_simulation_model": "sources/experiments/p3-opt/candidate/physical/sram/vortex_sp_32x1024_w4_cycle.v",
-    "window_offset_note": "Window length minus the firmware counter is 93 or 94 cycles (one-cycle instrumentation variation); both values are within the 0..128 bound."
-  },
-  "qa_response": {
-    "status": "PASS",
-    "kind": "cpu-p3-a1-backend-response-host-time",
-    "session": "11-token NanoChat conversation (今天天气怎么样？)",
-    "candidate": {
-      "host_seconds": 6476.999886068,
-      "cycles": 22828902,
-      "nano_compute_cycles": 13005848,
-      "status": 0,
-      "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
-    },
-    "baseline": {
-      "host_seconds": 8439.255698631,
-      "cycles": 17805846,
-      "nano_compute_cycles": 12581881,
-      "status": 0,
-      "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
-    },
-    "latency": {
-      "basis": "firmware mcycle, 100 MHz; not the A1 host time",
-      "baseline_live": {"ttft_ms": 43.012, "tpot_ms": 8.280, "e2e_ms": 125.819},
-      "candidate": {"ttft_ms": 40.774, "tpot_ms": 8.928, "e2e_ms": 130.058},
-      "reference": {"ttft_ms": 40.889, "tpot_ms": 7.989, "e2e_ms": 120.779}
-    },
-    "rtl_operator_profiling": {
-      "speedup": {"p1": 1.15218, "p2": 1.19680, "p3": 1.41429, "total": 1.29551},
-      "source": "rtl_replay.json",
-      "note": "Operator-level RTL cycles; the report's 44% function-level profiling remains approximate."
-    },
-    "gds": {
-      "status": "GENERATED",
-      "tool": "KLayout 0.30.0",
-      "flow": "ORFS def2stream.py",
-      "top_sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
-      "top_bytes": 243621362,
-      "top_bbox_um": [0, 0, 5200, 4600],
-      "bank_count": 25,
-      "manifest": "physical/gds_manifest.json",
-      "note": "Current candidate only; GDS kept in the build directory and not committed. No new DRC/LVS on the stream; routed-stage DRC/antenna remain 0. The report C1 cpu-p3-cfu-w8a8 still has its own no-GDS limitation."
-    },
-    "comparison": {
-      "candidate_host_faster_percent": 23.25,
-      "candidate_cycles_more_percent": 28.21,
-      "candidate_hardware_e2e_slower_percent": 3.37,
-      "note": "A1 host time is gatesim wall-clock time, not silicon/RTL latency. The candidate used boundary-trace replay; the baseline used the delivered routed top with the validated live SDRAM model. The host-time comparison is not a clean CPU latency comparison; the cycle counts and hardware-time E2E are also reported. The candidate's hardware E2E is slower (130.058 vs 125.819 ms); the host-time advantage is a simulator artifact."
-    },
-    "functional": {
-      "live_sdram_model_validation": "0 mismatches / 103,431,206 cycles",
-      "dma_probe": "status=0",
-      "benchmark_records": 1000,
-      "expected_fault_records": 30,
-      "nano_status": 0,
-      "tokens_match": true
-    },
-    "evidence": "qa_response_results.json",
-    "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); its hardware-time Nano E2E is 130.058 ms vs 125.819 ms baseline (slower), and the A1 host-time advantage is a gatesim host artifact. The 8-token 根号5=？ image passes the Vsim reference, but the routed gate-level netlist completed 200M cycles without NANO_BEGIN; no 8-token A1 host time is claimed."
+  "nano_conversation_weather": {
+   "baseline": 7237400,
+   "candidate": 6881719,
+   "reduction_percent": 4.91,
+   "speedup": 1.052,
+   "uart_checksum_match": true
   }
+ },
+ "host_bit_exact": {
+  "records": 1000,
+  "p3_records": 330,
+  "baseline_vs_candidate_mismatches": 0,
+  "p3_golden_pass": 320,
+  "p3_golden_fail": 0,
+  "p3_unsupported_bus_injection": 10,
+  "nano_weather_match": true,
+  "nano_sqrt_match": true
+ },
+ "official_rtl_replay": {
+  "kind": "candidate-vexriscv-rtl-replay",
+  "target_execution": true,
+  "soc": "VexRiscv_Full_4k @ 1 MHz simulation, 100 MHz target, 25-bank ROM",
+  "records_compared": 1000,
+  "record_mismatches": 0,
+  "nano_tokens": [
+   67,
+   69,
+   84,
+   97,
+   90,
+   56,
+   71,
+   51,
+   82,
+   8,
+   4
+  ],
+  "nano_token_match": true,
+  "candidate_mean_cycles": {
+   "p1": 21269.4,
+   "p2": 34121.4,
+   "p3": 54882.5
+  },
+  "delivered_baseline_mean_cycles": {
+   "p1": 24506.2,
+   "p2": 40836.5,
+   "p3": 77619.5
+  },
+  "cycle_reduction_percent": {
+   "p1": 13.21,
+   "p2": 16.44,
+   "p3": 29.29
+  }
+ },
+ "physical_impact": {
+  "changed_rom_banks": 25,
+  "unchanged_rom_banks": 0,
+  "words_per_bank": 512,
+  "synthesized_structure_same_banks": 0,
+  "synthesized_cell_delta_range": [
+   -997,
+   881
+  ],
+  "candidate_bank_physical": {
+   "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + bundled sky130hd, NUM_CORES=2",
+   "banks": 25,
+   "banks_with_abstract": 25,
+   "banks_drc_zero": 25,
+   "banks_antenna_zero": 25,
+   "min_setup_ws_ns": 1.55714,
+   "min_hold_ws_ns": 3.2166,
+   "same_size_as_delivered": 25,
+   "same_pin_count_as_delivered": 25,
+   "pin_positions_match_delivered": 0,
+   "evidence": "sources/experiments/p3-opt/candidate/bank_physical_results.json"
+  },
+  "candidate_top_physical": {
+   "status": "PASS",
+   "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + sky130hd; OpenRAM 1.2.50 sky130 SRAM",
+   "sram": {
+    "macro": "vortex_sp_32x1024_w4",
+    "width_um": 698.51,
+    "height_um": 665.42,
+    "pins": 94,
+    "power_pins": [
+     "vccd1",
+     "vssd1"
+    ]
+   },
+   "setup_ws_ns": 0.339698,
+   "hold_ws_ns": 0.319438,
+   "fmax_hz": 103516000.0,
+   "drc_errors": 0,
+   "antenna_violating_nets": 0,
+   "antenna_violating_pins": 0,
+   "power_total_vectorless": 969469000.0,
+   "instance_area_um2": 8938110.0,
+   "stdcells": 269555,
+   "baseline": {
+    "setup_ws_ns": 0.0648086,
+    "hold_ws_ns": 0.325232,
+    "power_total_vectorless": 959292000.0,
+    "instance_area_um2": 8915120.0,
+    "stdcells": 270293
+   },
+   "evidence": "sources/experiments/p3-opt/candidate/top_physical_results.json"
+  },
+  "bank_rehardening_probe": {
+   "flow": "OpenROAD 26Q2 + ORFS 2026-05-13 + bundled sky130hd platform",
+   "bank": 0,
+   "same_macro_size": true,
+   "same_pin_count": true,
+   "lef_sha_match": false,
+   "pin_positions_differ": true,
+   "lib_bytes_equal": true,
+   "lib_sha_match": false,
+   "conclusion": "The local flow hardens all 25 banks DRC/antenna-clean; the delivered top could not be reused because the pin positions differ, so a new top was built."
+  },
+  "top_blocker": "Resolved by rebuilding the CPU top with the regenerated OpenRAM macro and the 25 candidate banks.",
+  "note": "The relinked BIOS shifts almost every word; all 25 bank netlists differ structurally, so the candidate uses a new bank set and a new routed top."
+ },
+ "remaining": [
+  "Wire the candidate entry into release.json / data/candidates.json without touching baseline fields."
+ ],
+ "candidate_gate_activity_power": {
+  "status": "PASS",
+  "kind": "candidate-cpu-gate-activity-power",
+  "flow": "candidate routed top 6_final.v + 25 routed candidate ROM banks + regenerated OpenRAM SRAM; OpenROAD 26Q2 report_power with SPEF; tt 25 C 1.8 V",
+  "records": 30,
+  "seeds_per_operator": 10,
+  "window": "traffic-counter release to capture",
+  "window_instrumentation_cycles": [
+   93,
+   94
+  ],
+  "mean_total_mw": {
+   "p1": 178.7979134326779,
+   "p2": 178.79814741874367,
+   "p3": 178.8035550326786
+  },
+  "baseline_mean_total_mw": {
+   "p1": 180.29675245740847,
+   "p2": 180.78779445909186,
+   "p3": 184.02566716287117
+  },
+  "delta_vs_baseline_percent": {
+   "p1": -0.8313178159349579,
+   "p2": -1.1005427917858692,
+   "p3": -2.8377085711477275
+  },
+  "mean_energy_j": {
+   "p1": 2.2577887906895548e-05,
+   "p2": 2.253554833527821e-05,
+   "p3": 7.038780892174503e-05
+  },
+  "baseline_mean_energy_j": {
+   "p1": 3.080990096890817e-05,
+   "p2": 3.106428011180126e-05,
+   "p3": 9.875284760294614e-05
+  },
+  "energy_delta_percent": {
+   "p1": -26.718726133913783,
+   "p2": -27.455108394039364,
+   "p3": -28.723261525832577
+  },
+  "min_annotation_percent": 98.75875847508661,
+  "outputs_compared": false,
+  "functional_gate": "official_rtl_replay",
+  "evidence": "power_activity_results.json",
+  "note": "SAIF is the candidate routed netlist activity over the candidate traffic-counter windows; gatesim uses the cycle-accurate vortex_sp_32x1024_w4_cycle.v SRAM interface view; the routed netlist and power Liberty are the regenerated OpenRAM macro. ASIC power-up UART/DFI state is not bit-identical to RTL, so the routed netlist output comparison is not claimed. Candidate RTL replay remains the functional gate.",
+  "sram_simulation_model": "sources/experiments/p3-opt/candidate/physical/sram/vortex_sp_32x1024_w4_cycle.v",
+  "window_offset_note": "Window length minus the firmware counter is 93 or 94 cycles (one-cycle instrumentation variation); both values are within the 0..128 bound."
+ },
+ "qa_response": {
+  "status": "PASS",
+  "kind": "cpu-p3-a1-backend-response-host-time",
+  "session": "11-token NanoChat conversation (今天天气怎么样？)",
+  "candidate": {
+   "host_seconds": 6476.999886068,
+   "cycles": 22828902,
+   "nano_compute_cycles": 13005848,
+   "status": 0,
+   "tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ]
+  },
+  "baseline": {
+   "host_seconds": 8439.255698631,
+   "cycles": 17805846,
+   "nano_compute_cycles": 12581881,
+   "status": 0,
+   "tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+   ]
+  },
+  "latency": {
+   "basis": "firmware mcycle, 100 MHz; not the A1 host time",
+   "baseline_live": {
+    "ttft_ms": 43.012,
+    "tpot_ms": 8.28,
+    "e2e_ms": 125.819
+   },
+   "candidate": {
+    "ttft_ms": 40.774,
+    "tpot_ms": 8.928,
+    "e2e_ms": 130.058
+   },
+   "reference": {
+    "ttft_ms": 40.889,
+    "tpot_ms": 7.989,
+    "e2e_ms": 120.779
+   }
+  },
+  "rtl_operator_profiling": {
+   "speedup": {
+    "p1": 1.15218,
+    "p2": 1.1968,
+    "p3": 1.41429,
+    "total": 1.29551
+   },
+   "source": "rtl_replay.json",
+   "note": "Operator-level RTL cycles; the report's 44% function-level profiling remains approximate."
+  },
+  "gds": {
+   "status": "GENERATED",
+   "tool": "KLayout 0.30.0",
+   "flow": "ORFS def2stream.py",
+   "top_sha256": "dcfcc45c62fc9750c59caf1d62c28d30e628dbc566a2c0fde4b30cce19abb6d4",
+   "top_bytes": 243621362,
+   "top_bbox_um": [
+    0,
+    0,
+    5200,
+    4600
+   ],
+   "bank_count": 25,
+   "manifest": "physical/gds_manifest.json",
+   "note": "Current candidate only; GDS kept in the build directory and not committed. No new DRC/LVS on the stream; routed-stage DRC/antenna remain 0. The report C1 cpu-p3-cfu-w8a8 still has its own no-GDS limitation."
+  },
+  "comparison": {
+   "candidate_host_faster_percent": 23.25,
+   "candidate_cycles_more_percent": 28.21,
+   "candidate_hardware_e2e_slower_percent": 3.37,
+   "note": "A1 host time is gatesim wall-clock time, not silicon/RTL latency. The candidate used boundary-trace replay; the baseline used the delivered routed top with the validated live SDRAM model. The host-time comparison is not a clean CPU latency comparison; the cycle counts and hardware-time E2E are also reported. The candidate's hardware E2E is slower (130.058 vs 125.819 ms); the host-time advantage is a simulator artifact."
+  },
+  "functional": {
+   "live_sdram_model_validation": "0 mismatches / 103,431,206 cycles",
+   "dma_probe": "status=0",
+   "benchmark_records": 1000,
+   "expected_fault_records": 30,
+   "nano_status": 0,
+   "tokens_match": true
+  },
+  "evidence": "qa_response_results.json",
+  "note": "The candidate's measured delivery advantage remains power/energy (-26.7% to -28.7%); its hardware-time Nano E2E is 130.058 ms vs 125.819 ms baseline (slower), and the A1 host-time advantage is a gatesim host artifact. The 8-token 根号5=？ image passes the Vsim reference, but the routed gate-level netlist completed 200M cycles without NANO_BEGIN; no 8-token A1 host time is claimed."
+ },
+ "nano_12_sessions": {
+  "status": "PASS",
+  "sessions": 12,
+  "token_exact": 12,
+  "baseline_1000_complete": 12,
+  "record_checks": 12000,
+  "record_mismatches": 0,
+  "backend": "vexriscv-rtl",
+  "evidence": "sources/experiments/p3-opt/candidate/nano12/result.json"
+ }
 }
