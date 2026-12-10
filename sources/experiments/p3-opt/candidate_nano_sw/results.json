@@ -278,5 +278,30 @@
     "gds": "physical/gds_manifest.json",
     "power": "power_activity_results.json"
   },
-  "note": "No CPU core RTL/ISA change. The 25 ROM banks were re-hardened and the CPU top rerouted to their new pin positions. The 1000-record gate check is the full-SoC mapped gate netlist with the 25 ROM banks; the routed top is separately signed off for setup/hold, DRC, antenna and GDS."
+  "note": "No CPU core RTL/ISA change. The 25 ROM banks were re-hardened and the CPU top rerouted to their new pin positions. The 1000-record gate check is the full-SoC mapped gate netlist with the 25 ROM banks; the routed top is separately signed off for setup/hold, DRC, antenna and GDS.",
+  "area": {
+    "top_instance_area_um2": 8937580.0,
+    "baseline_top_instance_area_um2": 8915120.0,
+    "top_area_delta_percent": 0.2519315499959651,
+    "bank_total_area_um2": 370787.09,
+    "baseline_bank_total_area_um2": 381043.16,
+    "bank_area_delta_percent": -2.69,
+    "stdcells": 269636
+  },
+  "fallback": {
+    "available": true,
+    "baseline_bios_words": 12558,
+    "baseline_rom_fits": true,
+    "description": "the delivered baseline BIOS image still fits the same 25x512 ROM and the delivered baseline package is unchanged; the candidate can be reverted by rebuilding the baseline ROM banks/top, with no ISA or software-ABI change."
+  },
+  "constraints": {
+    "rom_fits": true,
+    "setup_positive": true,
+    "hold_positive": true,
+    "drc_zero": true,
+    "antenna_zero": true,
+    "no_frozen_case_regression_over_5pct": true,
+    "power_not_higher": true,
+    "traffic_not_higher": true
+  }
 }

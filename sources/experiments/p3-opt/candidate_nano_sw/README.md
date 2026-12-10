@@ -45,7 +45,9 @@ Evidence: `nano12/result.json`, `gate_1000_results.json`.
   matches the BIOS image (25 banks x 512 = 12,800 words, 0 mismatches);
 - routed top after five antenna-repair rounds: DRC **0**, antenna **0**,
   setup **+0.290 ns**, hold **+0.202 ns**, Fmax **102.99 MHz**, area
-  **8,937,580 um^2**, 269,636 stdcells;
+  **8,937,580 um^2** (+0.25% vs the delivered baseline, within the 5% gate),
+  269,636 stdcells; total ROM-bank area 370,787 um^2 (-2.69% vs the delivered
+  candidate banks);
 - 25 ROM-bank macros + 12 OpenRAM SRAM macros; GDS streamed with KLayout
   `def2stream.py` (see `physical/gds_manifest.json`).
 
@@ -112,4 +114,7 @@ python sources/experiments/p3-opt/candidate_nano_sw/nanosw_power.py
   12,077,850 cycles; both comparisons are reported and both exceed 10%.
 - Power SAIF is taken from the routed top activity over the 30 traffic windows;
   the full-SoC mapped gate netlist is the functional 1000-record gate.
+- Fallback: the delivered baseline BIOS (12,558 words) still fits the same
+  25 x 512 ROM, and the delivered baseline package is unchanged; reverting only
+  rebuilds the baseline ROM banks/top, with no ISA or software-ABI change.
 - GDS files are kept in the build directory, not committed.
