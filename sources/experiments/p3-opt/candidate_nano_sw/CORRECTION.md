@@ -30,3 +30,23 @@ Consequences:
   mapping (read pipeline matching the RTL) and a re-synthesis/re-route.
 
 Evidence: `physical/fullsoc_physical_results.json`.
+
+## Second attempt: golden boundary RTL flop-mapped
+
+To remove the SRAM read-latency mismatch, the golden boundary RTL
+(`nanosw-boundary-trace/boundary_renamed.v`) was memory-mapped to flops and
+constant ROM logic. It boots and prints the LiteX banner; the Verilator log
+reached 226 records before the run was stopped. However:
+
+- 10 records (ordinals 110-119) return `status=2` BAD_LENGTH. The flopmap loses
+  the RTL memory initialization/ROM initial state; Verilator starts the flop
+  memories at 0.
+- The mapped netlist is 495,099 cells (216,185 enable-flops). Its cache/ROM
+  read muxes do not converge in global placement: GPL overflow 0.37 after 2810
+  iterations at a 12 x 10 mm die and 0.20 density.
+
+Partial log: `fullsoc/boundary_gate_partial_226_records.log`.
+
+Neither mapping can produce a valid routed 1000-record UART. A proper
+synchronous-memory RTL adaptation (explicit read pipeline/valid, preserved
+initial state) and re-measured cycles are required.

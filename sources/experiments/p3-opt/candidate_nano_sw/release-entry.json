@@ -354,11 +354,32 @@
     "gds_bytes": 443907878,
     "gds_sha256": "529c04c9919a1080b13f690cecc05562f34a26d158b9d58d51c448149f8fa9fe",
     "bank_gds_populated": true,
-    "evidence": "physical/fullsoc_physical_results.json"
+    "evidence": "physical/fullsoc_physical_results.json",
+    "boundary_flopmap": {
+      "status": "FAIL",
+      "records_seen": 226,
+      "bad_length_ordinals": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "place_gpl_overflow": 0.37,
+      "reason": "flop-mapped boundary loses memory init and its cache/ROM muxes do not place",
+      "evidence": "physical/fullsoc_physical_results.json",
+      "console": "fullsoc/boundary_gate_partial_226_records.log"
+    }
   },
   "corrections": [
     "The previous gate_1000 PASS was the RTL boundary console, not a gate-netlist replay. It is reclassified as RTL evidence.",
     "The mapped/routed gate netlist does not boot: the provisional synchronous SRAM adapter changes cache/regfile read latency; whole_core_equivalence=false.",
-    "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist."
+    "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist.",
+    "The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists."
   ]
 }

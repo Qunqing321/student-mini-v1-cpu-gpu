@@ -64,6 +64,47 @@
   "honesty": {
     "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
     "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
-    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC physical route/GDS clean; routed gate functional replay FAIL"
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; boundary flopmap gate replay partial 226 records with 10 BAD_LENGTH failures and place non-convergence; no routed 1000-record UART log."
+  },
+  "boundary_flopmap_attempt": {
+    "status": "FAIL",
+    "netlist": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-trace/fullsoc_boundary_flopmap.v",
+    "netlist_bytes": 75026540,
+    "synth_cells": 495099,
+    "synth_dff_bits_approx": 216185,
+    "synth_note": "Golden boundary RTL with memory_map (ROM constants + flop caches/regfile/RAMs); no SRAM/ROM hard blocks.",
+    "gate_replay": {
+      "status": "FAIL",
+      "records_seen": 226,
+      "records_status_0": 217,
+      "records_status_2_BAD_LENGTH": 10,
+      "failed_ordinals": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "console": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-verilator-boundary/console.log",
+      "console_sha256": "64a90805a75ef6779daad46ef0959a205cef3d6f1c55effb1c88d2db5280d1d8",
+      "reason": "The flopmap loses the RTL memory initialization/ROM initial state; Verilator starts the flop memories at 0, so records 110-119 return BAD_LENGTH. The netlist is not a valid gate-equivalent of the RTL boundary."
+    },
+    "place": {
+      "status": "FAIL",
+      "die_um": [
+        12000,
+        10000
+      ],
+      "place_density": 0.2,
+      "gpl_overflow": 0.37,
+      "gpl_iterations": 2810,
+      "note": "The flop-mapped cache/ROM read muxes create high-fanout local congestion; global placement does not converge."
+    },
+    "consequence": "Neither the SRAM-mapped full SoC (read latency) nor the flop-mapped boundary (memory init + congestion) can produce a valid routed 1000-record UART log. A proper synchronous-memory RTL adaptation with explicit pipeline/init semantics and re-measured cycles is required."
   }
 }
