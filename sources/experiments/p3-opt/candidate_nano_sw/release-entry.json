@@ -1,5 +1,5 @@
 {
-  "status": "PROMOTE",
+  "status": "HOLD",
   "kind": "cpu-p3-nano-sw-release-entry",
   "baseline_unchanged": true,
   "candidate": {
@@ -22,9 +22,9 @@
     "candidate_rom_fits_hardened_block": true,
     "candidate_bank_physical": true,
     "candidate_top_physical": true,
-    "candidate_gate_1000": true,
+    "candidate_gate_1000": false,
     "candidate_power": true,
-    "promote": true
+    "promote": false
   },
   "rom": {
     "status": "PASS",
@@ -73,7 +73,9 @@
       "cells": 221,
       "instances": 2131484,
       "bank_instances": 25,
-      "sram_instances": 12
+      "sram_instances": 12,
+      "bank_frames_populated": false,
+      "bank_frames_note": "The CPU-top merge log reports 'LEF Cell student_mini_cpu_rom_bank_XX has no matching GDS/OAS cell'; the 25 bank frames are empty. The new full-SoC GDS includes all 25 bank GDS files and is populated."
     },
     "netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
     "spef_sha256": "be426603df956f34480ea7518ba460d88ce021bbbb44472bcb39446d7435641d",
@@ -147,15 +149,21 @@
     "evidence": "nano12/result.json"
   },
   "gate_1000": {
-    "status": "PASS",
-    "style": "full-SoC mapped gate netlist with 25 ROM banks; reference RTL SDRAM model",
+    "status": "FAIL",
+    "style": "RTL boundary replay with the reference SoC SDRAM model (not a gate netlist)",
     "records_seen": 1000,
     "record_mismatches": 0,
     "token_match": true,
     "cycles": 34670602,
     "console_sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c",
     "boundary_sha256": "346374bd73c53b74b65a16c50916456e3e34d6195ffbb4a80e2653beb6b831e0",
-    "evidence": "gate_1000_results.json"
+    "evidence": "gate_1000_results.json",
+    "routed_gate": {
+      "status": "FAIL",
+      "observed_uart_bytes": 0,
+      "expected_first_uart_cycle": 4150,
+      "reason": "the mapped/routed gate netlist does not boot; no routed 1000-record UART log exists"
+    }
   },
   "traffic": {
     "records": {
@@ -335,5 +343,22 @@
     "no_frozen_case_regression_over_5pct": true,
     "power_not_higher": true,
     "traffic_not_higher": true
-  }
+  },
+  "fullsoc_physical": {
+    "status": "PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL",
+    "clock_ns": 12.0,
+    "setup_ws_ns": 0.071342,
+    "hold_ws_ns": 0.345554,
+    "drc_errors": 0,
+    "antenna_violating_nets": 0,
+    "gds_bytes": 443907878,
+    "gds_sha256": "529c04c9919a1080b13f690cecc05562f34a26d158b9d58d51c448149f8fa9fe",
+    "bank_gds_populated": true,
+    "evidence": "physical/fullsoc_physical_results.json"
+  },
+  "corrections": [
+    "The previous gate_1000 PASS was the RTL boundary console, not a gate-netlist replay. It is reclassified as RTL evidence.",
+    "The mapped/routed gate netlist does not boot: the provisional synchronous SRAM adapter changes cache/regfile read latency; whole_core_equivalence=false.",
+    "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist."
+  ]
 }

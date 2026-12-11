@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nanosw-full-soc-routed-physical-results",
+  "status": "PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL",
+  "design": "cpu_student_mini_physical_top_asic",
+  "flow_variant": "fullsoc",
+  "constraint": {
+    "clock_ns": 12.0,
+    "clock_hz": 83333333.33333333,
+    "note": "The CPU cut is signed off at 10 ns / 100 MHz. The as-built full SoC with the merged 2048x32 SRAM macros closes at 12 ns; at 10 ns the SRAM-to-DFI output path is -0.93 ns and the worst reg-to-reg path is -0.52 ns."
+  },
+  "route": {
+    "odb": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/fullsoc/5_2_route.odb",
+    "drc_errors": 0,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0,
+    "antenna_rounds": 9,
+    "antenna_evidence": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-antenna/antenna9.log",
+    "antenna_drc": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-antenna/antenna9.drc.rpt"
+  },
+  "final_report": {
+    "setup_ws_ns": 0.071342,
+    "hold_ws_ns": 0.345554,
+    "setup_tns_ns": 0.0,
+    "hold_tns_ns": 0.0,
+    "fmax_hz": 95098300.0,
+    "instance_area_um2": 8984390.0,
+    "stdcell_instances": 279643,
+    "die_area_um2": 23920000.0,
+    "core_area_um2": 23506000.0,
+    "drv_max_cap": 56,
+    "drv_max_slew": 328,
+    "note": "Setup/hold are clean at 12 ns with asic_reset_i false-pathed. max_cap/max_slew counts are the same class of DRV residual as the CPU cut (16/136) and are disclosed, not a DRC or functional failure."
+  },
+  "gds": {
+    "status": "GENERATED",
+    "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/fullsoc/6_final.gds",
+    "bytes": 443907878,
+    "sha256": "529c04c9919a1080b13f690cecc05562f34a26d158b9d58d51c448149f8fa9fe",
+    "bank_instances": 25,
+    "sram_instances": 12,
+    "bank_gds_populated": true,
+    "merge_evidence": "/home/qunqing/OpenROAD-flow-scripts/flow/logs/sky130hd/cpu_student_mini_physical_top_asic/fullsoc/6_1_merge.log",
+    "note": "The 25 ROM bank GDS files are included in ADDITIONAL_GDS; the merge log reports no empty LEF cells. This corrects the earlier CPU-top GDS, whose 25 bank frames were empty because the bank GDS files were not in the merge list."
+  },
+  "netlist": {
+    "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/fullsoc/6_final.v",
+    "sha256": "55bfeb338fab46facf3dac36f4906fb5b8bb708cf16e1ecb75e83c5e666321df"
+  },
+  "sdc": {
+    "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/fullsoc/6_final.sdc",
+    "sha256": "13e49f1d50a6dbd2b4227785274b5a1003a3efc17c3fed2700a39cd8bd9c37c9"
+  },
+  "routed_gate_functional": {
+    "status": "FAIL",
+    "evidence": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-verilator",
+    "expected_first_uart_cycle": 4150,
+    "observed_uart_bytes": 0,
+    "cycles_simulated": 9000000,
+    "gatesim_port_mismatches": "95851 of 100000 checked cycles at 100k (two-state gate netlist vs RTL trace)",
+    "root_cause": "The storage mapping is structural only. student_mini_cpu_sram_32x1024 is explicitly marked PROVISIONAL, whole_core_equivalence=false and physical_flow_ready=false in map_student_mini_cpu_storage.py. The CPU caches and register file read asynchronously in RTL, while the mapped OpenRAM macro registers dout1 on negedge clk1; the wrapper does not add the matching read pipeline, so the gate netlist does not boot and emits no UART.",
+    "consequence": "No routed or mapped gate netlist 1000-record UART log exists. The only 1000-record console is the RTL boundary replay (nanosw-boundary-ref-trace/console.log). The earlier gate_1000_results.json claim is corrected accordingly."
+  },
+  "honesty": {
+    "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
+    "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC physical route/GDS clean; routed gate functional replay FAIL"
+  }
+}
