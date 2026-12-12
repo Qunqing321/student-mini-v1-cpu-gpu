@@ -374,12 +374,34 @@
       "reason": "flop-mapped boundary loses memory init and its cache/ROM muxes do not place",
       "evidence": "physical/fullsoc_physical_results.json",
       "console": "fullsoc/boundary_gate_partial_226_records.log"
+    },
+    "boundary_banked": {
+      "status": "FAIL",
+      "records_seen": 149,
+      "bad_length_ordinals": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "reason": "async ROM banks + flop caches boot, but the 10-record DMA group still returns BAD_LENGTH; CSR fix did not change it",
+      "route_reached": "3_4_place_resized.odb",
+      "route_blocker": "repeated WSL distro restarts killed 3_5/CTS/route",
+      "evidence": "physical/fullsoc_physical_results.json",
+      "console": "fullsoc/boundary_banked_gate_partial_149_records.log"
     }
   },
   "corrections": [
     "The previous gate_1000 PASS was the RTL boundary console, not a gate-netlist replay. It is reclassified as RTL evidence.",
     "The mapped/routed gate netlist does not boot: the provisional synchronous SRAM adapter changes cache/regfile read latency; whole_core_equivalence=false.",
     "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist.",
-    "The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists."
+    "The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists.",
+    "Async 500x500 combinational ROM banks + flop caches boot, but the same 10 BAD_LENGTH records (110-119) remain. The CSR constant-ROM fix did not change them. This is a DMA/reference-SDRAM co-simulation divergence; a trace-driven replay is required. No routed 1000-record UART exists."
   ]
 }

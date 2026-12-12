@@ -64,7 +64,7 @@
   "honesty": {
     "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
     "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
-    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; boundary flopmap gate replay partial 226 records with 10 BAD_LENGTH failures and place non-convergence; no routed 1000-record UART log."
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); no routed 1000-record UART log; physical route completed to 3_4 and was killed by WSL restarts."
   },
   "boundary_flopmap_attempt": {
     "status": "FAIL",
@@ -106,5 +106,45 @@
       "note": "The flop-mapped cache/ROM read muxes create high-fanout local congestion; global placement does not converge."
     },
     "consequence": "Neither the SRAM-mapped full SoC (read latency) nor the flop-mapped boundary (memory init + congestion) can produce a valid routed 1000-record UART log. A proper synchronous-memory RTL adaptation with explicit pipeline/init semantics and re-measured cycles is required."
+  },
+  "boundary_banked_attempt": {
+    "status": "FAIL",
+    "netlist": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-trace/boundary_banked.v",
+    "flopmap": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-trace/fullsoc_boundary_banked_flopmap.v",
+    "synth_cells": 317636,
+    "synth_flops": 150649,
+    "bank_macros": 25,
+    "bank_style": "combinational 500x500 async ROM banks, 100 ns bank timing",
+    "gate_replay": {
+      "status": "FAIL",
+      "records_seen": 149,
+      "status_2_BAD_LENGTH": 10,
+      "failed_ordinals": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "console": "fullsoc/boundary_banked_gate_partial_149_records.log",
+      "console_sha256": "303f838969db1ba16d81ee9c9b90b480991d1c46072ae7fe9da8f8cdaaaf358d",
+      "reason": "The CSR constant-mux fix did not remove the 10 BAD_LENGTH records. The failure is a DMA/read-after-write group (110-119) where the gate DUT's external SDRAM writes are not observed by the reference-SoC co-simulation; it is not a ROM/CSR initialization issue. A trace-driven replay (rddata from the RTL trace) is required to separate gate logic from reference-SDRAM divergence."
+    },
+    "route": {
+      "status": "INCOMPLETE",
+      "reached": "3_4_place_resized.odb",
+      "killed_at": "3_5_place_dp / CTS / route by repeated WSL distro restarts",
+      "die_um": [
+        10000,
+        9000
+      ],
+      "pdn": "custom met4-only grid for the met5-obstructed async banks",
+      "note": "The custom met4 PDN passed 2_4_floorplan_pdn; global place/resize completed; detailed place was repeatedly killed when the WSL init restarted."
+    }
   }
 }

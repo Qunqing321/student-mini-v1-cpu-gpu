@@ -50,3 +50,26 @@ Partial log: `fullsoc/boundary_gate_partial_226_records.log`.
 Neither mapping can produce a valid routed 1000-record UART. A proper
 synchronous-memory RTL adaptation (explicit read pipeline/valid, preserved
 initial state) and re-measured cycles are required.
+
+## Third attempt: async combinational ROM banks + flop caches
+
+The 25 ROM banks were rebuilt as **combinational 500x500 macros** and the
+boundary RTL was re-integrated with async bank reads, flop caches and flop data
+memory. This netlist **boots** and prints the LiteX banner. It also fixes the
+CSR constant-ROM mapping explicitly. However, it still reproduces the exact
+10-record failure block:
+
+- records 110–119: `status=2` BAD_LENGTH, about 1000 cycles each
+- all other checked records are `status=0`
+- partial log: `fullsoc/boundary_banked_gate_partial_149_records.log`
+
+This shows the failure is not the ROM read or the CSR initialization. It is a
+DMA/read-after-write group where the gate DUT's external SDRAM writes are not
+visible to the reference-SoC co-simulation. A trace-driven replay (rddata
+driven from the recorded RTL trace) is needed to separate gate logic from
+reference-SDRAM divergence; the Verilator trace harness was built, but the
+long replay was repeatedly killed by WSL distro restarts.
+
+The boundary-banked route reached `3_4_place_resized.odb`; the custom met4 PDN
+passed. Detailed place/CTS/route were killed by repeated WSL init restarts.
+No routed 1000-record UART log exists.
