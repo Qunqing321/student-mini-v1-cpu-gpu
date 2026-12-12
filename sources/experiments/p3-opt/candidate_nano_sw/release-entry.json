@@ -392,9 +392,12 @@
       ],
       "reason": "async ROM banks + flop caches boot, but the 10-record DMA group still returns BAD_LENGTH; CSR fix did not change it",
       "route_reached": "3_4_place_resized.odb",
-      "route_blocker": "repeated WSL distro restarts killed 3_5/CTS/route",
+      "route_blocker": "23 GB WSL memory limit; global route peaks 23.94 GB even on 16x14 mm die at 0.15 density",
       "evidence": "physical/fullsoc_physical_results.json",
-      "console": "fullsoc/boundary_banked_gate_partial_149_records.log"
+      "console": "fullsoc/boundary_banked_gate_partial_149_records.log",
+      "route_status": "FAIL_OOM",
+      "grt_peak_memory_gb": 23.94,
+      "grt_error": 247
     }
   },
   "corrections": [

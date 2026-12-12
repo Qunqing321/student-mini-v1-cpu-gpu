@@ -73,3 +73,18 @@ long replay was repeatedly killed by WSL distro restarts.
 The boundary-banked route reached `3_4_place_resized.odb`; the custom met4 PDN
 passed. Detailed place/CTS/route were killed by repeated WSL init restarts.
 No routed 1000-record UART log exists.
+
+## Fourth attempt: larger die / relaxed density
+
+A 16 x 14 mm die, 0.15 placement density and 1500 um bank pitch removed the
+local congestion and let CTS complete, but `do-5_1_grt` still peaked at
+**23.94 GB** and was OOM-killed (Error 247) on the 23 GB machine. The global
+router memory is a floor of the 150k-flop cache/data-memory mapping, not a
+die-area problem.
+
+The GPU `student_mini` simulations and the CPU route did run concurrently; the
+blocker is RAM for GRT, not CPU/GPU contention.
+
+Consequence: on this 23 GB machine the flop-cache full-SoC cannot be routed.
+A >=32 GB machine (or a gate-equivalent async cache macro / synchronous-memory
+RTL adaptation) is required before a routed 1000-record UART can be produced.

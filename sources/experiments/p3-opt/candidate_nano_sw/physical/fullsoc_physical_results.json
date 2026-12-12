@@ -64,7 +64,7 @@
   "honesty": {
     "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
     "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
-    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); no routed 1000-record UART log; physical route completed to 3_4 and was killed by WSL restarts."
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); the flop-cache routed top reaches CTS then global route OOMs at 23.94 GB on the 23 GB machine; no routed 1000-record UART log."
   },
   "boundary_flopmap_attempt": {
     "status": "FAIL",
@@ -136,15 +136,20 @@
       "reason": "The CSR constant-mux fix did not remove the 10 BAD_LENGTH records. The failure is a DMA/read-after-write group (110-119) where the gate DUT's external SDRAM writes are not observed by the reference-SoC co-simulation; it is not a ROM/CSR initialization issue. A trace-driven replay (rddata from the RTL trace) is required to separate gate logic from reference-SDRAM divergence."
     },
     "route": {
-      "status": "INCOMPLETE",
-      "reached": "3_4_place_resized.odb",
+      "status": "FAIL_OOM",
+      "reached": "4_cts / 5_1_grt",
       "killed_at": "3_5_place_dp / CTS / route by repeated WSL distro restarts",
       "die_um": [
-        10000,
-        9000
+        16000,
+        14000
       ],
       "pdn": "custom met4-only grid for the met5-obstructed async banks",
-      "note": "The custom met4 PDN passed 2_4_floorplan_pdn; global place/resize completed; detailed place was repeatedly killed when the WSL init restarted."
+      "note": "A 16x14 mm die, 0.15 density and 1500 um bank pitch still left global route at 23.94 GB peak; the 23 GB WSL limit OOM-killed do-5_1_grt. This is a GRT memory floor for the 150k-flop cache/data memory mapping, not a local congestion issue.",
+      "grt_peak_memory_kb": 23942720,
+      "grt_peak_memory_gb": 23.94,
+      "grt_error": 247,
+      "place_density": 0.15,
+      "bank_pitch_um": 1500
     }
   }
 }
