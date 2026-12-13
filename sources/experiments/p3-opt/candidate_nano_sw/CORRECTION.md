@@ -105,3 +105,18 @@ ran together for hours. The real blocker is RAM, not contention:
 So both the routed netlist and the mapped trace replay need a **>=32 GB**
 machine. The generic trace replay is possible on this machine but takes about a
 day. No routed 1000-record UART log exists yet.
+
+## Fifth attempt: 30 GB WSL
+
+The host has 32 GB; `.wslconfig` was raised from 24 GB to **30 GB** (swap 12 GB).
+The 5_1 GRT was retried:
+
+- 30 congestion iterations: peak **29.8 GB**, still OOM (Error 247)
+- 5 congestion iterations: `GRT-0116`, route guides congested
+- bypassing the ORFS GRT check and calling `detailed_route` directly:
+  `DRT-0352 Input route guides are congested`
+
+The DRT refuses the congested guide. On a 32 GB host the flop-cache
+full-SoC cannot be globally routed. A 64 GB host, an async-read cache macro, or
+a synchronous-memory RTL adaptation (with re-measured cycles) is required.
+No routed 1000-record UART log exists.

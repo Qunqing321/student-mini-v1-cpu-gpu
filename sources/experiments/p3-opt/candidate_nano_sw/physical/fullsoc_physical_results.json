@@ -64,7 +64,7 @@
   "honesty": {
     "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
     "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
-    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); flop-cache routed top OOMs at 5_1 global route (23.94 GB) on the 23 GB machine; mapped trace-harness Verilator build OOMs at 22.55 GB; no routed 1000-record UART log."
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); flop-cache global route OOMs at 29.8 GB (30 iterations) and gives a congested guide at 5 iterations; DRT rejects the guide; no routed 1000-record UART log."
   },
   "boundary_flopmap_attempt": {
     "status": "FAIL",
@@ -136,7 +136,7 @@
       "reason": "The CSR constant-mux fix did not remove the 10 BAD_LENGTH records. The failure is a DMA/read-after-write group (110-119) where the gate DUT's external SDRAM writes are not observed by the reference-SoC co-simulation; it is not a ROM/CSR initialization issue. A trace-driven replay (rddata from the RTL trace) is required to separate gate logic from reference-SDRAM divergence."
     },
     "route": {
-      "status": "FAIL_OOM",
+      "status": "FAIL_GRT_CONGESTION",
       "reached": "4_cts / 5_1_grt",
       "killed_at": "3_5_place_dp / CTS / route by repeated WSL distro restarts",
       "die_um": [
@@ -144,12 +144,27 @@
         14000
       ],
       "pdn": "custom met4-only grid for the met5-obstructed async banks",
-      "note": "A 16x14 mm die, 0.15 density and 1500 um bank pitch still left global route at 23.94 GB peak; the 23 GB WSL limit OOM-killed do-5_1_grt. This is a GRT memory floor for the 150k-flop cache/data memory mapping, not a local congestion issue.",
+      "note": "The 150k-flop cache/data-memory mapping needs more than the 30 GB WSL limit for the 30-iteration GRT; the 5-iteration guide is congested and the DRT rejects it. A 64 GB host or a gate-equivalent async cache macro / synchronous-memory RTL adaptation is required.",
       "grt_peak_memory_kb": 23942720,
       "grt_peak_memory_gb": 23.94,
       "grt_error": 247,
       "place_density": 0.15,
-      "bank_pitch_um": 1500
+      "bank_pitch_um": 1500,
+      "host_memory_gb": 32,
+      "wsl_memory_gb": 30,
+      "grt_30_iterations": {
+        "result": "OOM",
+        "peak_memory_gb": 29.8,
+        "error": 247
+      },
+      "grt_5_iterations": {
+        "result": "GRT-0116",
+        "reason": "input route guides congested"
+      },
+      "drt_bypass": {
+        "result": "DRT-0352",
+        "reason": "Input route guides are congested; detailed route refuses the failed GRT guide"
+      }
     }
   },
   "trace_replay_harness": {

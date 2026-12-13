@@ -395,9 +395,14 @@
       "route_blocker": "23 GB WSL memory limit; global route peaks 23.94 GB even on 16x14 mm die at 0.15 density",
       "evidence": "physical/fullsoc_physical_results.json",
       "console": "fullsoc/boundary_banked_gate_partial_149_records.log",
-      "route_status": "FAIL_OOM",
+      "route_status": "FAIL_GRT_CONGESTION",
       "grt_peak_memory_gb": 23.94,
-      "grt_error": 247
+      "grt_error": 247,
+      "host_memory_gb": 32,
+      "wsl_memory_gb": 30,
+      "grt_30_peak_gb": 29.8,
+      "grt_5_result": "GRT-0116",
+      "drt_bypass_result": "DRT-0352"
     },
     "trace_replay_harness": {
       "status": "FAIL_BUILD_OOM",
