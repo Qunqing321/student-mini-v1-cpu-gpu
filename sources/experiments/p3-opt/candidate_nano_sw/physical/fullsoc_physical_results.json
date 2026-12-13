@@ -64,7 +64,7 @@
   "honesty": {
     "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
     "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
-    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); the flop-cache routed top reaches CTS then global route OOMs at 23.94 GB on the 23 GB machine; no routed 1000-record UART log."
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); flop-cache routed top OOMs at 5_1 global route (23.94 GB) on the 23 GB machine; mapped trace-harness Verilator build OOMs at 22.55 GB; no routed 1000-record UART log."
   },
   "boundary_flopmap_attempt": {
     "status": "FAIL",
@@ -151,5 +151,14 @@
       "place_density": 0.15,
       "bank_pitch_um": 1500
     }
+  },
+  "trace_replay_harness": {
+    "status": "FAIL_BUILD_OOM",
+    "source": "D:/student-mini-v1-cpu-gpu-build/fullsoc-trace-replay/trace_replay.cpp",
+    "wrapper": "D:/student-mini-v1-cpu-gpu-build/fullsoc-trace-replay/trace_dut.sv",
+    "attempted_netlist": "boundary-banked 1_2_yosys.v (mapped, 380k std cells + 25 async banks)",
+    "verilator_peak_rss_gb": 22.55,
+    "machine_memory_gb": 23,
+    "note": "Verilator elaboration of the mapped 380k-cell netlist + 25 banks reaches 22.55 GB and thrashes/OOMs on the 23 GB machine. The generic boundary_banked flopmap builds in ~7 GB but runs at ~1.9k cycles/s (about 20 h for the full 134M-cycle trace). The trace-driven methodology is implemented; the mapped build needs a >=32 GB machine."
   }
 }

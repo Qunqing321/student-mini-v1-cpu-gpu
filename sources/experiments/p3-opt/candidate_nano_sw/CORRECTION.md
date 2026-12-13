@@ -88,3 +88,20 @@ blocker is RAM for GRT, not CPU/GPU contention.
 Consequence: on this 23 GB machine the flop-cache full-SoC cannot be routed.
 A >=32 GB machine (or a gate-equivalent async cache macro / synchronous-memory
 RTL adaptation) is required before a routed 1000-record UART can be produced.
+
+## Memory limits of the remaining path
+
+The user asked whether GPU and CPU can run at once. They can: the GPU
+`student_mini` simulations (~0.2 GB, 2 cores each) and the CPU OpenROAD route
+ran together for hours. The real blocker is RAM, not contention:
+
+- `do-5_1_grt` peaks at **23.94 GB** even on a 16 x 14 mm die at 0.15 density;
+  the 23 GB machine OOM-kills it (Error 247).
+- The Verilator trace harness on the **mapped** 380k-cell netlist peaks at
+  **22.55 GB** during elaboration; the 23 GB machine thrashes/OOMs.
+- The generic flopmap trace harness builds in ~7 GB, but its replay speed is
+  ~1.9k cycles/s, about 20 h for the full 134M-cycle trace.
+
+So both the routed netlist and the mapped trace replay need a **>=32 GB**
+machine. The generic trace replay is possible on this machine but takes about a
+day. No routed 1000-record UART log exists yet.

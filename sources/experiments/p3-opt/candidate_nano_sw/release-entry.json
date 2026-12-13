@@ -398,6 +398,12 @@
       "route_status": "FAIL_OOM",
       "grt_peak_memory_gb": 23.94,
       "grt_error": 247
+    },
+    "trace_replay_harness": {
+      "status": "FAIL_BUILD_OOM",
+      "verilator_peak_rss_gb": 22.55,
+      "machine_memory_gb": 23,
+      "note": "mapped 380k-cell trace harness needs >=32 GB; generic harness ~20 h replay"
     }
   },
   "corrections": [
