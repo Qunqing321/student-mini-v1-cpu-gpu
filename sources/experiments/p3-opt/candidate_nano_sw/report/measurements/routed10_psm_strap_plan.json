@@ -1,0 +1,807 @@
+{
+ "pin_info": {
+  "VDD": {
+   "minx": 46.58,
+   "maxx": 455.28,
+   "centers": [
+    47.379999999999995,
+    74.52,
+    101.66,
+    128.8,
+    155.94,
+    183.07999999999998,
+    210.22,
+    237.36,
+    264.5,
+    291.64,
+    318.78,
+    345.92,
+    373.06,
+    400.2,
+    427.34000000000003,
+    454.48
+   ],
+   "y0": 21.52,
+   "y1": 478.96
+  },
+  "VSS": {
+   "minx": 33.01,
+   "maxx": 468.85,
+   "centers": [
+    33.81,
+    60.95,
+    88.09,
+    115.23,
+    142.37,
+    169.51,
+    196.64999999999998,
+    223.79000000000002,
+    250.93,
+    278.07,
+    305.21000000000004,
+    332.35,
+    359.49,
+    386.63,
+    413.77,
+    440.90999999999997,
+    468.05
+   ],
+   "y0": 21.52,
+   "y1": 478.96
+  }
+ },
+ "banks": {
+  "bank_00": [
+   500.02,
+   500.0
+  ],
+  "bank_01": [
+   1400.24,
+   500.0
+  ],
+  "bank_02": [
+   2300.0,
+   500.0
+  ],
+  "bank_03": [
+   3200.22,
+   500.0
+  ],
+  "bank_04": [
+   4100.44,
+   500.0
+  ],
+  "bank_05": [
+   500.02,
+   1400.0
+  ],
+  "bank_06": [
+   1400.24,
+   1400.0
+  ],
+  "bank_07": [
+   2300.0,
+   1400.0
+  ],
+  "bank_08": [
+   3200.22,
+   1400.0
+  ],
+  "bank_09": [
+   4100.44,
+   1400.0
+  ],
+  "bank_10": [
+   500.02,
+   2300.0
+  ],
+  "bank_11": [
+   1400.24,
+   2300.0
+  ],
+  "bank_12": [
+   2300.0,
+   2300.0
+  ],
+  "bank_13": [
+   3200.22,
+   2300.0
+  ],
+  "bank_14": [
+   4100.44,
+   2300.0
+  ],
+  "bank_15": [
+   500.02,
+   3200.0
+  ],
+  "bank_16": [
+   1400.24,
+   3200.0
+  ],
+  "bank_17": [
+   2300.0,
+   3200.0
+  ],
+  "bank_18": [
+   3200.22,
+   3200.0
+  ],
+  "bank_19": [
+   4100.44,
+   3200.0
+  ],
+  "bank_20": [
+   500.02,
+   4100.0
+  ],
+  "bank_21": [
+   1400.24,
+   4100.0
+  ],
+  "bank_22": [
+   2300.0,
+   4100.0
+  ],
+  "bank_23": [
+   3200.22,
+   4100.0
+  ],
+  "bank_24": [
+   4100.44,
+   4100.0
+  ]
+ },
+ "chosen": {
+  "bank_00": {
+   "VDD": {
+    "side": "L",
+    "target_x": 481.62,
+    "dist": 18.399999999999977,
+    "y_center_dbu": 776900,
+    "y_center_um": 776.9,
+    "sx0": 480820,
+    "sx1": 955300,
+    "ntracks": 120,
+    "conflicts_route": 0,
+    "conflicts_macro": 14
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 495.19,
+    "dist": 4.829999999999984,
+    "y_center_dbu": 528700,
+    "y_center_um": 528.7,
+    "sx0": 494390,
+    "sx1": 968870,
+    "ntracks": 120,
+    "conflicts_route": 0,
+    "conflicts_macro": 14
+   }
+  },
+  "bank_01": {
+   "VDD": {
+    "side": "R",
+    "target_x": 1920.04,
+    "dist": 19.799999999999955,
+    "y_center_dbu": 770100,
+    "y_center_um": 770.1,
+    "sx0": 1446820,
+    "sx1": 1920840,
+    "ntracks": 119,
+    "conflicts_route": 0,
+    "conflicts_macro": 15
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 1906.47,
+    "dist": 6.230000000000018,
+    "y_center_dbu": 525300,
+    "y_center_um": 525.3,
+    "sx0": 1433250,
+    "sx1": 1907270,
+    "ntracks": 119,
+    "conflicts_route": 0,
+    "conflicts_macro": 15
+   }
+  },
+  "bank_02": {
+   "VDD": {
+    "side": "R",
+    "target_x": 2815.66,
+    "dist": 15.659999999999854,
+    "y_center_dbu": 780300,
+    "y_center_um": 780.3,
+    "sx0": 2346580,
+    "sx1": 2816460,
+    "ntracks": 117,
+    "conflicts_route": 0,
+    "conflicts_macro": 17
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 2802.09,
+    "dist": 2.0900000000001455,
+    "y_center_dbu": 528700,
+    "y_center_um": 528.7,
+    "sx0": 2333010,
+    "sx1": 2802890,
+    "ntracks": 117,
+    "conflicts_route": 0,
+    "conflicts_macro": 17
+   }
+  },
+  "bank_03": {
+   "VDD": {
+    "side": "L",
+    "target_x": 3195.62,
+    "dist": 4.599999999999909,
+    "y_center_dbu": 773500,
+    "y_center_um": 773.5,
+    "sx0": 3194820,
+    "sx1": 3655500,
+    "ntracks": 122,
+    "conflicts_route": 0,
+    "conflicts_macro": 12
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 3182.05,
+    "dist": 18.169999999999618,
+    "y_center_dbu": 528700,
+    "y_center_um": 528.7,
+    "sx0": 3181250,
+    "sx1": 3669070,
+    "ntracks": 122,
+    "conflicts_route": 0,
+    "conflicts_macro": 12
+   }
+  },
+  "bank_04": {
+   "VDD": {
+    "side": "R",
+    "target_x": 4606.9,
+    "dist": 6.460000000000036,
+    "y_center_dbu": 780300,
+    "y_center_um": 780.3,
+    "sx0": 4147020,
+    "sx1": 4607700,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 4620.47,
+    "dist": 20.030000000000655,
+    "y_center_dbu": 528700,
+    "y_center_um": 528.7,
+    "sx0": 4133450,
+    "sx1": 4621270,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   }
+  },
+  "bank_05": {
+   "VDD": {
+    "side": "L",
+    "target_x": 481.62,
+    "dist": 18.399999999999977,
+    "y_center_dbu": 1688100,
+    "y_center_um": 1688.1,
+    "sx0": 480820,
+    "sx1": 955300,
+    "ntracks": 111,
+    "conflicts_route": 0,
+    "conflicts_macro": 23
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 495.19,
+    "dist": 4.829999999999984,
+    "y_center_dbu": 1436500,
+    "y_center_um": 1436.5,
+    "sx0": 494390,
+    "sx1": 968870,
+    "ntracks": 111,
+    "conflicts_route": 0,
+    "conflicts_macro": 23
+   }
+  },
+  "bank_06": {
+   "VDD": {
+    "side": "R",
+    "target_x": 1920.04,
+    "dist": 19.799999999999955,
+    "y_center_dbu": 1677900,
+    "y_center_um": 1677.9,
+    "sx0": 1446820,
+    "sx1": 1920840,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 1906.47,
+    "dist": 6.230000000000018,
+    "y_center_dbu": 1422900,
+    "y_center_um": 1422.9,
+    "sx0": 1433250,
+    "sx1": 1907270,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   }
+  },
+  "bank_07": {
+   "VDD": {
+    "side": "R",
+    "target_x": 2815.66,
+    "dist": 15.659999999999854,
+    "y_center_dbu": 1677900,
+    "y_center_um": 1677.9,
+    "sx0": 2346580,
+    "sx1": 2816460,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 2802.09,
+    "dist": 2.0900000000001455,
+    "y_center_dbu": 1429700,
+    "y_center_um": 1429.7,
+    "sx0": 2333010,
+    "sx1": 2802890,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   }
+  },
+  "bank_08": {
+   "VDD": {
+    "side": "L",
+    "target_x": 3195.62,
+    "dist": 4.599999999999909,
+    "y_center_dbu": 1657500,
+    "y_center_um": 1657.5,
+    "sx0": 3194820,
+    "sx1": 3655500,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 3182.05,
+    "dist": 18.169999999999618,
+    "y_center_dbu": 1422900,
+    "y_center_um": 1422.9,
+    "sx0": 3181250,
+    "sx1": 3669070,
+    "ntracks": 118,
+    "conflicts_route": 0,
+    "conflicts_macro": 16
+   }
+  },
+  "bank_09": {
+   "VDD": {
+    "side": "R",
+    "target_x": 4606.9,
+    "dist": 6.460000000000036,
+    "y_center_dbu": 1691500,
+    "y_center_um": 1691.5,
+    "sx0": 4147020,
+    "sx1": 4607700,
+    "ntracks": 110,
+    "conflicts_route": 0,
+    "conflicts_macro": 24
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 4620.47,
+    "dist": 20.030000000000655,
+    "y_center_dbu": 1422900,
+    "y_center_um": 1422.9,
+    "sx0": 4133450,
+    "sx1": 4621270,
+    "ntracks": 110,
+    "conflicts_route": 0,
+    "conflicts_macro": 24
+   }
+  },
+  "bank_10": {
+   "VDD": {
+    "side": "L",
+    "target_x": 481.62,
+    "dist": 18.399999999999977,
+    "y_center_dbu": 2575500,
+    "y_center_um": 2575.5,
+    "sx0": 480820,
+    "sx1": 955300,
+    "ntracks": 115,
+    "conflicts_route": 0,
+    "conflicts_macro": 19
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 495.19,
+    "dist": 4.829999999999984,
+    "y_center_dbu": 2330700,
+    "y_center_um": 2330.7,
+    "sx0": 494390,
+    "sx1": 968870,
+    "ntracks": 115,
+    "conflicts_route": 0,
+    "conflicts_macro": 19
+   }
+  },
+  "bank_11": {
+   "VDD": {
+    "side": "R",
+    "target_x": 1920.04,
+    "dist": 19.799999999999955,
+    "y_center_dbu": 2585700,
+    "y_center_um": 2585.7,
+    "sx0": 1446820,
+    "sx1": 1920840,
+    "ntracks": 105,
+    "conflicts_route": 0,
+    "conflicts_macro": 29
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 1906.47,
+    "dist": 6.230000000000018,
+    "y_center_dbu": 2323900,
+    "y_center_um": 2323.9,
+    "sx0": 1433250,
+    "sx1": 1907270,
+    "ntracks": 105,
+    "conflicts_route": 0,
+    "conflicts_macro": 29
+   }
+  },
+  "bank_12": {
+   "VDD": {
+    "side": "R",
+    "target_x": 2815.66,
+    "dist": 15.659999999999854,
+    "y_center_dbu": 2589100,
+    "y_center_um": 2589.1,
+    "sx0": 2346580,
+    "sx1": 2816460,
+    "ntracks": 112,
+    "conflicts_route": 1,
+    "conflicts_macro": 21
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 2802.09,
+    "dist": 2.0900000000001455,
+    "y_center_dbu": 2585700,
+    "y_center_um": 2585.7,
+    "sx0": 2333010,
+    "sx1": 2802890,
+    "ntracks": 113,
+    "conflicts_route": 0,
+    "conflicts_macro": 21
+   }
+  },
+  "bank_13": {
+   "VDD": {
+    "side": "L",
+    "target_x": 3195.62,
+    "dist": 4.599999999999909,
+    "y_center_dbu": 2599300,
+    "y_center_um": 2599.3,
+    "sx0": 3194820,
+    "sx1": 3655500,
+    "ntracks": 106,
+    "conflicts_route": 0,
+    "conflicts_macro": 28
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 3182.05,
+    "dist": 18.169999999999618,
+    "y_center_dbu": 2323900,
+    "y_center_um": 2323.9,
+    "sx0": 3181250,
+    "sx1": 3669070,
+    "ntracks": 106,
+    "conflicts_route": 0,
+    "conflicts_macro": 28
+   }
+  },
+  "bank_14": {
+   "VDD": {
+    "side": "R",
+    "target_x": 4606.9,
+    "dist": 6.460000000000036,
+    "y_center_dbu": 2616300,
+    "y_center_um": 2616.3,
+    "sx0": 4147020,
+    "sx1": 4607700,
+    "ntracks": 95,
+    "conflicts_route": 0,
+    "conflicts_macro": 39
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 4620.47,
+    "dist": 20.030000000000655,
+    "y_center_dbu": 2334100,
+    "y_center_um": 2334.1,
+    "sx0": 4133450,
+    "sx1": 4621270,
+    "ntracks": 95,
+    "conflicts_route": 0,
+    "conflicts_macro": 39
+   }
+  },
+  "bank_15": {
+   "VDD": {
+    "side": "L",
+    "target_x": 481.62,
+    "dist": 18.399999999999977,
+    "y_center_dbu": 3510500,
+    "y_center_um": 3510.5,
+    "sx0": 480820,
+    "sx1": 955300,
+    "ntracks": 100,
+    "conflicts_route": 0,
+    "conflicts_macro": 34
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 495.19,
+    "dist": 4.829999999999984,
+    "y_center_dbu": 3245300,
+    "y_center_um": 3245.3,
+    "sx0": 494390,
+    "sx1": 968870,
+    "ntracks": 100,
+    "conflicts_route": 0,
+    "conflicts_macro": 34
+   }
+  },
+  "bank_16": {
+   "VDD": {
+    "side": "R",
+    "target_x": 1920.04,
+    "dist": 19.799999999999955,
+    "y_center_dbu": 3496900,
+    "y_center_um": 3496.9,
+    "sx0": 1446820,
+    "sx1": 1920840,
+    "ntracks": 107,
+    "conflicts_route": 0,
+    "conflicts_macro": 27
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 1906.47,
+    "dist": 6.230000000000018,
+    "y_center_dbu": 3241900,
+    "y_center_um": 3241.9,
+    "sx0": 1433250,
+    "sx1": 1907270,
+    "ntracks": 107,
+    "conflicts_route": 0,
+    "conflicts_macro": 27
+   }
+  },
+  "bank_17": {
+   "VDD": {
+    "side": "R",
+    "target_x": 2815.66,
+    "dist": 15.659999999999854,
+    "y_center_dbu": 3500300,
+    "y_center_um": 3500.3,
+    "sx0": 2346580,
+    "sx1": 2816460,
+    "ntracks": 105,
+    "conflicts_route": 0,
+    "conflicts_macro": 29
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 2802.09,
+    "dist": 2.0900000000001455,
+    "y_center_dbu": 3224900,
+    "y_center_um": 3224.9,
+    "sx0": 2333010,
+    "sx1": 2802890,
+    "ntracks": 105,
+    "conflicts_route": 0,
+    "conflicts_macro": 29
+   }
+  },
+  "bank_18": {
+   "VDD": {
+    "side": "L",
+    "target_x": 3195.62,
+    "dist": 4.599999999999909,
+    "y_center_dbu": 3490100,
+    "y_center_um": 3490.1,
+    "sx0": 3194820,
+    "sx1": 3655500,
+    "ntracks": 107,
+    "conflicts_route": 0,
+    "conflicts_macro": 27
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 3182.05,
+    "dist": 18.169999999999618,
+    "y_center_dbu": 3238500,
+    "y_center_um": 3238.5,
+    "sx0": 3181250,
+    "sx1": 3669070,
+    "ntracks": 107,
+    "conflicts_route": 0,
+    "conflicts_macro": 27
+   }
+  },
+  "bank_19": {
+   "VDD": {
+    "side": "R",
+    "target_x": 4606.9,
+    "dist": 6.460000000000036,
+    "y_center_dbu": 3479900,
+    "y_center_um": 3479.9,
+    "sx0": 4147020,
+    "sx1": 4607700,
+    "ntracks": 117,
+    "conflicts_route": 0,
+    "conflicts_macro": 17
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 4620.47,
+    "dist": 20.030000000000655,
+    "y_center_dbu": 3483300,
+    "y_center_um": 3483.3,
+    "sx0": 4133450,
+    "sx1": 4621270,
+    "ntracks": 116,
+    "conflicts_route": 1,
+    "conflicts_macro": 17
+   }
+  },
+  "bank_20": {
+   "VDD": {
+    "side": "L",
+    "target_x": 481.62,
+    "dist": 18.399999999999977,
+    "y_center_dbu": 4357100,
+    "y_center_um": 4357.1,
+    "sx0": 480820,
+    "sx1": 955300,
+    "ntracks": 131,
+    "conflicts_route": 0,
+    "conflicts_macro": 4
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 495.19,
+    "dist": 4.829999999999984,
+    "y_center_dbu": 4122500,
+    "y_center_um": 4122.5,
+    "sx0": 494390,
+    "sx1": 968870,
+    "ntracks": 131,
+    "conflicts_route": 0,
+    "conflicts_macro": 4
+   }
+  },
+  "bank_21": {
+   "VDD": {
+    "side": "R",
+    "target_x": 1920.04,
+    "dist": 19.799999999999955,
+    "y_center_dbu": 4350300,
+    "y_center_um": 4350.3,
+    "sx0": 1446820,
+    "sx1": 1920840,
+    "ntracks": 135,
+    "conflicts_route": 0,
+    "conflicts_macro": 0
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 1906.47,
+    "dist": 6.230000000000018,
+    "y_center_dbu": 4122500,
+    "y_center_um": 4122.5,
+    "sx0": 1433250,
+    "sx1": 1907270,
+    "ntracks": 135,
+    "conflicts_route": 0,
+    "conflicts_macro": 0
+   }
+  },
+  "bank_22": {
+   "VDD": {
+    "side": "R",
+    "target_x": 2815.66,
+    "dist": 15.659999999999854,
+    "y_center_dbu": 4357100,
+    "y_center_um": 4357.1,
+    "sx0": 2346580,
+    "sx1": 2816460,
+    "ntracks": 131,
+    "conflicts_route": 0,
+    "conflicts_macro": 4
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 2802.09,
+    "dist": 2.0900000000001455,
+    "y_center_dbu": 4122500,
+    "y_center_um": 4122.5,
+    "sx0": 2333010,
+    "sx1": 2802890,
+    "ntracks": 131,
+    "conflicts_route": 0,
+    "conflicts_macro": 4
+   }
+  },
+  "bank_23": {
+   "VDD": {
+    "side": "L",
+    "target_x": 3195.62,
+    "dist": 4.599999999999909,
+    "y_center_dbu": 4350300,
+    "y_center_um": 4350.3,
+    "sx0": 3194820,
+    "sx1": 3655500,
+    "ntracks": 135,
+    "conflicts_route": 0,
+    "conflicts_macro": 0
+   },
+   "VSS": {
+    "side": "L",
+    "target_x": 3182.05,
+    "dist": 18.169999999999618,
+    "y_center_dbu": 4122500,
+    "y_center_um": 4122.5,
+    "sx0": 3181250,
+    "sx1": 3669070,
+    "ntracks": 135,
+    "conflicts_route": 0,
+    "conflicts_macro": 0
+   }
+  },
+  "bank_24": {
+   "VDD": {
+    "side": "R",
+    "target_x": 4606.9,
+    "dist": 6.460000000000036,
+    "y_center_dbu": 4350300,
+    "y_center_um": 4350.3,
+    "sx0": 4147020,
+    "sx1": 4607700,
+    "ntracks": 135,
+    "conflicts_route": 0,
+    "conflicts_macro": 0
+   },
+   "VSS": {
+    "side": "R",
+    "target_x": 4620.47,
+    "dist": 20.030000000000655,
+    "y_center_dbu": 4122500,
+    "y_center_um": 4122.5,
+    "sx0": 4133450,
+    "sx1": 4621270,
+    "ntracks": 135,
+    "conflicts_route": 0,
+    "conflicts_macro": 0
+   }
+  }
+ }
+}

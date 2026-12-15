@@ -164,3 +164,25 @@ top 的最终签核也尚未完成。
   当前 **IN_PROGRESS**，尚未完成 134,101,816 cycles，不能写成 PASS。
 - 原网表回放仍在并行运行（当前 4M+ / 0 mismatch）。
 
+### ECO 副本 PSM 修复与 orientation 修正（2026-12-15 追加）
+
+- 已定位并修复两类 PSM 电源连接问题：
+  1. `boundary-10` 自定义 `pdn_met4.tcl` 缺少 macro grid，25 个 ROM bank 的
+     16×VDD / 17×VSS met4 引脚竖条未接入顶层 grid（原 400 PSM-0038 + 25
+     PSM-0039 + PSM-0069）；
+  2. hold ECO buffer `hold1970` 在 MX/FS row 中被放成 R0/N，VPWR/VGND 与
+     相反 followpin 对齐；已改为 MX/FS，位置/bbox 不变，电源引脚对齐
+     VDD/VSS followpin，A/X 信号 pin 仍覆盖既有手动布线端点。
+- 修复：25 bank 共新增 50 条 met5 strap（VDD 25 + VSS 25，宽 1.6 um）与
+  875 个 M4M5_PR via（VDD 425、VSS 450）；strap track 避开了顶层 met5 信号和
+  bank GDS 内部 met5 图形（≥1.6 um 间距）。
+- 验证：pre-fill ECO 副本 `check_power_grid` 对 VDD/VSS 均报告
+  `All shapes on net VDD/VSS are connected`；最终 fill ODB 回读确认
+  `25 met5 strap / 425 VDD vias / 450 VSS vias` 与 `hold1970 orient=MX`；
+  KLayout GDS merge 成功（No orphan cells）。
+- 新独立工件在 `/mnt/e/routed10_eco_psm`：`6_1_fill_eco_psm.odb`、
+  `6_final_eco_psm.def`、`6_final_eco_psm.gds`、`6_final_eco_psm.v`、
+  `6_final_eco_psm.sdc`。详见 `report/measurements/routed10_psm_fix_status.md`。
+- 旧 ECO 工件、原 `boundary-10/6_final.*` 与后台 routed replay 均未触碰；
+  完整 6_report/IR-drop、antenna、重新 SPEF/STA 与 ECO 1000 条 replay 仍未
+  完成，整体仍 `HOLD`。

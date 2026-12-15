@@ -200,3 +200,31 @@ WSL root 恢复后，利用了 E: 空间（`/mnt/e/routed10_eco_final`）生成�
 - 说明：ECO 网表回放使用与原 routed 网表相同的 `sky130_clean_lib.v` 零延迟功能模型
   和同一份 `port-trace.txt` 输入；原网表回放仍在并行运行，两者互不覆盖输出目录。
 
+### 5.6 ECO 副本 PSM 修复（2026-12-15 追加）
+
+- 根因 1：`boundary-10` 自定义 `pdn_met4.tcl` 未包含 macro PDN grid，25 个
+  ROM bank 的 VDD/VSS met4 引脚（16 条 VDD + 17 条 VSS 竖条/bank）未接顶层
+  grid；原 6_report 报 400 条 PSM-0038 + 25 条 PSM-0039（VDD）并在 PSM-0069
+  中止，VSS 有同类问题。
+- 根因 2：hold ECO buffer `hold1970` 放在需要 `MX/FS` 的 row_2909 时用了
+  `R0/N`，VPWR/VGND 落到相反的 met1 followpin；已改为 `MX`（DEF `FS`），
+  保持 bbox/location `(5025040,7934240)-(5028720,7936960)` 不变，VPWR 对齐
+  VDD followpin y=7934240，VGND 对齐 VSS followpin y=7936960，A/X 信号 pin
+  仍与既有手动布线端点重叠。
+- 在独立 ECO 副本上为 25 bank 增加 50 条水平 met5 strap（25 VDD + 25 VSS，
+  宽 1.6 um，避开顶层 met5 信号与 bank GDS 内部 met5 图形）和 875 个
+  `M4M5_PR` via（VDD 425 = 16×25+25；VSS 450 = 17×25+25）。
+- 验证：pre-fill ECO 副本 `check_power_grid` 输出 `All shapes on net VDD/VSS
+  are connected`、`CHECK_VDD_OK=1` / `CHECK_VSS_OK=1`；最终 fill ODB 回读
+  `met5_box=25`、`m4m5_techvia=425/450`，`hold1970 orient=MX`；日志
+  `report/measurements/routed10_psm_fix_prefill_check.log`、
+  `routed10_psm_fix_saved_inspect.log`；详见
+  `report/measurements/routed10_psm_fix_status.md`。
+- 新独立工件在 `/mnt/e/routed10_eco_psm`：`6_1_fill_eco_psm.odb`（4,695,743,242
+  bytes, SHA `42d2d192...`）、`6_final_eco_psm.def`（2,225,786,389 bytes,
+  SHA `66045277...`）、`6_final_eco_psm.gds`（2,161,280,866 bytes, SHA
+  `b75fde92...`）、`6_final_eco_psm.v`（SHA 同旧 ECO）、`6_final_eco_psm.sdc`；
+  KLayout GDS merge 通过（`No orphan cells`）。
+- 未修改旧 `/mnt/e/routed10_eco_final`、原 `boundary-10/6_final.*` 和后台
+  回放；完整 6_report/IR-drop、antenna、重新 SPEF/STA 与 1000 条 routed
+  replay 仍未闭合，整体保持 `HOLD`。

@@ -421,6 +421,86 @@
       "environment_blocker": {
         "status": "RESOLVED_AFTER_WSL_RESTART_AND_C_cleanup",
         "note": "root ext4 recovered rw; background routed replay restarted from cycle 0 and is running"
+      },
+      "psm_fix": {
+        "status": "PSM_CONNECTIVITY_FIXED_ON_ECO_COPY_FULL_6_REPORT_AND_ANTENNA_OPEN",
+        "evidence": "report/measurements/routed10_psm_fix_status.md",
+        "root_causes": [
+          "boundary-10 custom pdn_met4.tcl omitted macro PDN grid, leaving 25 ROM bank VDD/VSS met4 pin stripes disconnected (400 PSM-0038 VDD shapes + 25 PSM-0039 bank VDD instances on original 6_report; VSS same class)",
+          "ECO hold buffer hold1970 was placed R0/N in an MX/FS row, swapping VPWR/VGND onto opposite met1 followpin rails"
+        ],
+        "fix": {
+          "met5_straps_vdd": 25,
+          "met5_straps_vss": 25,
+          "strap_width_um": 1.6,
+          "m4m5_vias_vdd": 425,
+          "m4m5_vias_vss": 450,
+          "hold1970_orientation": "MX (DEF FS)",
+          "hold1970_location_dbu": [
+            5025040,
+            7934240
+          ],
+          "hold1970_bbox_dbu": [
+            5025040,
+            7934240,
+            5028720,
+            7936960
+          ],
+          "strap_plan": "report/measurements/routed10_psm_strap_plan.json"
+        },
+        "verification": {
+          "prefill_check_power_grid_vdd": "PSM-0040 All shapes on net VDD are connected / CHECK_VDD_OK=1",
+          "prefill_check_power_grid_vss": "PSM-0040 All shapes on net VSS are connected / CHECK_VSS_OK=1",
+          "prefill_log": "report/measurements/routed10_psm_fix_prefill_check.log",
+          "prefill_script": "report/scripts/routed10_psm_check_prefill.tcl",
+          "saved_inspect": {
+            "log": "report/measurements/routed10_psm_fix_saved_inspect.log",
+            "hold1970_orient": "MX",
+            "vdd_met5_boxes": 25,
+            "vdd_m4m5_techvias": 425,
+            "vss_met5_boxes": 25,
+            "vss_m4m5_techvias": 450
+          },
+          "gds_merge_log": "report/measurements/routed10_psm_fix_gds_merge.log",
+          "apply_log": "report/measurements/routed10_psm_fix_apply.log"
+        },
+        "artifacts": {
+          "dir": "/mnt/e/routed10_eco_psm",
+          "odb": {
+            "file": "6_1_fill_eco_psm.odb",
+            "bytes": 4695743242,
+            "sha256": "42d2d192e3f84741488f07d1ec26f1487a40660eb1ae77c75b6d0642d3477255"
+          },
+          "def": {
+            "file": "6_final_eco_psm.def",
+            "bytes": 2225786389,
+            "sha256": "66045277c776eea274dab215a4360c3c2300d84391a0f9ed4d731ec4fc9005b8"
+          },
+          "gds": {
+            "file": "6_final_eco_psm.gds",
+            "bytes": 2161280866,
+            "sha256": "b75fde92c06f797de48f11a98d27c1be90de9c1b59fa71f429eaabf3c1d63361"
+          },
+          "verilog": {
+            "file": "6_final_eco_psm.v",
+            "bytes": 100267951,
+            "sha256": "9c3af930d3ba55ccdf6f9560f468eb77a672d84616e17912b5fd35adab2c98db"
+          },
+          "sdc": {
+            "file": "6_final_eco_psm.sdc",
+            "bytes": 39745,
+            "sha256": "487c2a23780a50f32f7c053186a45dacd5d2c40d9ff621a52146db91416a9d19"
+          }
+        },
+        "background_replay_unaffected": true,
+        "remaining_gaps": [
+          "full 6_report (RCX extract + analyze_power_grid/IR drop + 6_final.sdc) not rerun on new fill ODB",
+          "antenna still open (original 36,768 pin violations / 11,025 nets)",
+          "SPEF/STA not re-extracted after orientation/PSM physical update",
+          "ECO routed gate 1000-record replay still in progress",
+          "original boundary-10 6_final.* signoff object unchanged; overall HOLD"
+        ],
+        "note": "PSM connectivity fixed and checked on equivalent pre-fill ECO copy; final fill ODB readback confirms 50 met5 straps and 875 M4M5 vias; no final signoff or PROMOTE claim"
       }
     }
   }
