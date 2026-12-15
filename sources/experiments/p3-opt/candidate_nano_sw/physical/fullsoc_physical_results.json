@@ -400,7 +400,23 @@
           "ECO netlist not re-run through full 6_report/antenna/PSM",
           "ECO netlist not replayed for routed gate 1000 records",
           "original signoff object still antenna 36,768 pins + PSM-0039 25 bank VDD"
-        ]
+        ],
+        "eco_replay": {
+          "status": "IN_PROGRESS",
+          "netlist": "/mnt/e/routed10_eco_final/6_final_eco.v",
+          "netlist_sha256": "9C3AF930D3BA55CCDF6F9560F468EB77A672D84616E17912B5FD35ADAB2C98DB",
+          "binary": "/mnt/e/routed10_eco_replay/obj_clean_ni/Vtrace_dut",
+          "binary_sha256": "39d351f509f4cc3199b65e608a04c5765f5e7818a7a41b83b94db49123587e41",
+          "prefix_test": {
+            "cycles": 20000,
+            "mismatches": 0,
+            "log": "report/measurements/routed10_eco_test20k.log"
+          },
+          "out_dir": "/mnt/e/routed10_eco_replay/out-eco-full",
+          "watcher": "report/scripts/eco_replay_finalize.sh",
+          "expected_cycles": 134101816,
+          "note": "full 1000-record routed gate replay on ECO netlist started; not yet complete"
+        }
       },
       "environment_blocker": {
         "status": "RESOLVED_AFTER_WSL_RESTART_AND_C_cleanup",

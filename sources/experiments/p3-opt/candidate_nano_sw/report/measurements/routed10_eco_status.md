@@ -173,3 +173,30 @@ WSL root 恢复后，利用了 E: 空间（`/mnt/e/routed10_eco_final`）生成�
   VDD 问题仍存在，因此整体仍 `HOLD`。ECO 副本已具备 DEF/V/GDS/SPEF/SDC 与提取后
   setup/hold MET 证据（hold +0.08 ns），但不能宣称最终 PROMOTE。
 
+### 5.5 在 ECO 网表上重跑 routed gate 1000 条回放（已启动，IN_PROGRESS）
+
+- 构建对象：`/mnt/e/routed10_eco_final/6_final_eco.v`（SHA
+  `9C3AF930D3BA55CCDF6F9560F468EB77A672D84616E17912B5FD35ADAB2C98DB`）
+  + `sky130_clean_lib.v` + 25 个 ROM bank Verilog + `trace_dut.sv/trace_replay.cpp`；
+  构建目录 `/mnt/e/routed10_eco_replay`。
+- Verilator clean/no-inline 二进制：`/mnt/e/routed10_eco_replay/obj_clean_ni/Vtrace_dut`
+  - bytes：20M 级；SHA-256：
+    `39d351f509f4cc3199b65e608a04c5765f5e7818a7a41b83b94db49123587e41`
+  - 构建脚本副本：`report/scripts/eco_replay_build.sh`
+  - 转换/构建日志：`/mnt/e/routed10_eco_replay/convert_eco_ni.log`、
+    `/mnt/e/routed10_eco_replay/build_eco_ni.log`
+- 20k 前缀验证（`port-trace-20k.txt`）：
+  - `DONE checked=20000 mismatches=0 first=-1 cpu=0 native=0`
+  - `mismatch.log` 0 行
+  - 日志副本：`report/measurements/routed10_eco_test20k.log`
+- 全量 1000 条回放已启动：
+  - 脚本：`run_eco_full.sh`（副本 `report/scripts/eco_replay_run.sh`）
+  - 输出目录：`/mnt/e/routed10_eco_replay/out-eco-full/`
+  - 日志：`/mnt/e/routed10_eco_replay/run-eco-full.log`
+  - watcher：`finalize_routed10_eco.sh`（副本
+    `report/scripts/eco_replay_finalize.sh`），完成后写入
+    `fullsoc/routed10_eco_trace_1000.log` 和 `fullsoc/routed10_eco_replay_summary.json`
+  - 状态：**IN_PROGRESS**（完整 134,101,816 cycles；不能提前写成 1000 条 PASS）
+- 说明：ECO 网表回放使用与原 routed 网表相同的 `sky130_clean_lib.v` 零延迟功能模型
+  和同一份 `port-trace.txt` 输入；原网表回放仍在并行运行，两者互不覆盖输出目录。
+

@@ -236,8 +236,8 @@
     },
     "eco_status": {
       "path": "report/measurements/routed10_eco_status.md",
-      "bytes": 11075,
-      "sha256": "d4e63c59b741f382cbbc3b4960559d8c98ebe67c1bfb2cda6c52930a14d231de"
+      "bytes": 12802,
+      "sha256": "ed82bb90920a8d792c72e614bd4676fc1e5a4883c07f921f01297d02ab3079f6"
     },
     "spef_stats": {
       "path": "report/measurements/routed10_spef_stats.json",
@@ -308,6 +308,26 @@
       "path": "report/measurements/routed10_eco_write_verilog.log",
       "bytes": 360,
       "sha256": "0d684f4dcb7992e50e8f68e391ab3075ef86013d300acb343318e40de3b5ecb2"
+    },
+    "eco_test20k_log": {
+      "path": "report/measurements/routed10_eco_test20k.log",
+      "bytes": 83,
+      "sha256": "a0d2709a921b7b5e0e11939f1944c51f96583b0fcfef9bae0804ff6900bd6d2d"
+    },
+    "eco_replay_build": {
+      "path": "report/scripts/eco_replay_build.sh",
+      "bytes": 2917,
+      "sha256": "c44d795e24cf0735532e0cf431d7e43f2463366718c607c188e55dc06ebb2679"
+    },
+    "eco_replay_run": {
+      "path": "report/scripts/eco_replay_run.sh",
+      "bytes": 327,
+      "sha256": "93c466321a926a305bde45a5c95b3af135e5544d43c5ca9a0ebd2e14113d7815"
+    },
+    "eco_replay_finalize": {
+      "path": "report/scripts/eco_replay_finalize.sh",
+      "bytes": 1735,
+      "sha256": "d49e90ff95bf5836391c26aab512a11bdee6370485a30793ed1ecff222d4a24d"
     }
   }
 }

@@ -153,3 +153,14 @@ top 的最终签核也尚未完成。
 - 后台 routed 回放因 WSL root 故障/重启从 0 重新开始，目前运行中（上次观测
   3,000,000 / 134,101,816 cycles，mismatches=0，24 条 `STUDENT_CPU` 记录）。
 
+### ECO 网表 routed 回放（2026-12-15 追加）
+
+- 已用 E 盘独立构建 Verilator clean 二进制：`/mnt/e/routed10_eco_replay/obj_clean_ni/Vtrace_dut`
+  （输入 `6_final_eco.v`，SHA `9C3AF930...`；二进制 SHA
+  `39D351F509F4CC3199B65E608A04C5765F5E7818A7A41B83B94DB49123587E41`）。
+- 20k 前缀：`checked=20000 mismatches=0`（`routed10_eco_test20k.log`）。
+- 全量 1000 条 ECO routed 回放已在后台启动，输出在
+  `/mnt/e/routed10_eco_replay/out-eco-full/`，watcher `finalize_routed10_eco.sh` 已挂起；
+  当前 **IN_PROGRESS**，尚未完成 134,101,816 cycles，不能写成 PASS。
+- 原网表回放仍在并行运行（当前 4M+ / 0 mismatch）。
+
