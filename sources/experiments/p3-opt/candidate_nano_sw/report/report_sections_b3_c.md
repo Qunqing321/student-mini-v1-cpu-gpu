@@ -72,3 +72,73 @@
   1. 若换到互连 RC 更高/驱动更弱的工艺，SPEF 连线延时占比会从当前 1.09/4.68 ns（约 23%）上升，B1 逻辑努力模型低估会加剧；验证方法：用同网表抽取新工艺 SPEF 重新跑 STA，比较连线延时占比。
   2. 若把 I-cache 增大到显著大于当前 4 KiB，候选的 ibus 收益应缩小（因为当前 −47.17% ibus 很大程度来自取指路径/代码布局）；验证方法：同一 firmware 在不同 I-cache 配置的 RTL 复现，比较 ibus bytes 与 P1/P2/P3 cycles。
   3. 若把存储映射改为显式同步读流水且保持功能等价，cycles 会增加，当前 RTL 的 −41.8% P3/−24.25% Nano 不能直接沿用，必须重测；验证方法：同步化后同样 1000 records + 12 Nano sessions 重跑（当前尚未完成，标记为待验证）。
+
+## C2/C4/B3.2/D.5 新 10×10 routed flopmap top 补充（2026-12-15）
+
+以下数字只对应新路由对象 `boundary-10/6_final.v`（1 MHz，flopmap），
+不覆盖上面旧 10 ns CPU top / 旧 12 ns SRAM-macro fullsoc 的已交付结果。
+
+### C2 瓶颈（新 route 静态时序与功耗）
+
+- 最差 setup 路径：`boundary_VexRiscv.dBusWishbone_DAT_MOSI[19]$_DFFE_PP_/Q`
+  → `_1212105_` (`nand2_1`) → `_1212321_` (`o21ai_0`)
+  → `data_mem_grain14[151][3]$_DFFE_PP_/D`。
+  data arrival **641.66 ns**，data required **986.40 ns**，setup slack **+344.74 ns (MET)**。
+- 最差 hold 路径：`dataCache_1._zz_ways_0_datasymbol_read[1]` FF →
+  `dataCache_1.stageB_dataMux[1]` FF，data arrival **6.85 ns**，required **6.85 ns**，
+  hold slack **0.00 ns (VIOLATED)**（`repair_timing` 内部 WNS **-0.001 ns**，1 endpoint）。
+- 瓶颈特征：flopmap 未缓冲大扇出树，最差 setup 路径上
+  `MOSI[19]` net 挂 2054 sinks、总电容 11.0389 pF、树 Elmore 20.3746 ns；
+  输出 `build_soc_coursesimsoc_data_port_dat_w[115]` 挂 512 sinks、3.39971 pF、
+  树 Elmore 20.8992 ns（STA endpoint net 35.01 ns）。setup 余量大不代表签核通过：
+  hold/antenna/PSM/`6_final.sdc` 仍未闭合。
+- 新 route 只有 1 MHz vectorless `report_power`：total **18.2 mW**
+  （Sequential 9.99 / Clock 8.08 / Comb 0.123 / Macro 0 mW）。
+  全设计 SPEF：464,318 nets，总电容 14,093.621947 pF；按总电容的 αCV²f 系数为
+  45.6633 mW·α（报告 total 反推均匀等效 α≈0.3986），但这不是 workload SAIF。
+- 证据：`measurements/routed10_b1_handcalc.md`、
+  `measurements/routed10_b3_timing_equations.md`、
+  `measurements/routed10_physical_status.md`、`measurements/routed10_power_summary.json`。
+
+### C4 反思与迁移（新 route 数据支持的失效点）
+
+- 逻辑努力模型在新 flopmap top 上偏差更极端：两级组合段手算 4.565 ns / 522.355 ns
+  vs STA 合并段 74.10 ns / 452.82 ns（**-93.8% / +15.4%**）。原因是模型没有建模
+  2054-sink/512-sink 未缓冲树的慢 input slew 与分布式 RC；不能把旧 10 ns 的
+  -23.3% 偏差直接当成本设计的偏差范围。
+- 朴素 `R_sum*C_total/2` 对 `MOSI[19]` 给出 659.152 ns，而按 SPEF 树遍历的 Elmore
+  只有 20.3746 ns（高估 **32.4×**）；多分支网必须按树计算而不是把 ΣR 当串联电阻。
+- 对 `dat_w[115]`，树 Elmore 20.8992 ns 相对 STA endpoint net 35.01 ns 低 **40.3%**，
+  说明半耦合接地近似仍会漏掉 Miller/攻击线与 STA 波形整形；需要保留“模型偏差+
+  数据支持原因”而不只是给一个标量。
+- 物理签核反思：即使 `DRC 0` 且 setup +344.74 ns，hold 0.00 (VIOLATED)、
+  antenna 36,768 pin violations、`PSM-0069 bank_24/VDD`、缺少 `6_final.sdc`
+  仍会阻断 `PROMOTE`；签核必须逐项闭合，不能用 setup 余量替代。
+
+### B3.2 / D.5 条件与功耗口径
+
+- 新 route 功耗条件：**1 MHz（1000 ns）**、sky130hd tt 25 °C、1.8 V、**vectorless**；
+  暂无新 route 的 30-seed workload SAIF、因此暂无新 route 的 workload energy (D.5)
+  实测，不能把旧 10 ns top 的 178.027 mW / 100 MHz 30-seed 数据写成新 route 数据。
+- 旧 10 ns top / 旧 12 ns fullsoc 的 30-seed workload power/energy 证据仍保留在
+  `power_activity_results.json`、`measurements/b3_timing_equations.md`，
+  并继续只适用于旧对象。
+- 新 route 的正确性证据仍以后台 routed gate 1000 条回放完成并验证为准；
+  完成前 `candidate_gate_1000=false`，`HOLD` 不变。
+
+### 新 route 物理指标补充（2026-12-15）
+
+- `5_2_route.json`：detailed route 第 11 轮 DRC 0；signal+special nets 464,468+2；wirelength metric **82,253,349**；vias **4,964,338**（singlecut）；antenna violating **11,025 nets / 36,768 pins**。
+- `4_1_cts.json`：CTS hold buffers **1,636**；utilization before DPL **17.37%**；CTS estimated wirelength 61,710,200，detailed route 后 82,253,349。
+- `6_report.log`：`PSM-0038` **400** 条（met4 未连接 VDD shape）+ `PSM-0039` **25** 条（`bank_00/VDD`…`bank_24/VDD` 全部未连接），最终 `PSM-0069 Check connectivity failed on VDD`；`6_final.sdc` 未生成。
+
+### Hold ECO 副本补充（2026-12-15）
+
+- 原 `6_final.*` 签核对象 hold 仍为 0.00 ns (VIOLATED)。在 `5_2_route.odb` 副本上
+  `repair_timing -hold` 插入 1 个 hold buffer 后，`hold_after.rpt` 最差 min slack =
+  **+0.08 ns (MET)**，输出 `/home/qunqing/routed10_eco/5_2_route_hold.odb`
+  （SHA `966d622c...`）。
+- 尚未重新 detailed route / 提取 SPEF / 生成 GDS / 重跑 6_report，因此只是 ECO 预研
+  证据，不能作为最终签核 PASS；PSM 25 个 bank VDD 未连接 + 400 个 VDD shape 未连接、
+  antenna、`6_final.sdc` 仍 open。详见 `measurements/routed10_eco_status.md`。
+

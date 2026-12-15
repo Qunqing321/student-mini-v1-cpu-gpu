@@ -226,18 +226,18 @@
     },
     "timing_equations": {
       "path": "report/measurements/routed10_b3_timing_equations.md",
-      "bytes": 3563,
-      "sha256": "b3cc98bda7bfb72361ec6015b561bee3957d8c4e9ab9d8be54fd5a94cf484564"
+      "bytes": 4390,
+      "sha256": "fd4a6e287c40b15a5633633a1866be3a63475e898f5fd7a1bd0a85391a2abb63"
     },
     "physical_status": {
       "path": "report/measurements/routed10_physical_status.md",
-      "bytes": 5842,
-      "sha256": "ff9f1276508ff7838e31d02a0e1e9cd9bc2ae1dbc4e90968d45452eebdfcaf3b"
+      "bytes": 7717,
+      "sha256": "4329f3e7c9f019a0fa5642aa2566e3e86f0e8fbe1268f09ff94f3fb2380be86f"
     },
     "eco_status": {
       "path": "report/measurements/routed10_eco_status.md",
-      "bytes": 2834,
-      "sha256": "cf760730436d2447592aa57ca1a7612b7a303d9151d798f25236e4ddeb8352bb"
+      "bytes": 4430,
+      "sha256": "7da339cc0467709f5e1910a93b3bcb07e885e7b26dbc8e9824f126378ba1c6a7"
     },
     "spef_stats": {
       "path": "report/measurements/routed10_spef_stats.json",
@@ -258,6 +258,16 @@
       "path": "report/measurements/routed10_power_summary.json",
       "bytes": 950,
       "sha256": "91c9ed03778cba3eccf5f33bfa365dec5b781c904915657bff4454b9613e042c"
+    },
+    "eco_log_copy": {
+      "path": "report/measurements/routed10_hold_eco.log",
+      "bytes": 11280,
+      "sha256": "389f4ea779ded1eeecf9954bcdea2d8e9bb7a544179dde863ec0765f8f2aad6c"
+    },
+    "eco_hold_after": {
+      "path": "report/measurements/routed10_hold_after.rpt",
+      "bytes": 5837,
+      "sha256": "7952a2d7308c86e2bf7b61e20ee29e287a83780059a2588a0d548cea4f82afb3"
     }
   }
 }

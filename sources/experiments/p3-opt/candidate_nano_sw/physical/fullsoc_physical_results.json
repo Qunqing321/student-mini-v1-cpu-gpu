@@ -203,8 +203,37 @@
     },
     "final_report": {
       "status": "FAIL_PSM",
-      "error": "PSM-0069 bank_24/VDD connectivity failed",
-      "sdc_generated": false
+      "error": "PSM-0069 Check connectivity failed on VDD",
+      "sdc_generated": false,
+      "psm_0038_unconnected_vdd_shapes_met4": 400,
+      "psm_0039_unconnected_bank_vdd_instances": 25,
+      "unconnected_bank_instances": [
+        "bank_00/VDD",
+        "bank_01/VDD",
+        "bank_02/VDD",
+        "bank_03/VDD",
+        "bank_04/VDD",
+        "bank_05/VDD",
+        "bank_06/VDD",
+        "bank_07/VDD",
+        "bank_08/VDD",
+        "bank_09/VDD",
+        "bank_10/VDD",
+        "bank_11/VDD",
+        "bank_12/VDD",
+        "bank_13/VDD",
+        "bank_14/VDD",
+        "bank_15/VDD",
+        "bank_16/VDD",
+        "bank_17/VDD",
+        "bank_18/VDD",
+        "bank_19/VDD",
+        "bank_20/VDD",
+        "bank_21/VDD",
+        "bank_22/VDD",
+        "bank_23/VDD",
+        "bank_24/VDD"
+      ]
     },
     "replay": {
       "status": "IN_PROGRESS",
@@ -267,7 +296,7 @@
       "nano_cv2f_note": "new route vectorless only; no 30-seed workload SAIF yet"
     },
     "eco_pre_research": {
-      "status": "HOLD_NOT_FIXED_PRE_RESEARCH_ONLY",
+      "status": "HOLD_FIXED_IN_ODB_COPY_NOT_FINAL_SIGNOFF",
       "evidence": "report/measurements/routed10_eco_status.md",
       "hold_before": {
         "data_arrival_ns": 6.85,
@@ -275,13 +304,27 @@
         "slack_ns": 0.0,
         "status": "VIOLATED"
       },
-      "worst_endpoint": "boundary_VexRiscv.dataCache_1.stageB_dataMux[1]$_DFFE_PN_/D",
+      "worst_endpoint_before": "boundary_VexRiscv.dataCache_1.stageB_dataMux[1]$_DFFE_PN_/D",
       "repair_timing_hold": {
-        "endpoints_with_violations": 1,
-        "wns_ns": -0.001,
-        "tns_ns": -0.001,
-        "completed": false,
-        "note": "OpenROAD resizer/legalization RSS rose to ~13.9 GB and still growing under 28 GB WSL cap; stopped our ECO process to protect background routed replay; no repaired DB/report generated"
+        "attempts": 2,
+        "first_attempt": "stopped at ~13.9 GB RSS to protect background replay; no DB produced",
+        "second_attempt_completed": true,
+        "endpoints_with_hold_violations_before": 1,
+        "wns_before_ns": -0.001,
+        "tns_before_ns": -0.001,
+        "hold_buffers_inserted": 1,
+        "final_wns_ns": 0.078,
+        "final_tns_ns": 0.0,
+        "hold_after_slack_ns": 0.08,
+        "hold_after_status": "MET",
+        "hold_after_worst_startpoint": "boundary_VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[28]$_DFFE_PN_",
+        "hold_after_worst_endpoint": "boundary_VexRiscv.dataCache_1_io_cpu_writeBack_storeData[28]$_DFFE_PN_/D",
+        "output_odb": "/home/qunqing/routed10_eco/5_2_route_hold.odb",
+        "output_odb_bytes": 1455658341,
+        "output_odb_sha256": "966d622c9731fc9ea119cfe5e08a37eac6c8a67f3d129e2c1d211101fae2ef93",
+        "log_copy": "report/measurements/routed10_hold_eco.log",
+        "report_copy": "report/measurements/routed10_hold_after.rpt",
+        "note": "ECO copy only; detailed route, SPEF extraction, GDS, and 6_report not rerun; original 6_final still hold 0.00 VIOLATED; not final signoff"
       },
       "background_replay_unaffected": true
     }

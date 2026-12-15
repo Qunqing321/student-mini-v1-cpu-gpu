@@ -94,3 +94,21 @@ top 的最终签核也尚未完成。
 - Hold ECO 预研：`repair_timing -hold` 识别到 1 endpoint（`stageB_dataMux[1]$_DFFE_PN_/D`，WNS -0.001 ns，TNS -0.001 ns）；resizer/legalization 阶段 OpenROAD RSS 约 13.9 GB 且继续增长，为保护后台 routed 回放主动中止，未生成修复后 DB/报告；**hold 仍未修复**。详见 `report/measurements/routed10_eco_status.md`。
 - 后台 routed gate 回放未被触碰：继续运行（上次观测 10,000,000 / 134,101,816 cycles，mismatches=0，99 条 `STUDENT_CPU` 记录）。
 
+### PSM/VDD 修正（2026-12-15）
+
+- `6_report.log` 的电源连接失败不是单个 `bank_24/VDD`：实际是 **25 条 PSM-0039**（`bank_00/VDD`…`bank_24/VDD` 全部未连接）+ **400 条 PSM-0038**（met4 VDD shape 未连接），最终 `PSM-0069 Check connectivity failed on VDD`；`6_final.sdc` 未生成。
+
+### Hold ECO 副本结果（2026-12-15 追加）
+
+- 第二次独立 ECO 尝试成功完成：在 `5_2_route.odb` 副本上 `repair_timing -hold`
+  找到 1 个 hold endpoint（WNS/TNS -0.001 ns），插入 **1 个 hold buffer**；最终
+  `hold_after.rpt` 的最差 hold path slack = **+0.08 ns (MET)**，新最差路径为
+  `execute_to_memory_MEMORY_STORE_DATA_RF[28]` → `writeBack_storeData[28]`。
+- 输出 ODB：`/home/qunqing/routed10_eco/5_2_route_hold.odb`（SHA-256
+  `966d622c9731fc9ea119cfe5e08a37eac6c8a67f3d129e2c1d211101fae2ef93`）；日志与
+  报告副本：`report/measurements/routed10_hold_eco.log`、
+  `report/measurements/routed10_hold_after.rpt`。
+- 该 ECO 未重新 detailed route / SPEF / GDS / 6_report，因此**不是最终签核**；
+  原 `6_final.*` 对象 hold 仍记为 0.00 VIOLATED，整体仍 `HOLD`；PSM（25 个 bank VDD
+  + 400 个 shape 未连接）、antenna、`6_final.sdc` 仍 open。后台 routed 回放未触碰。
+

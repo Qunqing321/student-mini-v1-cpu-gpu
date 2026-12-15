@@ -68,3 +68,15 @@
   - routed gate netlist 的 1000 条逐周期回放：后台运行中，完成前不写成 gate PASS；
   - 新 route 物理签核仍缺 hold 修复、antenna（36,768 pin violations）、
     `PSM-0069 bank_24/VDD`、`6_final.sdc`，因此 `HOLD` 不变。
+
+## 4. Hold ECO 副本补充（2026-12-15 追加）
+
+- 原 `6_final.*` 签核对象的 hold 仍为 **0.00 ns (VIOLATED)**（WNS -0.001 ns）。
+- 在独立复制的 `5_2_route.odb` 上运行 `repair_timing -hold` 成功插入 **1 个 hold
+  buffer**：`hold_after.rpt` 的 min path slack 变为 **+0.08 ns (MET)**（新最差路径
+  `execute_to_memory_MEMORY_STORE_DATA_RF[28]` → `writeBack_storeData[28]`），
+  输出 `/home/qunqing/routed10_eco/5_2_route_hold.odb`（SHA `966d622c...`）。
+- 该 ECO 尚未重新 detailed route / 提取 SPEF / 生成 GDS / 重跑 `6_report`，所以
+  只能作为“hold 可闭合”的预研证据；**不能**把原 route 写成 hold MET 或最终签核 PASS。
+  详见 `routed10_eco_status.md`。
+

@@ -24,7 +24,7 @@
   - SHA-256: `7294e7377485c2bd770b2fbaaf59ac7f1be91a0154734d3443337ee78859b42a`
 - 信号 DRC：`5_route_drc.rpt` **0 violations**（detailed route 最终 iteration 0）。
 - 天线：`6_report` / antenna check **36,768 pin violations**（post-DRT 未修复；旧报告中 antenna 0 是旧 10 ns SRAM-macro top 的数字，不适用于本设计）。
-- 电源连接：`6_report` 失败于 `PSM-0069 Check connectivity failed on VDD`，报告 `bank_24/VDD` 未连接；`6_final.sdc` 未生成。
+- 电源连接：`6_report` 失败于 `PSM-0069 Check connectivity failed on VDD`；日志实际包含 **25 条 PSM-0039**（`bank_00/VDD` … `bank_24/VDD` 全部报未连接）和 **400 条 PSM-0038**（met4 上未连接 VDD shape）；`6_final.sdc` 未生成。
 
 ## 独立 STA（`sta_setup.rpt` / `sta_hold.rpt`）
 
@@ -75,4 +75,28 @@
 - `repair_timing -hold` 识别到 **1 endpoint**（`stageB_dataMux[1]$_DFFE_PN_/D`，WNS **-0.001 ns**，TNS **-0.001 ns**）；
 - 在 resizer/legalization 阶段该 OpenROAD 进程 RSS 升到约 13.9 GB 且继续增长，为保护后台 routed gate 回放（28 GB WSL 上限）主动中止；**没有得到修复后的 DB/报告，hold 仍未修复**；
 - 后台 routed gate 回放继续运行（mismatches=0），未受影响。
+
+## OpenROAD route metrics（来自 `boundary-10/5_2_route.json` / `4_1_cts.json`）
+
+- 详细布线迭代到第 11 轮 DRC 0；`detailedroute__route__net` = 464,468（signal）+ 2 special。
+- 最终详细布线 wirelength metric = **82,253,349**（OpenROAD DEF 单位，约 82.25 m）；vias = **4,964,338**（全部 singlecut）。
+- antenna：`detailedroute__antenna__violating__nets` = **11,025**，`__pins` = **36,768**。
+- CTS：`cts__design__instance__count__hold_buffer` = **1,636**；`cts__utilizatin__before__dpl` = **17.37%**；CTS estimated wirelength metric 61,710,200，detailed route 后升至 82,253,349。
+- 说明：CTS 阶段插过 1,636 个 hold buffer，但详细布线后独立 STA 仍出现 1 个 hold endpoint（WNS -0.001 ns），说明 route/CTS 后仍需最终 hold 闭合。
+
+## PSM/VDD 精确日志修正
+
+`6_report.log` 中：
+- `PSM-0038`（unconnected shape on net VDD, layer met4）：**400** 条；
+- `PSM-0039`（unconnected instance `<bank>/VDD`）：**25** 条，覆盖 `bank_00/VDD` 到 `bank_24/VDD` 全部 25 个 ROM bank，不只是 `bank_24`；
+- 最终错误：`[ERROR PSM-0069] Check connectivity failed on VDD.`（`final_report.tcl:61`）。
+
+## Hold ECO 副本（独立于 6_final 签核对象）
+
+- 原 route 的独立 STA hold 仍为 **0.00 ns (VIOLATED)**（`sta_hold.rpt`）。
+- 在 `5_2_route.odb` 副本上 `repair_timing -hold` 插入 1 个 hold buffer 后，
+  `hold_after.rpt` 最差 min slack = **+0.08 ns (MET)**；输出
+  `/home/qunqing/routed10_eco/5_2_route_hold.odb`（SHA `966d622c...`）。
+- 该副本未重跑 detailed route / SPEF / GDS / 6_report，因此不是最终签核；
+  antenna、PSM/VDD、`6_final.sdc` 仍 open。详见 `routed10_eco_status.md`。
 

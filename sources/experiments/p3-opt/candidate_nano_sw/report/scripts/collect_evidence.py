@@ -54,6 +54,8 @@ CORE_FILES = [
     CAND / "report/measurements/routed10_b1_handcalc.md",
     CAND / "report/measurements/routed10_b3_timing_equations.md",
     CAND / "report/measurements/routed10_eco_status.md",
+    CAND / "report/measurements/routed10_hold_after.rpt",
+    CAND / "report/measurements/routed10_hold_eco.log",
     CAND / "report/measurements/routed10_spef_stats.json",
     CAND / "report/measurements/routed10_elmore_stats.json",
     CAND / "report/measurements/routed10_elmore_path.json",

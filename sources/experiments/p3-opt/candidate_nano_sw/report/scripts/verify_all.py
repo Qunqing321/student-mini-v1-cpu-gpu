@@ -23,6 +23,8 @@ REQUIRED = [
     "measurements/routed10_b1_handcalc.md",
     "measurements/routed10_b3_timing_equations.md",
     "measurements/routed10_eco_status.md",
+    "measurements/routed10_hold_after.rpt",
+    "measurements/routed10_hold_eco.log",
     "measurements/routed10_spef_stats.json",
     "measurements/routed10_power_summary.json",
     "measurements/routed10_logic_effort_vs_sta.csv",

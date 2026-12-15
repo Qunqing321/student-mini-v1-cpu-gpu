@@ -1,0 +1,110 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+TRY_REPAIR_HOLD_ATTEMPT2
+[INFO RSZ-0046] Found 1 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.001 |  -0.001 | boundary_VexRiscv.dataCache_1.stageB_dataMux[1]$_DFFE_PN_/D
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[0\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[10\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[11\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[12\] has a large fanout of 1028 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[13\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[14\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[15\] has a large fanout of 1028 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[16\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[17\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[18\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[19\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[1\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[20\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[21\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[22\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[23\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[24\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[25\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[26\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[27\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[28\] has a large fanout of 1028 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[29\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[2\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[30\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[31\] has a large fanout of 1028 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[3\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[4\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[5\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[6\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[7\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[8\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.IBusCachedPlugin_cache._017_\[9\] has a large fanout of 1027 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[0\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[10\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[11\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[12\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[13\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[14\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[15\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[16\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[17\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[18\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[19\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[1\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[20\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[21\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[22\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[23\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[24\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[25\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[26\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[27\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[28\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[29\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[2\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[30\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[31\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[3\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[4\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[5\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[6\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[7\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[8\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dBusWishbone_DAT_MOSI\[9\] has a large fanout of 2055 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[0\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[1\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[2\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[3\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[4\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[5\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[6\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._061_\[7\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[0\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[1\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[2\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[3\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[4\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[5\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[6\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._064_\[7\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[0\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[1\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[2\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[3\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[4\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[5\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[6\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._067_\[7\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[0\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[1\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[2\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[3\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[4\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[5\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[6\] has a large fanout of 1025 terminals.
+[WARNING GRT-0281] Net boundary_VexRiscv.dataCache_1._070_\[7\] has a large fanout of 1025 terminals.
+    final |       0 |       1 |            0 |    +0.0% |   0.078 |   0.000 | boundary_VexRiscv.dataCache_1_io_cpu_writeBack_storeData[28]$_DFFE_PN_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 1 hold buffers.
+wns max 0.00
+tns max 0.00
