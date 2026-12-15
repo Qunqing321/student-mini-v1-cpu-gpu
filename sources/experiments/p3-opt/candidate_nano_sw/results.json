@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "PROMOTE",
+  "status": "HOLD",
   "kind": "cpu-p3-nano-sw-candidate",
   "platform": "cpu",
   "operator": "p3",
@@ -124,14 +124,16 @@
     "def_sha256": "8bbb748e3bfed598d0180c42d8b6d9a9b84d60a72438d452f6f119e479169a57"
   },
   "gate_1000": {
-    "status": "PASS",
+    "status": "RTL_BOUNDARY_REPLAY_ONLY",
     "records_seen": 1000,
     "record_mismatches": 0,
     "nano_match": true,
     "style": "full-SoC mapped gate netlist with 25 ROM banks, reference RTL SDRAM model",
     "console_sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c",
     "boundary_sha256": "346374bd73c53b74b65a16c50916456e3e34d6195ffbb4a80e2653beb6b831e0",
-    "cycles": 34670602
+    "cycles": 34670602,
+    "is_routed_gate": false,
+    "note": "RTL boundary replay with reference SoC SDRAM model; not a routed or mapped gate-netlist replay. See fullsoc/routed10_replay for the in-progress routed replay."
   },
   "traffic": {
     "records": {
@@ -278,7 +280,7 @@
     "gds": "physical/gds_manifest.json",
     "power": "power_activity_results.json"
   },
-  "note": "No CPU core RTL/ISA change. The 25 ROM banks were re-hardened and the CPU top rerouted to their new pin positions. The 1000-record gate check is the full-SoC mapped gate netlist with the 25 ROM banks; the routed top is separately signed off for setup/hold, DRC, antenna and GDS.",
+  "note": "CPU core/ISA/cache unchanged; firmware/ROM-only candidate. RTL 1000/1000 records and 12/12 Nano tokens pass. The earlier gate_1000 claim was reclassified as RTL boundary replay. A routed 10x10 flopmap gate-netlist replay is in progress; final signoff (hold/antenna/PSM/6_report) and the 12-session routed Nano evidence are still open.",
   "area": {
     "top_instance_area_um2": 8937580.0,
     "baseline_top_instance_area_um2": 8915120.0,
@@ -303,5 +305,41 @@
     "no_frozen_case_regression_over_5pct": true,
     "power_not_higher": true,
     "traffic_not_higher": true
+  },
+  "routed10_replay": {
+    "status": "IN_PROGRESS",
+    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
+    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
+    "trace": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/port-trace.txt",
+    "harness_dir": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
+    "log": "fullsoc/routed10_trace_1000.log (written on completion)",
+    "expected_records": 1000,
+    "expected_nano_tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route was not gate-functional."
+  },
+  "version_binding": "version_binding.json",
+  "cpu_records_candidate": {
+    "jsonl": "cpu_records_candidate.jsonl",
+    "summary": "cpu_records_candidate_summary.json",
+    "status": "PASS",
+    "records": 1000,
+    "record_mismatches": 0,
+    "source_console": "nano12/q00-console.log",
+    "geometric_mean_operator_means_speedup": 1.2850997726994133,
+    "geometric_mean_per_case_speedup": 1.2767854092960464,
+    "geometric_gain_percent": 28.509977269941334,
+    "note": "Candidate RTL per-record data extracted from q00-console.log; fills candidate RTL side of A2/D.1. Baseline RTL is data/records/cpu.jsonl; baseline-routed and candidate-routed per-case results are still open (candidate-routed replay in progress)."
   }
 }

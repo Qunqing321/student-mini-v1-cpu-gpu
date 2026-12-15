@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-cpu-a4-input-seed-manifest",
+  "baseline_records": "data/records/cpu.jsonl",
+  "candidate_rtl_records": "cpu_records_candidate.jsonl",
+  "records": 1000,
+  "cases": 100,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "unique_input_sha256": 920,
+  "input_sha256_list_sha256": "1d64a39015052c759bd40480f8f839768faeeedf9e5ed8eefcda1068cae2043c",
+  "candidate_matches_baseline_seed_input": true,
+  "rtl_inputs_container": {
+    "manifest": "rtl_inputs/manifest.json",
+    "inputs_bin": "rtl_inputs/inputs.bin",
+    "bytes": 1936000,
+    "sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
+  },
+  "note": "Baseline and candidate RTL per-case records carry matching seeds and input_sha256; container regenerated from data/golden/vectors.jsonl."
+}

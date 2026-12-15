@@ -1,0 +1,120 @@
+{
+  "variants": [
+    {
+      "variant": "full_check",
+      "record_lines": 1000,
+      "p1_mean_cycles": 22075.25,
+      "p2_mean_cycles": 36707.27,
+      "p3_mean_cycles": 45167.57,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 9530542,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 280407,
+        "2": 519173,
+        "3": 557135
+      }
+    },
+    {
+      "variant": "p3_only",
+      "record_lines": 1000,
+      "p1_mean_cycles": 23144.04,
+      "p2_mean_cycles": 40372.39,
+      "p3_mean_cycles": 52396.97,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 10579343,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 277645,
+        "2": 504782,
+        "3": 1769784
+      }
+    },
+    {
+      "variant": "nano_only",
+      "record_lines": 1000,
+      "p1_mean_cycles": 20780.86,
+      "p2_mean_cycles": 32609.5,
+      "p3_mean_cycles": 79816.85,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 9216244,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 269782,
+        "2": 494285,
+        "3": 562115
+      }
+    },
+    {
+      "variant": "flags_off",
+      "record_lines": 1000,
+      "p1_mean_cycles": 21664.62,
+      "p2_mean_cycles": 36259.3,
+      "p3_mean_cycles": 58293.82,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 13057823,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 369101,
+        "2": 1095978,
+        "3": 914267
+      }
+    }
+  ]
+}

@@ -27,3 +27,18 @@ not match the asynchronous RTL cache/register-file reads. See
    reference SoC + UART monitor in Verilator; `run_fullsoc_verilator.sh` runs
    it. The run currently produces no UART bytes, which is the failure recorded
    above.
+
+## 2026-12-15 update
+
+The old 12 ns full-SoC SRAM-macro result above remains **not gate-functional**.
+A new 10x10 mm flopmap full-SoC route (`boundary-10/6_final.v`, 1 MHz) is the
+current functional routed path; its gate replay is in progress in
+`/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/`. Completion will
+write `fullsoc/routed10_trace_1000.log` and `routed10_replay_summary.json`.
+New route signoff is still open (hold 0.00 VIOLATED, antenna 36,768 pin
+violations, PSM-0069 bank_24/VDD, no 6_final.sdc). See
+`report/measurements/routed10_physical_status.md` and
+`report/STATUS_ADDENDUM.md`.
+
+`fullsoc/fullsoc_trace_1000.log` in this directory is the **RTL boundary**
+trace console (1000 records), not a routed gate log.

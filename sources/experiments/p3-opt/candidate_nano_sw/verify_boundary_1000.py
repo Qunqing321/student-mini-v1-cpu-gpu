@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the nanosw full-SoC gate-netlist 1000-record UART console."""
+"""Verify the RTL boundary replay UART console (NOT a routed/mapped gate-netlist check)."""
 from __future__ import annotations
 
 import argparse
@@ -82,8 +82,9 @@ def main() -> int:
     nano = json.loads((REPO / "data/nano/sessions.json").read_text(encoding="utf-8"))["cpu"]["sessions"][6]["tokens"]
     result = dict(
         schema_version=1,
-        kind="candidate-nanosw-full-soc-gate-netlist-1000-record-uart-check",
-        status="PASS" if len(rows) == 1000 and complete and native_complete and not mismatches and tokens == nano else "FAIL",
+        kind="candidate-nanosw-full-soc-rtl-boundary-1000-record-uart-check",
+        status="RTL_BOUNDARY_REPLAY_ONLY" if len(rows) == 1000 and complete and native_complete and not mismatches and tokens == nano else "FAIL",
+        is_routed_gate=False,
         console=str(args.console), console_sha256=sha(args.console),
         trace=str(args.trace), trace_sha256=sha(args.trace) if args.trace.is_file() else None,
         boundary_netlist=str(args.boundary), boundary_sha256=sha(args.boundary) if args.boundary.is_file() else None,
@@ -93,14 +94,14 @@ def main() -> int:
         traffic=dict(cycles=sum(t[0] for t in traffic), instructions=sum(t[1] for t in traffic),
                      ibus_bytes=sum(t[2] for t in traffic), dbus_bytes=sum(t[3] for t in traffic),
                      dma_bytes=sum(t[4] for t in traffic)),
-        note="Full-SoC mapped gate netlist (candidate boundary, 25 ROM banks) replayed with the reference RTL SDRAM "
-             "model; 1000 delivered records and the 11-token weather Nano session are compared. The routed top is "
-             "separately signed off for setup/hold, DRC, antenna and GDS.",
+        note="RTL boundary replay with the reference RTL SDRAM model; 1000 delivered records and the 11-token "
+             "weather Nano session are compared. This is NOT a routed or mapped gate-netlist replay. The routed "
+             "10x10 gate replay is in progress in fullsoc/routed10_replay; final signoff is not complete.",
     )
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in ("status", "records_seen", "record_mismatches", "cpu_complete",
                                              "native_complete", "nano_match", "console_sha256")}, indent=2))
-    return 0 if result["status"] == "PASS" else 1
+    return 0 if result["status"] == "RTL_BOUNDARY_REPLAY_ONLY" else 1
 
 
 if __name__ == "__main__":

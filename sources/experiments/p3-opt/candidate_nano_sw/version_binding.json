@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-cpu-version-binding",
+  "status": "HOLD",
+  "candidate_id": "cpu-p3-nano-sw",
+  "note": "Populated 2026-12-15. Candidate is CPU firmware/ROM-only; physical route is being re-signed on the 10x10 routed top. Missing evidence is marked explicitly.",
+  "hardware": {
+    "platform": "sky130hd",
+    "process_corner": "tt",
+    "voltage_v": 1.8,
+    "temperature_c": 25,
+    "cpu_core": "VexRiscv_Full_4k",
+    "cpu_core_sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc",
+    "cpu_core_changed": false,
+    "rom_banks": 25,
+    "rom_capacity_words": 12800,
+    "baseline_bios_words": 12558,
+    "candidate_bios_words": 12420,
+    "bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+    "sim_rom_sha256": "a101ea998122aaa59c9df12a539698779008e10d44ac348c0c8e7dd604943f7e",
+    "legacy_10ns_top": {
+      "clock_ns": 10.0,
+      "setup_ws_ns": 0.290046,
+      "hold_ws_ns": 0.202292,
+      "drc_errors": 0,
+      "antenna_violating_pins": 0,
+      "stdcells": 269636,
+      "sram_instances": 12,
+      "gate_functional": false,
+      "evidence": "physical/top_physical_results.json"
+    },
+    "new_10x10_routed_top": {
+      "clock_ns": 1000.0,
+      "note": "Functional routed flopmap netlist used by the in-progress 1000-record replay; not final signoff.",
+      "netlist": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
+        "exists": false
+      },
+      "gds": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.gds",
+        "exists": false
+      },
+      "def": {
+        "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.def",
+        "exists": false
+      },
+      "standalone_sta": {
+        "setup_ws_ns": 344.74,
+        "hold_ws_ns": 0.0,
+        "hold_status": "VIOLATED",
+        "setup_report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/sta_setup.rpt",
+        "hold_report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/sta_hold.rpt"
+      },
+      "signoff_gaps": [
+        "6_report failed on PSM-0069 bank_24/VDD connectivity",
+        "no 6_final.sdc generated; standalone STA used 5_route.sdc",
+        "antenna check reports 36768 pin violations",
+        "hold slack reported 0.00 VIOLATED"
+      ]
+    }
+  },
+  "toolchain": {
+    "verilator": "5.055 devel rev v5.054-497-g35a5fbb50 (mod)",
+    "openroad": "26Q2-1164-g08f67ee5ec",
+    "orfs": "2026-05-13",
+    "yosys": "0.71+185 (git sha1 0511be530, Release, Clang 21.1.8)",
+    "klayout": "0.30.0",
+    "sky130_ref": "120b0bd69c745825a0b8b76f364043a1cd08bb6a",
+    "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "openram_macro": "vortex_sp_32x1024_w4"
+  },
+  "test_vectors": {
+    "spec": {
+      "path": "D:/student-mini-v1-cpu-gpu/SPEC.json",
+      "bytes": 57070,
+      "sha256": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20"
+    },
+    "golden_vectors": {
+      "path": "D:/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl",
+      "bytes": 2902103,
+      "sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
+    },
+    "golden_manifest": {
+      "path": "D:/student-mini-v1-cpu-gpu/data/golden/manifest.json",
+      "bytes": 22044,
+      "sha256": "17ac27185fb95425360cbb494ec1bbbe4b8a15f3d0ae07b4c7b33dae74eb6b0d"
+    },
+    "nano_sessions": {
+      "path": "D:/student-mini-v1-cpu-gpu/data/nano/sessions.json",
+      "bytes": 21981,
+      "sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45"
+    },
+    "baseline_cpu_records": {
+      "path": "D:/student-mini-v1-cpu-gpu/data/records/cpu.jsonl",
+      "bytes": 3182119,
+      "sha256": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6"
+    },
+    "port_trace": {
+      "path": "D:/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/port-trace.txt",
+      "bytes": 96685892,
+      "sha256": "0dfddf5f962e2b39cc57ed713a6b9088db0955f3f51c60a853a745d457b7e8cd"
+    },
+    "rtl_boundary_console": {
+      "path": "D:/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/console.log",
+      "bytes": 225342,
+      "sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c"
+    },
+    "rtl_inputs_manifest": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/rtl_inputs/manifest.json",
+      "bytes": 309,
+      "sha256": "777fc8b1677599ffc028ab2aa667a74320cad199218e61f2bf4bb49fb70255b0"
+    },
+    "rtl_inputs_bin": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/rtl_inputs/inputs.bin",
+      "bytes": 1936000,
+      "sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
+    },
+    "candidate_rtl_records": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate.jsonl",
+      "bytes": 1053412,
+      "sha256": "8abca576e40b6d1e1c95f76af796bbc99686b009e7bcc47de36e9252e3d9ed54"
+    },
+    "a4_input_seed_manifest": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a4_input_seed_manifest.json",
+      "bytes": 893,
+      "sha256": "9e666ebe86ea982cb834f3e15055e850aaf68a8a8d3b7847b25b38385eba88ee"
+    }
+  },
+  "candidate_sources": {
+    "vpath": {
+      "operator_scalar.c": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/operator_scalar.c",
+        "bytes": 10155,
+        "sha256": "2a9566af28f316919a559e27d37275ce3aabf9c3002781b81c058ad32a1d8449"
+      },
+      "student_mini_native_nano.c": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/student_mini_native_nano.c",
+        "bytes": 14160,
+        "sha256": "430cf066da1e7053a58fe6ed24098251bcef7c0f78d6de439bdd7a8baa566951"
+      },
+      "student_mini_scalar.c": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/student_mini_scalar.c",
+        "bytes": 13427,
+        "sha256": "0f850c660eaeb83a1f0e6def7b17dd9c04bb014a1fc6a2f8a0be03e342a01b6a"
+      }
+    },
+    "vpath_include": {
+      "accelerator.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/accelerator.h",
+        "bytes": 1581,
+        "sha256": "21201d6c5f45a176738a501edd5f8b91d501026322af5ff422ecea7bdf128684"
+      },
+      "accelerator_litex.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/accelerator_litex.h",
+        "bytes": 1269,
+        "sha256": "85b7f5e0a441428a405bf0c910c0ab8110ab6e065ed55e74ac3a84ae9eb9f3fe"
+      },
+      "numeric_luts.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/numeric_luts.h",
+        "bytes": 17931,
+        "sha256": "e1772efaff856eeccf195157bd7940fb965a9a7ffaac99cac4cb81c2db39da17"
+      },
+      "operator_scalar.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/operator_scalar.h",
+        "bytes": 1773,
+        "sha256": "6c3ce54ea4d674e2bd0d5ed3355b06a2c54cfda8d1637ff1b45eb96d00c1d0df"
+      },
+      "platform_case_runtime.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/platform_case_runtime.h",
+        "bytes": 2451,
+        "sha256": "15175ac836ad0f1cc49a710d4cf7833e7b5618d8960038d10a8e0dce5b0fa74e"
+      },
+      "platform_case_table_generated.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/platform_case_table_generated.h",
+        "bytes": 11229,
+        "sha256": "9cbd1fc7926a2589f8c79b6233b57348698eae11c25a843ba0e6c459a6e667f3"
+      },
+      "platform_mutation_runtime.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/platform_mutation_runtime.h",
+        "bytes": 5305,
+        "sha256": "f19a3ec180af67f710308dbd8aa8d3d1cdf2940d6f29f9c3ed994baf45565c2b"
+      },
+      "platform_numeric_runtime.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/platform_numeric_runtime.h",
+        "bytes": 25544,
+        "sha256": "aaa31f53d7cf699e0fdd30db86d3c4d1f266e81fce164efcb54564d3aedf8c50"
+      },
+      "student_mini_native_nano.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/student_mini_native_nano.h",
+        "bytes": 2417,
+        "sha256": "cb75b7dca7032cfafcdd4c3b9c8f5073d1dc168a57595f1cfc569af20536de4e"
+      },
+      "student_mini_scalar.h": {
+        "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/vpath/include/student_mini_scalar.h",
+        "bytes": 554,
+        "sha256": "293c697925faaafabc729fd580a202f718b0f8d48b94226b0d26ad1683f3a688"
+      }
+    }
+  },
+  "known_gaps": [
+    "baseline-routed and candidate-routed CPU operator 1000-case per-question/per-seed results not yet packaged (candidate-routed replay in progress)",
+    "12 frozen Nano sessions on routed netlist not run; only weather session traced",
+    "new 10x10 routed top has no 30-seed power/energy report yet; hold/antenna/PSM/6_final.sdc signoff open",
+    "B2.1 pre-change prediction record absent"
+  ]
+}

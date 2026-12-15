@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "candidate-nanosw-rtl-boundary-1000-record-uart-check",
-  "status": "PASS",
+  "status": "RTL_BOUNDARY_REPLAY_ONLY",
   "console": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/console.log",
   "console_sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c",
   "trace": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/port-trace.txt",
@@ -47,7 +47,7 @@
     "dbus_bytes": 6793254,
     "dma_bytes": 480
   },
-  "note": "RTL boundary replay of the full-SoC behavioral netlist; 1000 delivered records and the 11-token weather Nano session are compared. This is not a routed or mapped gate-netlist replay. The routed full-SoC gate netlist was built and physically signed off, but it does not boot: the storage adapter is provisional (whole_core_equivalence=false) and its synchronous macro read latency is not matched by the RTL caches/register file. See physical/fullsoc_physical_results.json.",
+  "note": "RTL boundary replay of the full-SoC behavioral RTL with the reference SDRAM model; 1000 records and the 11-token weather Nano session compared. This is NOT a routed or mapped gate-netlist replay. The routed 10x10 gate replay is in progress in fullsoc/routed10_replay.",
   "console_packaged": "gate/console.log",
   "boundary_packaged": "gate/boundary.v",
   "console_packaged_sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c",
@@ -59,5 +59,29 @@
     "expected_first_uart_cycle": 4150,
     "evidence": "D:/student-mini-v1-cpu-gpu-build/fullsoc-verilator",
     "reason": "gate netlist does not boot; no routed 1000-record UART log exists"
+  },
+  "is_routed_gate": false,
+  "routed10_replay": {
+    "status": "IN_PROGRESS",
+    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
+    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
+    "trace": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/port-trace.txt",
+    "harness_dir": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
+    "log": "fullsoc/routed10_trace_1000.log (written on completion)",
+    "expected_records": 1000,
+    "expected_nano_tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route was not gate-functional."
   }
 }

@@ -25,8 +25,9 @@ banks; the CPU top is rerouted only because the new bank pin positions differ.
 |---|---|
 | RTL records | **1000/1000**, 12 sessions, **12,000 checks, 0 mismatches** |
 | RTL Nano | **12/12** token-exact |
-| gate-level records | **1000/1000**, 0 mismatches, 11-token Nano exact |
-| gate cycle count | **134,101,817** (equal to the RTL trace) |
+| RTL boundary replay | **1000/1000**, 0 mismatches, 11-token weather Nano exact; **not a gate netlist** |
+| routed gate replay | **IN_PROGRESS** - background replay on `boundary-10/6_final.v`; not complete yet |
+| routed gate physical | 10×10 mm route GDS/DRC done; final signoff still pending (hold / antenna / PSM) |
 | P1 operator | 24,506.2 -> 22,075.2 cycles (1.110x) |
 | P2 operator | 40,836.5 -> 36,707.3 cycles (1.113x) |
 | P3 operator | 77,619.5 -> 45,167.6 cycles (1.718x) |
@@ -36,23 +37,26 @@ banks; the CPU top is rerouted only because the new bank pin positions differ.
 | Nano P2 decode mean | 798,872 -> 641,124 cycles/token (-19.75%) |
 | Nano P3 full session | 12,077,850 -> 9,530,542 cycles (-21.09%, same-session RTL basis) |
 
-Evidence: `nano12/result.json`, `gate_1000_results.json`.
+Evidence: `nano12/result.json`, `gate_1000_results.json` (RTL boundary replay only), `cpu_records_candidate.jsonl` / `cpu_records_candidate_summary.json`, `version_binding.json`.
 
 ## Physical
 
 - 25/25 ROM banks: DRC 0, antenna 0, min setup **+2.26 ns**, min hold
   **+3.11 ns**; every routed bank netlist was swept over all 512 words and
   matches the BIOS image (25 banks x 512 = 12,800 words, 0 mismatches);
-- routed top after five antenna-repair rounds: DRC **0**, antenna **0**,
+- legacy 10 ns CPU top after five antenna-repair rounds: DRC **0**, antenna **0**,
   setup **+0.290 ns**, hold **+0.202 ns**, Fmax **102.99 MHz**, area
-  **8,937,580 um^2** (+0.25% vs the delivered baseline, within the 5% gate),
-  269,636 stdcells; total ROM-bank area 370,787 um^2 (-2.69% vs the delivered
-  candidate banks);
-- 25 ROM-bank macros + 12 OpenRAM SRAM macros; GDS streamed with KLayout
-  `def2stream.py` (see `physical/gds_manifest.json`).
+  **8,937,580 um^2**, 269,636 stdcells; 25 ROM-bank macros + 12 OpenRAM SRAM macros;
+  this legacy top is **not gate-functional** for the 1000-record console.
+- new functional 10×10 mm routed flopmap top: `boundary-10/6_final.v` / `.gds`
+  (483,829 stdcells, 25 ROM banks, 1 MHz); GDS generated, **DRC 0**;
+  standalone STA setup **+344.74 ns**, hold **0.00 VIOLATED**; final `6_report`
+  failed on `PSM-0069 bank_24/VDD`, antenna check reports 36,768 pin violations;
+  final signoff is still open and must not be reported as PASS.
 
 Evidence: `physical/bank_physical_results.json`,
-`physical/top_physical_results.json`.
+`physical/top_physical_results.json`, `physical/fullsoc_physical_results.json`,
+`VERSION_BINDING.md`.
 
 ## Power / side effects
 
@@ -92,10 +96,14 @@ python sources/experiments/p3-opt/candidate_nano_sw/build_candidate.py ...
 # 25 banks (ORFS)
 bash /mnt/d/student-mini-v1-cpu-gpu-build/run_nanosw_banks.sh
 
-# full-SoC mapped gate 1000-record replay
+# RTL boundary replay (not a routed/mapped gate check)
 python sources/experiments/p3-opt/candidate_nano_sw/nanosw_boundary_ref_trace_build.py
 bash /mnt/d/student-mini-v1-cpu-gpu-build/run_nanosw_boundary_sim.sh
 python sources/experiments/p3-opt/candidate_nano_sw/verify_boundary_1000.py
+
+# routed 10x10 gate-netlist replay (currently IN_PROGRESS in background)
+# see /mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/
+# completion writes fullsoc/routed10_trace_1000.log and routed10_replay_summary.json
 
 # routed top signoff / power
 python sources/experiments/p3-opt/candidate_nano_sw/collect_top_physical.py
@@ -104,16 +112,22 @@ python sources/experiments/p3-opt/candidate_nano_sw/nanosw_power.py
 
 ## Disclosures
 
-- The routed CPU top's pin-level cut exposes the Nano trace UART but does not
-  reproduce the per-record `STUDENT_CPU` console UART in gatesim; the
-  1000-record gate check is therefore the **full-SoC mapped gate netlist** with
-  the 25 candidate ROM banks, whose cycle count and traffic equal the RTL run
-  exactly.  The routed top is separately signed off for STA/DRC/antenna/GDS.
-- The established Nano baseline 12,581,881 cycles is the gate-level baseline
-  basis used by the accepted CPU evidence.  The same-session RTL baseline is
-  12,077,850 cycles; both comparisons are reported and both exceed 10%.
-- Power SAIF is taken from the routed top activity over the 30 traffic windows;
-  the full-SoC mapped gate netlist is the functional 1000-record gate.
+- The previous `gate_1000_results.json` PASS is an **RTL boundary replay** with
+  the reference SDRAM model, not a routed/mapped gate netlist. It is
+  reclassified and the file is now `RTL_BOUNDARY_REPLAY_ONLY`.
+- The routed 10×10 flopmap gate-netlist replay is running in the background.
+  Until its complete 1000-record log and `routed10_replay_summary.json` exist,
+  `candidate_gate_1000` is false and `status` is HOLD.
+- The legacy 10 ns / 12 ns physical signoff belongs to a different (SRAM-macro)
+  implementation and cannot be used as D.2 gate-functional signoff for the new
+  routed flopmap top.
+- The established Nano baseline 12,581,881 cycles is the baseline basis used by
+  the accepted CPU evidence. The same-session RTL baseline is 12,077,850 cycles;
+  both comparisons are reported and both exceed 10%.
+- Power SAIF is from the legacy routed top activity over the 30 traffic windows;
+  the new 10×10 routed netlist does not yet have a 30-seed power report.
+- Missing until filled: candidate per-question CPU operator records (A2/D.1),
+  B2.1 pre-change prediction, and 12-session routed Nano token reproduction.
 - Fallback: the delivered baseline BIOS (12,558 words) still fits the same
   25 x 512 ROM, and the delivered baseline package is unchanged; reverting only
   rebuilds the baseline ROM banks/top, with no ISA or software-ABI change.

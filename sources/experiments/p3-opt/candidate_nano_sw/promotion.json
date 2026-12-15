@@ -11,27 +11,18 @@
   "candidate_bios_words": 12420,
   "layer": "algorithm+runtime",
   "change": "firmware/ROM only; CPU core RTL/ISA unchanged",
-  "status": "PROMOTE",
+  "status": "HOLD",
   "gates": {
     "candidate_rtl_records_1000": true,
     "candidate_nano_12_sessions": true,
     "candidate_rom_fits_hardened_block": true,
     "candidate_bank_physical": true,
     "candidate_top_physical": true,
-    "candidate_gate_1000": true,
+    "candidate_gate_1000": false,
     "candidate_power": true,
-    "promote": true
+    "promote": false
   },
-  "score": {
-    "operator_gain_percent": 28.51,
-    "operator_points": 3,
-    "nano_reduction_percent": 24.25,
-    "nano_points": 2,
-    "attribution_points": 2,
-    "promotion_points": 2,
-    "side_effects_points": 1,
-    "total": 10
-  },
+  "score": null,
   "evidence": {
     "results": "results.json",
     "rtl": "nano12/result.json",
@@ -41,5 +32,29 @@
     "power": "power_activity_results.json",
     "gds": "physical/gds_manifest.json"
   },
-  "note": "Direct parent is the delivered baseline CPU package; no intermediate candidate."
+  "note": "Direct parent is the delivered baseline CPU package; no intermediate candidate.",
+  "score_note": "withheld until routed gate 1000 records, 12-session routed Nano tokens, and final signoff are complete",
+  "routed10_replay": {
+    "status": "IN_PROGRESS",
+    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
+    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
+    "trace": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/port-trace.txt",
+    "harness_dir": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
+    "log": "fullsoc/routed10_trace_1000.log (written on completion)",
+    "expected_records": 1000,
+    "expected_nano_tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route was not gate-functional."
+  }
 }

@@ -26,8 +26,15 @@ traffic = dict(
     annotation_percent_min=min(r["annotation_percent"] for r in records),
 )
 
+routed_ok = False
+summary_path = HERE / "fullsoc/routed10_replay_summary.json"
+if summary_path.is_file():
+    s = json.loads(summary_path.read_text(encoding="utf-8"))
+    routed_ok = (s.get("records") == 1000 and s.get("tokens") == 11 and s.get("mismatch_lines") == 0
+                 and any("mismatches=0" in x for x in s.get("run_tail", [])))
+release_status = "PROMOTE" if routed_ok else "HOLD"
 res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
-res["status"] = "PROMOTE"
+res["status"] = release_status
 res["power"] = dict(
     status="PASS", kind=power.get("kind"),
     records=30, seeds_per_operator=10,
@@ -40,24 +47,26 @@ res["power"] = dict(
     vectorless_report=res["power"].get("vectorless_report"),
     evidence="power_activity_results.json",
 )
-res["score"] = dict(operator_gain_percent=28.51, operator_points=3,
+res["score"] = (dict(operator_gain_percent=28.51, operator_points=3,
                     nano_reduction_percent=24.25, nano_points=2,
                     attribution_points=2, promotion_points=2, side_effects_points=1, total=10)
+                 if routed_ok else None)
 res["evidence"]["power"] = "power_activity_results.json"
 (HERE / "results.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
 
 entry = json.loads((HERE / "release-entry.json").read_text(encoding="utf-8"))
-entry["status"] = "PROMOTE"
+entry["status"] = release_status
 entry["gates"]["candidate_power"] = True
-entry["gates"]["promote"] = True
+entry["gates"]["candidate_gate_1000"] = routed_ok
+entry["gates"]["promote"] = routed_ok
 entry["power"] = res["power"]
 entry["score"] = res["score"]
 (HERE / "release-entry.json").write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
 
 promo = json.loads((HERE / "promotion.json").read_text(encoding="utf-8"))
-promo["status"] = "PROMOTE"
+promo["status"] = release_status
 promo["gates"] = entry["gates"]
 promo["score"] = entry["score"]
 (HERE / "promotion.json").write_text(json.dumps(promo, indent=2) + "\n", encoding="utf-8")
-print(json.dumps({"status": "PROMOTE", "summary_mean_mw": res["power"]["summary_mean_mw"],
+print(json.dumps({"status": release_status, "summary_mean_mw": res["power"]["summary_mean_mw"],
                   "delta_percent": deltas, "score": res["score"]}, indent=2))

@@ -1,0 +1,83 @@
+# CPU candidate 状态补充 / 2026-12-15
+
+本文件是 `candidate_nano_sw_report.md` 与 `evidence_map.md` 的当前状态补充。
+结论仍是 **HOLD**：routed gate netlist 的 1000 条日志尚未完成，新 10×10 routed
+top 的最终签核也尚未完成。
+
+## 1. 正在运行的 routed gate 回放（后台，不影响已有工作包）
+
+- 网表：`boundary-10/6_final.v`
+  - SHA-256: `c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966`
+  - 483,829 个 sky130 标准单元；25 个 ROM bank；无 SRAM macro；1 MHz（1000 ns）。
+- 仿真：Verilator 对 routed netlist 逐周期回放，`out-routed-full/console.log`。
+- 当前观测（上次检查）：**8,000,000 / 134,101,816 cycles，mismatches=0，
+  已输出 67 条 `STUDENT_CPU` 记录**；仍未完成，不能提前写成 PASS。
+- 完成后 watcher 会写入：
+  - `fullsoc/routed10_trace_1000.log`
+  - `fullsoc/routed10_replay_summary.json`
+
+## 2. 新 10×10 routed top 物理状态（不是 PASS）
+
+- GDS/DRC：`boundary-10/6_final.gds`（2,161,245,606 bytes，
+  SHA-256 `4cb82713243dc0d23b8fd891a80296003830d6faf2cbb851fc6e40ad8092e5c0`），
+  信号 DRC **0**（`5_route_drc.rpt`）。
+- 独立 STA（`sta_setup.rpt` / `sta_hold.rpt`）：
+  - setup slack **+344.74 ns（MET）**
+  - hold slack **0.00（VIOLATED）**
+- 未通过的签核项：
+  - `6_report` 在 `PSM-0069 bank_24/VDD` 电源连接检查失败
+  - 天线检查 **36,768 pin violations**（未在 post-DRT 修复）
+  - 未生成 `6_final.sdc`（独立 STA 用了 `5_route.sdc`）
+  - 1 MHz 条件与旧 RTL/10 ns/12 ns 证据的 100 MHz 条件不同
+- 旧 10 ns CPU top（setup +0.290 / hold +0.202 / DRC 0 / antenna 0）和旧 12 ns
+  fullsoc（setup +0.071 / hold +0.346）属于 **SRAM-macro 版本**，不是当前
+  能产出 1000 条 UART 日志的 flopmap routed top；不能拿来做 D.2 的门级签核。
+
+## 3. 本次已修正的材料一致性问题
+
+- `gate_1000_results.json`：状态从 `PASS` 改为 `RTL_BOUNDARY_REPLAY_ONLY`，
+  并加 `is_routed_gate: false`；保留原 RTL boundary 证据。
+- `verify_boundary_1000.py`：明确标注 RTL boundary replay，不再使用 “gate netlist”
+  作为输出状态。
+- `results.json` / `promotion.json` / `README.md`：统一为 `HOLD`，
+  `candidate_gate_1000=false`，`promote=false`；删除 “gate-level 1000/1000”
+  与 PROMOTE 的不一致表述。
+- `verify_all.py` 的硬编码 `E:/candidate_nano_sw_report` 改为相对 report 目录；
+  `verify_candidate_numbers.py` 的 repo 根路径改为相对路径，并加入 status/gate
+  一致性检查。
+- 新增 `version_binding.json` / `VERSION_BINDING.md`：列出 CPU core、ROM、
+  BIOS、SPEC、golden、Nano sessions、trace、源文件和工具链版本/SHA。
+- 新增 candidate RTL 逐题记录：`cpu_records_candidate.jsonl`（1000 条，来自
+  `nano12/q00-console.log`，payload 0 mismatch）和
+  `cpu_records_candidate_summary.json` / `report/measurements/d1_cpu_per_case_summary.json`；
+  算子均值几何平均 1.2851×，逐题几何平均 1.2768×（+27.68%）。
+  **仍缺** baseline-routed 与 candidate-routed 的逐题记录（candidate-routed 回放
+  完成后可从 `fullsoc/routed10_trace_1000.log` 生成）。
+- 新增 `report/measurements/a1_cpu_case_coverage.json`：baseline RTL 1000 条
+  （100 cases × 10 seeds，P1=330 / P2=340 / P3=330）全部 PASS，与 golden
+  bit mismatch=0；覆盖 boundary/rounding/saturation/protocol scenarios。
+  该文件只验证了 baseline RTL + candidate RTL payload；routed 四处仍未齐。
+- 新增 `report/measurements/a3_nano_interpretation.md`：用模型卡事实
+  （11,344 参数、1 层、hidden=16、vocab=256、context=32）解释 Nano 的回答
+  能力边界与 A3.2/A3.3/A3.4 判定。
+- `release-entry.json` 按工作包规则在 routed gate 完成前不改为 PROMOTE；
+  保持 HOLD。
+
+## 4. 仍需补齐（不能靠本次修改自动消除）
+
+1. **A2**：优化前后 RTL/布线后网表四处、1000 题 ×10 seeds ×3 算子的逐题结果；
+   现在已有 baseline RTL `data/records/cpu.jsonl` 和 candidate RTL
+   `cpu_records_candidate.jsonl`（1000 条，逐题 payload 0 mismatch）；仍缺
+   baseline-routed 与 candidate-routed 的逐题记录（candidate-routed 回放是
+   单条 firmware trace，完成后仍需生成逐题映射，且它不是 A2 的独立算子测试集）。
+2. **A3.5**：12 个冻结 Nano 会话在 routed netlist 上的 token 记录；
+   后台只覆盖 weather 单个会话（11 tokens），不是 12/12。
+3. **A3.2**：√5 开放问题回答“我无法获知实时天气”，仍为答非所问。
+4. **D.2**：等后台 1000 条日志完成；并处理新 route 的 hold、天线、PSM、
+   `6_final.sdc` 以及 1 MHz 与 100 MHz 条件差异。
+5. **B2.1/B2.2**：无改动前预测记录，未编造历史预测。
+6. **B1/B3/C2/C4/D.5**：旧 10 ns/12 ns 的手算、STA、功耗、面积需要按新
+   10×10 routed top 更新，或明确区分旧签核对象。
+7. **A4.1**：一键从零安装仍受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境限制。
+
+- 新增 `rtl_inputs/inputs.bin` + `rtl_inputs/manifest.json`（1000×1936 bytes，SHA `baafea...`）和 `report/measurements/a4_input_seed_manifest.json`（seeds 1..10，candidate RTL 与 baseline 的 seed/input_sha256 1000/1000 对齐），补齐 A4.2 的输入/种子证据。

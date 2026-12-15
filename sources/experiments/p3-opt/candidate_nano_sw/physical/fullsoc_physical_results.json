@@ -175,5 +175,54 @@
     "verilator_peak_rss_gb": 22.55,
     "machine_memory_gb": 23,
     "note": "Verilator elaboration of the mapped 380k-cell netlist + 25 banks reaches 22.55 GB and thrashes/OOMs on the 23 GB machine. The generic boundary_banked flopmap builds in ~7 GB but runs at ~1.9k cycles/s (about 20 h for the full 134M-cycle trace). The trace-driven methodology is implemented; the mapped build needs a >=32 GB machine."
+  },
+  "routed10_attempt": {
+    "status": "ROUTED_GATE_REPLAY_IN_PROGRESS_AND_FINAL_SIGNOFF_OPEN",
+    "flow_variant": "boundary-10",
+    "die_um": [
+      10000,
+      10000
+    ],
+    "clock_ns": 1000.0,
+    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
+    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
+    "stdcells": 483829,
+    "gds": {
+      "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.gds",
+      "bytes": 2161245606,
+      "sha256": "4cb82713243dc0d23b8fd891a80296003830d6faf2cbb851fc6e40ad8092e5c0"
+    },
+    "drc_errors": 0,
+    "antenna_violating_pins": 36768,
+    "sta": {
+      "setup_ws_ns": 344.74,
+      "hold_ws_ns": 0.0,
+      "hold_status": "VIOLATED",
+      "setup_report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/sta_setup.rpt",
+      "hold_report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/sta_hold.rpt"
+    },
+    "final_report": {
+      "status": "FAIL_PSM",
+      "error": "PSM-0069 bank_24/VDD connectivity failed",
+      "sdc_generated": false
+    },
+    "replay": {
+      "status": "IN_PROGRESS",
+      "log": "fullsoc/routed10_trace_1000.log",
+      "summary": "fullsoc/routed10_replay_summary.json",
+      "note": "not complete; do not claim routed gate 1000 PASS yet"
+    },
+    "evidence": "report/measurements/routed10_physical_status.md",
+    "vectorless_power": {
+      "report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/newroute_power.rpt",
+      "clock_ns": 1000.0,
+      "corner": "sky130hd tt 25C 1.8V",
+      "total_mw": 18.2,
+      "sequential_mw": 9.99,
+      "clock_mw": 8.08,
+      "combinational_mw": 0.123,
+      "macro_mw": 0.0,
+      "note": "vectorless, not 30-seed workload SAIF; macro internal excluded/zero"
+    }
   }
 }

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-cpu-a1-a2-case-coverage",
+  "source": "data/records/cpu.jsonl + data/golden/vectors.jsonl",
+  "records": 1000,
+  "cases": 100,
+  "seeds_per_case": 10,
+  "operators": {
+    "p1": 330,
+    "p2": 340,
+    "p3": 330
+  },
+  "status_counts": {
+    "PASS": 1000
+  },
+  "comparison_status_counts": {
+    "PASS": 1000
+  },
+  "bit_mismatch_count_total": 0,
+  "boundary_case_scenarios": {
+    "all-zero": 30,
+    "int8-max": 30,
+    "int8-min": 30,
+    "late-maximum": 20,
+    "minimum": 30,
+    "random-maximum": 10,
+    "rne-negative-even": 30,
+    "rne-negative-odd": 30,
+    "rne-positive-even": 30,
+    "rne-positive-odd": 30,
+    "route-zero": 10,
+    "saturate-max": 30,
+    "saturate-min": 30,
+    "scale-max": 30,
+    "scale-min": 30,
+    "scale-nan": 30,
+    "scale-negative": 30,
+    "scale-negative-inf": 30,
+    "scale-positive-inf": 30,
+    "scale-zero": 30,
+    "two-query-maximum": 10
+  },
+  "protocol_case_scenarios": {
+    "backpressure": 30,
+    "bad-expert": 10,
+    "bad-hidden": 10,
+    "bad-length": 20,
+    "bad-split": 10,
+    "dma-error": 30,
+    "reset-recovery": 30,
+    "response-hold": 30
+  },
+  "all_1000_pass": true,
+  "note": "Baseline RTL 1000-case coverage vs golden; candidate RTL q00 payload matches baseline 0 mismatch (cpu_records_candidate_summary.json). Pre/post routed netlist per-case coverage is still missing."
+}
