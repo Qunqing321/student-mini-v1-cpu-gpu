@@ -1,0 +1,103 @@
+{
+  "logic_effort": {
+    "tau_ns": 0.10466,
+    "sta_comb_arc_sum_ns": 526.92,
+    "pred_total_ns": 526.92,
+    "stages": [
+      {
+        "stage_idx": 0,
+        "stage": "nand2_1 (_1212105_)",
+        "cell": "sky130_fd_sc_hd__nand2_1",
+        "cin_avg_pf": 0.0023195,
+        "cin_sel_pin": "A",
+        "cin_sel_pf": 0.002315,
+        "cout_net": "_0898666_",
+        "cout_pf": 0.0651248,
+        "h": 28.077,
+        "g": 1.5,
+        "p": 1.5,
+        "stage_effort_f": 42.116,
+        "stage_weight": 43.616,
+        "pred_delay_ns": 4.565,
+        "sta_arc_ns": 74.1,
+        "pre_net_elmore_ns_est": 20.3746,
+        "inferred_cell_ns_est": 53.725,
+        "err_pct_vs_sta_arc": -93.8,
+        "err_pct_vs_inferred_cell": -91.5
+      },
+      {
+        "stage_idx": 1,
+        "stage": "o21ai_0 (_1212321_)",
+        "cell": "sky130_fd_sc_hd__o21ai_0",
+        "cin_avg_pf": 0.0017037,
+        "cin_sel_pin": "B1",
+        "cin_sel_pf": 0.001658,
+        "cout_net": "build_soc_coursesimsoc_data_port_dat_w[115]",
+        "cout_pf": 3.39971,
+        "h": 1995.525,
+        "g": 2.5,
+        "p": 2.0,
+        "stage_effort_f": 4988.813,
+        "stage_weight": 4990.813,
+        "pred_delay_ns": 522.355,
+        "sta_arc_ns": 452.82,
+        "pre_net_elmore_ns_est": 0.002,
+        "inferred_cell_ns_est": 452.818,
+        "err_pct_vs_sta_arc": 15.4,
+        "err_pct_vs_inferred_cell": 15.4
+      }
+    ],
+    "launch_ff_clk_to_q_ns": 73.19,
+    "endpoint_D_net_ns": 35.01
+  },
+  "elmore": [
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI[19]",
+      "sink": "*629378:A",
+      "spef_total_cap_pf": 11.0389,
+      "ground_cap_pf": 6.490272,
+      "coupling_cap_pf": 4.5486745,
+      "res_entries": 4758,
+      "res_sum_ohm": 119423.511,
+      "sink_count": 2054,
+      "naive_Rsum_Ctot_over_2_ns": 659.1521,
+      "elmore_tree_ns": 20.374641,
+      "sta_net_delay_ns": "",
+      "elmore_err_vs_sta_pct": ""
+    },
+    {
+      "net": "_0898666_",
+      "sink": "*629594:B1",
+      "spef_total_cap_pf": 0.0651248,
+      "ground_cap_pf": 0.030573,
+      "coupling_cap_pf": 0.0345518,
+      "res_entries": 13,
+      "res_sum_ohm": 574.491,
+      "sink_count": 4,
+      "naive_Rsum_Ctot_over_2_ns": 0.0187,
+      "elmore_tree_ns": 0.001993,
+      "sta_net_delay_ns": "",
+      "elmore_err_vs_sta_pct": ""
+    },
+    {
+      "net": "build_soc_coursesimsoc_data_port_dat_w[115]",
+      "sink": "*773361:D",
+      "spef_total_cap_pf": 3.39971,
+      "ground_cap_pf": 1.9074946,
+      "coupling_cap_pf": 1.4922196,
+      "res_entries": 1281,
+      "res_sum_ohm": 34196.227,
+      "sink_count": 512,
+      "naive_Rsum_Ctot_over_2_ns": 58.1286,
+      "elmore_tree_ns": 20.899222,
+      "sta_net_delay_ns": 35.01,
+      "elmore_err_vs_sta_pct": -40.3
+    }
+  ],
+  "path_elmore_sum_ns": 41.275856,
+  "hold_path_net": {
+    "net": "boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1]",
+    "elmore_ns": 5.027e-05,
+    "spef_total_cap_pf": 0.0021435
+  }
+}

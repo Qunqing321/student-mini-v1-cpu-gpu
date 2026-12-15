@@ -53,3 +53,26 @@
   它们不是本文件新 route 的签核数字，也不能用于 D.2 的有效晋升。
 - 本 route 的 `6_final.v` 正在做 routed gate 逐周期 1000 条回放；完成后其原始日志与 summary 会放在 `fullsoc/routed10_*`。
 - 仍需：hold 修复/ECO、antenna 修复、PSM/VDD 修复或重新 PDN、生成 `6_final.sdc`、统一 100 MHz/1 MHz 条件，以及新 route 的功耗/面积/能耗对比（D.5）。
+
+## 新 route 的 SPEF/手算/B1-B3 补充（2026-12-15）
+
+- 独立 STA 与手算对照已单独整理：
+  - `report/measurements/routed10_b1_handcalc.md`
+  - `report/measurements/routed10_b3_timing_equations.md`
+  - `routed10_spef_stats.json` / `routed10_elmore_stats.json` / `routed10_elmore_path.json` / `routed10_cell_caps.json` / `routed10_power_summary.json`
+  - `routed10_logic_effort_vs_sta.csv` / `routed10_elmore_vs_spef.csv` / `routed10_b1_summary.json`
+- `6_final.spef`（1.1 GB）：**464,318 nets**，总电容 **14,093.621947 pF**，最大单网 `boundary_VexRiscv.dBusWishbone_DAT_MOSI[17]` = 11.5483 pF。
+- 最差 setup 路径的关键 net：
+  - `boundary_VexRiscv.dBusWishbone_DAT_MOSI[19]`：total C 11.0389 pF，4758 段 R，2054 sinks；到 `_1212105_/A` 的树 Elmore = 20.3746 ns（朴素 `ΣR*C/2` 为 659.15 ns，高估 32.4×）；
+  - `_0898666_`：total C 0.0651248 pF，4 sinks；树 Elmore = 0.001993 ns；
+  - `build_soc_coursesimsoc_data_port_dat_w[115]`：total C 3.39971 pF，1281 段 R，512 sinks；到 capture `/D` 的树 Elmore = 20.899222 ns，STA endpoint net delay = 35.01 ns（Elmore **-40.3%**）。
+- 逻辑努力手算（2 级组合逻辑，τ=0.10466 ns 校准）：`nand2_1` 手算 4.565 ns vs STA 合并段 74.10 ns（**-93.8%**）；`o21ai_0` 手算 522.355 ns vs STA 合并段 452.82 ns（**+15.4%**）。原因：flopmap 未缓冲大扇出树 + 慢 input slew + 分布式 RC，逻辑努力模型未建模。
+- 新 route vectorless 功耗 18.2 mW（1 MHz）对应全 SPEF 电容的 αCV²f 系数 **45.6633 mW·α**；若用总电容反推均匀等效 α≈0.3986，但 clock 单独占 44.4%，不是 workload SAIF。详见 `routed10_power_summary.json` 与 `routed10_b1_handcalc.md`。
+
+## Hold ECO 预研状态
+
+- 只读 hold 基线与 `repair_timing -hold` 预研记录见 `report/measurements/routed10_eco_status.md`；
+- `repair_timing -hold` 识别到 **1 endpoint**（`stageB_dataMux[1]$_DFFE_PN_/D`，WNS **-0.001 ns**，TNS **-0.001 ns**）；
+- 在 resizer/legalization 阶段该 OpenROAD 进程 RSS 升到约 13.9 GB 且继续增长，为保护后台 routed gate 回放（28 GB WSL 上限）主动中止；**没有得到修复后的 DB/报告，hold 仍未修复**；
+- 后台 routed gate 回放继续运行（mismatches=0），未受影响。
+

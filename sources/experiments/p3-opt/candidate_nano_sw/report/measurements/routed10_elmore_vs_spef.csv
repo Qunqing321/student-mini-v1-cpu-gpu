@@ -1,0 +1,4 @@
+net,sink,spef_total_cap_pf,ground_cap_pf,coupling_cap_pf,res_entries,res_sum_ohm,sink_count,naive_Rsum_Ctot_over_2_ns,elmore_tree_ns,sta_net_delay_ns,elmore_err_vs_sta_pct
+boundary_VexRiscv.dBusWishbone_DAT_MOSI[19],*629378:A,11.0389,6.490272,4.5486745,4758,119423.511,2054,659.1521,20.374641,,
+_0898666_,*629594:B1,0.0651248,0.030573,0.0345518,13,574.491,4,0.0187,0.001993,,
+build_soc_coursesimsoc_data_port_dat_w[115],*773361:D,3.39971,1.9074946,1.4922196,1281,34196.227,512,58.1286,20.899222,35.01,-40.3

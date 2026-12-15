@@ -217,5 +217,47 @@
     "12 frozen Nano sessions on routed netlist not run; only weather session traced",
     "new 10x10 routed top has no 30-seed power/energy report yet; hold/antenna/PSM/6_final.sdc signoff open",
     "B2.1 pre-change prediction record absent"
-  ]
+  ],
+  "routed10_b1_b3_evidence": {
+    "handcalc": {
+      "path": "report/measurements/routed10_b1_handcalc.md",
+      "bytes": 8559,
+      "sha256": "722602985ccac4718ec8e4b359771eb91955138d78be1f939b93331569db3107"
+    },
+    "timing_equations": {
+      "path": "report/measurements/routed10_b3_timing_equations.md",
+      "bytes": 3563,
+      "sha256": "b3cc98bda7bfb72361ec6015b561bee3957d8c4e9ab9d8be54fd5a94cf484564"
+    },
+    "physical_status": {
+      "path": "report/measurements/routed10_physical_status.md",
+      "bytes": 5842,
+      "sha256": "ff9f1276508ff7838e31d02a0e1e9cd9bc2ae1dbc4e90968d45452eebdfcaf3b"
+    },
+    "eco_status": {
+      "path": "report/measurements/routed10_eco_status.md",
+      "bytes": 2834,
+      "sha256": "cf760730436d2447592aa57ca1a7612b7a303d9151d798f25236e4ddeb8352bb"
+    },
+    "spef_stats": {
+      "path": "report/measurements/routed10_spef_stats.json",
+      "bytes": 1857,
+      "sha256": "5fb7215e1b280f28370673654d77c3c02ae019b3675580949dec15daadc6e57c"
+    },
+    "elmore_vs_spef": {
+      "path": "report/measurements/routed10_elmore_vs_spef.csv",
+      "bytes": 511,
+      "sha256": "88d5c64fbb7eaf6739723e7453d6cef3e508ce1f5ca6ae51565931c1b924c710"
+    },
+    "logic_effort_vs_sta": {
+      "path": "report/measurements/routed10_logic_effort_vs_sta.csv",
+      "bytes": 571,
+      "sha256": "c9bbfd2bc52ee2362b5c6adbb05a6f9698cf0c2e63cfbc1501a3db6f25e1ba43"
+    },
+    "power_summary": {
+      "path": "report/measurements/routed10_power_summary.json",
+      "bytes": 950,
+      "sha256": "91c9ed03778cba3eccf5f33bfa365dec5b781c904915657bff4454b9613e042c"
+    }
+  }
 }

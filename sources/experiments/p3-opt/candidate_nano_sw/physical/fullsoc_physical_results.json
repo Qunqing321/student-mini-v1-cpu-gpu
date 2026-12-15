@@ -223,6 +223,67 @@
       "combinational_mw": 0.123,
       "macro_mw": 0.0,
       "note": "vectorless, not 30-seed workload SAIF; macro internal excluded/zero"
+    },
+    "b1_b3_handcalc": {
+      "status": "NEW_10X10_ROUTE_HANDCALC_AND_INDEPENDENT_STA_EVIDENCE",
+      "handcalc_md": "report/measurements/routed10_b1_handcalc.md",
+      "timing_equations_md": "report/measurements/routed10_b3_timing_equations.md",
+      "spef": {
+        "nets": 464318,
+        "total_cap_pf": 14093.621947392023,
+        "max_net_cap_pf": 11.5483,
+        "max_net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI[17]"
+      },
+      "setup_slack_ns": 344.74,
+      "setup_status": "MET",
+      "hold_slack_ns": 0.0,
+      "hold_status": "VIOLATED",
+      "logic_effort": {
+        "tau_ns": 0.10466,
+        "nand2_1_pred_ns": 4.565,
+        "nand2_1_sta_arc_ns": 74.1,
+        "nand2_1_err_pct": -93.8,
+        "o21ai_0_pred_ns": 522.355,
+        "o21ai_0_sta_arc_ns": 452.82,
+        "o21ai_0_err_pct": 15.4,
+        "note": "STA condensed arcs include preceding wire+cell; model does not capture large-fanout slew/RC"
+      },
+      "elmore": {
+        "dat_w115_tree_ns": 20.899222,
+        "dat_w115_sta_net_ns": 35.01,
+        "dat_w115_err_pct": -40.3,
+        "mosi19_tree_ns": 20.374641,
+        "mosi19_naive_RsumCtot_over2_ns": 659.1521,
+        "mosi19_sinks": 2054
+      },
+      "vectorless_power": {
+        "already_in": "vectorless_power",
+        "total_mw": 18.2,
+        "clock_mw": 8.08,
+        "sequential_mw": 9.99,
+        "combinational_mw": 0.123,
+        "alpha_cv2f_mw_per_alpha": 45.6633
+      },
+      "nano_cv2f_note": "new route vectorless only; no 30-seed workload SAIF yet"
+    },
+    "eco_pre_research": {
+      "status": "HOLD_NOT_FIXED_PRE_RESEARCH_ONLY",
+      "evidence": "report/measurements/routed10_eco_status.md",
+      "hold_before": {
+        "data_arrival_ns": 6.85,
+        "data_required_ns": 6.85,
+        "slack_ns": 0.0,
+        "status": "VIOLATED"
+      },
+      "worst_endpoint": "boundary_VexRiscv.dataCache_1.stageB_dataMux[1]$_DFFE_PN_/D",
+      "repair_timing_hold": {
+        "endpoints_with_violations": 1,
+        "wns_ns": -0.001,
+        "tns_ns": -0.001,
+        "completed": false,
+        "note": "OpenROAD resizer/legalization RSS rose to ~13.9 GB and still growing under 28 GB WSL cap; stopped our ECO process to protect background routed replay; no repaired DB/report generated"
+      },
+      "background_replay_unaffected": true
     }
   }
 }

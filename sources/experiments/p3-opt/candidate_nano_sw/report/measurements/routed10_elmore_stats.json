@@ -1,0 +1,110 @@
+{
+  "_0898666_": {
+    "total_cap_pf": 0.0651248,
+    "ground_sum_pf": 0.030572978500000004,
+    "coupling_sum_pf": 0.03455181732999999,
+    "caps_entries": 100,
+    "res_entries": 13,
+    "drivers": [
+      "*629378:Y"
+    ],
+    "driver_count": 1,
+    "sink_count": 4,
+    "tree_nodes": 14,
+    "graph_nodes": 14,
+    "elmore_min_ns": 0.001983145238816792,
+    "elmore_mean_ns": 0.0041802325570087645,
+    "elmore_max_ns": 0.00638747963630177,
+    "elmore_max_sink": "*629381:A"
+  },
+  "boundary_VexRiscv.dBusWishbone_DAT_MOSI[19]": {
+    "total_cap_pf": 11.0389,
+    "ground_sum_pf": 6.490272003339995,
+    "coupling_sum_pf": 4.548674495039017,
+    "caps_entries": 20547,
+    "res_entries": 4758,
+    "drivers": [
+      "*713606:Q"
+    ],
+    "driver_count": 1,
+    "sink_count": 2054,
+    "tree_nodes": 4759,
+    "graph_nodes": 4759,
+    "elmore_min_ns": 0.7372414236064494,
+    "elmore_mean_ns": 12.426587497697524,
+    "elmore_max_ns": 21.1251012526937,
+    "elmore_max_sink": "*872214:D"
+  },
+  "boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1]": {
+    "total_cap_pf": 0.0021435,
+    "ground_sum_pf": 0.001162452,
+    "coupling_sum_pf": 0.000981047,
+    "caps_entries": 5,
+    "res_entries": 1,
+    "drivers": [
+      "*713668:Q"
+    ],
+    "driver_count": 1,
+    "sink_count": 1,
+    "tree_nodes": 2,
+    "graph_nodes": 2,
+    "elmore_min_ns": 5.0267623748800005e-05,
+    "elmore_mean_ns": 5.0267623748800005e-05,
+    "elmore_max_ns": 5.0267623748800005e-05,
+    "elmore_max_sink": "*713748:D"
+  },
+  "boundary_VexRiscv.dataCache_1.stageB_dataMux[1]": {
+    "total_cap_pf": 0.0521215,
+    "ground_sum_pf": 0.044756187,
+    "coupling_sum_pf": 0.0073653419800000005,
+    "caps_entries": 19,
+    "res_entries": 5,
+    "drivers": [
+      "*713748:Q"
+    ],
+    "driver_count": 1,
+    "sink_count": 1,
+    "tree_nodes": 6,
+    "graph_nodes": 6,
+    "elmore_min_ns": 0.011005929737182599,
+    "elmore_mean_ns": 0.011005929737182599,
+    "elmore_max_ns": 0.011005929737182599,
+    "elmore_max_sink": "*481740:A0"
+  },
+  "build_soc_coursesimsoc_data_port_dat_w[115]": {
+    "total_cap_pf": 3.39971,
+    "ground_sum_pf": 1.9074946343899999,
+    "coupling_sum_pf": 1.4922196207959992,
+    "caps_entries": 6239,
+    "res_entries": 1281,
+    "drivers": [
+      "*629594:Y"
+    ],
+    "driver_count": 1,
+    "sink_count": 512,
+    "tree_nodes": 1282,
+    "graph_nodes": 1282,
+    "elmore_min_ns": 8.940518837854645,
+    "elmore_mean_ns": 16.360826385225966,
+    "elmore_max_ns": 20.899221502186453,
+    "elmore_max_sink": "*773361:D"
+  },
+  "data_mem_grain14[151][3]": {
+    "total_cap_pf": 0.00384053,
+    "ground_sum_pf": 0.0029424773,
+    "coupling_sum_pf": 0.0008980554,
+    "caps_entries": 13,
+    "res_entries": 3,
+    "drivers": [
+      "*773361:Q"
+    ],
+    "driver_count": 1,
+    "sink_count": 1,
+    "tree_nodes": 4,
+    "graph_nodes": 4,
+    "elmore_min_ns": 0.00013474695662178,
+    "elmore_mean_ns": 0.00013474695662178,
+    "elmore_max_ns": 0.00013474695662178,
+    "elmore_max_sink": "*655042:A3"
+  }
+}

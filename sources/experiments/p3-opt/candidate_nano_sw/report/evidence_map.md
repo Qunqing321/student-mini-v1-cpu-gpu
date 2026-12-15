@@ -1,6 +1,8 @@
 # candidate_nano_sw 证据对应表（初始盘点）
 
 > **2026-12-15 状态更新（优先于下表旧条目，详见 `STATUS_ADDENDUM.md`）**
+
+> 新 10×10 route 追加证据：`measurements/routed10_b1_handcalc.md`、`measurements/routed10_b3_timing_equations.md`、`measurements/routed10_physical_status.md`、`measurements/routed10_eco_status.md`、`measurements/routed10_spef_stats.json`、`measurements/routed10_elmore_vs_spef.csv`、`measurements/routed10_logic_effort_vs_sta.csv`、`measurements/routed10_power_summary.json`。
 > - `gate_1000_results.json` 已改为 `RTL_BOUNDARY_REPLAY_ONLY`（不是 routed gate）；`results.json`/`promotion.json`/`README.md` 已统一为 HOLD、candidate_gate_1000=false、promote=false。
 > - 新 10×10 mm routed flopmap top `boundary-10/6_final.v` 的 gate 回放正在后台运行；完成后才有 routed gate 1000 条原始日志。
 > - 新 route 独立 STA：setup +344.74 ns、hold 0.00 VIOLATED；`6_report` 失败于 PSM-0069 bank_24/VDD；天线 36,768 pin violations；`6_final.sdc` 未生成；仍非最终签核 PASS。

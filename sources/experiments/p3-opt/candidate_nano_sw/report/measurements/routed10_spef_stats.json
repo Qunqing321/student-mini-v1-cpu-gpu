@@ -1,0 +1,63 @@
+{
+  "spef": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.spef",
+  "totals": {
+    "nets": 464318,
+    "total_cap_pf": 14093.621947392023,
+    "max_net_cap_pf": 11.5483,
+    "max_net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI[17]"
+  },
+  "targets": [
+    "_0898666_",
+    "boundary_VexRiscv.dBusWishbone_DAT_MOSI[19]",
+    "boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1]",
+    "boundary_VexRiscv.dataCache_1.stageB_dataMux[1]",
+    "build_soc_coursesimsoc_data_port_dat_w[115]",
+    "data_mem_grain14[151][3]"
+  ],
+  "found_count": 6,
+  "found": {
+    "_0898666_": {
+      "spef_id": "*62917",
+      "total_cap_pf": 0.0651248,
+      "resistor_entries": 13,
+      "res_sum_ohm": 574.491,
+      "cap_entries": 100
+    },
+    "boundary_VexRiscv.dBusWishbone_DAT_MOSI[19]": {
+      "spef_id": "*249868",
+      "total_cap_pf": 11.0389,
+      "resistor_entries": 4758,
+      "res_sum_ohm": 119423.511,
+      "cap_entries": 20547
+    },
+    "boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1]": {
+      "spef_id": "*250066",
+      "total_cap_pf": 0.0021435,
+      "resistor_entries": 1,
+      "res_sum_ohm": 46.902,
+      "cap_entries": 5
+    },
+    "boundary_VexRiscv.dataCache_1.stageB_dataMux[1]": {
+      "spef_id": "*250152",
+      "total_cap_pf": 0.0521215,
+      "resistor_entries": 5,
+      "res_sum_ohm": 501.616,
+      "cap_entries": 19
+    },
+    "build_soc_coursesimsoc_data_port_dat_w[115]": {
+      "spef_id": "*287392",
+      "total_cap_pf": 3.39971,
+      "resistor_entries": 1281,
+      "res_sum_ohm": 34196.227,
+      "cap_entries": 6239
+    },
+    "data_mem_grain14[151][3]": {
+      "spef_id": "*310783",
+      "total_cap_pf": 0.00384053,
+      "resistor_entries": 3,
+      "res_sum_ohm": 69.641,
+      "cap_entries": 13
+    }
+  },
+  "elapsed_s": 24.97
+}

@@ -81,3 +81,16 @@ top 的最终签核也尚未完成。
 7. **A4.1**：一键从零安装仍受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境限制。
 
 - 新增 `rtl_inputs/inputs.bin` + `rtl_inputs/manifest.json`（1000×1936 bytes，SHA `baafea...`）和 `report/measurements/a4_input_seed_manifest.json`（seeds 1..10，candidate RTL 与 baseline 的 seed/input_sha256 1000/1000 对齐），补齐 A4.2 的输入/种子证据。
+
+## 2026-12-15 追加：新 10×10 route 的 B1/B3 手算与 ECO 预研
+
+- 已补新 route 的 B1/B3 证据（不改旧 10 ns/12 ns 结论，也不改变 HOLD）：
+  - `report/measurements/routed10_b1_handcalc.md`
+  - `report/measurements/routed10_b3_timing_equations.md`
+  - `routed10_spef_stats.json`、`routed10_elmore_stats.json`、`routed10_elmore_path.json`、`routed10_cell_caps.json`、`routed10_power_summary.json`、`routed10_b1_summary.json`
+  - `routed10_logic_effort_vs_sta.csv`、`routed10_elmore_vs_spef.csv`
+  - `report/scripts/summarize_routed10_sta.py`
+- 新 route 关键事实：SPEF **464,318 nets / 14,093.62 pF**；最差 setup 路径 `MOSI[19]` 树 Elmore 20.3746 ns（2054 sinks）、`dat_w[115]` 树 Elmore 20.8992 ns vs STA endpoint net 35.01 ns（-40.3%）；逻辑努力手算两级组合段分别 -93.8% / +15.4%（未建模大扇出慢 slew/RC）；vectorless 功耗 18.2 mW（1 MHz），对应全电容 αCV²f 系数 45.6633 mW·α（非 workload SAIF）。
+- Hold ECO 预研：`repair_timing -hold` 识别到 1 endpoint（`stageB_dataMux[1]$_DFFE_PN_/D`，WNS -0.001 ns，TNS -0.001 ns）；resizer/legalization 阶段 OpenROAD RSS 约 13.9 GB 且继续增长，为保护后台 routed 回放主动中止，未生成修复后 DB/报告；**hold 仍未修复**。详见 `report/measurements/routed10_eco_status.md`。
+- 后台 routed gate 回放未被触碰：继续运行（上次观测 10,000,000 / 134,101,816 cycles，mismatches=0，99 条 `STUDENT_CPU` 记录）。
+

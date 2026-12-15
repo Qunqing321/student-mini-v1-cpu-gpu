@@ -157,3 +157,4 @@
 - `A3.2` √5 回答为“我无法获知实时天气”，答非所问，按清单扣分。
 - `D.2`/A2 优化后门级：routed gate FAIL，需同步存储 RTL 适配/重新签核，属于第 2 阶段。
 - `A4.1` 从零安装的一键全流程受外部工具链/镜像限制，当前提供可校验入口与重建命令；未夸大全自动。
+> 新 10×10 route 的 B1/B3 手算与 ECO 预研补充见 `measurements/routed10_b1_handcalc.md`、`measurements/routed10_b3_timing_equations.md`、`measurements/routed10_eco_status.md`。
