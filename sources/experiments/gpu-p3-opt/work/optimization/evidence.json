@@ -1,0 +1,3733 @@
+{
+  "schema": "gpu-optimization-evidence-v1",
+  "workspace": "/mnt/d/student-mini-v1-gpu-resign",
+  "source_package_read_only": "/mnt/d/student-mini-v1-cpu-gpu",
+  "candidate": {
+    "id": "GPU-P3-A1-fast-rne-route-zero",
+    "device_binary_fatbin_sha256": "6340f02944c7a7a06e0b9fe48cafbd42cceddca27a6d5babef2ea3d6757b9d5b",
+    "source": "candidate/gpu-p3/student_mini.cu + candidate/gpu-p3/platform_full.cu + candidate/gpu-p3/student_mini_native_nano.c",
+    "defines": [
+      "COURSE_PROMOTION_GPU_FAST_RNE=1",
+      "COURSE_PROMOTION_P3_ROUTE_ZERO=1"
+    ]
+  },
+  "files": {
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/run_gpu_board.py": {
+      "sha256": "634ed7d1bf3f6d194167146c7bda08e0896958b71998876c89a1b45668470a69",
+      "bytes": 6479
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/run_gpu_ablation.py": {
+      "sha256": "e4ad4bcdc5f1e6419ecdd5f1ecff6a8a8cb5a3c764fdf4bed4d87c3e36367c55",
+      "bytes": 2975
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_gpu_optimization.py": {
+      "sha256": "01ffbb22bd3188fc5573c6626dd1e7e45bb73dbc66df049a3e3082d124e9cab4",
+      "bytes": 7197
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_gpu_ablation.py": {
+      "sha256": "e71dc9a1a6c7c4129b3cea469d5c7f1a0522f891d62c15b54eb2083a28341505",
+      "bytes": 5096
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/host_verify_candidate.py": {
+      "sha256": "657feeebc3e3417bab3ab843825c83cea3bd1cd10284644a8e3c2d48e97566f4",
+      "bytes": 4996
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/prepare_nano_timing.py": {
+      "sha256": "4074a8364f46ee18160ddf90631924e6dd2c0fa07b50d00fa54a49ae3e36f298",
+      "bytes": 5648
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_nano.py": {
+      "sha256": "f4282725693cbd1c25bb1e5742fc36bf7245dcbefce728a7d18fc2c2973106a2",
+      "bytes": 3699
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_nano_rtl.py": {
+      "sha256": "96eacdcd3b3c6524633ecd0ba1b414480ab403de7b16e1607083fc9463252fda",
+      "bytes": 4273
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/gpu_handcalc.py": {
+      "sha256": "5799d2f71e4a312558605c8a9869ae80ec09cafc7036ee9f75c602ce1716f435",
+      "bytes": 11412
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/student_mini.cu": {
+      "sha256": "d27059868a37f55f276fab1f30d0ff1b84bac04098e45ebc26105233e1fc1a9a",
+      "bytes": 19078
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/platform_full.cu": {
+      "sha256": "268fc62a2f308c78fe877eca8df2f133a94668b29568cc8127754128c31ebba9",
+      "bytes": 18870
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/student_mini_native_nano.c": {
+      "sha256": "3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6",
+      "bytes": 10684
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/baseline/student_mini": {
+      "sha256": "fcaa6cbe79d55c09c1114e067df8ee5b2e88960a10304c81c72974be53410f2a",
+      "bytes": 100936
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/p3_fast/student_mini": {
+      "sha256": "0f45ae6c070a8af1a102aab569487b7b0be36365111f6f19b1b1f47b5894871d",
+      "bytes": 100880
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/final_candidate/student_mini": {
+      "sha256": "3f2694cad946dde4c81443497b51da0f6ad4e2ccd65965be49f871725d005323",
+      "bytes": 100880
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/inputs.bin": {
+      "sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+      "bytes": 1936000
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/summary.json": {
+      "sha256": "e543097dd773369b1963ac63e530e675ff78134e9a17b8dd4202503eb7aafa34",
+      "bytes": 3647
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_summary/summary.json": {
+      "sha256": "9d5274b12636a514489f1471ae2638a4af9788033243674e1cab8ccf018d2dc9",
+      "bytes": 1878
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_simx_summary.json": {
+      "sha256": "e778334bc062d5a5e72fd29ea0e90bc349131d243ebc3aa22371382803e8b99d",
+      "bytes": 12068
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_summary.json": {
+      "sha256": "ea3004a5eba7876c783d3bd6fc349382d99f1ee777455aa321b7fe947b32198d",
+      "bytes": 12118
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_summary.csv": {
+      "sha256": "e353d30f4a86d7b35241f92cf54cf48d3818e7e20549dcf87afc7423ce7bbab7",
+      "bytes": 4302
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_q00_summary.json": {
+      "sha256": "552fa7eaafa8b767cf1bba2900ff0019350ede40bc84bb86fe90eb7d280e24de",
+      "bytes": 2712
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc.json": {
+      "sha256": "5da8013850bbd63771bc79948081bc498a1b738e60bbd04374dd4cf2f3828610",
+      "bytes": 13594
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/power_handcalc.json": {
+      "sha256": "481b2c40193b2065d3ac95215236922af9b55d8312eb8ac2a7deb6776ba184d4",
+      "bytes": 10045
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/elmore_macro_rdata27.json": {
+      "sha256": "625f652ab3724c7466813d235308ce0433a5198281e2e4535e46a575e957598e",
+      "bytes": 2947
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_inputs.json": {
+      "sha256": "ad98a0b4aec7828bb091af63a994e66679231fc7c12548b6b852e04fa2a760b9",
+      "bytes": 10173
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/energy_proxy.json": {
+      "sha256": "9596be4a811bf05fe3242716a9b7199f017f52da50dfbb346b944c5411791ef7",
+      "bytes": 13651
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/reproduce_gpu_optimization.sh": {
+      "sha256": "08126e8a6e66e209c4886a8fe5449006b0fe257b5bd73f66a990d05de1a6b8eb",
+      "bytes": 3118
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/index_nano_inputs.py": {
+      "sha256": "017fdef206ed02bbb4fc0acaecc51d9dd0962845a137abcf3d1b110e6cb397f9",
+      "bytes": 1170
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/gpu_energy_proxy.py": {
+      "sha256": "22f4b8ab8bfe13ec1231137fd87ec5deea316169c7478edd654b5b887c0913fa",
+      "bytes": 1916
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/run_activity_lat3.py": {
+      "sha256": "f0f4772b11eea6615624d1832f408df3acca9bb1ec81761796e468e3c6a984d9",
+      "bytes": 4337
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/run_lat3_gate_replays.py": {
+      "sha256": "817e3dffa4348a2f6738fda49585335992aa3d1698ff2b3aa22ac5c264e8b89a",
+      "bytes": 3530
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/run_gpu_candidate_power.py": {
+      "sha256": "d2861a05ff0d677e513bedee70ce9f1c4a5120ade78e6fc74b4e09258f52315d",
+      "bytes": 4821
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/run_gpu_candidate_power30.py": {
+      "sha256": "68eb359a2b111e8c9d726d83fc042334f1b685fa17f7fbe59d0e05facb473fa9",
+      "bytes": 10851
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/build_gate_power_evidence.py": {
+      "sha256": "93787f2b58379be46774cdd279a1ef36e9c606931ecd1de2e461361adfb14a46",
+      "bytes": 27772
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/buffer_top_ports.py": {
+      "sha256": "16f766c911c97fa72f6222ccec42d371d89b72da910bde95d1068eb03c9ffc0a",
+      "bytes": 4623
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/fix_top_buffer_pins.py": {
+      "sha256": "c633907f4c38d4661cb70115294639538ff2f30dc16a025b9c8d5c1a775c645a",
+      "bytes": 650
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gpu-macro-boundary-lat3/project-banked.v": {
+      "sha256": "874b039a517e3d937d6df8dbc8a28e9016b9203b3132ac215cb52fd701b982f8",
+      "bytes": 5145040
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gpu-macro-boundary-lat3/completion.json": {
+      "sha256": "d000835eab1482211587eb5d9c1e6ce8129fcc8fd998d57560ae9a5c8d6c0f7a",
+      "bytes": 193062
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_fixed2/program/summary.json": {
+      "sha256": "cc63c5b84e9eb19f79933d16d7a566e63ed27d697f441454ed71b3b5d024c58f",
+      "bytes": 13494
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_evidence.json": {
+      "sha256": "e12c53528082270adc24cc862b74434bf5a461470bf92c35ba1a845760c534db",
+      "bytes": 83850
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/GATE_REPLAY_ROOT_CAUSE.md": {
+      "sha256": "5092c81dba22c926657481f7ba776b04a137d87f20977e64cf63d4a3ede9bc84",
+      "bytes": 10514
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power/records.json": {
+      "sha256": "37d54e7fde9aac14d5f4cba479d8dcbb9a8d7d2d12c0f62c09506997904dbcba",
+      "bytes": 11484
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power/records-q0.json": {
+      "sha256": "0d78e2d6d36305660e219e568811240519d3fc891f796c48ef084124c3938bd0",
+      "bytes": 2877
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power/records-q1.json": {
+      "sha256": "5cd5e6b2e3eb7a715d52f53cd4936bcb023fdb923f15190edd223c18a53fdf4b",
+      "bytes": 2874
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power/records-q2.json": {
+      "sha256": "35075e9f68fdad6a264b5b8b6186ded6b940ec8d8db8d6ba2484799f2bf5c48b",
+      "bytes": 2868
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power/records-q3.json": {
+      "sha256": "d9c648fbdb48b5fce1cdfaf75e50117871d75030c015b169a30fad07da5acc72",
+      "bytes": 2874
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/summary.json": {
+      "sha256": "5ee6112fa36176721280171c34b616314d6df66d85f07dc4999a919544c75bc1",
+      "bytes": 44103
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/workloads.json": {
+      "sha256": "2ec2283c02c557b329cd20acb75ab3221d0db0f0e63af870692bf0143e8fd8d3",
+      "bytes": 40014
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/records.json": {
+      "sha256": "fab4768acc394d53944baae6c0429c6cad0b4684ed50e742c93ae8004921aaee",
+      "bytes": 43988
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/records-q0.json": {
+      "sha256": "4171c52a66bfca3a148aa536147e87007291463eff5ebd85fa1218001d4df6a3",
+      "bytes": 11008
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/records-q1.json": {
+      "sha256": "3f2b735cc0fda829e89a2f8b9601b072e16d6a36659c4d677b7685a856932bdc",
+      "bytes": 11005
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/records-q2.json": {
+      "sha256": "4813f781b09598ca03ea3a4369dcfc16d1ce7dd35f301ed799d695a70f694434",
+      "bytes": 10978
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/records-q3.json": {
+      "sha256": "763ad01f59a840d13a9d83ea33b65d44a34bee64f80537b769bab00dee6c56f6",
+      "bytes": 11006
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0000-c0/record.json": {
+      "sha256": "9e1ba4193b51d306973315de76cf508bb4b240c407facebf23f6cf25162c030e",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0000-c0/port-trace.txt": {
+      "sha256": "9c2ce47c20ea6694d38d95a38ec0088bb4dc4b9b22a6e7476d719b7de4693106",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0001-c0/record.json": {
+      "sha256": "3d197d7bb677f9561914bdfa3f6f4215505e9e6b4f7ebf5610e6e9fd4cb53f9c",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0001-c0/port-trace.txt": {
+      "sha256": "fa1a7185c85f21737bbd21f52957d6086fdf49d12fd2573c1ff61cd74c6c73ce",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0002-c0/record.json": {
+      "sha256": "516204597be83934d98daa1b50ac70fa8e44b5d489a5a211dbbf3fdda6599e47",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0002-c0/port-trace.txt": {
+      "sha256": "f425da74fc0db676d61f3356c4cd370331b745286f58437f175611686ccf5487",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0003-c0/record.json": {
+      "sha256": "fcd1cee0458b96b17051266c3499f6e60c3d7d08c12b8c4da8edd1a863ef03f4",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0003-c0/port-trace.txt": {
+      "sha256": "fd048ce174595e24d21b0ba98f5bcd53b89aa4fa8d484a9aaa8c31b00b2684da",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0004-c0/record.json": {
+      "sha256": "6c7e497d98e93d74d18d00ba44755e410c71aa98a469aac1fa0b98b4b4763411",
+      "bytes": 576
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0004-c0/port-trace.txt": {
+      "sha256": "1c141ffec324d4ac215d201f8206afc67408b1e3588ecb0e145f8651804adbb4",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0005-c0/record.json": {
+      "sha256": "8b307f5b05beb5e42bf41010c1b9b84b413fecf2197467009e3dadfc648f33e3",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0005-c0/port-trace.txt": {
+      "sha256": "75c5909daeb27e5f6d20a2c6ca7bd7812e24dd0e348e18ec5ba4ee90ea543f91",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0006-c0/record.json": {
+      "sha256": "cd67736855941f9401cfcba92ab211780dfe36c10e0b9e7b9a6b8446ebc3c5f1",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0006-c0/port-trace.txt": {
+      "sha256": "7f060f97d535789f1d801830b42a1ba0e3663fb7fa0ec8691a584e1ed42adaaf",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0007-c0/record.json": {
+      "sha256": "980f4f7965ee9fb46898ecdc75f1e38d6c1a61be15fe518fcfe95affc7bd7c86",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0007-c0/port-trace.txt": {
+      "sha256": "5f5f45e23a424745e015d338f9de9c960cde488e568ca692a8750186cb8ef1f6",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0008-c0/record.json": {
+      "sha256": "102de13ed7e0a3ed00406ed31da26b27dfb9260d316b3b1a06cfd869f1f68868",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0008-c0/port-trace.txt": {
+      "sha256": "8cbd5617a9b373fe3d17fa9bea12aa8a17c67e0186b35477c67879bdd9147355",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0009-c0/record.json": {
+      "sha256": "080d96b64e6eaa2fe739746071c29ca11023e492d427f81279449fafec83ec9d",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0009-c0/port-trace.txt": {
+      "sha256": "50b7a8c9622b6ac7287ad4dc745307e80dc9888748c9af7e05857944a6eb7e83",
+      "bytes": 1047177
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0330-c0/record.json": {
+      "sha256": "1b234534fce8da2dfa2fe3aa74891cabe70f613c84dc0055b616fdfc38673014",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0330-c0/port-trace.txt": {
+      "sha256": "9b06c5b3002fb8dfb26c23b5b0c836ff2551db67af2e4f2c7ee0ee7e4e574c41",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0331-c0/record.json": {
+      "sha256": "d733f27273c0e0b8b9fcde1dce22d71075d7e8752072b563371cef72c150297d",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0331-c0/port-trace.txt": {
+      "sha256": "b504bf00d2cc3733162762fb5b84f1ac376ca1acde7864a21d80d5d4ab0bdaad",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0332-c0/record.json": {
+      "sha256": "85b536b5348871c4a77e6f31637ea43073a85a16d2aee90c3f2b1e8b1a65f154",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0332-c0/port-trace.txt": {
+      "sha256": "c72fcafaa1266b77cfb0c45f93e0ea2d062f9b2a045ec417be42a59779d046e3",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0333-c0/record.json": {
+      "sha256": "6acdb029408b6335660beb5fcb3add24a6c6b74e0c2bb92364576e03c28b6e02",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0333-c0/port-trace.txt": {
+      "sha256": "10122fab8bd9748864d35e01d0d83c1023f017e0a8cf3f452ec36b42b099c8ee",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0334-c0/record.json": {
+      "sha256": "f28b0950d61412d88ba3917991fedd89f9909410ddd45d513d969af63e90834e",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0334-c0/port-trace.txt": {
+      "sha256": "d7bc440355a99e0ef0024332a5082002d146fed7f36b4ccc98f53cf054aa2ec8",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0335-c0/record.json": {
+      "sha256": "a47af4201f645c2c6b18c047c9bdcbd9cc82394a9888184fc2f70868cacf034a",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0335-c0/port-trace.txt": {
+      "sha256": "bb60cd1b4a8838871971eb09599b99663d22a73feac931c9ddc58bb1831fdb51",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0336-c0/record.json": {
+      "sha256": "f555c722e085bbc0f04b14558d8bc8bb0115965340fb20ff91707e79226e132b",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0336-c0/port-trace.txt": {
+      "sha256": "818d50388fee4339dbb84a0dfd7210a923950d9e3ad1667cf0108b88f78e727c",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0337-c0/record.json": {
+      "sha256": "b4e1efe64ac6d6ed6220fddf777a3ceb5fdf9316d69c58fb9d09e8d138069174",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0337-c0/port-trace.txt": {
+      "sha256": "86e145e07e55e0544389aa35cd2d40ff9b227112bbba75018cdf88f230384596",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0338-c0/record.json": {
+      "sha256": "62da57680c9326318be70ad699926ba7f2b4955f4f6971213c53bebaa4fb4979",
+      "bytes": 580
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0338-c0/port-trace.txt": {
+      "sha256": "22428617978a2606343c7af18502ca21e18a3f240fc7787d358e06295ef026b5",
+      "bytes": 1045389
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0339-c0/record.json": {
+      "sha256": "3f8da3dd2ed7466083cf713dc6c733d91e9d54c10f7d1a09454187702585c8c7",
+      "bytes": 579
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0339-c0/port-trace.txt": {
+      "sha256": "e5c0e4f3a2bed98451e06cdf1845a0c12e57fe221babd65878b7823581e50157",
+      "bytes": 1045262
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0660-c0/record.json": {
+      "sha256": "92c35f318a20767676c91f55d790003786fe65099138dbc94bfd244caaa0b6db",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0660-c0/port-trace.txt": {
+      "sha256": "c30f9293f8acb5796f1b8a6352a3e7cd4833661c6cc04c2e48b91cef2b4f0c84",
+      "bytes": 1062022
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0661-c0/record.json": {
+      "sha256": "2f9e50751809057ad95a133154658278b82682f914e8682c4c4b896fbbe6abcb",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0661-c0/port-trace.txt": {
+      "sha256": "1fa52426771ca8ae8aa1a572f6cd2a2dcbc507bd507b4dfe690be19d58405aa0",
+      "bytes": 1062022
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0662-c0/record.json": {
+      "sha256": "6a3bcd5f8aacb25bc2ba8c6037d221ef3e4e86ed6d0075847a39b6afa1484d37",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0662-c0/port-trace.txt": {
+      "sha256": "ede5a3a87a002b475dceb523e06c479457ae78222562388a20918d023a18f702",
+      "bytes": 1067386
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0663-c0/record.json": {
+      "sha256": "48a39e86fd01c173f83178c23787304712a5cb76f8d1406c28a1ca64420c9448",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0663-c0/port-trace.txt": {
+      "sha256": "f4e743e446a6d75da26e6533dcdf0eb078f9e3d7d4f56a347096bec0634695db",
+      "bytes": 1063810
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0664-c0/record.json": {
+      "sha256": "105e67497cb832c5128369abec8c52bacb48c5ba04eb15fa1e89867e25cf445a",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0664-c0/port-trace.txt": {
+      "sha256": "f71cebf54525a022e5e8c77ade8149de2a0209f61a2502dae87efee0c151009c",
+      "bytes": 1063810
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0665-c0/record.json": {
+      "sha256": "ec9b16e942b4f2ee5cbcd72b11b54f94e9b162efa06fa9f6291f1b800a6c604d",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0665-c0/port-trace.txt": {
+      "sha256": "bbe3e4210b83cca2e5158d1a80f0d7685256bcc958420a3b7fbd41a9b83bf402",
+      "bytes": 1063810
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0666-c0/record.json": {
+      "sha256": "ef1e77dcb9bd95fb87f67bc0c09369fbcfcbe4f34f20536f9ef29c6ba6886934",
+      "bytes": 619
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0666-c0/port-trace.txt": {
+      "sha256": "4755384986df18c6f93a009050cda9b731d9d7ccedaa35ac79f7e9b5075687df",
+      "bytes": 1067386
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0667-c0/record.json": {
+      "sha256": "504d2eb1859e6083d227ddc305004b5dfb007f85b41a3848979d5f63c6c8f1ac",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0667-c0/port-trace.txt": {
+      "sha256": "dfd355fe27e72d40e200f6ea9eb2fec8eeda26bcf1291758f2ada65f69fd36be",
+      "bytes": 1063810
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0668-c0/record.json": {
+      "sha256": "6f2756a7af1e1333ed84a033a70dabf21b8b279d094a3df8c284a6353398f9f4",
+      "bytes": 619
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0668-c0/port-trace.txt": {
+      "sha256": "00cac245b12e25351e1cb864a579892ea64fc6c88d875734e4666deabc2bbdb3",
+      "bytes": 1063810
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0669-c0/record.json": {
+      "sha256": "20d8e0aab22565d837e1a1c37b5b3dafa243129324daa41053fac34742e37917",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0669-c0/port-trace.txt": {
+      "sha256": "a60880cdddb499cf9965c494c6d7897ed400d109ab19260251ebe1ae895d72a0",
+      "bytes": 1063810
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0000/replay_record.json": {
+      "sha256": "df75c5e972f00fad5ba30e61a227a9f3a76a46786c5e33e8b39dfcfae8cfcb24",
+      "bytes": 3468
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0000/gatesim.json": {
+      "sha256": "62579d34d0af2c3181a6c5e4b14c876fec5df49ba817f836ad643434087ac04f",
+      "bytes": 929
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0330/replay_record.json": {
+      "sha256": "63961f609a2256a3e22f0e5207b303d384521e0a881e1c3c60189d811d44606c",
+      "bytes": 3475
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0330/gatesim.json": {
+      "sha256": "05d740bcd540a5c8b6f8ca6cad04a480d6efa504517467ae2ed372be047b0e61",
+      "bytes": 929
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0660/replay_record.json": {
+      "sha256": "86a9d0ee174c755071d058ab1e842e846c3b5c30fc12f0e40e054ce4c816ff6d",
+      "bytes": 3496
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0660/gatesim.json": {
+      "sha256": "5a87cdabb2015ca491058f3e7228614c55ce4e498a7fd16e4ca7755b998e1224",
+      "bytes": 942
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0710/replay_record.json": {
+      "sha256": "7e1824f804d9c31207e23c7e4f086d7f2dfd21d661a28beb945c4e68b32c53d5",
+      "bytes": 3510
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0710/gatesim.json": {
+      "sha256": "7edde575972673290a1d7df4ba360bfcff9576ca227ae97d10586394362bf58f",
+      "bytes": 947
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0000/replay_record.json": {
+      "sha256": "ef8a5c93d0101c97460ca50e680b957535be0eb27c80d6e76984ecf2a2428a8f",
+      "bytes": 3470
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0000/gatesim.json": {
+      "sha256": "1e6d867912fe729617d21512da5c5046650c4aec420a128b226d3cf3f35f67d9",
+      "bytes": 928
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0330/replay_record.json": {
+      "sha256": "71919fcc9b45163f748a3001413075f091b78841048d4f141f509c9835e275ab",
+      "bytes": 3473
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0330/gatesim.json": {
+      "sha256": "2913fb80663aeb6057e74173cb33efb86e4b39702d90d2a7f8194a10a94e55a7",
+      "bytes": 928
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0660/replay_record.json": {
+      "sha256": "a5d0e290734805c8cadec66f4a15e151cb59b450bd8fcded640bc5bb08a770ca",
+      "bytes": 3470
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0660/gatesim.json": {
+      "sha256": "4c7eccd45a806b8f671297bbc3a5907e2234be5551c2b4eceb4c5dc818145bee",
+      "bytes": 927
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0710/replay_record.json": {
+      "sha256": "5b3a0f657be1ba7433ecc5ad7c0a092d3092981f6f96efb91c6ce5abac160bb4",
+      "bytes": 3454
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0710/gatesim.json": {
+      "sha256": "f2374464a2a96c9d73f284341828c7649da2a93265e833eddd76dae37ff8cd0d",
+      "bytes": 918
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0000-c0/record.json": {
+      "sha256": "da81bdac7c48e3aaee0029e246bef0715c385be911c61c7708fa57d966a9ba7d",
+      "bytes": 577
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0000-c0/port-trace.txt": {
+      "sha256": "8eeb1bdbcfe9d40abf7a24e1f2b0980621595c218dc20a47d242b36b1b39d837",
+      "bytes": 1043687
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0330-c0/record.json": {
+      "sha256": "16d1824ff1057f74c857880c8c34e76b00c29a4e12b640a2d382d185b8a42489",
+      "bytes": 579
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0330-c0/port-trace.txt": {
+      "sha256": "624c3d431c8f8732f9d91454a6ee975bca673d3c7b74a7b4d5f6fd07f98a7412",
+      "bytes": 1040111
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0660-c0/record.json": {
+      "sha256": "12c2e4920090fc063363ed5529ef3463af9ea28d39e96e9915db7ea364dd8d27",
+      "bytes": 620
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0660-c0/port-trace.txt": {
+      "sha256": "282eec1878d42535ec0a5453d1fcf06a205b4b2ea1b98bd9c5326493e9f3dd48",
+      "bytes": 1077685
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0710-c0/record.json": {
+      "sha256": "0fdb0adf19b021dd82c379f213ae25b7fb3463cbd108873c0f2dccf68d4abd9d",
+      "bytes": 700
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0710-c0/port-trace.txt": {
+      "sha256": "e940f04d21c1ed84e38138d31c9de920d7a7cdff3a740fbd199e37d525d4ccbc",
+      "bytes": 1075891
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0710-c0/record.json": {
+      "sha256": "a94dd466d305fbabbfe4f97290993a76ea7b592f45ba5f136f7cdf17baeac1c7",
+      "bytes": 696
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0710-c0/port-trace.txt": {
+      "sha256": "4a96319d0ef153ff3c190beb1d0ba20bf14267c6e5d6ab86678eae5af1a30297",
+      "bytes": 911478
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md": {
+      "sha256": "e0ba72751b0c2b3a4bb6fbc8c23e59891bb48427fc367a018bff95b7898d2aa4",
+      "bytes": 52343
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md": {
+      "sha256": "792dcf0bc1e1827c76ce0d08621198e215d5bda3f5b2f89d23c4195592f4c5e7",
+      "bytes": 26096
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/STATUS.md": {
+      "sha256": "7875b52fac9b9f012d6477bc400f88d229caec243a85188e27717e3b08401a9e",
+      "bytes": 39585
+    }
+  },
+  "board": {
+    "baseline_records": 1000,
+    "candidate_records": 1000,
+    "joined": 1000,
+    "verify": {
+      "baseline_pass": 1000,
+      "candidate_pass": 1000,
+      "baseline_fail": [],
+      "candidate_fail": []
+    },
+    "per_operator": {
+      "p1": {
+        "n": 330,
+        "geomean_ratio": 1.0251303875321387,
+        "gain_percent": 2.51303875321387,
+        "geomean_ratio_ok": 1.0302853723132621,
+        "gain_percent_ok": 3.0285372313262116,
+        "geomean_instr_ratio": 1.0249261099235036,
+        "geomean_instr_gain_percent": 2.4926109923503637,
+        "total_baseline_cycles": 33787103,
+        "total_candidate_cycles": 32806772,
+        "total_cycle_ratio": 1.0298819707101936,
+        "max_slowdown_percent": 0.20896898821729515,
+        "min_speedup": 0.9979146678153943,
+        "max_speedup": 1.059520681375436,
+        "regressions_over_5_percent": 0
+      },
+      "p2": {
+        "n": 340,
+        "geomean_ratio": 1.0469399283317395,
+        "gain_percent": 4.693992833173954,
+        "geomean_ratio_ok": 1.0600651694498342,
+        "gain_percent_ok": 6.00651694498342,
+        "geomean_instr_ratio": 1.047667117258074,
+        "geomean_instr_gain_percent": 4.766711725807404,
+        "total_baseline_cycles": 40234833,
+        "total_candidate_cycles": 37999018,
+        "total_cycle_ratio": 1.0588387573594664,
+        "max_slowdown_percent": 0.6609062843760061,
+        "min_speedup": 0.9934343300813439,
+        "max_speedup": 1.1043822154755722,
+        "regressions_over_5_percent": 0
+      },
+      "p3": {
+        "n": 330,
+        "geomean_ratio": 1.8626902170667043,
+        "gain_percent": 86.26902170667043,
+        "geomean_ratio_ok": 2.2680099880133495,
+        "gain_percent_ok": 126.80099880133496,
+        "geomean_instr_ratio": 1.938089154097178,
+        "geomean_instr_gain_percent": 93.80891540971781,
+        "total_baseline_cycles": 90352037,
+        "total_candidate_cycles": 42409320,
+        "total_cycle_ratio": 2.1304759661319728,
+        "max_slowdown_percent": -0.6328860404566372,
+        "min_speedup": 1.006369169992341,
+        "max_speedup": 12.057577268195415,
+        "regressions_over_5_percent": 0
+      },
+      "all": {
+        "n": 1000,
+        "geomean_ratio": 1.2574100119615692,
+        "gain_percent": 25.741001196156923,
+        "geomean_ratio_ok": 1.3439969034503392,
+        "gain_percent_ok": 34.39969034503392,
+        "geomean_instr_ratio": 1.2742006083941,
+        "geomean_instr_gain_percent": 27.42006083941,
+        "total_baseline_cycles": 164373973,
+        "total_candidate_cycles": 113215110,
+        "total_cycle_ratio": 1.451873102450724,
+        "max_slowdown_percent": 0.6609062843760061,
+        "min_speedup": 0.9934343300813439,
+        "max_speedup": 12.057577268195415,
+        "regressions_over_5_percent": 0
+      }
+    },
+    "per_category": {
+      "basic_01_12": {
+        "n": 360,
+        "geomean_ratio": 1.3237733445923237,
+        "gain_percent": 32.377334459232365,
+        "baseline_pass": 360,
+        "candidate_pass": 360
+      },
+      "numeric_13_24": {
+        "n": 360,
+        "geomean_ratio": 1.3234006744074183,
+        "gain_percent": 32.34006744074183,
+        "baseline_pass": 360,
+        "candidate_pass": 360
+      },
+      "layout_illegal_25_30": {
+        "n": 180,
+        "geomean_ratio": 1.0060876647015493,
+        "gain_percent": 0.6087664701549311,
+        "baseline_pass": 180,
+        "candidate_pass": 180
+      },
+      "protocol_31_plus": {
+        "n": 100,
+        "geomean_ratio": 1.298394645812403,
+        "gain_percent": 29.839464581240293,
+        "baseline_pass": 100,
+        "candidate_pass": 100
+      }
+    },
+    "regressions_over_5_percent": [],
+    "mean_speedup": 1.4032589035100003,
+    "max_slowdown_percent": 0.6609062843760061,
+    "min_speedup": 0.9934343300813439,
+    "max_speedup": 12.057577268195415
+  },
+  "ablation": {
+    "scale_only": {
+      "n": 52,
+      "exact_pass": 52,
+      "exact_fail": [],
+      "p1_gain_pct": 2.829083675427957,
+      "p2_gain_pct": 4.811656712447032,
+      "p3_gain_pct": 37.79191649481686,
+      "all_gain_pct": 17.730393446661274,
+      "p1_ratio": 1.0282908367542796,
+      "p2_ratio": 1.0481165671244703,
+      "p3_ratio": 1.3779191649481686,
+      "all_ratio": 1.1773039344666127
+    },
+    "q22_only": {
+      "n": 52,
+      "exact_pass": 52,
+      "exact_fail": [],
+      "p1_gain_pct": 0.2356796959680052,
+      "p2_gain_pct": 0.046867837684727576,
+      "p3_gain_pct": 22.211272995254028,
+      "all_gain_pct": 9.357401750550821,
+      "p1_ratio": 1.00235679695968,
+      "p2_ratio": 1.0004686783768473,
+      "p3_ratio": 1.2221127299525403,
+      "all_ratio": 1.0935740175055082
+    },
+    "route_only": {
+      "n": 52,
+      "exact_pass": 52,
+      "exact_fail": [],
+      "p1_gain_pct": -0.01454390320427823,
+      "p2_gain_pct": -0.007561031911185179,
+      "p3_gain_pct": 11.07497182712931,
+      "all_gain_pct": 4.749149452383827,
+      "p1_ratio": 0.9998545609679572,
+      "p2_ratio": 0.9999243896808881,
+      "p3_ratio": 1.110749718271293,
+      "all_ratio": 1.0474914945238383
+    },
+    "runtime_inline": {
+      "n": 52,
+      "exact_pass": 52,
+      "exact_fail": [],
+      "p1_gain_pct": 0.030276385003769057,
+      "p2_gain_pct": 0.06027572203788356,
+      "p3_gain_pct": 0.2861367470825771,
+      "all_gain_pct": 0.15260482318799617,
+      "p1_ratio": 1.0003027638500377,
+      "p2_ratio": 1.0006027572203788,
+      "p3_ratio": 1.0028613674708258,
+      "all_ratio": 1.00152604823188
+    },
+    "final_candidate_on_subset": {
+      "n": 52,
+      "p1_gain_pct": 2.4705735243533367,
+      "p2_gain_pct": 4.395598432079795,
+      "p3_gain_pct": 100.21547452856367,
+      "all_gain_pct": 38.59669784563893,
+      "p1_ratio": 1.0247057352435334,
+      "p2_ratio": 1.043955984320798,
+      "p3_ratio": 2.0021547452856367,
+      "all_ratio": 1.3859669784563893
+    }
+  },
+  "nano_simx": {
+    "n": 12,
+    "exact_pass": 12,
+    "geomean_cycle_speedup": 1.3948139864645546,
+    "geomean_cycle_gain_percent": 39.48139864645546,
+    "geomean_instr_speedup": 1.4029509319139046,
+    "geomean_instr_gain_percent": 40.295093191390464,
+    "total_cycles_baseline": 132711306,
+    "total_cycles_candidate": 95351037,
+    "total_cycle_ratio": 1.3918181718359288,
+    "total_instr_baseline": 13302241,
+    "total_instr_candidate": 9499984,
+    "rows": [
+      {
+        "index": 0,
+        "question": "\u4f60\u597d\u5440",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "first_token": 23,
+        "token_count": 4,
+        "baseline_cycles": 6688203,
+        "candidate_cycles": 4754696,
+        "cycle_speedup": 1.406652076179003,
+        "cycle_gain_percent": 40.66520761790029,
+        "baseline_instructions": 672329,
+        "candidate_instructions": 475463,
+        "instr_speedup": 1.414051145935646,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+        "candidate_token_state_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+        "baseline_log": "logs/q00.log.gz",
+        "candidate_log": "logs/q00.log.gz"
+      },
+      {
+        "index": 1,
+        "question": "\u65e9\u4e0a\u597d",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "first_token": 23,
+        "token_count": 4,
+        "baseline_cycles": 6676171,
+        "candidate_cycles": 4741846,
+        "cycle_speedup": 1.40792657543075,
+        "cycle_gain_percent": 40.792657543074995,
+        "baseline_instructions": 671069,
+        "candidate_instructions": 474115,
+        "instr_speedup": 1.415413981839849,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "474ebf4a20e8573d0c8fe2a0b911854ad116b421cc0aea798587ae4a51a2ada4",
+        "candidate_token_state_sha256": "474ebf4a20e8573d0c8fe2a0b911854ad116b421cc0aea798587ae4a51a2ada4",
+        "baseline_log": "logs/q01.log.gz",
+        "candidate_log": "logs/q01.log.gz"
+      },
+      {
+        "index": 2,
+        "question": "\u55e8",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "first_token": 23,
+        "token_count": 4,
+        "baseline_cycles": 5371339,
+        "candidate_cycles": 3900141,
+        "cycle_speedup": 1.3772166185786616,
+        "cycle_gain_percent": 37.72166185786616,
+        "baseline_instructions": 540238,
+        "candidate_instructions": 390404,
+        "instr_speedup": 1.3837921742605097,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "e11333af35dba6e9ece216b851ebcce9d94b06c6009aa8c7d4861c4d3b9f021c",
+        "candidate_token_state_sha256": "e11333af35dba6e9ece216b851ebcce9d94b06c6009aa8c7d4861c4d3b9f021c",
+        "baseline_log": "logs/q02.log.gz",
+        "candidate_log": "logs/q02.log.gz"
+      },
+      {
+        "index": 3,
+        "question": "\u4f60\u53eb\u4ec0\u4e48",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "first_token": 67,
+        "token_count": 7,
+        "baseline_cycles": 10562333,
+        "candidate_cycles": 7637350,
+        "cycle_speedup": 1.3829840193260752,
+        "cycle_gain_percent": 38.29840193260752,
+        "baseline_instructions": 1059540,
+        "candidate_instructions": 761885,
+        "instr_speedup": 1.3906823208226964,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "d8289fb9ab4c9ceeb2ea4a224b31a0b9d3c6a5daf9724276c3a87f2bc73c441a",
+        "candidate_token_state_sha256": "d8289fb9ab4c9ceeb2ea4a224b31a0b9d3c6a5daf9724276c3a87f2bc73c441a",
+        "baseline_log": "logs/q03.log.gz",
+        "candidate_log": "logs/q03.log.gz"
+      },
+      {
+        "index": 4,
+        "question": "\u4f60\u662f\u8c01\u5440",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "first_token": 67,
+        "token_count": 7,
+        "baseline_cycles": 10554726,
+        "candidate_cycles": 7631474,
+        "cycle_speedup": 1.3830520814196576,
+        "cycle_gain_percent": 38.305208141965764,
+        "baseline_instructions": 1058758,
+        "candidate_instructions": 761283,
+        "instr_speedup": 1.3907548178535447,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "284ade0b008054778881ac726d9a2b64446d6027977c42cbbe5afd37b924f629",
+        "candidate_token_state_sha256": "284ade0b008054778881ac726d9a2b64446d6027977c42cbbe5afd37b924f629",
+        "baseline_log": "logs/q04.log.gz",
+        "candidate_log": "logs/q04.log.gz"
+      },
+      {
+        "index": 5,
+        "question": "\u4ecb\u7ecd\u81ea\u5df1",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "first_token": 67,
+        "token_count": 7,
+        "baseline_cycles": 10558760,
+        "candidate_cycles": 7635353,
+        "cycle_speedup": 1.382877779193706,
+        "cycle_gain_percent": 38.28777791937059,
+        "baseline_instructions": 1059161,
+        "candidate_instructions": 761679,
+        "instr_speedup": 1.390560853062773,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "e4804936a7290a39a96acd0e246b6892c694021679e0ebaaf09afcfca945f2dd",
+        "candidate_token_state_sha256": "e4804936a7290a39a96acd0e246b6892c694021679e0ebaaf09afcfca945f2dd",
+        "baseline_log": "logs/q05.log.gz",
+        "candidate_log": "logs/q05.log.gz"
+      },
+      {
+        "index": 6,
+        "question": "\u4eca\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "first_token": 67,
+        "token_count": 11,
+        "baseline_cycles": 18505314,
+        "candidate_cycles": 13381375,
+        "cycle_speedup": 1.3829157317540237,
+        "cycle_gain_percent": 38.29157317540237,
+        "baseline_instructions": 1849833,
+        "candidate_instructions": 1328585,
+        "instr_speedup": 1.3923331965963788,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "bb4027d45ede33bf3b432721edcf2bfcc27721e94c088c03cbb27c5ffe1e9bd6",
+        "candidate_token_state_sha256": "bb4027d45ede33bf3b432721edcf2bfcc27721e94c088c03cbb27c5ffe1e9bd6",
+        "baseline_log": "logs/q06.log.gz",
+        "candidate_log": "logs/q06.log.gz"
+      },
+      {
+        "index": 7,
+        "question": "\u4eca\u5929\u4f1a\u4e0b\u96e8\u5417\uff1f",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "first_token": 67,
+        "token_count": 11,
+        "baseline_cycles": 17630139,
+        "candidate_cycles": 12791002,
+        "cycle_speedup": 1.3783235277423926,
+        "cycle_gain_percent": 37.83235277423926,
+        "baseline_instructions": 1763410,
+        "candidate_instructions": 1270996,
+        "instr_speedup": 1.3874237212390912,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "b8a38803eed243fb8288de02535ac9142e1cd74510d47f356d0468fe3eba5fff",
+        "candidate_token_state_sha256": "b8a38803eed243fb8288de02535ac9142e1cd74510d47f356d0468fe3eba5fff",
+        "baseline_log": "logs/q07.log.gz",
+        "candidate_log": "logs/q07.log.gz"
+      },
+      {
+        "index": 8,
+        "question": "\u73b0\u5728\u51b7\u4e0d\u51b7\uff1f",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "first_token": 67,
+        "token_count": 11,
+        "baseline_cycles": 16813588,
+        "candidate_cycles": 12246983,
+        "cycle_speedup": 1.3728759156438775,
+        "cycle_gain_percent": 37.287591564387746,
+        "baseline_instructions": 1681833,
+        "candidate_instructions": 1217308,
+        "instr_speedup": 1.3816002195007344,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "3b18a167623bded02f3318b41400ca0dcb57cbb041111bd5a0e0044b50ab8f89",
+        "candidate_token_state_sha256": "3b18a167623bded02f3318b41400ca0dcb57cbb041111bd5a0e0044b50ab8f89",
+        "baseline_log": "logs/q08.log.gz",
+        "candidate_log": "logs/q08.log.gz"
+      },
+      {
+        "index": 9,
+        "question": "\u4e00\u52a0\u4e00\u7b49\u4e8e\u51e0\uff1f",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "first_token": 92,
+        "token_count": 5,
+        "baseline_cycles": 10471553,
+        "candidate_cycles": 7320837,
+        "cycle_speedup": 1.4303764719799117,
+        "cycle_gain_percent": 43.03764719799117,
+        "baseline_instructions": 1050872,
+        "candidate_instructions": 730060,
+        "instr_speedup": 1.4394323754211982,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "a276931a41c39d85888a896c268ce6d11a8796769f6376d0ac5baadb7d3db271",
+        "candidate_token_state_sha256": "a276931a41c39d85888a896c268ce6d11a8796769f6376d0ac5baadb7d3db271",
+        "baseline_log": "logs/q09.log.gz",
+        "candidate_log": "logs/q09.log.gz"
+      },
+      {
+        "index": 10,
+        "question": "1+1\u662f\u591a\u5c11\uff1f",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "first_token": 92,
+        "token_count": 5,
+        "baseline_cycles": 10492169,
+        "candidate_cycles": 7336677,
+        "cycle_speedup": 1.430098258380463,
+        "cycle_gain_percent": 43.00982583804629,
+        "baseline_instructions": 1052998,
+        "candidate_instructions": 731707,
+        "instr_speedup": 1.4390978902757525,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "540d3165b177642ed9be726e301e9158e9801cfbd0f042a371cb2f2e538955a6",
+        "candidate_token_state_sha256": "540d3165b177642ed9be726e301e9158e9801cfbd0f042a371cb2f2e538955a6",
+        "baseline_log": "logs/q10.log.gz",
+        "candidate_log": "logs/q10.log.gz"
+      },
+      {
+        "index": 11,
+        "question": "\u4e00\u52a0\u4e00\uff1f",
+        "baseline_driver": "simx",
+        "candidate_driver": "simx",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "first_token": 92,
+        "token_count": 5,
+        "baseline_cycles": 8387011,
+        "candidate_cycles": 5973303,
+        "cycle_speedup": 1.4040826323392601,
+        "cycle_gain_percent": 40.408263233926014,
+        "baseline_instructions": 842200,
+        "candidate_instructions": 596499,
+        "instr_speedup": 1.4119051331184127,
+        "exact_tokens": true,
+        "exact_token_state": true,
+        "exact_complete": true,
+        "baseline_token_state_sha256": "f2f1f03efce9940611aeb8521ca5d3747bec26045665cc063c2d46d5a88b5e53",
+        "candidate_token_state_sha256": "f2f1f03efce9940611aeb8521ca5d3747bec26045665cc063c2d46d5a88b5e53",
+        "baseline_log": "logs/q11.log.gz",
+        "candidate_log": "logs/q11.log.gz"
+      }
+    ]
+  },
+  "nano_rtl_q00": {
+    "baseline_log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_timing/baseline_q00_rtl.log",
+    "candidate_log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_timing/candidate_q00_rtl.log",
+    "exact_tokens": true,
+    "exact_token_state": true,
+    "exact_complete": true,
+    "baseline": {
+      "token_lines": 4,
+      "token_line_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+      "tokens": [
+        [
+          0,
+          23
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          2,
+          109
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18",
+      "complete_ok": true,
+      "timing_line": "STUDENT_NATIVE_TIMING start=105789 end=6670782 steps=3758064,4705425,5676940,6670282",
+      "instructions": 670027,
+      "cycles": 6671159,
+      "ipc": 0.1,
+      "kernel_start_cycle": 105789,
+      "kernel_end_cycle": 6670782,
+      "kernel_cycles": 6564993,
+      "step_cycles": [
+        3758064,
+        4705425,
+        5676940,
+        6670282
+      ],
+      "first_token_latency_cycles": 3652275,
+      "inter_token_cycles": [
+        947361,
+        971515,
+        993342
+      ],
+      "mean_inter_token_cycles": 970739.3333333334,
+      "last_step_to_end": 500
+    },
+    "candidate": {
+      "token_lines": 4,
+      "token_line_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+      "tokens": [
+        [
+          0,
+          23
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          2,
+          109
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18",
+      "complete_ok": true,
+      "timing_line": "STUDENT_NATIVE_TIMING start=105365 end=4754425 steps=2529244,3251704,3993788,4754085",
+      "instructions": 475703,
+      "cycles": 4754659,
+      "ipc": 0.1,
+      "kernel_start_cycle": 105365,
+      "kernel_end_cycle": 4754425,
+      "kernel_cycles": 4649060,
+      "step_cycles": [
+        2529244,
+        3251704,
+        3993788,
+        4754085
+      ],
+      "first_token_latency_cycles": 2423879,
+      "inter_token_cycles": [
+        722460,
+        742084,
+        760297
+      ],
+      "mean_inter_token_cycles": 741613.6666666666,
+      "last_step_to_end": 340
+    },
+    "ratios": {
+      "full_session_cycles": 1.4030783280146903,
+      "kernel_cycles": 1.4121119107948703,
+      "first_token_latency": 1.5067893240545422,
+      "mean_inter_token": 1.308955561318764,
+      "instructions": 1.4084985799963423
+    },
+    "gains_percent": {
+      "full_session_cycles": 40.30783280146903,
+      "kernel_cycles": 41.21119107948703,
+      "first_token_latency": 50.678932405454226,
+      "mean_inter_token": 30.8955561318764,
+      "instructions": 40.84985799963423
+    }
+  },
+  "handcalc_summary": {
+    "n_stages": 21,
+    "sta_data_path_ns": 4.596,
+    "est_data_path_ns": 4.580931212057415,
+    "tau_ns": 0.017
+  },
+  "physical_signoff": {
+    "status": "GPU_FULLCHIP_SIGNOFF_PASS",
+    "clock_period_ns": 10,
+    "setup_wns_ns": 0.048,
+    "setup_tns_ns": 0.0,
+    "hold_wns_ns": 0.022,
+    "hold_tns_ns": 0.0,
+    "report": "/mnt/d/student-mini-v1-gpu-resign/work/runs/top-fullchip-sta-signoff.rpt",
+    "log": "/mnt/d/student-mini-v1-gpu-resign/work/runs/top-fullchip-sta-signoff.log",
+    "final_views": {
+      "top": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco",
+      "q0": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco",
+      "q1": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f",
+      "q2": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco",
+      "q3": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457"
+    },
+    "eco_summary": "top q0 clock net met5, q1/q2/q3 shared clock net met5, q0 clock skew + dcache bus upsizing, q2 icache bus upsizing + one repeater",
+    "artifacts": {
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.v": "86ea34ba6aa51e266bdfa13734ee98acedb0377bbaf34f64b54fbe975182d3d2",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.spef": "029c5755ee332caf3ae58cfbb9ddcbd31c604d819a16073741212ad6192a1801",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.sdc": "786307b748e83ada7928d8bfe38f19f483e70b868a798a2cd920d4b6a54496ec",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco/6_final.v": "9489dd811ad570e9bd26888587a697520176f4dfa368e9f748f0b766e4be2a24",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco/6_final.spef": "171a7bbd17f5f088a5ad3739da646a104677ff7dc7b2f2101dba7fde9c3a9663",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f/6_final.ant.v": "fd1ae72c78daa602e2d69295360afee5df769dcb6b8ebc09bc840c2e7ee804cf",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f/6_final.spef": "01ad90176f813136d1b827a8a21083f76a0778dc9b60f49db8abc7c6cc7c0526",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco/6_final.v": "2032310e62085ab61ce0c009fbc4b14a90c24b4bc203e71d7cd89f71a804fa32",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco/6_final.spef": "1ef988d1d0bc495280acee2a4ed7403e10782c88d9058c65dc25be1e7bced1b0",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457/6_final.ant.v": "36aee9f02dd1a74425c858083fe1861877d08a70da393816c0dee78aa4de8bb2",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457/6_final.spef": "28487f87d85aa8debb8b04709cc65232958041b73f3303d3414ef12eb4db47bd"
+    },
+    "bindings": {
+      "/mnt/d/student-mini-v1-gpu-resign/scripts/run_top_sta_var.sh": "7bec4349436443da05c63b9a1d9c02564f2ad42731d9a76cb8000238480c45ad",
+      "/mnt/d/student-mini-v1-gpu-resign/work/runs/top-fullchip-sta-fixed.sdc": "786307b748e83ada7928d8bfe38f19f483e70b868a798a2cd920d4b6a54496ec"
+    }
+  },
+  "power_30": {
+    "status": "GPU_POWER_30_WORKLOAD_FINAL_COMPLETE",
+    "methodology": "packaged 30 GPU workload SAIFs, final routed ECO ODB/SDC/SPEF, OpenROAD report_power; top + q0..q3 summed; OpenRAM internal_power excluded (invalid analytical model), macro leakage/pin cap retained; q0/q2 re-measured on the final ECO views",
+    "workloads": 30,
+    "baseline_workloads": 27,
+    "average_mw": 1179.814685773998,
+    "baseline_average_mw": 1263.7860832037404,
+    "average_delta_mw": -83.97139742974241,
+    "average_delta_percent": -6.644431248749953,
+    "min_mw": 1179.652725174248,
+    "max_mw": 1179.967941005754,
+    "baseline_missing": [
+      "p1-seed03",
+      "p2-seed08",
+      "p3-seed09"
+    ],
+    "records": "records.json"
+  },
+  "gate_power": {
+    "schema": "gpu-gate-power-evidence-v1",
+    "workspace": "/mnt/d/student-mini-v1-gpu-resign",
+    "top_netlist_defect": {
+      "root_cause": "scripts/buffer_top_ports.py:89 connected top_port_buf sky130_fd_sc_hd__buf_2 outputs to pin .Y; the sky130HD liberty pin is .X",
+      "synth_log": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-43082aff9f3673b6/1_synth.log",
+        "sha256": "ca4a506328e229657b4dd81e96603a0ea1d09625aff0431b77d5ff40fd1b664b",
+        "sta0201_lines": 1001,
+        "sta0201_port_y_not_found_lines": 1000,
+        "removed_instances": 13499,
+        "removed_nets": 6687
+      },
+      "logical_1_2_yosys": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-43082aff9f3673b6/1_2_yosys.v",
+        "sha256": "a77998a55cd8cb8ff0a4936945686178f4fffc9c8b28625f7de4ba90bbfe8382",
+        "top_port_buf_cells": 13498,
+        "buf_2_cells": 13498,
+        "dot_X_pins": 0,
+        "dot_Y_pins": 13499
+      },
+      "fixed_logical": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/work/gate-netlist/1_2_yosys.fixed.v",
+        "sha256": "baa86a294947c06948c4c2f529f7d93860c2fc0caa0644f8f28b2d538d883b98",
+        "top_port_buf_cells": 13498,
+        "buf_2_cells": 13498,
+        "dot_X_pins": 13498,
+        "dot_Y_pins": 1
+      },
+      "reorder_top": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_fixed_reorder_top.v",
+        "sha256": "e50d836518cbe38e18fd35a5da84ab89d6500eaa1c59cc7572fc097db1b4b7b8",
+        "note": "identical logical netlist as fixed top except memory port declarations reordered to [0:1] to match activity trace layout"
+      },
+      "final_top": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.v",
+        "sha256": "86ea34ba6aa51e266bdfa13734ee98acedb0377bbaf34f64b54fbe975182d3d2",
+        "top_port_buf_cells": 0,
+        "buf_2_cells": 0,
+        "dot_X_pins": 9,
+        "dot_Y_pins": 0
+      },
+      "gate_programs": {
+        "fixed2": {
+          "program": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_fixed2/program",
+          "summary_sha256": "cc63c5b84e9eb19f79933d16d7a566e63ed27d697f441454ed71b3b5d024c58f",
+          "nets": 712430,
+          "elements": 583399,
+          "flops": 126183,
+          "macros": 37,
+          "instances_simulated": 510699,
+          "undriven_nets": 0,
+          "physical_only_cells": {
+            "sky130_fd_sc_hd__diode_2": 73606,
+            "sky130_fd_sc_hd__fill_8": 2921230,
+            "sky130_fd_sc_hd__fill_4": 223713,
+            "sky130_fd_sc_hd__fill_1": 569130,
+            "sky130_fd_sc_hd__fill_2": 550542,
+            "sky130_fd_sc_hd__tapvpwrvgnd_1": 534444
+          }
+        },
+        "final_broken": {
+          "program": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_final/program",
+          "summary_sha256": "aa2bd94d3a224de1a53870543fecba2083200ac192390f69d2f2a479e23c4347",
+          "nets": 705717,
+          "elements": 569909,
+          "flops": 126183,
+          "macros": 37,
+          "instances_simulated": 497210,
+          "undriven_nets": 6773
+        }
+      }
+    },
+    "icache_latency_mismatch": {
+      "rtl_rule": "VX_cache_bank has localparam PIPE_EX = LATENCY - 2; PIPE_EX==0 selects g_no_bubble_occ, PIPE_EX>0 selects g_bubble_occ/reg_cmt pipeline stage",
+      "official_boundary": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/inputs/sources/build/student-mini/gpu-macro-boundary/44d8dbca3cea9d0a3d05b3fbfaf75e94a8ce94d40f466d75eb5f850d909b3a47/project-banked.v",
+        "sha256": "d6452b172bce0bb0651d2ad052a1f16f9a3cf73dc6cf43553b9a5a5818def2a8",
+        "latency": 2
+      },
+      "rebuilt_latency3": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gpu-macro-boundary-lat3/project-banked.v",
+        "sha256": "874b039a517e3d937d6df8dbc8a28e9016b9203b3132ac215cb52fd701b982f8",
+        "latency": 3,
+        "changed_bytes": 1,
+        "change": "only localparam _param_ABA75_LATENCY changed 2 -> 3"
+      },
+      "physical_blocks": {
+        "q0": {
+          "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco/6_final.v",
+          "sha256": "9489dd811ad570e9bd26888587a697520176f4dfa368e9f748f0b766e4be2a24",
+          "icache_g_bubble_occ_commit_valid": 0,
+          "icache_g_fill_inflight_fill_busy": 0,
+          "icache_reg_cmt": 97
+        },
+        "q1": {
+          "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f/6_final.ant.v",
+          "sha256": "fd1ae72c78daa602e2d69295360afee5df769dcb6b8ebc09bc840c2e7ee804cf",
+          "icache_g_bubble_occ_commit_valid": 0,
+          "icache_g_fill_inflight_fill_busy": 0,
+          "icache_reg_cmt": 0
+        },
+        "q2": {
+          "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco/6_final.v",
+          "sha256": "2032310e62085ab61ce0c009fbc4b14a90c24b4bc203e71d7cd89f71a804fa32",
+          "icache_g_bubble_occ_commit_valid": 7,
+          "icache_g_fill_inflight_fill_busy": 5,
+          "icache_reg_cmt": 166
+        },
+        "q3": {
+          "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457/6_final.ant.v",
+          "sha256": "36aee9f02dd1a74425c858083fe1861877d08a70da393816c0dee78aa4de8bb2",
+          "icache_g_bubble_occ_commit_valid": 0,
+          "icache_g_fill_inflight_fill_busy": 0,
+          "icache_reg_cmt": 0
+        }
+      },
+      "q2_preroute": {
+        "path": "/mnt/d/student-mini-v1-gpu-resign/work/blocks/q2_UL/block.v",
+        "sha256": "9420023a9406a73867f351a4db703f9a11e65b7f6862a95d7d9c2aed4890b7d6",
+        "icache_g_bubble_occ_commit_valid": 7,
+        "icache_g_fill_inflight_fill_busy": 5
+      },
+      "pre_route_proof": {
+        "mismatch_log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_fixed_replay/preroute82/mismatch.log",
+        "first_mismatch_cycle": 78,
+        "first_mismatch_bits": "36 194",
+        "note": "pre-route q2 block netlist shows identical first cycle-78 mismatch as final routed netlist, proving the extra icache stage predates routing/ECO"
+      }
+    },
+    "latency3_activity": {
+      "work": "/mnt/d/student-mini-v1-gpu-resign/inputs/sources/build/student-mini/gpu-activity-rtl/8601f0862706b87128007f9c45a146344b7cb5b0ad31ca232772d21ef05485c9",
+      "build_status": "GPU_PLATFORM_RTL_BUILD_STAGE_PASS",
+      "boundary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gpu-macro-boundary-lat3",
+      "functional": "/mnt/d/student-mini-v1-gpu-resign/inputs/sources/build/student-mini/gpu-fault/ebf84d1fbe2cf1adc75d107c115e777d44c04dd18a089c37c39a72d5ec597350",
+      "build_json_sha256": "fa2f1c3232df4e298d69b9ae458af3cc364f3b8498f05cd128cd552a6598ded2",
+      "binary_sha256": "3304eab9d114f81d060253d9d4d3880ec3366be2559d38d3862c53e7e07a9d73",
+      "candidate_binary": "/mnt/d/student-mini-v1-gpu-resign/inputs/sources/build/student-mini/gpu-activity-rtl/03fa0d72cac1761fbe4437086720028be799c6692c552223211bf25a22973965/student_mini",
+      "candidate_binary_sha256": "e39a6f934ffc3d4323136e3b2bb1ed0e624139b1c6f2caea838bb588e8cfc526",
+      "traces": {
+        "base": {
+          "0000": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0000-c0/record.json",
+            "record_sha256": "da81bdac7c48e3aaee0029e246bef0715c385be911c61c7708fa57d966a9ba7d",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0000-c0/port-trace.txt",
+            "trace_bytes": 1043687,
+            "trace_sha256": "8eeb1bdbcfe9d40abf7a24e1f2b0980621595c218dc20a47d242b36b1b39d837",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 8891,
+            "cycles": 104582,
+            "case_id": "P1-MINI-01",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=0 status=0 primitive=0 bits=bc80,bd00,3d80,3d40,3d80,bda0,3dc0,0000 selected=0",
+            "output_bits": [
+              48256,
+              48384,
+              15744,
+              15680,
+              15744,
+              48544,
+              15808,
+              0
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 104582,
+            "baseline_cycles_match_golden": true,
+            "trace_end_cycle": 108011
+          },
+          "0330": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0330-c0/record.json",
+            "record_sha256": "16d1824ff1057f74c857880c8c34e76b00c29a4e12b640a2d382d185b8a42489",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0330-c0/port-trace.txt",
+            "trace_bytes": 1040111,
+            "trace_sha256": "624c3d431c8f8732f9d91454a6ee975bca673d3c7b74a7b4d5f6fd07f98a7412",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 9659,
+            "cycles": 112569,
+            "case_id": "P2-MINI-01",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=330 status=0 primitive=0 bits=bde0,bd40,bd40,bde0,bda0,be00,3dc0,3da0 selected=",
+            "output_bits": [
+              48608,
+              48448,
+              48448,
+              48608,
+              48544,
+              48640,
+              15808,
+              15776
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 112569,
+            "baseline_cycles_match_golden": true,
+            "trace_end_cycle": 115998
+          },
+          "0660": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0660-c0/record.json",
+            "record_sha256": "12c2e4920090fc063363ed5529ef3463af9ea28d39e96e9915db7ea364dd8d27",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0660-c0/port-trace.txt",
+            "trace_bytes": 1077685,
+            "trace_sha256": "282eec1878d42535ec0a5453d1fcf06a205b4b2ea1b98bd9c5326493e9f3dd48",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 18856,
+            "cycles": 211720,
+            "case_id": "P3-MINI-01",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=660 status=0 primitive=0 bits=be71,bd24,3cb5,3ed6,3e3d,bd53,bec7,beed,3d42,be54,be74,3e61,3dbc,3cb9,bdcb,3e9c selected=",
+            "output_bits": [
+              48753,
+              48420,
+              15541,
+              16086,
+              15933,
+              48467,
+              48839,
+              48877,
+              15682,
+              48724,
+              48756,
+              15969,
+              15804,
+              15545,
+              48587,
+              16028
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 211720,
+            "baseline_cycles_match_golden": true,
+            "trace_end_cycle": 215099
+          },
+          "0710": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0710-c0/record.json",
+            "record_sha256": "0fdb0adf19b021dd82c379f213ae25b7fb3463cbd108873c0f2dccf68d4abd9d",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/base/runs/0710-c0/port-trace.txt",
+            "trace_bytes": 1075891,
+            "trace_sha256": "e940f04d21c1ed84e38138d31c9de920d7a7cdff3a740fbd199e37d525d4ccbc",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 33448,
+            "cycles": 368795,
+            "case_id": "P3-MINI-06",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=710 status=0 primitive=0 bits=0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000 selected=",
+            "output_bits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 368795,
+            "baseline_cycles_match_golden": true,
+            "trace_end_cycle": 372174
+          }
+        },
+        "cand": {
+          "0000": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0000-c0/record.json",
+            "record_sha256": "9e1ba4193b51d306973315de76cf508bb4b240c407facebf23f6cf25162c030e",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0000-c0/port-trace.txt",
+            "trace_bytes": 1047177,
+            "trace_sha256": "9c2ce47c20ea6694d38d95a38ec0088bb4dc4b9b22a6e7476d719b7de4693106",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 8726,
+            "cycles": 102638,
+            "case_id": "P1-MINI-01",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=0 status=0 primitive=0 bits=bc80,bd00,3d80,3d40,3d80,bda0,3dc0,0000 selected=0",
+            "output_bits": [
+              48256,
+              48384,
+              15744,
+              15680,
+              15744,
+              48544,
+              15808,
+              0
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 104582,
+            "baseline_cycles_match_golden": null,
+            "trace_end_cycle": 106074
+          },
+          "0330": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0330-c0/record.json",
+            "record_sha256": "1b234534fce8da2dfa2fe3aa74891cabe70f613c84dc0055b616fdfc38673014",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0330-c0/port-trace.txt",
+            "trace_bytes": 1045389,
+            "trace_sha256": "9b06c5b3002fb8dfb26c23b5b0c836ff2551db67af2e4f2c7ee0ee7e4e574c41",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 9493,
+            "cycles": 110646,
+            "case_id": "P2-MINI-01",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=330 status=0 primitive=0 bits=bde0,bd40,bd40,bde0,bda0,be00,3dc0,3da0 selected=",
+            "output_bits": [
+              48608,
+              48448,
+              48448,
+              48608,
+              48544,
+              48640,
+              15808,
+              15776
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 112569,
+            "baseline_cycles_match_golden": null,
+            "trace_end_cycle": 114082
+          },
+          "0660": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0660-c0/record.json",
+            "record_sha256": "92c35f318a20767676c91f55d790003786fe65099138dbc94bfd244caaa0b6db",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0660-c0/port-trace.txt",
+            "trace_bytes": 1062022,
+            "trace_sha256": "c30f9293f8acb5796f1b8a6352a3e7cd4833661c6cc04c2e48b91cef2b4f0c84",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 9040,
+            "cycles": 106565,
+            "case_id": "P3-MINI-01",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=660 status=0 primitive=0 bits=be71,bd24,3cb5,3ed6,3e3d,bd53,bec7,beed,3d42,be54,be74,3e61,3dbc,3cb9,bdcb,3e9c selected=",
+            "output_bits": [
+              48753,
+              48420,
+              15541,
+              16086,
+              15933,
+              48467,
+              48839,
+              48877,
+              15682,
+              48724,
+              48756,
+              15969,
+              15804,
+              15545,
+              48587,
+              16028
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 211720,
+            "baseline_cycles_match_golden": null,
+            "trace_end_cycle": 109936
+          },
+          "0710": {
+            "record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0710-c0/record.json",
+            "record_sha256": "a94dd466d305fbabbfe4f97290993a76ea7b592f45ba5f136f7cdf17baeac1c7",
+            "trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/activity_lat3_traces/cand/runs/0710-c0/port-trace.txt",
+            "trace_bytes": 911478,
+            "trace_sha256": "4a96319d0ef153ff3c190beb1d0ba20bf14267c6e5d6ab86678eae5af1a30297",
+            "exit_code": 0,
+            "complete": true,
+            "instructions": 1990,
+            "cycles": 30028,
+            "case_id": "P3-MINI-06",
+            "seed": 1,
+            "output_status_primitive_bits": "STUDENT_GPU ordinal=710 status=0 primitive=0 bits=0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000 selected=",
+            "output_bits": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "output_matches_golden": true,
+            "golden_cycles": 368795,
+            "baseline_cycles_match_golden": null,
+            "trace_end_cycle": 33378
+          }
+        }
+      },
+      "packaged_window_validation": {
+        "0000": {
+          "packaged_workload": "p1-seed01",
+          "packaged_duration_cycles": 108003,
+          "base_window_cycles": 108003,
+          "matches": true
+        },
+        "0330": {
+          "packaged_workload": "p2-seed01",
+          "packaged_duration_cycles": 115990,
+          "base_window_cycles": 115990,
+          "matches": true
+        },
+        "0660": {
+          "packaged_workload": "p3-seed01",
+          "packaged_duration_cycles": 215091,
+          "base_window_cycles": 215091,
+          "matches": true
+        }
+      }
+    },
+    "gate_replays": [
+      {
+        "which": "base",
+        "ordinal": 0,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0000",
+        "replay_record_sha256": "df75c5e972f00fad5ba30e61a227a9f3a76a46786c5e33e8b39dfcfae8cfcb24",
+        "gatesim_json_sha256": "62579d34d0af2c3181a6c5e4b14c876fec5df49ba817f836ad643434087ac04f",
+        "cycles": 108011,
+        "begin_cycle": 8,
+        "checked_cycles": 108003,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 791,
+        "duration_ps": 1080030000,
+        "window_cycles": 108003,
+        "seconds": 332.117554253
+      },
+      {
+        "which": "base",
+        "ordinal": 330,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0330",
+        "replay_record_sha256": "63961f609a2256a3e22f0e5207b303d384521e0a881e1c3c60189d811d44606c",
+        "gatesim_json_sha256": "05d740bcd540a5c8b6f8ca6cad04a480d6efa504517467ae2ed372be047b0e61",
+        "cycles": 115998,
+        "begin_cycle": 8,
+        "checked_cycles": 115990,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 791,
+        "duration_ps": 1159900000,
+        "window_cycles": 115990,
+        "seconds": 408.33453851299964
+      },
+      {
+        "which": "base",
+        "ordinal": 660,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0660",
+        "replay_record_sha256": "86a9d0ee174c755071d058ab1e842e846c3b5c30fc12f0e40e054ce4c816ff6d",
+        "gatesim_json_sha256": "5a87cdabb2015ca491058f3e7228614c55ce4e498a7fd16e4ca7755b998e1224",
+        "cycles": 215099,
+        "begin_cycle": 8,
+        "checked_cycles": 215091,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 895,
+        "duration_ps": 2150910000,
+        "window_cycles": 215091,
+        "seconds": 672.665659241
+      },
+      {
+        "which": "base",
+        "ordinal": 710,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/base-0710",
+        "replay_record_sha256": "7e1824f804d9c31207e23c7e4f086d7f2dfd21d661a28beb945c4e68b32c53d5",
+        "gatesim_json_sha256": "7edde575972673290a1d7df4ba360bfcff9576ca227ae97d10586394362bf58f",
+        "cycles": 372174,
+        "begin_cycle": 8,
+        "checked_cycles": 372166,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 951,
+        "duration_ps": 3721660000,
+        "window_cycles": 372166,
+        "seconds": 848.0554593920006
+      },
+      {
+        "which": "cand",
+        "ordinal": 0,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0000",
+        "replay_record_sha256": "ef8a5c93d0101c97460ca50e680b957535be0eb27c80d6e76984ecf2a2428a8f",
+        "gatesim_json_sha256": "1e6d867912fe729617d21512da5c5046650c4aec420a128b226d3cf3f35f67d9",
+        "cycles": 106074,
+        "begin_cycle": 8,
+        "checked_cycles": 106066,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 800,
+        "duration_ps": 1060660000,
+        "window_cycles": 106066,
+        "seconds": 321.7291926470007
+      },
+      {
+        "which": "cand",
+        "ordinal": 330,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0330",
+        "replay_record_sha256": "71919fcc9b45163f748a3001413075f091b78841048d4f141f509c9835e275ab",
+        "gatesim_json_sha256": "2913fb80663aeb6057e74173cb33efb86e4b39702d90d2a7f8194a10a94e55a7",
+        "cycles": 114082,
+        "begin_cycle": 8,
+        "checked_cycles": 114074,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 800,
+        "duration_ps": 1140740000,
+        "window_cycles": 114074,
+        "seconds": 404.11553207999896
+      },
+      {
+        "which": "cand",
+        "ordinal": 660,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0660",
+        "replay_record_sha256": "a5d0e290734805c8cadec66f4a15e151cb59b450bd8fcded640bc5bb08a770ca",
+        "gatesim_json_sha256": "4c7eccd45a806b8f671297bbc3a5907e2234be5551c2b4eceb4c5dc818145bee",
+        "cycles": 109936,
+        "begin_cycle": 8,
+        "checked_cycles": 109928,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 888,
+        "duration_ps": 1099280000,
+        "window_cycles": 109928,
+        "seconds": 417.4326255699998
+      },
+      {
+        "which": "cand",
+        "ordinal": 710,
+        "out": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0710",
+        "replay_record_sha256": "5b3a0f657be1ba7433ecc5ad7c0a092d3092981f6f96efb91c6ce5abac160bb4",
+        "gatesim_json_sha256": "f2374464a2a96c9d73f284341828c7649da2a93265e833eddd76dae37ff8cd0d",
+        "cycles": 33378,
+        "begin_cycle": 8,
+        "checked_cycles": 33370,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "macro_read_write_conflicts": 608,
+        "duration_ps": 333700000,
+        "window_cycles": 33370,
+        "seconds": 115.63327937800022
+      }
+    ],
+    "block_power": {
+      "root": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power",
+      "records_sha256": "37d54e7fde9aac14d5f4cba479d8dcbb9a8d7d2d12c0f62c09506997904dbcba",
+      "files": {
+        "q0": "0d78e2d6d36305660e219e568811240519d3fc891f796c48ef084124c3938bd0",
+        "q1": "5cd5e6b2e3eb7a715d52f53cd4936bcb023fdb923f15190edd223c18a53fdf4b",
+        "q2": "35075e9f68fdad6a264b5b8b6186ded6b940ec8d8db8d6ba2484799f2bf5c48b",
+        "q3": "d9c648fbdb48b5fce1cdfaf75e50117871d75030c015b169a30fad07da5acc72"
+      },
+      "workloads": {
+        "0000": {
+          "base": {
+            "cycles": 104582,
+            "window_cycles": 108003,
+            "duration_ps": 1080030000,
+            "block_mw": {
+              "q0": 409.3862814988825,
+              "q1": 256.3230186860892,
+              "q2": 330.14257124159485,
+              "q3": 182.36258471733888
+            },
+            "block_dynamic_mw": {
+              "q0": 409.3089178204537,
+              "q1": 256.2459893524647,
+              "q2": 329.9841433763504,
+              "q3": 182.22155049443242
+            },
+            "block_leakage_mw": {
+              "q0": 0.07736367842881009,
+              "q1": 0.07702933362452313,
+              "q2": 0.1584278652444482,
+              "q3": 0.1410342229064554
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1178.2144561439054,
+            "energy_mj": 1.272506959069102
+          },
+          "cand": {
+            "cycles": 102638,
+            "window_cycles": 106066,
+            "duration_ps": 1060660000,
+            "block_mw": {
+              "q0": 409.40356790815713,
+              "q1": 256.333879326121,
+              "q2": 330.0570016290294,
+              "q3": 182.36294234520756
+            },
+            "block_dynamic_mw": {
+              "q0": 409.3262106180191,
+              "q1": 256.25684857368475,
+              "q2": 329.89857345819473,
+              "q3": 182.2219081223011
+            },
+            "block_leakage_mw": {
+              "q0": 0.07735729013802484,
+              "q1": 0.0770307524362579,
+              "q2": 0.158428170834668,
+              "q3": 0.1410342229064554
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1178.157391208515,
+            "energy_mj": 1.2496244185592236
+          },
+          "delta_mw": -0.05706493539037183,
+          "delta_percent": -0.004843340284343967,
+          "energy_delta_mj": -0.02288254050987848,
+          "energy_delta_percent": -1.7982251764358193,
+          "cycles_speedup": 1.018940353475321,
+          "cycles_percent": 1.894035347532097
+        },
+        "0330": {
+          "base": {
+            "cycles": 112569,
+            "window_cycles": 115990,
+            "duration_ps": 1159900000,
+            "block_mw": {
+              "q0": 409.40729048452346,
+              "q1": 256.30372079467634,
+              "q2": 330.35035978537053,
+              "q3": 182.36259954574047
+            },
+            "block_dynamic_mw": {
+              "q0": 409.329928457737,
+              "q1": 256.22669607400894,
+              "q2": 330.191932618618,
+              "q3": 182.2215653955936
+            },
+            "block_leakage_mw": {
+              "q0": 0.07736202678643167,
+              "q1": 0.07702472066739574,
+              "q2": 0.1584271667525172,
+              "q3": 0.1410341501468793
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1178.4239706103108,
+            "energy_mj": 1.3668539635108994
+          },
+          "cand": {
+            "cycles": 110646,
+            "window_cycles": 114074,
+            "duration_ps": 1140740000,
+            "block_mw": {
+              "q0": 409.42153718060575,
+              "q1": 256.3146189277176,
+              "q2": 330.20146045600995,
+              "q3": 182.36287146282845
+            },
+            "block_dynamic_mw": {
+              "q0": 409.3441814184188,
+              "q1": 256.2375925481319,
+              "q2": 330.0430327653885,
+              "q3": 182.2218373417854
+            },
+            "block_leakage_mw": {
+              "q0": 0.07735576218692586,
+              "q1": 0.07702637958573177,
+              "q2": 0.1584276906214654,
+              "q3": 0.1410341210430488
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1178.3004880271617,
+            "energy_mj": 1.3441344987121044
+          },
+          "delta_mw": -0.12348258314909799,
+          "delta_percent": -0.010478621126919219,
+          "energy_delta_mj": -0.02271946479879494,
+          "energy_delta_percent": -1.6621720685096264,
+          "cycles_speedup": 1.0173797516403666,
+          "cycles_percent": 1.7379751640366647
+        },
+        "0660": {
+          "base": {
+            "cycles": 211720,
+            "window_cycles": 215091,
+            "duration_ps": 2150910000,
+            "block_mw": {
+              "q0": 409.2080915652332,
+              "q1": 256.3485321734333,
+              "q2": 330.4491328599397,
+              "q3": 182.3820382996928
+            },
+            "block_dynamic_mw": {
+              "q0": 409.1307446360588,
+              "q1": 256.2714889645576,
+              "q2": 330.29070496559143,
+              "q3": 182.24100396037102
+            },
+            "block_leakage_mw": {
+              "q0": 0.07734692917438224,
+              "q1": 0.07704320887569338,
+              "q2": 0.1584278943482786,
+              "q3": 0.1410343393217772
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1178.387794898299,
+            "energy_mj": 2.5346060919247
+          },
+          "cand": {
+            "cycles": 106565,
+            "window_cycles": 109928,
+            "duration_ps": 1099280000,
+            "block_mw": {
+              "q0": 409.98746149853105,
+              "q1": 256.72480303182965,
+              "q2": 330.4804775252705,
+              "q3": 182.42253243806778
+            },
+            "block_dynamic_mw": {
+              "q0": 409.9101200699806,
+              "q1": 256.6477619111538,
+              "q2": 330.32204955816263,
+              "q3": 182.28149786591536
+            },
+            "block_leakage_mw": {
+              "q0": 0.07734142855042592,
+              "q1": 0.07704112067585811,
+              "q2": 0.1584279671078548,
+              "q3": 0.1410345721524209
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1179.615274493699,
+            "energy_mj": 1.2967274789454333
+          },
+          "delta_mw": 1.2274795953999273,
+          "delta_percent": 0.10416601399931835,
+          "energy_delta_mj": -1.2378786129792667,
+          "energy_delta_percent": -48.83909246975969,
+          "cycles_speedup": 1.9867686388589123,
+          "cycles_percent": 98.67686388589124
+        },
+        "0710": {
+          "base": {
+            "cycles": 368795,
+            "window_cycles": 372166,
+            "duration_ps": 3721660000,
+            "block_mw": {
+              "q0": 409.11500448419247,
+              "q1": 256.2879509641789,
+              "q2": 330.44784383673687,
+              "q3": 182.3722074186662
+            },
+            "block_dynamic_mw": {
+              "q0": 409.03766453266144,
+              "q1": 256.21091201901436,
+              "q2": 330.28941601514816,
+              "q3": 182.23117291927335
+            },
+            "block_leakage_mw": {
+              "q0": 0.07733995153103024,
+              "q1": 0.07703894516453147,
+              "q2": 0.1584278215887025,
+              "q3": 0.1410344993928447
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1178.2230067037744,
+            "energy_mj": 4.384945435129169
+          },
+          "cand": {
+            "cycles": 30028,
+            "window_cycles": 33370,
+            "duration_ps": 333700000,
+            "block_mw": {
+              "q0": 409.3274606493651,
+              "q1": 256.6583987354534,
+              "q2": 327.846953223343,
+              "q3": 182.35034737153907
+            },
+            "block_dynamic_mw": {
+              "q0": 409.25009548664093,
+              "q1": 256.5813399851322,
+              "q2": 327.6885226368904,
+              "q3": 182.20931291580197
+            },
+            "block_leakage_mw": {
+              "q0": 0.07736516272416338,
+              "q1": 0.07705875032115728,
+              "q2": 0.1584305864525959,
+              "q3": 0.1410344557370991
+            },
+            "block_annotation_percent": {
+              "q0": 100.0,
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0
+            },
+            "block_unannotated_pins": {
+              "q0": 0,
+              "q1": 0,
+              "q2": 0,
+              "q3": 0
+            },
+            "total_block_mw": 1176.1831599797006,
+            "energy_mj": 0.3924923204852261
+          },
+          "delta_mw": -2.0398467240738682,
+          "delta_percent": -0.17312908612950872,
+          "energy_delta_mj": -3.992453114643943,
+          "energy_delta_percent": -91.04909453739498,
+          "cycles_speedup": 12.281703743173038,
+          "cycles_percent": 1128.1703743173039
+        }
+      },
+      "summary": {
+        "workloads": 4,
+        "blocks": [
+          "q0",
+          "q1",
+          "q2",
+          "q3"
+        ],
+        "top_level_measured": false,
+        "top_level_reason": "final top ODB/DEF/SPEF/6_final.v lack the 13,498 top_port_buf cells eliminated after the .Y/.X pin bug; top-level power is excluded rather than annotated on an incomplete physical top database",
+        "average_block_power_mw_base": 1178.3123070890724,
+        "average_block_power_mw_cand": 1178.0640784272691,
+        "average_block_power_delta_percent": -0.021066457535057204,
+        "total_energy_mj_base": 9.55891244963387,
+        "total_energy_mj_cand": 4.2829787167019875,
+        "total_energy_delta_percent": -55.19387023085418,
+        "min_block_annotation_percent": 100.0,
+        "max_block_unannotated_pins": 0,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "all_replays_exact": true
+      },
+      "packaged_baseline_validation": {
+        "0000": {
+          "packaged_workload": "p1-seed01",
+          "packaged_blocks_mw": 1178.7248385080602,
+          "gate_replay_blocks_mw": 1178.2144561439054,
+          "delta_mw": -0.5103823641547933,
+          "delta_percent": -0.04329953416446486,
+          "packaged_top_mw": 1.0503257460473814
+        },
+        "0330": {
+          "packaged_workload": "p2-seed01",
+          "packaged_blocks_mw": 1178.9176152597065,
+          "gate_replay_blocks_mw": 1178.4239706103108,
+          "delta_mw": -0.49364464939571917,
+          "delta_percent": -0.041872701112111166,
+          "packaged_top_mw": 1.0503257460473814
+        },
+        "0660": {
+          "packaged_workload": "p3-seed01",
+          "packaged_blocks_mw": 1178.6398887415999,
+          "gate_replay_blocks_mw": 1178.387794898299,
+          "delta_mw": -0.25209384330082685,
+          "delta_percent": -0.02138853823876463,
+          "packaged_top_mw": 1.0503257460473814
+        }
+      }
+    },
+    "candidate_block_power_30": {
+      "summary": {
+        "schema": "gpu-candidate-power-30-v1",
+        "workloads": 30,
+        "blocks": [
+          "q0",
+          "q1",
+          "q2",
+          "q3"
+        ],
+        "top_level_measured": false,
+        "top_level_note": "block-only q0..q3; top-level excluded because final top physical views lack 13,498 top_port_buf cells",
+        "baseline_source": "work/power-30/records.json final-view q0..q3 values + packaged SAIF durations",
+        "baseline_validation": "3 seed-01 workloads matched rebuilt baseline gate replay within 0.043%",
+        "all_outputs_golden": true,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "min_annotation_percent": 100.0,
+        "max_unannotated_pins": 0,
+        "average_block_power_mw_base": 1178.7643600279505,
+        "average_block_power_mw_cand": 1178.696307947151,
+        "average_block_power_delta_percent": -0.005773170881917533,
+        "total_energy_mj_base": 51.81960830475516,
+        "total_energy_mj_cand": 38.962494066260476,
+        "total_energy_delta_percent": -24.811291823899918,
+        "mean_workload_energy_delta_percent": -17.483214302824113,
+        "min_workload_energy_delta_percent": -48.956137836759474,
+        "max_workload_energy_delta_percent": -1.6939615179088374,
+        "min_workload_power_delta_percent": -0.0528431767109816,
+        "max_workload_power_delta_percent": 0.08628208809269289
+      },
+      "workloads": [
+        {
+          "ordinal": 0,
+          "workload": "p1-seed01",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0000",
+          "replay_checked_cycles": 106066,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 102638,
+          "golden_cycles": 104582,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.40356790815713,
+            "q1": 256.333879326121,
+            "q2": 330.0570016290294,
+            "q3": 182.36294234520756
+          },
+          "cand_total_mw": 1178.157391208515,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1060660000,
+          "cand_energy_mj": 1.2496244185592236,
+          "base_blocks_mw": {
+            "q0": 410.5562676995759,
+            "q1": 256.3502394186799,
+            "q2": 329.5022384118056,
+            "q3": 182.31609297799884
+          },
+          "base_total_mw": 1178.7248385080602,
+          "base_duration_ps": 1080030000,
+          "base_energy_mj": 1.2730581873338602,
+          "delta_mw": -0.5674472995451652,
+          "delta_percent": -0.04814077730502797,
+          "energy_delta_mj": -0.023433768774636654,
+          "energy_delta_percent": -1.8407460874756643,
+          "cycles_speedup_vs_golden": 1.018940353475321
+        },
+        {
+          "ordinal": 1,
+          "workload": "p1-seed02",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0001",
+          "replay_checked_cycles": 112397,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 108969,
+          "golden_cycles": 110913,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.4179623789386,
+            "q1": 256.3186784318532,
+            "q2": 330.15028997033374,
+            "q3": 182.36293857626148
+          },
+          "cand_total_mw": 1178.249869357387,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1123970000,
+          "cand_energy_mj": 1.3243175056616223,
+          "base_blocks_mw": {
+            "q0": 410.60568020475336,
+            "q1": 256.3330792982015,
+            "q2": 329.59059439599514,
+            "q3": 182.31623824976847
+          },
+          "base_total_mw": 1178.8455921487184,
+          "base_duration_ps": 1143340000,
+          "base_energy_mj": 1.3478213193273156,
+          "delta_mw": -0.5957227913313545,
+          "delta_percent": -0.05053442073321701,
+          "energy_delta_mj": -0.02350381366569332,
+          "energy_delta_percent": -1.7438375049167343,
+          "cycles_speedup_vs_golden": 1.0178399361286237
+        },
+        {
+          "ordinal": 2,
+          "workload": "p1-seed03",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0002",
+          "replay_checked_cycles": 112397,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 108969,
+          "golden_cycles": 110913,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.3985243453062,
+            "q1": 256.3125142405624,
+            "q2": 330.1206741889473,
+            "q3": 182.3627299454529
+          },
+          "cand_total_mw": 1178.1944427202689,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1123970000,
+          "cand_energy_mj": 1.3242552077843006,
+          "base_blocks_mw": {
+            "q0": 410.58064733806526,
+            "q1": 256.33005845156725,
+            "q2": 329.56245382956695,
+            "q3": 182.3159551277058
+          },
+          "base_total_mw": 1178.7891147469052,
+          "base_duration_ps": 1143340000,
+          "base_energy_mj": 1.3477567464547264,
+          "delta_mw": -0.5946720266363172,
+          "delta_percent": -0.05044770257859321,
+          "energy_delta_mj": -0.023501538670425814,
+          "energy_delta_percent": -1.7437522559057173,
+          "cycles_speedup_vs_golden": 1.0178399361286237
+        },
+        {
+          "ordinal": 3,
+          "workload": "p1-seed04",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0003",
+          "replay_checked_cycles": 114055,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 110627,
+          "golden_cycles": 112571,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.4236326345708,
+            "q1": 256.31318720115814,
+            "q2": 330.1961183169624,
+            "q3": 182.36294969392475
+          },
+          "cand_total_mw": 1178.295887846616,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1140550000,
+          "cand_energy_mj": 1.343905374883458,
+          "base_blocks_mw": {
+            "q0": 410.62426931603113,
+            "q1": 256.3286142103607,
+            "q2": 329.6342172834557,
+            "q3": 182.31623075553213
+          },
+          "base_total_mw": 1178.9033315653796,
+          "base_duration_ps": 1159920000,
+          "base_energy_mj": 1.367433552349315,
+          "delta_mw": -0.607443718763534,
+          "delta_percent": -0.051526168643267756,
+          "energy_delta_mj": -0.023528177465857114,
+          "energy_delta_percent": -1.720608465795992,
+          "cycles_speedup_vs_golden": 1.017572563659866
+        },
+        {
+          "ordinal": 4,
+          "workload": "p1-seed05",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0004",
+          "replay_checked_cycles": 106746,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 103318,
+          "golden_cycles": 105262,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.4068613703712,
+            "q1": 256.33258956077043,
+            "q2": 330.0571576983203,
+            "q3": 182.36310250358653
+          },
+          "cand_total_mw": 1178.1597111330484,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1067460000,
+          "cand_energy_mj": 1.2576383652460836,
+          "base_blocks_mw": {
+            "q0": 410.5632192367921,
+            "q1": 256.3487441657344,
+            "q2": 329.512005802826,
+            "q3": 182.31617863057178
+          },
+          "base_total_mw": 1178.7401478359243,
+          "base_duration_ps": 1086830000,
+          "base_energy_mj": 1.2810901548725175,
+          "delta_mw": -0.5804367028758861,
+          "delta_percent": -0.049242125496573586,
+          "energy_delta_mj": -0.023451789626433905,
+          "energy_delta_percent": -1.830611962572426,
+          "cycles_speedup_vs_golden": 1.0188156952321958
+        },
+        {
+          "ordinal": 5,
+          "workload": "p1-seed06",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0005",
+          "replay_checked_cycles": 106094,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 102666,
+          "golden_cycles": 104610,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.40193634742167,
+            "q1": 256.33259867754526,
+            "q2": 330.03947015095036,
+            "q3": 182.36291254288517
+          },
+          "cand_total_mw": 1178.1369177188026,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1060940000,
+          "cand_energy_mj": 1.2499325814845863,
+          "base_blocks_mw": {
+            "q0": 410.553995425289,
+            "q1": 256.3503661731374,
+            "q2": 329.4959201448365,
+            "q3": 182.31617867422753
+          },
+          "base_total_mw": 1178.7164604174905,
+          "base_duration_ps": 1080310000,
+          "base_energy_mj": 1.273379179353619,
+          "delta_mw": -0.5795426986878738,
+          "delta_percent": -0.049167269496064314,
+          "energy_delta_mj": -0.023446597869032804,
+          "energy_delta_percent": -1.8412895584592914,
+          "cycles_speedup_vs_golden": 1.0189351878908304
+        },
+        {
+          "ordinal": 6,
+          "workload": "p1-seed07",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0006",
+          "replay_checked_cycles": 111745,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 108317,
+          "golden_cycles": 110261,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.39499264641205,
+            "q1": 256.31401959981304,
+            "q2": 330.1035974582191,
+            "q3": 182.3625809483928
+          },
+          "cand_total_mw": 1178.175190652837,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1117450000,
+          "cand_energy_mj": 1.3165518667950127,
+          "base_blocks_mw": {
+            "q0": 410.5746263376205,
+            "q1": 256.33244809432654,
+            "q2": 329.5469417207641,
+            "q3": 182.3158843471901
+          },
+          "base_total_mw": 1178.7699004999013,
+          "base_duration_ps": 1136820000,
+          "base_energy_mj": 1.3400491982862979,
+          "delta_mw": -0.5947098470642231,
+          "delta_percent": -0.05045173335457287,
+          "energy_delta_mj": -0.02349733149128519,
+          "energy_delta_percent": -1.7534678220273103,
+          "cycles_speedup_vs_golden": 1.0179473212884405
+        },
+        {
+          "ordinal": 7,
+          "workload": "p1-seed08",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0007",
+          "replay_checked_cycles": 114027,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 110599,
+          "golden_cycles": 112543,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.4014448710368,
+            "q1": 256.3061122782528,
+            "q2": 330.1557962258812,
+            "q3": 182.36262562277264
+          },
+          "cand_total_mw": 1178.2259789979435,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1140270000,
+          "cand_energy_mj": 1.343495737071985,
+          "base_blocks_mw": {
+            "q0": 410.59271714766516,
+            "q1": 256.32424114883173,
+            "q2": 329.5937611255795,
+            "q3": 182.3158843326382
+          },
+          "base_total_mw": 1178.8266037547146,
+          "base_duration_ps": 1159640000,
+          "base_energy_mj": 1.3670144827781172,
+          "delta_mw": -0.6006247567711398,
+          "delta_percent": -0.05095106904255964,
+          "energy_delta_mj": -0.023518745706132105,
+          "energy_delta_percent": -1.7204459793532023,
+          "cycles_speedup_vs_golden": 1.0175770124503838
+        },
+        {
+          "ordinal": 8,
+          "workload": "p1-seed09",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0008",
+          "replay_checked_cycles": 113729,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 110301,
+          "golden_cycles": 112245,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.42504798294976,
+            "q1": 256.31800411792943,
+            "q2": 330.1878853526432,
+            "q3": 182.36299071577378
+          },
+          "cand_total_mw": 1178.2939281692961,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1137290000,
+          "cand_energy_mj": 1.3400619015676587,
+          "base_blocks_mw": {
+            "q0": 410.62143764429493,
+            "q1": 256.3306941447081,
+            "q2": 329.6271540457383,
+            "q3": 182.31628667854235
+          },
+          "base_total_mw": 1178.8955725132837,
+          "base_duration_ps": 1156660000,
+          "base_energy_mj": 1.3635813529032146,
+          "delta_mw": -0.6016443439875729,
+          "delta_percent": -0.05103457490343022,
+          "energy_delta_mj": -0.023519451335555885,
+          "energy_delta_percent": -1.7248293463004938,
+          "cycles_speedup_vs_golden": 1.0176245002311857
+        },
+        {
+          "ordinal": 9,
+          "workload": "p1-seed10",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0009",
+          "replay_checked_cycles": 113375,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 109947,
+          "golden_cycles": 111891,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.4090594153386,
+            "q1": 256.3115689772531,
+            "q2": 330.1451119768899,
+            "q3": 182.36274487571794
+          },
+          "cand_total_mw": 1178.2284852451996,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1133750000,
+          "cand_energy_mj": 1.3358165451467452,
+          "base_blocks_mw": {
+            "q0": 410.59996604599297,
+            "q1": 256.32933347515063,
+            "q2": 329.5882326492574,
+            "q3": 182.31603338790595
+          },
+          "base_total_mw": 1178.8335655583069,
+          "base_duration_ps": 1153120000,
+          "base_energy_mj": 1.3593365611165946,
+          "delta_mw": -0.6050803131072371,
+          "delta_percent": -0.05132873128028681,
+          "energy_delta_mj": -0.023520015969849428,
+          "energy_delta_percent": -1.730256997614299,
+          "cycles_speedup_vs_golden": 1.017681246418729
+        },
+        {
+          "ordinal": 330,
+          "workload": "p2-seed01",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0330",
+          "replay_checked_cycles": 114074,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 110646,
+          "golden_cycles": 112569,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.42153718060575,
+            "q1": 256.3146189277176,
+            "q2": 330.20146045600995,
+            "q3": 182.36287146282845
+          },
+          "cand_total_mw": 1178.3004880271617,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1140740000,
+          "cand_energy_mj": 1.3441344987121044,
+          "base_blocks_mw": {
+            "q0": 410.62316481111344,
+            "q1": 256.3273876003222,
+            "q2": 329.65086934564175,
+            "q3": 182.31619350262915
+          },
+          "base_total_mw": 1178.9176152597065,
+          "base_duration_ps": 1159900000,
+          "base_energy_mj": 1.3674265419397336,
+          "delta_mw": -0.6171272325448172,
+          "delta_percent": -0.05234693455732353,
+          "energy_delta_mj": -0.023292043227629122,
+          "energy_delta_percent": -1.7033487732795227,
+          "cycles_speedup_vs_golden": 1.0173797516403666
+        },
+        {
+          "ordinal": 331,
+          "workload": "p2-seed02",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0331",
+          "replay_checked_cycles": 113422,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 109994,
+          "golden_cycles": 111917,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.41802053566784,
+            "q1": 256.3148668850772,
+            "q2": 330.1832065480994,
+            "q3": 182.3628938727779
+          },
+          "cand_total_mw": 1178.2789878416224,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1134220000,
+          "cand_energy_mj": 1.336427593589725,
+          "base_blocks_mw": {
+            "q0": 410.6163849137374,
+            "q1": 256.3297894303105,
+            "q2": 329.6395444776863,
+            "q3": 182.3162382643204
+          },
+          "base_total_mw": 1178.9019570860546,
+          "base_duration_ps": 1153380000,
+          "base_energy_mj": 1.3597219392639135,
+          "delta_mw": -0.6229692444321699,
+          "delta_percent": -0.0528431767109816,
+          "energy_delta_mj": -0.023294345674188532,
+          "energy_delta_percent": -1.7131698034378195,
+          "cycles_speedup_vs_golden": 1.017482771787552
+        },
+        {
+          "ordinal": 332,
+          "workload": "p2-seed03",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0332",
+          "replay_checked_cycles": 105461,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 102033,
+          "golden_cycles": 103956,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.3921301246155,
+            "q1": 256.33263373310905,
+            "q2": 330.0344487797701,
+            "q3": 182.36280075507236
+          },
+          "cand_total_mw": 1178.122013392567,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1054610000,
+          "cand_energy_mj": 1.242459256543935,
+          "base_blocks_mw": {
+            "q0": 410.5413950019283,
+            "q1": 256.35083721135743,
+            "q2": 329.4941397325601,
+            "q3": 182.3160221974831
+          },
+          "base_total_mw": 1178.702394143329,
+          "base_duration_ps": 1073770000,
+          "base_energy_mj": 1.2656552697592824,
+          "delta_mw": -0.5803807507620604,
+          "delta_percent": -0.049238955791197636,
+          "energy_delta_mj": -0.023196013215347477,
+          "energy_delta_percent": -1.8327275814811084,
+          "cycles_speedup_vs_golden": 1.018846843668225
+        },
+        {
+          "ordinal": 333,
+          "workload": "p2-seed04",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0333",
+          "replay_checked_cycles": 106467,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 103039,
+          "golden_cycles": 104962,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.4080145077896,
+            "q1": 256.33114505035337,
+            "q2": 330.08748899737844,
+            "q3": 182.3630354192573
+          },
+          "cand_total_mw": 1178.1896839747787,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1064670000,
+          "cand_energy_mj": 1.2543832108374278,
+          "base_blocks_mw": {
+            "q0": 410.5712940654484,
+            "q1": 256.3479407617706,
+            "q2": 329.5561653358164,
+            "q3": 182.31621959421315
+          },
+          "base_total_mw": 1178.7916197572486,
+          "base_duration_ps": 1083830000,
+          "base_energy_mj": 1.2776097212414987,
+          "delta_mw": -0.601935782469809,
+          "delta_percent": -0.05106379892603208,
+          "energy_delta_mj": -0.023226510404070977,
+          "energy_delta_percent": -1.8179660046341084,
+          "cycles_speedup_vs_golden": 1.0186628364017507
+        },
+        {
+          "ordinal": 334,
+          "workload": "p2-seed05",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0334",
+          "replay_checked_cycles": 105163,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 101735,
+          "golden_cycles": 103658,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.3870563447126,
+            "q1": 256.3315158549812,
+            "q2": 330.01714096462825,
+            "q3": 182.36268901091537
+          },
+          "cand_total_mw": 1178.0984021752374,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1051630000,
+          "cand_energy_mj": 1.2389236226795448,
+          "base_blocks_mw": {
+            "q0": 410.5360755274887,
+            "q1": 256.35071766737383,
+            "q2": 329.49424382240977,
+            "q3": 182.31596631812863
+          },
+          "base_total_mw": 1178.697003335401,
+          "base_duration_ps": 1070790000,
+          "base_energy_mj": 1.262136964201514,
+          "delta_mw": -0.5986011601635255,
+          "delta_percent": -0.05078499041480944,
+          "energy_delta_mj": -0.023213341521969078,
+          "energy_delta_percent": -1.839209386966567,
+          "cycles_speedup_vs_golden": 1.018902049442178
+        },
+        {
+          "ordinal": 335,
+          "workload": "p2-seed06",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0335",
+          "replay_checked_cycles": 112798,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 109370,
+          "golden_cycles": 111293,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.40799989766674,
+            "q1": 256.313149802736,
+            "q2": 330.15351604262827,
+            "q3": 182.36279702978212
+          },
+          "cand_total_mw": 1178.2374627728132,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1127980000,
+          "cand_energy_mj": 1.3290282932584778,
+          "base_blocks_mw": {
+            "q0": 410.5945553310448,
+            "q1": 256.33035550708877,
+            "q2": 329.6014646039112,
+            "q3": 182.31620098231355
+          },
+          "base_total_mw": 1178.8425764243584,
+          "base_duration_ps": 1147140000,
+          "base_energy_mj": 1.3522974731194384,
+          "delta_mw": -0.6051136515452527,
+          "delta_percent": -0.05133116699777007,
+          "energy_delta_mj": -0.023269179860960554,
+          "energy_delta_percent": -1.720714585621752,
+          "cycles_speedup_vs_golden": 1.0175825180579683
+        },
+        {
+          "ordinal": 336,
+          "workload": "p2-seed07",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0336",
+          "replay_checked_cycles": 113096,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 109668,
+          "golden_cycles": 111591,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.39897000498604,
+            "q1": 256.3082862761803,
+            "q2": 330.1494184852345,
+            "q3": 182.3626367986435
+          },
+          "cand_total_mw": 1178.2193115650443,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1130960000,
+          "cand_energy_mj": 1.3325189126076025,
+          "base_blocks_mw": {
+            "q0": 410.58706813782925,
+            "q1": 256.32746960036457,
+            "q2": 329.5952139014843,
+            "q3": 182.31595883844417
+          },
+          "base_total_mw": 1178.8257104781223,
+          "base_duration_ps": 1150120000,
+          "base_energy_mj": 1.355791026135098,
+          "delta_mw": -0.6063989130780101,
+          "delta_percent": -0.051440930384194505,
+          "energy_delta_mj": -0.023272113527495586,
+          "energy_delta_percent": -1.7164970912837862,
+          "cycles_speedup_vs_golden": 1.0175347412189517
+        },
+        {
+          "ordinal": 337,
+          "workload": "p2-seed08",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0337",
+          "replay_checked_cycles": 113422,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 109994,
+          "golden_cycles": 111917,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.4075901084579,
+            "q1": 256.31044348847354,
+            "q2": 330.1703097531572,
+            "q3": 182.36274113587564
+          },
+          "cand_total_mw": 1178.2510844859644,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1134220000,
+          "cand_energy_mj": 1.3363959450456704,
+          "base_blocks_mw": {
+            "q0": 410.60275856580114,
+            "q1": 256.3278902962339,
+            "q2": 329.6240623167251,
+            "q3": 182.31606317567642
+          },
+          "base_total_mw": 1178.8707743544364,
+          "base_duration_ps": 1153380000,
+          "base_energy_mj": 1.3596859737249198,
+          "delta_mw": -0.6196898684720509,
+          "delta_percent": -0.05256639505814009,
+          "energy_delta_mj": -0.023290028679249453,
+          "energy_delta_percent": -1.7128976196941537,
+          "cycles_speedup_vs_golden": 1.017482771787552
+        },
+        {
+          "ordinal": 338,
+          "workload": "p2-seed09",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0338",
+          "replay_checked_cycles": 114754,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 111326,
+          "golden_cycles": 113249,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.41105438832886,
+            "q1": 256.3091999181779,
+            "q2": 330.1914692419814,
+            "q3": 182.36268896725957
+          },
+          "cand_total_mw": 1178.2744125157478,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1147540000,
+          "cand_energy_mj": 1.3521170193383212,
+          "base_blocks_mw": {
+            "q0": 410.61176604853244,
+            "q1": 256.32485625101253,
+            "q2": 329.6416530065472,
+            "q3": 182.31607433699543
+          },
+          "base_total_mw": 1178.8943496430875,
+          "base_duration_ps": 1166700000,
+          "base_energy_mj": 1.37541603772859,
+          "delta_mw": -0.6199371273396537,
+          "delta_percent": -0.05258631763969124,
+          "energy_delta_mj": -0.023299018390268822,
+          "energy_delta_percent": -1.6939615179088374,
+          "cycles_speedup_vs_golden": 1.0172735928713867
+        },
+        {
+          "ordinal": 339,
+          "workload": "p2-seed10",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0339",
+          "replay_checked_cycles": 99456,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 96028,
+          "golden_cycles": 97951,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.38861230824836,
+            "q1": 256.3453927650699,
+            "q2": 329.9405047000618,
+            "q3": 182.36295718816112
+          },
+          "cand_total_mw": 1178.0374669615412,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 994560000,
+          "cand_energy_mj": 1.1716289431412705,
+          "base_blocks_mw": {
+            "q0": 410.50702569191344,
+            "q1": 256.3685278073536,
+            "q2": 329.41074554400984,
+            "q3": 182.3161003849237
+          },
+          "base_total_mw": 1178.6023994282004,
+          "base_duration_ps": 1013720000,
+          "base_energy_mj": 1.1947728243483555,
+          "delta_mw": -0.5649324666592292,
+          "delta_percent": -0.04793240425552403,
+          "energy_delta_mj": -0.023143881207084993,
+          "energy_delta_percent": -1.9370947125205928,
+          "cycles_speedup_vs_golden": 1.0200254092556338
+        },
+        {
+          "ordinal": 660,
+          "workload": "p3-seed01",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_replay/cand-0660",
+          "replay_checked_cycles": 109928,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106565,
+          "golden_cycles": 211720,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.98746149853105,
+            "q1": 256.72480303182965,
+            "q2": 330.4804775252705,
+            "q3": 182.42253243806778
+          },
+          "cand_total_mw": 1179.615274493699,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1099280000,
+          "cand_energy_mj": 1.2967274789454333,
+          "base_blocks_mw": {
+            "q0": 410.22697329754016,
+            "q1": 256.3967150563258,
+            "q2": 329.6967880160082,
+            "q3": 182.31941237172575
+          },
+          "base_total_mw": 1178.6398887415999,
+          "base_duration_ps": 2150910000,
+          "base_energy_mj": 2.5351483230931944,
+          "delta_mw": 0.9753857520991005,
+          "delta_percent": 0.08275519617280125,
+          "energy_delta_mj": -1.238420844147761,
+          "energy_delta_percent": -48.85003504003011,
+          "cycles_speedup_vs_golden": 1.9867686388589123
+        },
+        {
+          "ordinal": 661,
+          "workload": "p3-seed02",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0661",
+          "replay_checked_cycles": 109860,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106497,
+          "golden_cycles": 211732,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.03952377650415,
+            "q1": 256.7252941516926,
+            "q2": 330.5401563702617,
+            "q3": 182.4228900659364
+          },
+          "cand_total_mw": 1179.727864364395,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1098600000,
+          "cand_energy_mj": 1.2960490317907243,
+          "base_blocks_mw": {
+            "q0": 410.266234590381,
+            "q1": 256.39777815376874,
+            "q2": 329.73112011677586,
+            "q3": 182.31949805340264
+          },
+          "base_total_mw": 1178.7146309143282,
+          "base_duration_ps": 2151030000,
+          "base_energy_mj": 2.5354505325356476,
+          "delta_mw": 1.013233450066764,
+          "delta_percent": 0.08596087835788246,
+          "energy_delta_mj": -1.2394015007449233,
+          "energy_delta_percent": -48.88289023353279,
+          "cycles_speedup_vs_golden": 1.9881499009361765
+        },
+        {
+          "ordinal": 662,
+          "workload": "p3-seed03",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0662",
+          "replay_checked_cycles": 109568,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106205,
+          "golden_cycles": 211440,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.01740917999996,
+            "q1": 256.73070298944367,
+            "q2": 330.48669892014004,
+            "q3": 182.42315083625724
+          },
+          "cand_total_mw": 1179.657961925841,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1095680000,
+          "cand_energy_mj": 1.2925276357229054,
+          "base_blocks_mw": {
+            "q0": 410.25498179078573,
+            "q1": 256.398812540283,
+            "q2": 329.7040225443197,
+            "q3": 182.31948687753174
+          },
+          "base_total_mw": 1178.6773037529201,
+          "base_duration_ps": 2148110000,
+          "base_energy_mj": 2.531928502964685,
+          "delta_mw": 0.9806581729208119,
+          "delta_percent": 0.08319988599070349,
+          "energy_delta_mj": -1.2394008672417798,
+          "energy_delta_percent": -48.95086357259064,
+          "cycles_speedup_vs_golden": 1.9908667200225978
+        },
+        {
+          "ordinal": 663,
+          "workload": "p3-seed04",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0663",
+          "replay_checked_cycles": 109616,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106253,
+          "golden_cycles": 211488,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.0461725829518,
+            "q1": 256.72941835364327,
+            "q2": 330.5335701006697,
+            "q3": 182.42304281739058
+          },
+          "cand_total_mw": 1179.7322038546554,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1096160000,
+          "cand_energy_mj": 1.293175252577319,
+          "base_blocks_mw": {
+            "q0": 410.27792658860557,
+            "q1": 256.3992335853982,
+            "q2": 329.72585997777054,
+            "q3": 182.31941982230637
+          },
+          "base_total_mw": 1178.7224399740808,
+          "base_duration_ps": 2148590000,
+          "base_energy_mj": 2.5325912473039103,
+          "delta_mw": 1.00976388057461,
+          "delta_percent": 0.08566595886618789,
+          "energy_delta_mj": -1.2394159947265913,
+          "energy_delta_percent": -48.93865111655982,
+          "cycles_speedup_vs_golden": 1.990419094049109
+        },
+        {
+          "ordinal": 664,
+          "workload": "p3-seed05",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0664",
+          "replay_checked_cycles": 109560,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106197,
+          "golden_cycles": 211272,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.02993260917714,
+            "q1": 256.725988452672,
+            "q2": 330.49915613082703,
+            "q3": 182.42306887987075
+          },
+          "cand_total_mw": 1179.678146072547,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1095600000,
+          "cand_energy_mj": 1.2924553768370826,
+          "base_blocks_mw": {
+            "q0": 410.26421699643834,
+            "q1": 256.39634930121247,
+            "q2": 329.7037020820426,
+            "q3": 182.31946452578995
+          },
+          "base_total_mw": 1178.6837329054833,
+          "base_duration_ps": 2146430000,
+          "base_energy_mj": 2.5299621248203166,
+          "delta_mw": 0.9944131670636125,
+          "delta_percent": 0.08436641138775958,
+          "energy_delta_mj": -1.237506747983234,
+          "energy_delta_percent": -48.914042461055594,
+          "cycles_speedup_vs_golden": 1.9894347297946269
+        },
+        {
+          "ordinal": 665,
+          "workload": "p3-seed06",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0665",
+          "replay_checked_cycles": 109748,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106385,
+          "golden_cycles": 211700,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.0234969009762,
+            "q1": 256.7283747412148,
+            "q2": 330.47117180831265,
+            "q3": 182.4229086923879
+          },
+          "cand_total_mw": 1179.6459521428915,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1097480000,
+          "cand_energy_mj": 1.2946378395577804,
+          "base_blocks_mw": {
+            "q0": 410.25383675150806,
+            "q1": 256.39892767503625,
+            "q2": 329.69014954869635,
+            "q3": 182.31946452578995
+          },
+          "base_total_mw": 1178.6623785010306,
+          "base_duration_ps": 2150710000,
+          "base_energy_mj": 2.5349609640659514,
+          "delta_mw": 0.9835736418608576,
+          "delta_percent": 0.08344829357425088,
+          "energy_delta_mj": -1.240323124508171,
+          "energy_delta_percent": -48.92868734825622,
+          "cycles_speedup_vs_golden": 1.9899421910983692
+        },
+        {
+          "ordinal": 666,
+          "workload": "p3-seed07",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0666",
+          "replay_checked_cycles": 109616,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106253,
+          "golden_cycles": 211408,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.0113958484144,
+            "q1": 256.73408302827744,
+            "q2": 330.4697115672753,
+            "q3": 182.4232178914826
+          },
+          "cand_total_mw": 1179.6384083354496,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1096160000,
+          "cand_energy_mj": 1.2930724376809866,
+          "base_blocks_mw": {
+            "q0": 410.2472605736694,
+            "q1": 256.39997611142456,
+            "q2": 329.69232514733454,
+            "q3": 182.31954275688622
+          },
+          "base_total_mw": 1178.6591045893147,
+          "base_duration_ps": 2147790000,
+          "base_energy_mj": 2.531512238245884,
+          "delta_mw": 0.9793037461349741,
+          "delta_percent": 0.08308625813195913,
+          "energy_delta_mj": -1.2384398005648976,
+          "energy_delta_percent": -48.920948587751155,
+          "cycles_speedup_vs_golden": 1.989666174131554
+        },
+        {
+          "ordinal": 667,
+          "workload": "p3-seed08",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0667",
+          "replay_checked_cycles": 109540,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106177,
+          "golden_cycles": 211412,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.0216392762377,
+            "q1": 256.73168706998695,
+            "q2": 330.5192130501382,
+            "q3": 182.42296831158458
+          },
+          "cand_total_mw": 1179.6955077079474,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1095400000,
+          "cand_energy_mj": 1.2922384591432856,
+          "base_blocks_mw": {
+            "q0": 410.2527281283983,
+            "q1": 256.3984545486164,
+            "q2": 329.7184541879688,
+            "q3": 182.31936394295187
+          },
+          "base_total_mw": 1178.6890008079354,
+          "base_duration_ps": 2147830000,
+          "base_energy_mj": 2.5316235966053076,
+          "delta_mw": 1.0065069000120275,
+          "delta_percent": 0.08539206689144319,
+          "energy_delta_mj": -1.239385137462022,
+          "energy_delta_percent": -48.956137836759474,
+          "cycles_speedup_vs_golden": 1.9911280220763443
+        },
+        {
+          "ordinal": 668,
+          "workload": "p3-seed09",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0668",
+          "replay_checked_cycles": 109616,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106253,
+          "golden_cycles": 211408,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 410.0424333300908,
+            "q1": 256.7282338932273,
+            "q2": 330.5453198117903,
+            "q3": 182.42312477377706
+          },
+          "cand_total_mw": 1179.7391118088854,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1096160000,
+          "cand_energy_mj": 1.2931828248004278,
+          "base_blocks_mw": {
+            "q0": 410.2703716343967,
+            "q1": 256.3979145488702,
+            "q2": 329.7343164449557,
+            "q3": 182.31948315224145
+          },
+          "base_total_mw": 1178.722085780464,
+          "base_duration_ps": 2147790000,
+          "base_energy_mj": 2.531647508618423,
+          "delta_mw": 1.0170260284212418,
+          "delta_percent": 0.08628208809269289,
+          "energy_delta_mj": -1.2384646838179951,
+          "energy_delta_percent": -48.91931754329627,
+          "cycles_speedup_vs_golden": 1.989666174131554
+        },
+        {
+          "ordinal": 669,
+          "workload": "p3-seed10",
+          "replay_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_lat3_power30/cand-0669",
+          "replay_checked_cycles": 109764,
+          "replay_mismatched_cycles": 0,
+          "replay_races": 0,
+          "candidate_cycles": 106401,
+          "golden_cycles": 211596,
+          "output_matches_golden": true,
+          "cand_blocks_mw": {
+            "q0": 409.99637802451616,
+            "q1": 256.7223601145088,
+            "q2": 330.4901558731217,
+            "q3": 182.4227969336789
+          },
+          "cand_total_mw": 1179.6316909458255,
+          "cand_annotation_percent": {
+            "q0": 100.0,
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0
+          },
+          "cand_unannotated_pins": {
+            "q0": 0,
+            "q1": 0,
+            "q2": 0,
+            "q3": 0
+          },
+          "cand_duration_ps": 1097640000,
+          "cand_energy_mj": 1.2948109292497758,
+          "base_blocks_mw": {
+            "q0": 410.2482239541132,
+            "q1": 256.39655677514384,
+            "q2": 329.7044919600012,
+            "q3": 182.31943472346757
+          },
+          "base_total_mw": 1178.6687074127258,
+          "base_duration_ps": 2149670000,
+          "base_energy_mj": 2.533748760263914,
+          "delta_mw": 0.9629835330997594,
+          "delta_percent": 0.08170095015194168,
+          "energy_delta_mj": -1.2389378310141383,
+          "energy_delta_percent": -48.89742228764193,
+          "cycles_speedup_vs_golden": 1.9886655200609016
+        }
+      ]
+    },
+    "holds": [
+      "Full 1000-record pre/post post-route netlist replay is still HOLD; exact gate replay covers baseline+candidate on 4 workloads (8 traces) plus candidate on 30 packaged power workloads.",
+      "Official latency-2 boundary project-banked.v disagrees structurally with physical q2 block (icache PIPE_EX=1 latency-3 stage); rebuilt latency-3 boundary matches physical netlist port-exactly on the 8 baseline/candidate traces and all 30 candidate workload traces, but 1000-record official-boundary netlist equivalence remains HOLD.",
+      "Top-level physical power is not measured because the final top ODB/DEF/SPEF lack the 13,498 eliminated top_port_buf cells; candidate block power q0..q3 is measured at 100% pin annotation, excluding top (~1.05 mW in packaged baseline, ~0.09% of chip).",
+      "Candidate block power is measured on 30 packaged power workloads for q0..q3 against the packaged final-view baseline block values; top-level and full-chip total remain excluded without a top physical rebuild.",
+      "Gate-level Nano token replay remains HOLD (full post-route gate harness/replay not run)."
+    ]
+  },
+  "status": {
+    "rtl_baseline_1000": "PASS",
+    "rtl_candidate_1000": "PASS",
+    "host_functional_1000": "PASS (not a substitute for RTL)",
+    "post_route_netlist_sample": "PASS exact gate replays: 8/8 baseline+candidate on ordinals 0/330/660/710 plus 30/30 candidate on 30 packaged power workloads; final q0..q3 routed blocks + pin-corrected logical top with rebuilt icache-latency-3 boundary; 0 mismatches, 0 races, outputs match golden",
+    "post_route_netlist_1000": "HOLD (sample exact; full 1000x2 not run; physical top ODB lacks 13,498 eliminated top_port_buf cells; official mapped boundary latency-2 disagrees with physical q2 icache latency-3)",
+    "gate_level_nano": "HOLD",
+    "candidate_power_saif": "PASS measured q0..q3 block power on 30 packaged power workloads with exact gatesim SAIF (100% pin annotation, 0 unannotated): total block energy 51.819608 -> 38.962494 mJ (-24.811%), equal-weight mean -17.483%, mean block power 1178.764 -> 1178.696 mW (-0.006%); top-level excluded due missing top-port buffers",
+    "nano_simx_12": "PASS exact 12/12; geo cycles 1.394814x (+39.48%)",
+    "nano_rtl_12": "PASS exact 12/12; geo cycles 1.396825x (+39.68%)",
+    "nano_rtl_q00": "PASS exact q00; full-session +40.31%, first-token +50.68%, per-token +30.90%",
+    "physical_hardware_change": "NONE (software-only kernel; final physical views reused; top-level physical netlist has documented missing top_port_buf defect)"
+  },
+  "holds": [
+    "Post-route netlist 1000-record pre/post replay is still HOLD; exact gatesim replay is proven on 8 baseline+candidate traces plus 30 candidate power-workload traces against final q0..q3 blocks + fixed logical top with rebuilt latency-3 boundary, but full 1000x2 is not run.",
+    "Physical top netlist/ODB/DEF/SPEF lost all 13,498 top_port_buf cells because scripts/buffer_top_ports.py:89 used pin .Y instead of Liberty pin .X; synthesis removed 13,499 instances/6,687 nets, so top-level physical power and full-top gate simulation are excluded without a top physical rebuild.",
+    "Official mapped RTL boundary project-banked.v has icache LATENCY=2 (PIPE_EX=0), while physical q2 block (and pre-route q2) contains PIPE_EX=1 latency-3 cells; rebuilt latency-3 boundary replays bit-exact on 8 baseline/candidate traces and 30 candidate workload traces, but official-boundary 1000-record netlist equivalence remains HOLD.",
+    "Candidate q0..q3 block power is measured on all 30 packaged power workloads; top-level remains unmeasured and the 30-workload baseline comparator uses packaged final-view block values (validated against rebuilt baseline gate replay on 3 seed-01 workloads within 0.043%).",
+    "Post-route netlist Nano replay is HOLD for the gate-level Nano harness/replay blocker."
+  ]
+}

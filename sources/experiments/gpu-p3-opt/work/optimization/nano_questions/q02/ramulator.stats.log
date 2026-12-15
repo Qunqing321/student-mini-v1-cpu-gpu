@@ -1,0 +1,89 @@
+Frontend:
+  impl: GEM5
+
+MemorySystem:
+  impl: GenericDRAM
+  total_num_other_requests: 0
+  total_num_write_requests: 2652
+  total_num_read_requests: 15140
+  memory_system_cycles: 3901583
+  DRAM:
+    impl: HBM2
+  AddrMapper:
+    impl: RoBaRaCoCh
+
+
+  Controller:
+    impl: Generic
+    id: Channel 0
+    avg_read_latency_0: 13.180053
+    read_queue_len_avg_0: 0.025462998
+    write_queue_len_0: 11413
+    queue_len_0: 110759
+    num_other_reqs_0: 0
+    num_write_reqs_0: 1326
+    read_latency_0: 99773
+    priority_queue_len_avg_0: 0
+    row_hits_0: 8828
+    priority_queue_len_0: 0
+    row_misses_0: 27
+    row_conflicts_0: 41
+    read_row_misses_0: 27
+    queue_len_avg_0: 0.02838822
+    read_row_conflicts_core_0: 34
+    read_row_hits_0: 7509
+    write_queue_len_avg_0: 0.002925223
+    read_row_conflicts_0: 34
+    write_row_misses_0: 0
+    write_row_conflicts_0: 7
+    read_queue_len_0: 99346
+    write_row_hits_0: 1319
+    read_row_hits_core_0: 7509
+    read_row_misses_core_0: 27
+    num_read_reqs_0: 7570
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+
+  Controller:
+    impl: Generic
+    id: Channel 1
+    read_queue_len_avg_1: 0.025439931
+    priority_queue_len_1: 0
+    write_queue_len_1: 11509
+    num_write_reqs_1: 1326
+    row_hits_1: 8828
+    row_misses_1: 27
+    avg_read_latency_1: 13.169749
+    queue_len_avg_1: 0.02838976
+    read_queue_len_1: 99256
+    read_row_misses_1: 27
+    priority_queue_len_avg_1: 0
+    read_row_hits_1: 7509
+    queue_len_1: 110765
+    read_row_conflicts_1: 34
+    num_read_reqs_1: 7570
+    num_other_reqs_1: 0
+    row_conflicts_1: 41
+    write_row_hits_1: 1319
+    write_queue_len_avg_1: 0.0029498283
+    write_row_misses_1: 0
+    write_row_conflicts_1: 7
+    read_row_hits_core_0: 7509
+    read_row_misses_core_0: 27
+    read_latency_1: 99695
+    read_row_conflicts_core_0: 34
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+

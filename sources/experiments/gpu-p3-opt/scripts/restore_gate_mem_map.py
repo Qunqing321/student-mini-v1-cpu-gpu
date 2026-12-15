@@ -1,0 +1,9 @@
+from pathlib import Path
+p = Path('/mnt/d/student-mini-v1-gpu-resign/inputs/sources/build/student-mini/gpu-physical-replay/ac43be2e25d857e90e8d670e64ef297d7fc88ff50c2c6cd94eecaac27a07268d/source/sim/rtlsim/processor.cpp')
+s = p.read_text()
+old = "uint64_t byte_addr = (uint64_t(device_->mem_req_addr[b]) + b) * VX_CFG_PLATFORM_MEMORY_DATA_SIZE; // gate replay: core exposes global line, not bank-local"
+new = "uint64_t byte_addr = (uint64_t(device_->mem_req_addr[b]) * VX_CFG_PLATFORM_MEMORY_NUM_BANKS + b) * VX_CFG_PLATFORM_MEMORY_DATA_SIZE;"
+assert s.count(old) == 1, s.count(old)
+s = s.replace(old, new, 1)
+p.write_text(s)
+print('processor memory map restored for real netlist')

@@ -1,0 +1,12 @@
+{
+  "build": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/baseline",
+  "build_sha256": "fcaa6cbe79d55c09c1114e067df8ee5b2e88960a10304c81c72974be53410f2a",
+  "ordinals": [
+    123,
+    742
+  ],
+  "cls": 0,
+  "workers": 4,
+  "failures": 0,
+  "elapsed_seconds": 31.40979060600148
+}
