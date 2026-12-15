@@ -1,0 +1,506 @@
+{
+  "source": "/home/qunqing/OpenROAD-flow-scripts/flow/reports/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/drt_antennas.log",
+  "source_bytes": 547443479,
+  "net_blocks": 11025,
+  "pin_blocks_printed": 268046,
+  "violating_nets": 11025,
+  "violating_pin_blocks": 36768,
+  "violating_ratio_entries": 44898,
+  "by_layer": {
+    "met1": {
+      "violating_entries": 3383,
+      "violating_pins": 3383,
+      "max_ratio": 14.7927,
+      "mean_ratio": 1.5637,
+      "types": {
+        "Side area": 3383
+      }
+    },
+    "met2": {
+      "violating_entries": 14581,
+      "violating_pins": 14581,
+      "max_ratio": 50.3572,
+      "mean_ratio": 2.3295,
+      "types": {
+        "Side area": 14581
+      }
+    },
+    "met3": {
+      "violating_entries": 20826,
+      "violating_pins": 20826,
+      "max_ratio": 58.8852,
+      "mean_ratio": 3.9854,
+      "types": {
+        "Side area": 20826
+      }
+    },
+    "met4": {
+      "violating_entries": 5629,
+      "violating_pins": 5629,
+      "max_ratio": 110.1579,
+      "mean_ratio": 3.3475,
+      "types": {
+        "Side area": 5629
+      }
+    },
+    "met5": {
+      "violating_entries": 477,
+      "violating_pins": 477,
+      "max_ratio": 47.4492,
+      "mean_ratio": 4.6581,
+      "types": {
+        "Side area": 477
+      }
+    },
+    "via4": {
+      "violating_entries": 2,
+      "violating_pins": 2,
+      "max_ratio": 2.54,
+      "mean_ratio": 1.9167,
+      "types": {
+        "Gate area": 2
+      }
+    }
+  },
+  "by_violation_type": {
+    "Side area": 44896,
+    "Gate area": 2
+  },
+  "by_master_top30": [
+    {
+      "master": "sky130_fd_sc_hd__nor2_1",
+      "violating_pins": 17942
+    },
+    {
+      "master": "sky130_fd_sc_hd__clkbuf_1",
+      "violating_pins": 5272
+    },
+    {
+      "master": "sky130_fd_sc_hd__edfxtp_1",
+      "violating_pins": 4045
+    },
+    {
+      "master": "sky130_fd_sc_hd__mux4_2",
+      "violating_pins": 3321
+    },
+    {
+      "master": "sky130_fd_sc_hd__buf_1",
+      "violating_pins": 854
+    },
+    {
+      "master": "sky130_fd_sc_hd__nand2_1",
+      "violating_pins": 850
+    },
+    {
+      "master": "sky130_fd_sc_hd__buf_2",
+      "violating_pins": 543
+    },
+    {
+      "master": "sky130_fd_sc_hd__a22oi_1",
+      "violating_pins": 471
+    },
+    {
+      "master": "sky130_fd_sc_hd__nand3_1",
+      "violating_pins": 449
+    },
+    {
+      "master": "sky130_fd_sc_hd__a221oi_1",
+      "violating_pins": 361
+    },
+    {
+      "master": "sky130_fd_sc_hd__o311ai_0",
+      "violating_pins": 284
+    },
+    {
+      "master": "sky130_fd_sc_hd__a222oi_1",
+      "violating_pins": 223
+    },
+    {
+      "master": "sky130_fd_sc_hd__mux2_2",
+      "violating_pins": 208
+    },
+    {
+      "master": "sky130_fd_sc_hd__a311oi_1",
+      "violating_pins": 189
+    },
+    {
+      "master": "sky130_fd_sc_hd__and3_1",
+      "violating_pins": 174
+    },
+    {
+      "master": "sky130_fd_sc_hd__a22o_1",
+      "violating_pins": 141
+    },
+    {
+      "master": "sky130_fd_sc_hd__clkbuf_16",
+      "violating_pins": 131
+    },
+    {
+      "master": "sky130_fd_sc_hd__o21ai_0",
+      "violating_pins": 120
+    },
+    {
+      "master": "sky130_fd_sc_hd__dfxtp_1",
+      "violating_pins": 107
+    },
+    {
+      "master": "sky130_fd_sc_hd__nor3_1",
+      "violating_pins": 103
+    },
+    {
+      "master": "sky130_fd_sc_hd__dlygate4sd3_1",
+      "violating_pins": 99
+    },
+    {
+      "master": "sky130_fd_sc_hd__and2_1",
+      "violating_pins": 77
+    },
+    {
+      "master": "sky130_fd_sc_hd__a31oi_1",
+      "violating_pins": 74
+    },
+    {
+      "master": "sky130_fd_sc_hd__nand4_1",
+      "violating_pins": 69
+    },
+    {
+      "master": "sky130_fd_sc_hd__a311o_1",
+      "violating_pins": 58
+    },
+    {
+      "master": "sky130_fd_sc_hd__mux2i_1",
+      "violating_pins": 52
+    },
+    {
+      "master": "sky130_fd_sc_hd__a21oi_1",
+      "violating_pins": 50
+    },
+    {
+      "master": "sky130_fd_sc_hd__a2111oi_0",
+      "violating_pins": 50
+    },
+    {
+      "master": "sky130_fd_sc_hd__clkdlybuf4s50_1",
+      "violating_pins": 46
+    },
+    {
+      "master": "sky130_fd_sc_hd__inv_1",
+      "violating_pins": 40
+    }
+  ],
+  "pin_count_distribution_violating_nets": {
+    "1": 5730,
+    "2": 858,
+    "3": 583,
+    "4": 541,
+    "5": 540,
+    "6": 650,
+    "7": 537,
+    "8": 501,
+    "9": 451,
+    "10": 515,
+    "11": 20,
+    "12": 22,
+    "13": 11,
+    "14": 15,
+    "15": 16,
+    "16": 7,
+    "17": 1,
+    "18": 4,
+    "19": 5,
+    "20": 3,
+    "21": 6,
+    "23": 1,
+    "26": 1,
+    "27": 1,
+    "30": 2,
+    "31": 2,
+    "33": 1,
+    "43": 1
+  },
+  "top_nets_by_violating_pins": [
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[10\\]",
+      "violating_pins": 43,
+      "ratio_entries": 43,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[5\\]",
+      "violating_pins": 33,
+      "ratio_entries": 34,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[1\\]",
+      "violating_pins": 31,
+      "ratio_entries": 31,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[6\\]",
+      "violating_pins": 31,
+      "ratio_entries": 31,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[11\\]",
+      "violating_pins": 30,
+      "ratio_entries": 30,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[18\\]",
+      "violating_pins": 30,
+      "ratio_entries": 30,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[4\\]",
+      "violating_pins": 27,
+      "ratio_entries": 27,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "build_soc_coursesimsoc_data_port_dat_w\\[107\\]",
+      "violating_pins": 26,
+      "ratio_entries": 26,
+      "total_pins_on_net": 512
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[20\\]",
+      "violating_pins": 23,
+      "ratio_entries": 23,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[26\\]",
+      "violating_pins": 21,
+      "ratio_entries": 22,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[29\\]",
+      "violating_pins": 21,
+      "ratio_entries": 22,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[31\\]",
+      "violating_pins": 21,
+      "ratio_entries": 22,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[15\\]",
+      "violating_pins": 21,
+      "ratio_entries": 21,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[17\\]",
+      "violating_pins": 21,
+      "ratio_entries": 21,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[19\\]",
+      "violating_pins": 21,
+      "ratio_entries": 21,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "_0856729_",
+      "violating_pins": 20,
+      "ratio_entries": 21,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "_0848149_",
+      "violating_pins": 20,
+      "ratio_entries": 20,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "_0857719_",
+      "violating_pins": 20,
+      "ratio_entries": 20,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "_0847291_",
+      "violating_pins": 19,
+      "ratio_entries": 21,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "_0852065_",
+      "violating_pins": 19,
+      "ratio_entries": 19,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "_0852505_",
+      "violating_pins": 19,
+      "ratio_entries": 19,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[16\\]",
+      "violating_pins": 19,
+      "ratio_entries": 19,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "build_soc_coursesimsoc_data_port_dat_w\\[74\\]",
+      "violating_pins": 19,
+      "ratio_entries": 19,
+      "total_pins_on_net": 512
+    },
+    {
+      "net": "_0855519_",
+      "violating_pins": 18,
+      "ratio_entries": 19,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI\\[27\\]",
+      "violating_pins": 18,
+      "ratio_entries": 19,
+      "total_pins_on_net": 2054
+    },
+    {
+      "net": "_0854881_",
+      "violating_pins": 18,
+      "ratio_entries": 18,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "build_soc_coursesimsoc_data_port_dat_w\\[102\\]",
+      "violating_pins": 18,
+      "ratio_entries": 18,
+      "total_pins_on_net": 512
+    },
+    {
+      "net": "_0849051_",
+      "violating_pins": 17,
+      "ratio_entries": 23,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "_0853583_",
+      "violating_pins": 16,
+      "ratio_entries": 20,
+      "total_pins_on_net": 20
+    },
+    {
+      "net": "_0849381_",
+      "violating_pins": 16,
+      "ratio_entries": 17,
+      "total_pins_on_net": 20
+    }
+  ],
+  "top_prefixes": [
+    {
+      "prefix": "boundary_VexRiscv.IBusCachedPlugin_cache",
+      "violating_pins": 377
+    },
+    {
+      "prefix": "boundary_VexRiscv.dataCache_1",
+      "violating_pins": 258
+    },
+    {
+      "prefix": "_1166338_",
+      "violating_pins": 5
+    },
+    {
+      "prefix": "_1207064_",
+      "violating_pins": 5
+    },
+    {
+      "prefix": "_1055026_",
+      "violating_pins": 5
+    },
+    {
+      "prefix": "_1055800_",
+      "violating_pins": 5
+    },
+    {
+      "prefix": "_1166038_",
+      "violating_pins": 5
+    },
+    {
+      "prefix": "_1166174_",
+      "violating_pins": 5
+    },
+    {
+      "prefix": "_1166050_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1165966_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1166437_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1166156_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1166447_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1051645_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1166302_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1165970_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1166060_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1165972_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1070534_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1097200_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1219381_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1220037_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1205091_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1241454_",
+      "violating_pins": 4
+    },
+    {
+      "prefix": "_1226932_",
+      "violating_pins": 4
+    }
+  ],
+  "max_ratio_overall": 110.1579
+}

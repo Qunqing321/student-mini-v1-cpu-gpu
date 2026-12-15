@@ -536,6 +536,109 @@
           "original boundary-10 6_final.* signoff object unchanged; overall HOLD"
         ],
         "note": "PSM connectivity fixed and checked on equivalent pre-fill ECO copy; final fill ODB readback confirms 50 met5 straps and 875 M4M5 vias; no final signoff or PROMOTE claim"
+      },
+      "antenna_prep": {
+        "status": "PREPARED_NOT_STARTED_ANTENNA_REPAIR",
+        "evidence": "report/measurements/routed10_antenna_prep.md",
+        "original_report": {
+          "path": "/home/qunqing/OpenROAD-flow-scripts/flow/reports/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/drt_antennas.log",
+          "bytes": 547443479,
+          "lines": 16467075
+        },
+        "original_counts": {
+          "net_blocks": 11025,
+          "pin_blocks_printed": 268046,
+          "violating_nets": 11025,
+          "violating_pins": 36768,
+          "violating_layer_pin_entries": 44898,
+          "violation_types": {
+            "Side area": 44896,
+            "Gate area": 2
+          },
+          "max_partial_over_required": 110.1579,
+          "by_layer": {
+            "met3": {
+              "entries": 20826,
+              "pins": 20826,
+              "max_ratio": 58.885,
+              "mean_ratio": 3.985
+            },
+            "met2": {
+              "entries": 14581,
+              "pins": 14581,
+              "max_ratio": 50.357,
+              "mean_ratio": 2.329
+            },
+            "met4": {
+              "entries": 5629,
+              "pins": 5629,
+              "max_ratio": 110.158,
+              "mean_ratio": 3.348
+            },
+            "met1": {
+              "entries": 3383,
+              "pins": 3383,
+              "max_ratio": 14.793,
+              "mean_ratio": 1.564
+            },
+            "met5": {
+              "entries": 477,
+              "pins": 477,
+              "max_ratio": 47.449,
+              "mean_ratio": 4.658
+            },
+            "via4": {
+              "entries": 2,
+              "pins": 2,
+              "max_ratio": 2.54,
+              "mean_ratio": 1.917
+            }
+          },
+          "top_masters": {
+            "sky130_fd_sc_hd__nor2_1": 17942,
+            "sky130_fd_sc_hd__clkbuf_1": 5272,
+            "sky130_fd_sc_hd__edfxtp_1": 4045,
+            "sky130_fd_sc_hd__mux4_2": 3321
+          },
+          "single_violating_pin_nets": 5730
+        },
+        "resource_baseline": {
+          "detailed_route_seconds": 27388,
+          "drt_peak_memory_mb": 26253.51,
+          "stage_peak_memory_kb": 26883596,
+          "note": "original boundary-10 detailed_route took ~7.6h at 2 threads; antenna repair not run; launch only with memory guard after other OpenROAD jobs exit"
+        },
+        "prepared": {
+          "workdir": "/mnt/e/routed10_eco_antenna",
+          "input_odb": "/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb",
+          "runner": "report/scripts/routed10_antenna_runner.py",
+          "round_tcl": "report/scripts/routed10_antenna_round.tcl",
+          "analyzer": "report/scripts/routed10_analyze_antenna_log.py",
+          "summary_md": "report/measurements/routed10_antenna_original_summary.md",
+          "summary_json": "report/measurements/routed10_antenna_original_summary.json",
+          "preflight_txt": "report/measurements/routed10_antenna_preflight.txt"
+        },
+        "preflight": {
+          "mem_total_mb": 28065,
+          "mem_available_mb_at_preflight": 13518,
+          "min_available_mb_guard": 24000,
+          "result": "PREFLIGHT_WARN_WAIT_FOR_MEMORY"
+        },
+        "workflow": {
+          "modes_order": [
+            "default",
+            "jumper",
+            "diode",
+            "upsize",
+            "split"
+          ],
+          "acceptance": "DRC==0 and antenna violations strictly decrease",
+          "max_layer": "met5",
+          "logical_netlist_note": "default/jumper/diode preserve logic; antenna diode cells are CORE_ANTENNACELL physical-only and removed from exported Verilog like fullsoc; upsize/split are fallback and alter cells/buffers",
+          "old_fullsoc_reference": "default rounds 1-7 reduced 930->1; final upsize round reached 0; old fullsoc peak ~8GB vs boundary-10 original DRT peak ~26GB"
+        },
+        "background_replay_unaffected": true,
+        "note": "Preparation only; antenna repair not started; overall HOLD"
       }
     }
   }

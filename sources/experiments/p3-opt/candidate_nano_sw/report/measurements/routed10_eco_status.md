@@ -244,3 +244,28 @@ WSL root 恢复后，利用了 E: 空间（`/mnt/e/routed10_eco_final`）生成�
   `routed10_psm_extract_sta.log`；脚本 `report/scripts/routed10_psm_extract_sta.tcl`。
 - 仍未完成：完整 fill ODB 6_report/IR-drop、antenna 与 ECO 1000 条 routed
   replay；整体仍 `HOLD`。
+
+### 5.8 Antenna 修复准备（2026-12-16 追加）
+
+- 解析原 `boundary-10/drt_antennas.log`（547,443,479 bytes，16,467,075 行）：
+  - 11,025 个违规 net；36,768 个违规 pin；44,898 条违规 layer-pin 项；
+    268,046 个打印的 pin 块（违规 net 上全部 pin）。
+  - 按层：met3 20,826、met2 14,581、met4 5,629、met1 3,383、met5 477、
+    via4 2；Side area 44,896、Gate area 2；最大 partial/required ratio
+    110.158。
+  - 5,730 个 net 仅 1 个违规 pin；最严重 net 为
+    `boundary_VexRiscv.dBusWishbone_DAT_MOSI[10]`（43 pin）。
+- 原 5_2_route 设置了 `SKIP_ANTENNA_REPAIR=1` / `SKIP_ANTENNA_REPAIR_POST_DRT=1`；
+  detailed_route 用时 27,388 s、peak memory 26,253.51 MB / stage peak 26.9 GB。
+  因此修复轮次必须等后台其他 OpenROAD job 退出并使用内存 guard。
+- 已准备独立 ECO 副本流程（不改输入/原工件）：每轮独立 OpenROAD 进程，
+  `default → jumper → diode → upsize → split` 顺序，只有 DRC=0 且违规数下降
+  才接受；优先不改逻辑的 default/jumper/diode（diode 为 CORE_ANTENNACELL
+  物理单元，旧 fullsoc 导出 Verilog 已移除）；upsize/split 仅作 fallback。
+- 脚本/文档：`report/scripts/routed10_antenna_runner.py`、
+  `routed10_antenna_round.tcl`、`routed10_analyze_antenna_log.py`；
+  统计：`report/measurements/routed10_antenna_original_summary.md/.json`；
+  准备说明：`report/measurements/routed10_antenna_prep.md`；preflight 日志：
+  `report/measurements/routed10_antenna_preflight.txt`。
+- 当前 preflight：`MemAvailable=13,518 MB < 24,000 MB` 阈值，暂不启动修复，
+  保护后台回放；antenna 尚未修复，整体仍 `HOLD`。

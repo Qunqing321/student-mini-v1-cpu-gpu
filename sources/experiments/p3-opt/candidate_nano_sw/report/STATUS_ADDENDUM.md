@@ -197,3 +197,19 @@ top 的最终签核也尚未完成。
 - 证据：`report/measurements/routed10_psm_hold.rpt`、`routed10_psm_setup.rpt`、
   `routed10_psm_extract_sta.log`。完整 6_report/IR-drop、antenna 与 ECO
   1000 条 routed replay 仍未闭合，整体 `HOLD`。
+
+### Antenna 修复准备与资源基线（2026-12-16 追加）
+
+- 解析原 `drt_antennas.log`：11,025 个违规 net、36,768 个违规 pin、44,898
+  条 layer-pin 项；met3/met2/met4 为主，Side area 44,896 + Gate area 2；
+  5,730 个 net 仅 1 个违规 pin；最严重
+  `boundary_VexRiscv.dBusWishbone_DAT_MOSI[10]` 43 pin。
+- 原 detailed_route 用时 27,388 s（约 7.6 h，2 线程）、peak 26,253.51 MB；
+  antenna 修复需等待内存窗口。已准备独立 ECO 副本 runner（每轮独立进程、
+  default/jumper/diode 优先、DRC=0 且违规下降才接受、内置 24 GB 内存 guard）
+  和单轮 Tcl，输出目录 `/mnt/e/routed10_eco_antenna`；未启动修复。
+- 文档：`report/measurements/routed10_antenna_prep.md`、原始统计
+  `routed10_antenna_original_summary.md/.json`、preflight 日志
+  `routed10_antenna_preflight.txt`；脚本 `report/scripts/routed10_antenna_runner.py`、
+  `routed10_antenna_round.tcl`、`routed10_analyze_antenna_log.py`。
+- 后台 routed 回放未受影响；antenna 修复尚未启动，整体仍 `HOLD`。
