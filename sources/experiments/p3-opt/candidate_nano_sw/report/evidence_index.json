@@ -50,15 +50,15 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\version_binding.json",
       "rel": "version_binding.json",
       "exists": true,
-      "bytes": 9759,
-      "sha256": "af899c086fcdd3ec2e50ed51864755815368c065c9ff64c89335f651f861860f"
+      "bytes": 10444,
+      "sha256": "dad6da4b57ce41caa8f32d7e2cff8088b8250c1c13906baa63528bef18ef0117"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\VERSION_BINDING.md",
       "rel": "VERSION_BINDING.md",
       "exists": true,
-      "bytes": 2421,
-      "sha256": "982220947fea687e5ed54abc18a9fcb7a58c3fada4620246848c21577d70436b"
+      "bytes": 2723,
+      "sha256": "c445454f00b0142b7a4834d44d8b372bacf7517acc8d6758c1e9bbec408c6cf3"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\finalize_release.py",
@@ -347,7 +347,7 @@
       "path": "D:\\student-mini-v1-cpu-gpu-build\\fullsoc-trace-routed10",
       "exists": true,
       "file_count": 9993,
-      "bytes": 7236434832
+      "bytes": 7236435256
     }
   ],
   "referenced_hints": [
@@ -429,15 +429,15 @@
       "path": "D:\\student-mini-v1-cpu-gpu-build\\fullsoc-trace-routed10\\run-routed-full.log",
       "rel": "fullsoc-trace-routed10\\run-routed-full.log",
       "exists": true,
-      "bytes": 449,
-      "sha256": "dbcd6261e953526c6af9e42bd6c05987b4c99da324a6b0be89067e12ca734cd4"
+      "bytes": 497,
+      "sha256": "8ff12a6b563b2983d52fbb9a7eddcebb7b77b68325609b322838a6aac51e44f9"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu-build\\fullsoc-trace-routed10\\out-routed-full\\console.log",
       "rel": "fullsoc-trace-routed10\\out-routed-full\\console.log",
       "exists": true,
-      "bytes": 18219,
-      "sha256": "7e14d26fdc8135f7a75b56e5dbce6e6296dbed902d983395204d9af0092cc0b0"
+      "bytes": 18595,
+      "sha256": "686cb2eddb094333d79335d9f39b70c5c64ab8c5012c48f4faff0af98d1f4281"
     }
   ],
   "report_workspace_files": [

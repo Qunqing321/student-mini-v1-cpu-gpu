@@ -57,6 +57,11 @@
         "antenna check reports 36768 pin violations",
         "hold slack reported 0.00 VIOLATED"
       ]
+    },
+    "cpu_core_file": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/build/vexriscv-profiles/VexRiscv_Full_4k.v",
+      "bytes": 342515,
+      "sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc"
     }
   },
   "toolchain": {
@@ -124,6 +129,11 @@
       "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a4_input_seed_manifest.json",
       "bytes": 893,
       "sha256": "9e666ebe86ea982cb834f3e15055e850aaf68a8a8d3b7847b25b38385eba88ee"
+    },
+    "model_card": {
+      "path": "D:/student-mini-v1-cpu-gpu/data/nano/model-card.json",
+      "bytes": 21327,
+      "sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a"
     }
   },
   "candidate_sources": {
@@ -195,6 +205,11 @@
         "bytes": 554,
         "sha256": "293c697925faaafabc729fd580a202f718b0f8d48b94226b0d26ad1683f3a688"
       }
+    },
+    "bios_makefile": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/bios/Makefile",
+      "bytes": 1364,
+      "sha256": "89e02348a1f6d3302bc9312d190f6f78f38b0412b6ff5b331812b2b57fa443e3"
     }
   },
   "known_gaps": [

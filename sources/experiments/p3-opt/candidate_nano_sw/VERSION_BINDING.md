@@ -39,3 +39,9 @@
 - candidate RTL 1000 题逐题记录: `D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate.jsonl` SHA-256 `8abca576e40b6d1e1c95f76af796bbc99686b009e7bcc47de36e9252e3d9ed54`
 - input container: `D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/rtl_inputs/inputs.bin` SHA-256 `baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6`
 - A4 seed/input manifest: `D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a4_input_seed_manifest.json` SHA-256 `9e666ebe86ea982cb834f3e15055e850aaf68a8a8d3b7847b25b38385eba88ee`
+
+## 2026-12-15 追加 SHA
+
+- VexRiscv_Full_4k.v: `1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc`
+- data/nano/model-card.json: `d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a`
+- bios/Makefile: `89e02348a1f6d3302bc9312d190f6f78f38b0412b6ff5b331812b2b57fa443e3`
