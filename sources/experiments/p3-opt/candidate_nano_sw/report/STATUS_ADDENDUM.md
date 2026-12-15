@@ -186,3 +186,14 @@ top 的最终签核也尚未完成。
 - 旧 ECO 工件、原 `boundary-10/6_final.*` 与后台 routed replay 均未触碰；
   完整 6_report/IR-drop、antenna、重新 SPEF/STA 与 ECO 1000 条 replay 仍未
   完成，整体仍 `HOLD`。
+
+### PSM/orientation 修复后的 SPEF 重新提取与 STA（2026-12-16 追加）
+
+- 在新 prefill ECO ODB（含 50 条 met5 strap + 875 个 M4M5 via + hold1970
+  orientation 修正）上重新提取：464,469 nets / 3,760,295 rsegs / 6,937,202 ccs；
+  新 SPEF `6_final_eco_psm.spef`（875,716,267 bytes，SHA `4abf0385...`）。
+- 提取后 STA 与修复前两位小数一致：setup **+344.74 ns (MET)**，hold
+  **+0.08 ns (MET)**，最差路径不变。
+- 证据：`report/measurements/routed10_psm_hold.rpt`、`routed10_psm_setup.rpt`、
+  `routed10_psm_extract_sta.log`。完整 6_report/IR-drop、antenna 与 ECO
+  1000 条 routed replay 仍未闭合，整体 `HOLD`。

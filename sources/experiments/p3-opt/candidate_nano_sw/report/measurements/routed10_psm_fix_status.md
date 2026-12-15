@@ -106,7 +106,30 @@ ODB 上运行 `check_power_grid -net VDD/VSS`：
   IR-drop 与 `6_final.sdc` 生成）；本次 PSM 结论限定为 ECO 副本电源连通性
   `check_power_grid` 通过；
 - Antenna 仍为开放项（原 36,768 pin violations / 11,025 nets）；
-- 新 PSM/orientation 物理工件尚未重新提取 SPEF/STA；既有 setup +344.74 ns /
-  hold +0.08 ns 证据来自修改前 ECO pre-fill ODB；
 - ECO routed gate 1000 条回放仍在后台运行，未完成；
 - 原 `boundary-10/6_final.*` 签核对象未修改，整体 `HOLD` 不变。
+
+## 6. PSM/orientation 修复后的重新提取与 STA（2026-12-16）
+
+- 输入：`/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb`
+  （1,458,604,335 bytes，SHA-256
+  `db2898467c55369b26c82254a2c395fd239d5b721fe136f8cb2a126a952b3df3`）。
+- RCX：`Extract 464,469 nets, 3,760,295 rsegs, 3,760,295 caps, 6,937,202 ccs`。
+- SPEF：`/mnt/e/routed10_eco_psm/6_final_eco_psm.spef`
+  - bytes：875,716,267
+  - SHA-256：`4abf03854a18526a646ab2c2d3a8f1d9a5de347d175a0042f106084a0dbf5f7a`
+  - 相对修复前 SPEF（875,716,426 bytes，ccs 6,937,204）少 159 bytes / 2 ccs，
+    来自新增 50 条 met5 strap、875 个 M4M5 via 与 `hold1970` orientation 更新。
+- 提取后 STA（`5_route.sdc`，1 MHz，`set_propagated_clock`）：
+  - setup：arrival 641.66 ns，required 986.40 ns，**slack +344.74 ns (MET)**；
+    最差起点 `boundary_VexRiscv.dBusWishbone_DAT_MOSI[19]$_DFFE_PP_`，
+    终点 `data_mem_grain14[151][3]$_DFFE_PP_`；
+  - hold：arrival 6.95 ns，required 6.87 ns，**slack +0.08 ns (MET)**；
+    最差路径 `execute_to_memory_MEMORY_STORE_DATA_RF[28]` →
+    `dataCache_1_io_cpu_writeBack_storeData[28]`；
+  - 与修复前 STA 数值和最差路径一致。
+- 证据：`report/measurements/routed10_psm_hold.rpt`、
+  `routed10_psm_setup.rpt`、`routed10_psm_extract_sta.log`；
+  脚本：`report/scripts/routed10_psm_extract_sta.tcl`。
+- 仍未闭合：完整 fill ODB `6_report`/IR-drop、antenna 与 ECO 1000 条 routed
+  gate replay；整体仍 `HOLD`。

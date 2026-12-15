@@ -228,3 +228,19 @@ WSL root 恢复后，利用了 E: 空间（`/mnt/e/routed10_eco_final`）生成�
 - 未修改旧 `/mnt/e/routed10_eco_final`、原 `boundary-10/6_final.*` 和后台
   回放；完整 6_report/IR-drop、antenna、重新 SPEF/STA 与 1000 条 routed
   replay 仍未闭合，整体保持 `HOLD`。
+
+### 5.7 PSM/orientation 修复后的 SPEF 重新提取与 STA（2026-12-16 追加）
+
+- 输入：新 prefill ECO ODB `/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb`
+  （1,458,604,335 bytes，SHA `db289846...`）。
+- RCX：`464,469 nets / 3,760,295 rsegs / 3,760,295 caps / 6,937,202 ccs`。
+- 新 SPEF：`/mnt/e/routed10_eco_psm/6_final_eco_psm.spef`（875,716,267 bytes，
+  SHA `4abf0385...`）；比修复前少 159 bytes / 2 ccs，来自 50 条 met5 strap、
+  875 个 M4M5 via 与 hold1970 orientation 修正。
+- 提取后 STA 与修复前两位小数结果一致：setup **+344.74 ns (MET)**，
+  hold **+0.08 ns (MET)**（最差路径仍为
+  `execute_to_memory_MEMORY_STORE_DATA_RF[28]` → `writeBack_storeData[28]`）。
+- 证据：`report/measurements/routed10_psm_hold.rpt`、`routed10_psm_setup.rpt`、
+  `routed10_psm_extract_sta.log`；脚本 `report/scripts/routed10_psm_extract_sta.tcl`。
+- 仍未完成：完整 fill ODB 6_report/IR-drop、antenna 与 ECO 1000 条 routed
+  replay；整体仍 `HOLD`。

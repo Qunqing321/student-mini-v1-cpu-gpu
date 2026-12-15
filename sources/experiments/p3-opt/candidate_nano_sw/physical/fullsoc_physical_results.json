@@ -462,7 +462,33 @@
             "vss_m4m5_techvias": 450
           },
           "gds_merge_log": "report/measurements/routed10_psm_fix_gds_merge.log",
-          "apply_log": "report/measurements/routed10_psm_fix_apply.log"
+          "apply_log": "report/measurements/routed10_psm_fix_apply.log",
+          "post_fix_extraction_sta": {
+            "status": "EXTRACTED_AND_STA_MET_AFTER_PSM_ORIENTATION_FIX",
+            "input_odb": "/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb",
+            "input_odb_bytes": 1458604335,
+            "input_odb_sha256": "db2898467c55369b26c82254a2c395fd239d5b721fe136f8cb2a126a952b3df3",
+            "rcx_nets": 464469,
+            "rcx_rsegs": 3760295,
+            "rcx_caps": 3760295,
+            "rcx_ccs": 6937202,
+            "spef": {
+              "file": "6_final_eco_psm.spef",
+              "bytes": 875716267,
+              "sha256": "4abf03854a18526a646ab2c2d3a8f1d9a5de347d175a0042f106084a0dbf5f7a"
+            },
+            "setup_slack_ns": 344.74,
+            "setup_status": "MET",
+            "hold_slack_ns": 0.08,
+            "hold_status": "MET",
+            "hold_worst_startpoint": "boundary_VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[28]$_DFFE_PN_",
+            "hold_worst_endpoint": "boundary_VexRiscv.dataCache_1_io_cpu_writeBack_storeData[28]$_DFFE_PN_/D",
+            "hold_report": "report/measurements/routed10_psm_hold.rpt",
+            "setup_report": "report/measurements/routed10_psm_setup.rpt",
+            "extraction_sta_log": "report/measurements/routed10_psm_extract_sta.log",
+            "script": "report/scripts/routed10_psm_extract_sta.tcl",
+            "note": "re-extracted after PSM met5 straps/vias and hold1970 orientation fix; setup/hold values match pre-fix 2-decimal reports"
+          }
         },
         "artifacts": {
           "dir": "/mnt/e/routed10_eco_psm",
@@ -490,13 +516,22 @@
             "file": "6_final_eco_psm.sdc",
             "bytes": 39745,
             "sha256": "487c2a23780a50f32f7c053186a45dacd5d2c40d9ff621a52146db91416a9d19"
+          },
+          "spef": {
+            "file": "6_final_eco_psm.spef",
+            "bytes": 875716267,
+            "sha256": "4abf03854a18526a646ab2c2d3a8f1d9a5de347d175a0042f106084a0dbf5f7a"
+          },
+          "prefill_odb": {
+            "file": "6_1_prefill_eco_psm.odb",
+            "bytes": 1458604335,
+            "sha256": "db2898467c55369b26c82254a2c395fd239d5b721fe136f8cb2a126a952b3df3"
           }
         },
         "background_replay_unaffected": true,
         "remaining_gaps": [
           "full 6_report (RCX extract + analyze_power_grid/IR drop + 6_final.sdc) not rerun on new fill ODB",
           "antenna still open (original 36,768 pin violations / 11,025 nets)",
-          "SPEF/STA not re-extracted after orientation/PSM physical update",
           "ECO routed gate 1000-record replay still in progress",
           "original boundary-10 6_final.* signoff object unchanged; overall HOLD"
         ],
