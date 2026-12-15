@@ -127,8 +127,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\physical\\fullsoc_physical_results.json",
       "rel": "physical\\fullsoc_physical_results.json",
       "exists": true,
-      "bytes": 10949,
-      "sha256": "a3cfc540df01286b91e4da28ebae852d85f7e36d51fdc96024b08dce7c0ab1bf"
+      "bytes": 11374,
+      "sha256": "4750d54971995b92492e7af0787c2e722fe8e2b446eded061b32d7f97af29f87"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\physical\\gds_manifest.json",
@@ -141,8 +141,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\fullsoc\\README.md",
       "rel": "fullsoc\\README.md",
       "exists": true,
-      "bytes": 1267,
-      "sha256": "64b20d2e974d1535c0094dab88dcd09fee05ed4665ef97cf62bce226f96b0ae0"
+      "bytes": 2053,
+      "sha256": "bb9a3724fb0bc7af5b2d41c9103d6978e80a1ca1132d77f792717077dac3c65d"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\fullsoc\\fullsoc_constraint.sdc",
@@ -218,8 +218,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\routed10_physical_status.md",
       "rel": "report\\measurements\\routed10_physical_status.md",
       "exists": true,
-      "bytes": 2671,
-      "sha256": "51b8f9dfed4d00e802db204101e90e09a55e45468a0942288b907be3b22204d9"
+      "bytes": 3454,
+      "sha256": "6f7b247fcc336cc7dbff8a021be5de5bf4b6c0eb5673b3db0f721dfd81fd4302"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\a1_cpu_case_coverage.json",
@@ -346,8 +346,8 @@
     {
       "path": "D:\\student-mini-v1-cpu-gpu-build\\fullsoc-trace-routed10",
       "exists": true,
-      "file_count": 9989,
-      "bytes": 7236428312
+      "file_count": 9993,
+      "bytes": 7236434832
     }
   ],
   "referenced_hints": [
@@ -436,8 +436,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu-build\\fullsoc-trace-routed10\\out-routed-full\\console.log",
       "rel": "fullsoc-trace-routed10\\out-routed-full\\console.log",
       "exists": true,
-      "bytes": 16902,
-      "sha256": "037d08d4add39ef8d327a588e31549333eaf0bdbfe8a7c21c4cf41db589cc076"
+      "bytes": 18219,
+      "sha256": "7e14d26fdc8135f7a75b56e5dbce6e6296dbed902d983395204d9af0092cc0b0"
     }
   ],
   "report_workspace_files": [
@@ -914,8 +914,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\candidate_nano_sw_report.md",
       "rel": "candidate_nano_sw_report.md",
       "exists": true,
-      "bytes": 15162,
-      "sha256": "87db8e1ce3499fc764c6e695e7e20c3202b0f7f92257c299ff073fdc2aa5746a"
+      "bytes": 15321,
+      "sha256": "87ba25c3013f35763ff277f2b1f54859b17fb4320735af14a9a44274e44e626c"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\evidence_map.md",
@@ -1110,8 +1110,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\routed10_physical_status.md",
       "rel": "measurements\\routed10_physical_status.md",
       "exists": true,
-      "bytes": 2671,
-      "sha256": "51b8f9dfed4d00e802db204101e90e09a55e45468a0942288b907be3b22204d9"
+      "bytes": 3454,
+      "sha256": "6f7b247fcc336cc7dbff8a021be5de5bf4b6c0eb5673b3db0f721dfd81fd4302"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\sky130_cell_caps.json",
@@ -1146,7 +1146,7 @@
       "rel": "README.md",
       "exists": true,
       "bytes": 2877,
-      "sha256": "b576abc56b8ef5900d692ee42ee1aa880ec049229f145e37ca3c0f23614f4b51"
+      "sha256": "b799d2e7ce0de1c87a691c12e0c6705088feb0f78ad01c9e16d7def9df7cd519"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\report_sections_b3_c.md",
@@ -1154,48 +1154,6 @@
       "exists": true,
       "bytes": 9452,
       "sha256": "9ba0abaecce69a8d98e5815753a342ed99f72caf776655296de8c55424b828b6"
-    },
-    {
-      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\__pycache__\\collect_evidence.cpython-311.pyc",
-      "rel": "scripts\\__pycache__\\collect_evidence.cpython-311.pyc",
-      "exists": true,
-      "bytes": 9966,
-      "sha256": "b55f4f3fbbaf400c532b326aa25069265c5cdaf9b65756553f2615ccaaf66d5d"
-    },
-    {
-      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\__pycache__\\compare_ablation_correctness.cpython-311.pyc",
-      "rel": "scripts\\__pycache__\\compare_ablation_correctness.cpython-311.pyc",
-      "exists": true,
-      "bytes": 2690,
-      "sha256": "ba2311b3fedfe1b03f50da24ec4c43ff3b73126b73806f8c9fd93a0e00f4a91e"
-    },
-    {
-      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\__pycache__\\extract_candidate_cpu_records.cpython-311.pyc",
-      "rel": "scripts\\__pycache__\\extract_candidate_cpu_records.cpython-311.pyc",
-      "exists": true,
-      "bytes": 11435,
-      "sha256": "4ae9ad4b53cda340e4d86703cadd9a3f29efe147e605ac0d331895145f18348b"
-    },
-    {
-      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\__pycache__\\summarize_ablation.cpython-311.pyc",
-      "rel": "scripts\\__pycache__\\summarize_ablation.cpython-311.pyc",
-      "exists": true,
-      "bytes": 5656,
-      "sha256": "2cb41c7d0421a16c383c52c6990da98e2f8bd933f5e7d6b2485d58c1fbbdce5c"
-    },
-    {
-      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\__pycache__\\verify_all.cpython-311.pyc",
-      "rel": "scripts\\__pycache__\\verify_all.cpython-311.pyc",
-      "exists": true,
-      "bytes": 4544,
-      "sha256": "dbee16c22d43246f91070d1f3eaf722fd2d492f59253b437236b2d35465ef5e3"
-    },
-    {
-      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\__pycache__\\verify_candidate_numbers.cpython-311.pyc",
-      "rel": "scripts\\__pycache__\\verify_candidate_numbers.cpython-311.pyc",
-      "exists": true,
-      "bytes": 7128,
-      "sha256": "b1cc464c478a7b051757e0fcd8dea2ec3a897f1ab8f267f4370443ed45fe47a1"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\collect_evidence.py",
@@ -1271,8 +1229,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\reproduce_candidate_nano_sw.sh",
       "rel": "scripts\\reproduce_candidate_nano_sw.sh",
       "exists": true,
-      "bytes": 1480,
-      "sha256": "52e90708ae8e1ab4c2b6d6bd9206595d76a0418ab079f6fe73716f0a14ab5ede"
+      "bytes": 1721,
+      "sha256": "664cc9bc27726622c6e5015f723f1db2db8f4b0e4b35a6b81e309fbca77699e7"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\run_ablation_weather.sh",
