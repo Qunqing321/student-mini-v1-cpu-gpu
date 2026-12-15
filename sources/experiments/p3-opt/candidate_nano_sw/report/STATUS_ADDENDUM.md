@@ -126,3 +126,17 @@ top 的最终签核也尚未完成。
   records / 0 mismatch）。因此仍 `HOLD`；恢复需释放 C: 并重启 WSL（会停止当前
   回放，需先确认）。
 
+### Hold ECO 手动布线后的提取/STA（2026-12-15 追加）
+
+- 在手动布线 ODB `eco/test_enc_full.odb` 上完成 RCX 提取：464,469 nets /
+  3,760,295 rsegs / 6,937,204 ccs；SPEF `eco/manual_6_final.spef`（836M，
+  SHA-256 `944e00c3...`）。
+- 提取后 STA：setup **+344.74 ns (MET)**；hold **+0.08 ns (MET)**（新最差路径
+  `execute_to_memory_MEMORY_STORE_DATA_RF[28]` → `writeBack_storeData[28]`；
+  原 `stageB_dataMux[1]` 违例 endpoint 已不再是 hold 最差路径）。
+- 证据：`report/measurements/routed10_manual_hold.rpt`、`routed10_manual_setup.rpt`、
+  `routed10_manual_extract_sta.log`。
+- 仍未完成：ECO 网表的完整 6_report/antenna/PSM、最终 DEF/GDS/6_final.v/sdc，
+  以及 ECO 网表上的 routed 1000 条回放；整体仍 `HOLD`。另 WSL root 已从
+  emergency_ro 恢复，后台 routed 回放因 WSL 重启已重新启动。
+

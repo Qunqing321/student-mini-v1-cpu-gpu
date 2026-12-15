@@ -114,3 +114,27 @@ hold 0.00 VIOLATED，整体 `HOLD` 不变。**
   要恢复 root 需释放更多 C: 空间并重启 WSL（会终止正在运行的 routed 回放，
   需用户确认或等回放完成后再重启）；当前继续保持 `HOLD`。
 
+### 5.3 手动布线后的 RCX 提取与 STA（完成）
+
+WSL root 在释放 C: 空间后恢复（WSL 重启后 ext4 重新挂载 rw；先前后台回放进程因此重启，
+此为独立环境事件）。随后在手动布线 ODB `test_enc_full.odb` 上完成完整 RCX 提取与 STA：
+
+- 输入：`/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/test_enc_full.odb`
+- 脚本：`manual_extract_sta.tcl`；日志：`report/measurements/routed10_manual_extract_sta.log`
+- RCX：`Extract 464,469 nets, 3,760,295 rsegs, 3,760,295 caps, 6,937,204 ccs`
+- SPEF：`/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/manual_6_final.spef`
+  - bytes: 836 MB 级（`ls -lh` 836M）；SHA-256:
+    `944e00c3d7a0af130103baa2a8a2dc123b67d2935126b9482fd7e5432a8bc58e`
+- 提取后 STA（`5_route.sdc`，`set_propagated_clock`，1 MHz）：
+  - setup：`data arrival 641.66 ns`，`required 986.40 ns`，**slack +344.74 ns (MET)**
+    （`report/measurements/routed10_manual_setup.rpt`）
+  - hold：新最差路径 `execute_to_memory_MEMORY_STORE_DATA_RF[28]`
+    → `writeBack_storeData[28]`，`arrival 6.95 ns`，`required 6.87 ns`，
+    **slack +0.08 ns (MET)**（`report/measurements/routed10_manual_hold.rpt`）
+    - 原 hold 违例 endpoint `stageB_dataMux[1]` 已不再是 hold 最差路径，
+      即手动布线 + 1 个 hold buffer 的 ECO 副本在提取后 STA 上 hold 闭合到 +0.08 ns。
+- 注意：以上是 **ECO ODB 副本**上的提取后 STA 结果；尚未重跑完整
+  `6_report`/antenna/PSM、尚未生成最终 ECO GDS/DEF/6_final.v/sdc，也尚未在
+  ECO 网表上重跑 1000 条 routed gate 回放。因此原 `6_final.*` 签核对象仍是原报告
+  状态，整体仍 `HOLD`，不能把本结果写成最终签核 PASS。
+

@@ -80,3 +80,13 @@
   只能作为“hold 可闭合”的预研证据；**不能**把原 route 写成 hold MET 或最终签核 PASS。
   详见 `routed10_eco_status.md`。
 
+## 5. Hold ECO + 手动布线后的提取 STA 结果（2026-12-15 追加）
+
+- 在 `5_2_route_hold.odb` 副本上手动完成 2 条 net 的布线得到
+  `test_enc_full.odb`，经 RCX 提取（464,469 nets，3,760,295 rsegs）与提取后 STA：
+  - setup +344.74 ns (MET)；
+  - hold +0.08 ns (MET)，新最差路径
+    `execute_to_memory_MEMORY_STORE_DATA_RF[28]` → `writeBack_store_data[28]`。
+- 仅作为 ECO 副本验证；原 6_final 签核对象/PSM/antenna/GDS/6_final.sdc 仍未闭合，
+  整体仍 HOLD。
+

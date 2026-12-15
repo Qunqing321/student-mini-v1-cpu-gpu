@@ -328,7 +328,7 @@
       },
       "background_replay_unaffected": true,
       "manual_route": {
-        "status": "MANUAL_ROUTE_COMPLETE_EXTRACTION_AND_SIGNOFF_PENDING",
+        "status": "MANUAL_ROUTE_EXTRACTED_STA_HOLD_MET_NOT_FINAL_SIGNOFF",
         "odb": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/test_enc_full.odb",
         "odb_bytes": 1458570371,
         "odb_sha256": "710dffbc91041e15b43b39ca9472ac9ec0a249fb95964553693bb048224ee508",
@@ -337,18 +337,35 @@
           "net1969"
         ],
         "design_is_routed": true,
-        "extraction_sta_gds_complete": false,
+        "extraction_sta_gds_complete": "extraction_and_sta_complete_gds_and_signoff_pending",
         "script": "report/scripts/manual_route_routed10_eco.tcl",
         "log": "report/measurements/routed10_manual_route.log",
         "check_log": "report/measurements/routed10_manual_route_check.log",
-        "note": "wire geometry manually encoded via dbWireEncoder after incremental GRT; RCX/SPEF, post-route STA, DRC/antenna/PSM/6_final/GDS not completed; background replay untouched"
+        "note": "wire geometry manually encoded via dbWireEncoder after incremental GRT; RCX/SPEF, post-route STA, DRC/antenna/PSM/6_final/GDS not completed; background replay untouched",
+        "extracted_spef": {
+          "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/manual_6_final.spef",
+          "bytes_human": "836M",
+          "sha256": "944e00c3d7a0af130103baa2a8a2dc123b67d2935126b9482fd7e5432a8bc58e",
+          "nets": 464469,
+          "rsegs": 3760295,
+          "caps": 3760295,
+          "ccs": 6937204
+        },
+        "post_extraction_sta": {
+          "setup_slack_ns": 344.74,
+          "setup_status": "MET",
+          "hold_slack_ns": 0.08,
+          "hold_status": "MET",
+          "hold_worst_startpoint": "boundary_VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[28]$_DFFE_PN_",
+          "hold_worst_endpoint": "boundary_VexRiscv.dataCache_1_io_cpu_writeBack_storeData[28]$_DFFE_PN_/D",
+          "hold_report": "report/measurements/routed10_manual_hold.rpt",
+          "setup_report": "report/measurements/routed10_manual_setup.rpt",
+          "extraction_log": "report/measurements/routed10_manual_extract_sta.log"
+        }
       },
       "environment_blocker": {
-        "wsl_root_fs": "emergency_ro",
-        "cause": "host C: full from WSL ext4 vhdx; ext4 aborted/remount refused",
-        "freed_to_E_backup_gb": 1.45,
-        "background_replay_untouched": true,
-        "action_needed": "free host C: space and restart WSL (stops running routed replay) to recover rootfs; currently HOLD"
+        "status": "RESOLVED_BY_HOST_SPACE_RELEASE_AND_WSL_RESTART",
+        "note": "C: WSL vhdx full caused root emergency_ro; moved temp/cache to E:\\c-backup (~1.45GB), WSL restarted and ext4 remounted rw; background routed replay restarted from cycle 0 after WSL restart"
       }
     }
   }
