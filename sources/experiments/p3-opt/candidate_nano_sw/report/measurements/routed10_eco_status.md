@@ -138,3 +138,38 @@ WSL root 在释放 C: 空间后恢复（WSL 重启后 ext4 重新挂载 rw；先
   ECO 网表上重跑 1000 条 routed gate 回放。因此原 `6_final.*` 签核对象仍是原报告
   状态，整体仍 `HOLD`，不能把本结果写成最终签核 PASS。
 
+### 5.4 ECO 副本最终工件（E:）已生成（2026-12-15 追加）
+
+WSL root 恢复后，利用了 E: 空间（`/mnt/e/routed10_eco_final`）生成独立 ECO 工件，
+不修改后台回放用的原 `boundary-10/6_final.*`：
+
+- 5_3 filler 等价阶段（`eco_fill_final.tcl`）：
+  - `filler_placement` 放入 **10,354,237** 个 filler（比原设计少 1，正好由新增
+    `hold1970` buffer 占据）；
+  - 输出 `/mnt/e/routed10_eco_final/6_1_fill_eco.odb`（4.4 GB 级）。
+- 6_final 等价输出：
+  - `/mnt/e/routed10_eco_final/6_final_eco.def`
+    - bytes **2,225,730,528**
+    - SHA-256 `944914110C5E05C479504E75546185047BFFF0741710C4A38763F698DA2B59D3`
+  - `/mnt/e/routed10_eco_final/6_final_eco.v`
+    - bytes **100,267,951**
+    - SHA-256 `9C3AF930D3BA55CCDF6F9560F468EB77A672D84616E17912B5FD35ADAB2C98DB`
+  - `/mnt/e/routed10_eco_final/6_final_eco.sdc`（39,745 bytes）
+  - `/mnt/e/routed10_eco_final/6_final_eco.spef`（875,716,426 bytes）
+    - SHA-256 `944E00C3D7A0AF130103BAA2A8A2DC123B67D2935126B9482FD7E5432A8BC58E`
+  - `/mnt/e/routed10_eco_final/6_final_eco.gds`
+    - bytes **2,161,245,960**（与原子 GDS 2,161,245,606 仅差 354 bytes）
+    - SHA-256 `583CCDAF15149FF3AA1321F68AD7DDBFDFA58C1D7ED6D02849010407293E5C33`
+    - KLayout 合并日志：`report/measurements/routed10_eco_gds_merge.log`
+      （`All LEF cells have matching GDS/OAS cells`、`No orphan cells`）
+- 网表差异（`report/measurements/routed10_eco_vs_orig_verilog.diff`）共 **28 行 diff**：
+  - 增加 wire `net1969`；
+  - 增加 1 个 `sky130_fd_sc_hd__dlygate4sd3_1 hold1970`
+    （A 接 `datasymbol_read[1]`，X 接 `net1969`）；
+  - 原 `stageB_dataMux[1]` FF 的 D 从 `datasymbol_read[1]` 改为 `net1969`；
+  - 无其他逻辑改动（2,324,099 vs 原 2,324,096 行，+3 行）。
+- 仍需明确：没有在这份 ECO 网表上重跑完整 6_report/antenna/PSM，也没有重跑
+  1000 条 routed gate 回放；原 6_final 签核对象的 antenna 36,768 pin/PSM 25 bank
+  VDD 问题仍存在，因此整体仍 `HOLD`。ECO 副本已具备 DEF/V/GDS/SPEF/SDC 与提取后
+  setup/hold MET 证据（hold +0.08 ns），但不能宣称最终 PROMOTE。
+

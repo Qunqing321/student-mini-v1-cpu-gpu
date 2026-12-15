@@ -328,7 +328,7 @@
       },
       "background_replay_unaffected": true,
       "manual_route": {
-        "status": "MANUAL_ROUTE_EXTRACTED_STA_HOLD_MET_NOT_FINAL_SIGNOFF",
+        "status": "ECO_COPY_FULL_ARTIFACTS_PRODUCED_STA_HOLD_MET_SIGNOFF_OPEN",
         "odb": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/test_enc_full.odb",
         "odb_bytes": 1458570371,
         "odb_sha256": "710dffbc91041e15b43b39ca9472ac9ec0a249fb95964553693bb048224ee508",
@@ -361,11 +361,50 @@
           "hold_report": "report/measurements/routed10_manual_hold.rpt",
           "setup_report": "report/measurements/routed10_manual_setup.rpt",
           "extraction_log": "report/measurements/routed10_manual_extract_sta.log"
-        }
+        },
+        "final_artifacts": {
+          "dir": "/mnt/e/routed10_eco_final",
+          "odb_fill": "6_1_fill_eco.odb",
+          "def": {
+            "file": "6_final_eco.def",
+            "bytes": 2225730528,
+            "sha256": "944914110C5E05C479504E75546185047BFFF0741710C4A38763F698DA2B59D3"
+          },
+          "verilog": {
+            "file": "6_final_eco.v",
+            "bytes": 100267951,
+            "sha256": "9C3AF930D3BA55CCDF6F9560F468EB77A672D84616E17912B5FD35ADAB2C98DB"
+          },
+          "sdc": {
+            "file": "6_final_eco.sdc",
+            "bytes": 39745
+          },
+          "spef": {
+            "file": "6_final_eco.spef",
+            "bytes": 875716426,
+            "sha256": "944E00C3D7A0AF130103BAA2A8A2DC123B67D2935126B9482FD7E5432A8BC58E"
+          },
+          "gds": {
+            "file": "6_final_eco.gds",
+            "bytes": 2161245960,
+            "sha256": "583CCDAF15149FF3AA1321F68AD7DDBFDFA58C1D7ED6D02849010407293E5C33"
+          },
+          "filler_instances": 10354237,
+          "fill_cell_note": "one fewer filler than original because hold1970 occupies slot",
+          "netlist_diff_lines": 28,
+          "netlist_diff": "report/measurements/routed10_eco_vs_orig_verilog.diff",
+          "gds_merge_log": "report/measurements/routed10_eco_gds_merge.log",
+          "verilog_log": "report/measurements/routed10_eco_write_verilog.log"
+        },
+        "signoff_gaps_remaining": [
+          "ECO netlist not re-run through full 6_report/antenna/PSM",
+          "ECO netlist not replayed for routed gate 1000 records",
+          "original signoff object still antenna 36,768 pins + PSM-0039 25 bank VDD"
+        ]
       },
       "environment_blocker": {
-        "status": "RESOLVED_BY_HOST_SPACE_RELEASE_AND_WSL_RESTART",
-        "note": "C: WSL vhdx full caused root emergency_ro; moved temp/cache to E:\\c-backup (~1.45GB), WSL restarted and ext4 remounted rw; background routed replay restarted from cycle 0 after WSL restart"
+        "status": "RESOLVED_AFTER_WSL_RESTART_AND_C_cleanup",
+        "note": "root ext4 recovered rw; background routed replay restarted from cycle 0 and is running"
       }
     }
   }

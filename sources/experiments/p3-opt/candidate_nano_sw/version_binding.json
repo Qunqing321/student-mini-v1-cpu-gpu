@@ -236,8 +236,8 @@
     },
     "eco_status": {
       "path": "report/measurements/routed10_eco_status.md",
-      "bytes": 8859,
-      "sha256": "0206e4806c8e6f6e7578d77252a00ce01823808ee6bb3721745ff62ff09b2115"
+      "bytes": 11075,
+      "sha256": "d4e63c59b741f382cbbc3b4960559d8c98ebe67c1bfb2cda6c52930a14d231de"
     },
     "spef_stats": {
       "path": "report/measurements/routed10_spef_stats.json",
@@ -293,6 +293,21 @@
       "path": "report/measurements/routed10_manual_extract_sta.log",
       "bytes": 2021,
       "sha256": "248434478be15512d5ba744a1315674dc182cd803259d05e1307deca69b1d833"
+    },
+    "eco_vs_orig_verilog_diff": {
+      "path": "report/measurements/routed10_eco_vs_orig_verilog.diff",
+      "bytes": 1381,
+      "sha256": "b25c03f7fc3b5ae82d7c91c046e35acc2daf25a7041e46652dd131de3387ef03"
+    },
+    "eco_gds_merge_log": {
+      "path": "report/measurements/routed10_eco_gds_merge.log",
+      "bytes": 2900,
+      "sha256": "e26993946a8bb1b78b26ae61c9d222f4531721d1a571dcbe67b8e149670b0c21"
+    },
+    "eco_write_verilog_log": {
+      "path": "report/measurements/routed10_eco_write_verilog.log",
+      "bytes": 360,
+      "sha256": "0d684f4dcb7992e50e8f68e391ab3075ef86013d300acb343318e40de3b5ecb2"
     }
   }
 }

@@ -140,3 +140,16 @@ top 的最终签核也尚未完成。
   以及 ECO 网表上的 routed 1000 条回放；整体仍 `HOLD`。另 WSL root 已从
   emergency_ro 恢复，后台 routed 回放因 WSL 重启已重新启动。
 
+### ECO 副本最终工件与背景回放状态（2026-12-15 追加）
+
+- 在 E: 生成 ECO 独立工件：`6_1_fill_eco.odb`、`6_final_eco.def`（2,225,730,528 bytes）、
+  `6_final_eco.v`（100,267,951 bytes）、`6_final_eco.sdc`、`6_final_eco.spef`
+  （875,716,426 bytes）、`6_final_eco.gds`（2,161,245,960 bytes）。
+- `6_final_eco.v` 与原 `boundary-10/6_final.v` 仅 28 行 diff：新增 1 个
+  `dlygate4sd3_1 hold1970`、wire `net1969`，并改变 `stageB_dataMux[1]` D 连接。
+- 提取后 STA：setup +344.74 ns (MET)，hold +0.08 ns (MET)（ECO 副本）。
+- 仍未重跑 ECO 网表的 6_report/antenna/PSM 和 1000 条 routed 回放；原签核对象
+  的 antenna/PSM 问题仍在，整体 `HOLD` 不变。
+- 后台 routed 回放因 WSL root 故障/重启从 0 重新开始，目前运行中（上次观测
+  3,000,000 / 134,101,816 cycles，mismatches=0，24 条 `STUDENT_CPU` 记录）。
+
