@@ -112,3 +112,17 @@ top 的最终签核也尚未完成。
   原 `6_final.*` 对象 hold 仍记为 0.00 VIOLATED，整体仍 `HOLD`；PSM（25 个 bank VDD
   + 400 个 shape 未连接）、antenna、`6_final.sdc` 仍 open。后台 routed 回放未触碰。
 
+### Hold ECO 手动布线副本（2026-12-15 追加）
+
+- 在 hold ECO ODB 上仅 2 条 net 未布线；已用 OpenROAD 增量 global route 检查 +
+  `odb::dbWireEncoder` 手动布线完成：
+  `boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1]` 与 `net1969`。
+  输出 `eco/test_enc_full.odb`（1,458,570,371 bytes，SHA
+  `710dffbc91041e15b43b39ca9472ac9ec0a249fb95964553693bb048224ee508`），
+  回读 `DESIGN_IS_ROUTED=1` 且两 net wire 非 NULL。
+- 但尚未做 RCX/SPEF 提取、提取后 STA、DRC/antenna/PSM/6_final/GDS。
+- 当前 WSL root ext4 因 host C: 写满进入 `emergency_ro`/EIO，导致 SDC/liberty/RCX
+  无法继续读取；后台 routed 回放仍在运行、未受影响（上次观测 14M cycles / 143
+  records / 0 mismatch）。因此仍 `HOLD`；恢复需释放 C: 并重启 WSL（会停止当前
+  回放，需先确认）。
+

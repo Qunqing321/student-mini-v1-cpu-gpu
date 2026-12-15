@@ -326,7 +326,30 @@
         "report_copy": "report/measurements/routed10_hold_after.rpt",
         "note": "ECO copy only; detailed route, SPEF extraction, GDS, and 6_report not rerun; original 6_final still hold 0.00 VIOLATED; not final signoff"
       },
-      "background_replay_unaffected": true
+      "background_replay_unaffected": true,
+      "manual_route": {
+        "status": "MANUAL_ROUTE_COMPLETE_EXTRACTION_AND_SIGNOFF_PENDING",
+        "odb": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/test_enc_full.odb",
+        "odb_bytes": 1458570371,
+        "odb_sha256": "710dffbc91041e15b43b39ca9472ac9ec0a249fb95964553693bb048224ee508",
+        "nets": [
+          "boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1]",
+          "net1969"
+        ],
+        "design_is_routed": true,
+        "extraction_sta_gds_complete": false,
+        "script": "report/scripts/manual_route_routed10_eco.tcl",
+        "log": "report/measurements/routed10_manual_route.log",
+        "check_log": "report/measurements/routed10_manual_route_check.log",
+        "note": "wire geometry manually encoded via dbWireEncoder after incremental GRT; RCX/SPEF, post-route STA, DRC/antenna/PSM/6_final/GDS not completed; background replay untouched"
+      },
+      "environment_blocker": {
+        "wsl_root_fs": "emergency_ro",
+        "cause": "host C: full from WSL ext4 vhdx; ext4 aborted/remount refused",
+        "freed_to_E_backup_gb": 1.45,
+        "background_replay_untouched": true,
+        "action_needed": "free host C: space and restart WSL (stops running routed replay) to recover rootfs; currently HOLD"
+      }
     }
   }
 }

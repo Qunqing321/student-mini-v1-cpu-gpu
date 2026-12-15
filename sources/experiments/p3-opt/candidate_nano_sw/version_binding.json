@@ -236,8 +236,8 @@
     },
     "eco_status": {
       "path": "report/measurements/routed10_eco_status.md",
-      "bytes": 4430,
-      "sha256": "7da339cc0467709f5e1910a93b3bcb07e885e7b26dbc8e9824f126378ba1c6a7"
+      "bytes": 7063,
+      "sha256": "7155b0df57a75a51f161449317c197f23356d5f07605faf440aaf5843999e5a7"
     },
     "spef_stats": {
       "path": "report/measurements/routed10_spef_stats.json",
@@ -268,6 +268,16 @@
       "path": "report/measurements/routed10_hold_after.rpt",
       "bytes": 5837,
       "sha256": "7952a2d7308c86e2bf7b61e20ee29e287a83780059a2588a0d548cea4f82afb3"
+    },
+    "manual_route_log": {
+      "path": "report/measurements/routed10_manual_route.log",
+      "bytes": 804,
+      "sha256": "b2bc8e4f633e7c3d3a3d86ebeec5dcc5375dbf987691a93c13c11364b9572385"
+    },
+    "manual_route_check_log": {
+      "path": "report/measurements/routed10_manual_route_check.log",
+      "bytes": 492,
+      "sha256": "dd56c547446a6e23edf018430348a0f96ecd631a1923dbfc24071385a33be583"
     }
   }
 }

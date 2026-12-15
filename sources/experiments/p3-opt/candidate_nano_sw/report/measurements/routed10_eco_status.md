@@ -73,3 +73,44 @@ hold 0.00 VIOLATED，整体 `HOLD` 不变。**
   STA/DRC/antenna/PSM/6_report，全部通过后才更新签核状态；当前继续保持 `HOLD`。
 
 本文件记录预研事实，不改变 `HOLD` 结论。
+
+## 5. Hold ECO 副本手动布线与当前阻塞（2026-12-15 追加）
+
+### 5.1 手动布线已完成（仅 2 条新/改动 net）
+
+- `repair_timing -hold` 后，ECO ODB 中仅 2 条 signal/clock net 需要重新布线：
+  - `boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read\[1\]`（launch FF Q → `hold1970/A`）
+  - `net1969`（`hold1970/X` → `stageB_dataMux[1]` FF D）
+- 先用 OpenROAD 增量 global route 检查 route guide（`test_incr_grt.tcl` /
+  `test_incr_grt.log`），两个 net 的 guide 都在局部 tile 内；随后用
+  `odb::dbWireEncoder` 手动编码两条 route（`L1M1_PR_MR` + `M1M2_PR` via，
+  li1→met1→met2→met1→li1），复用原 Q/D pin access 点并避开本地 met1/met2/met3
+  obstacles（局部 obstacle 来自 `6_final.def` 解析，结果在 build
+  `local_obstacles_tight.json`）。
+- 编码输出（D: 工作副本，不改后台回放用原 `6_final.v`）：
+  - `/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/test_enc_full.odb`
+  - bytes: **1,458,570,371**
+  - SHA-256: `710dffbc91041e15b43b39ca9472ac9ec0a249fb95964553693bb048224ee508`
+  - 脚本：`report/scripts/manual_route_routed10_eco.tcl`
+  - 日志：`report/measurements/routed10_manual_route.log`
+- 回读检查（`check_enc_full.log`）：
+  - `DESIGN_IS_ROUTED=1`
+  - 两条 net 的 `getWire` 均非 NULL
+  - design area 仍为 17,243,327 um² / 17% utilization
+- 以上只证明 ODB 层面的 2 条 net 已具备 route wire；**尚未完成**
+  RCX/SPEF 提取、提取后 STA、DRC/antenna/PSM 重新检查、6_final 输出或 GDS。
+
+### 5.2 当前阻塞（环境事实，不是签核 PASS）
+
+- 在继续做提取/STA 时，WSL Linux 根文件系统（`/dev/sdd`，ext4 vhdx 位于
+  `C:`）进入 `emergency_ro` 只读/IO 错误状态；原因是 host `C:` 被 WSL vhdx
+  写满（事发前 C: 剩余约 18 MB）。已把部分临时/缓存文件移至 `E:\c-backup`
+  释放约 1.45 GB，但 ext4 aborted 状态不能在线清除；当前 WSL 无法再启动新的
+  `bash` 进程，且读取未缓存的 root 文件（SDC/liberty/RCX rules 等）返回 EIO。
+- 后台 routed gate 回放进程（`Vtrace_dut`，输出在 D:）仍在运行，未被触碰；
+  最近观测 **14,000,000 / 134,101,816 cycles，mismatches=0，143 条
+  `STUDENT_CPU` 记录**。
+- 因此当前无法在 WSL 内继续执行 OpenRCX 提取、新的 STA/6_report 或 KLayout GDS；
+  要恢复 root 需释放更多 C: 空间并重启 WSL（会终止正在运行的 routed 回放，
+  需用户确认或等回放完成后再重启）；当前继续保持 `HOLD`。
+
