@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-p3-candidate-staging-manifest",
+  "status": "HOLD",
+  "source_workspace": "/mnt/d/student-mini-v1-gpu-resign",
+  "files": {
+    "report/GPU_REPORT.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md",
+      "sha256": "e0ba72751b0c2b3a4bb6fbc8c23e59891bb48427fc367a018bff95b7898d2aa4",
+      "bytes": 52343
+    },
+    "report/SIGNOFF.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
+      "sha256": "792dcf0bc1e1827c76ce0d08621198e215d5bda3f5b2f89d23c4195592f4c5e7",
+      "bytes": 26096
+    },
+    "report/STATUS.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS.md",
+      "sha256": "7875b52fac9b9f012d6477bc400f88d229caec243a85188e27717e3b08401a9e",
+      "bytes": 39585
+    },
+    "evidence/summary_full.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/summary.json",
+      "sha256": "e543097dd773369b1963ac63e530e675ff78134e9a17b8dd4202503eb7aafa34",
+      "bytes": 3647
+    },
+    "evidence/records_full.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/records.json",
+      "sha256": "025dc8b2eee266bd5e4ee9d60efd5b4d941cb7f88281895f5b9c5bfaece960e1",
+      "bytes": 600459
+    },
+    "evidence/nano_rtl_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_summary.json",
+      "sha256": "ea3004a5eba7876c783d3bd6fc349382d99f1ee777455aa321b7fe947b32198d",
+      "bytes": 12118
+    },
+    "evidence/nano_rtl_q00_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_q00_summary.json",
+      "sha256": "552fa7eaafa8b767cf1bba2900ff0019350ede40bc84bb86fe90eb7d280e24de",
+      "bytes": 2712
+    },
+    "evidence/nano_simx_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_simx_summary.json",
+      "sha256": "e778334bc062d5a5e72fd29ea0e90bc349131d243ebc3aa22371382803e8b99d",
+      "bytes": 12068
+    },
+    "evidence/candidate_power_30_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/summary.json",
+      "sha256": "5ee6112fa36176721280171c34b616314d6df66d85f07dc4999a919544c75bc1",
+      "bytes": 44103
+    },
+    "evidence/gate_power_evidence.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_evidence.json",
+      "sha256": "e12c53528082270adc24cc862b74434bf5a461470bf92c35ba1a845760c534db",
+      "bytes": 83850
+    },
+    "evidence/handcalc.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc.json",
+      "sha256": "5da8013850bbd63771bc79948081bc498a1b738e60bbd04374dd4cf2f3828610",
+      "bytes": 13594
+    },
+    "evidence/power_handcalc.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/power_handcalc.json",
+      "sha256": "481b2c40193b2065d3ac95215236922af9b55d8312eb8ac2a7deb6776ba184d4",
+      "bytes": 10045
+    },
+    "evidence/elmore_macro_rdata27.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/elmore_macro_rdata27.json",
+      "sha256": "625f652ab3724c7466813d235308ce0433a5198281e2e4535e46a575e957598e",
+      "bytes": 2947
+    },
+    "evidence/evidence.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/evidence.json",
+      "sha256": "da553849db9706924c1f0a777828cf963cdc72c6cc1a2ba5061c0dcfbed35663",
+      "bytes": 148751
+    },
+    "source/numeric_luts.h": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/numeric_luts.h",
+      "sha256": "e1772efaff856eeccf195157bd7940fb965a9a7ffaac99cac4cb81c2db39da17",
+      "bytes": 17931
+    },
+    "source/platform_full.cu": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/platform_full.cu",
+      "sha256": "268fc62a2f308c78fe877eca8df2f133a94668b29568cc8127754128c31ebba9",
+      "bytes": 18870
+    },
+    "source/student_mini.cu": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/student_mini.cu",
+      "sha256": "d27059868a37f55f276fab1f30d0ff1b84bac04098e45ebc26105233e1fc1a9a",
+      "bytes": 19078
+    },
+    "source/student_mini_native_nano.c": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/student_mini_native_nano.c",
+      "sha256": "3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6",
+      "bytes": 10684
+    },
+    "source/student_mini_native_nano.h": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/student_mini_native_nano.h",
+      "sha256": "cb75b7dca7032cfafcdd4c3b9c8f5073d1dc168a57595f1cfc569af20536de4e",
+      "bytes": 2417
+    }
+  }
+}
