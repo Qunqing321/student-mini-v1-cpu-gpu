@@ -159,15 +159,16 @@ python3 /mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano
   （19:59:43 启动）：仅做金属 jumper，不插入 78k diode；沿用 nice=5、
   `oom_score_adj=1000`、2.5 GB hard guard 和 threads=2。
 
-## 9. Jumper-only ???? hard memory guard?2026-12-16 21:45?
+## 9. Jumper-only Round 1 触发硬内存保护（2026-12-16）
 
-- Round 1 `jumper_only` ? 19:59:43 ???6155s ?????? 6372.1 ??
-  - ??? `detailed_route`?guide/init ???DRT ?? memory 19,480.82 MB??
-  - ??????? `global_place` ????? 5.9 GB???
-    `MemAvailable` ?? 2467 MB??? 2500 MB hard guard?
-  - runner ??????? antenna ??? OpenROAD ????rc=-15????? 7?
-    ???? `ROUND1_JUMPER_ABORTED_HARD_MEMORY_GUARD_WAITING_FOR_MEMORY_WINDOW`?
-  - ???`report/measurements/routed10_antenna_round1_jumper_failed.log`?
-- ?? routed ???????PID 6841/938 ?? 99.9% CPU?mismatches=0??
-- ????????/?????????????? prefill ODB ?? jumper ???
-  ????????
+- `jumper_only` 重试于 19:59:43 启动，运行 6372.1 秒后在 DRT track
+  assignment 阶段触发硬内存保护：
+  - 日志：`HARD MEMORY GUARD: MemAvailable=2467 MB < 2500 MB; terminating antenna OpenROAD`
+  - 返回码 -15（主动 SIGTERM），未生成输出 ODB。
+  - 触发时 DRT 初始化 memory=19,409.89 MB、peak=19,480.82 MB；当时另有
+    外部 `global_place.tcl` 任务占用约 5.5 GB，导致可用内存继续下降。
+  - 这是保护机制按预期工作：两个 routed 回放进程全程存活、CPU 约 99.9%、
+    mismatch=0。
+- 失败/中断日志：`report/measurements/routed10_antenna_round1_jumper_guard.log`。
+- 后续：等待外部大内存 OpenROAD 任务退出、`MemAvailable` 重新满足 guard 后
+  再启动 jumper 重试；当前不强行并行，避免影响 routed 回放。

@@ -538,7 +538,7 @@
         "note": "PSM connectivity fixed and checked on equivalent pre-fill ECO copy; final fill ODB readback confirms 50 met5 straps and 875 M4M5 vias; no final signoff or PROMOTE claim"
       },
       "antenna_prep": {
-        "status": "ROUND1_JUMPER_ABORTED_HARD_MEMORY_GUARD_WAITING_FOR_MEMORY_WINDOW",
+        "status": "JUMPER_ROUND1_ABORTED_BY_HARD_MEMORY_GUARD_WAITING_FOR_MEMORY",
         "evidence": "report/measurements/routed10_antenna_prep.md",
         "original_report": {
           "path": "/home/qunqing/OpenROAD-flow-scripts/flow/reports/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/drt_antennas.log",
@@ -660,7 +660,8 @@
               "jumper"
             ],
             "log": "/mnt/e/routed10_eco_antenna/runner_jumper.log",
-            "safety": "same oom_score_adj=1000, nice=5, hard memory guard 2500 MB; background replays PID 938/6841 unaffected"
+            "safety": "same oom_score_adj=1000, nice=5, hard memory guard 2500 MB; background replays PID 938/6841 unaffected",
+            "status": "ABORTED_HARD_MEMORY_GUARD_WAITING_FOR_MEMORY"
           }
         },
         "round1_default_failure": {
@@ -676,16 +677,16 @@
           "replays_affected": false,
           "note": "failure occurred inside repair_antennas before detailed_route; no output ODB produced; rerouted replays continued with mismatches=0"
         },
-        "round1_jumper_abort": {
+        "round1_jumper_memory_abort": {
           "started": "2026-12-16T19:59:43",
           "seconds": 6372.1,
           "before_net_violations": 11025,
-          "after": null,
-          "stage": "inside detailed_route after guide/init (DRT peak memory reported 19480.82 MB)",
-          "reason": "MemAvailable dropped to 2467 MB below 2500 MB hard memory guard while external global_place job used ~5.9 GB",
-          "action": "runner terminated only its antenna OpenROAD child (rc=-15)",
+          "returncode": -15,
+          "reason": "HARD MEMORY GUARD: MemAvailable=2467 MB < 2500 MB; antenna OpenROAD terminated; rc=-15",
+          "stage": "detailed_route track assignment (DRT init memory 19,409 MB, peak 19,481 MB before termination)",
+          "log": "report/measurements/routed10_antenna_round1_jumper_guard.log",
           "replays_affected": false,
-          "note": "background routed replays continued with mismatches=0; wait for memory window before retry"
+          "note": "memory pressure from an unrelated global_place OpenROAD job (~5.5 GB); guard protected routed replays; no output ODB; retry only after memory window opens"
         }
       }
     }
