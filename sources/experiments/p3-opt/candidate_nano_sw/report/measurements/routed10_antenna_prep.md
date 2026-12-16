@@ -127,3 +127,18 @@ python3 /mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano
    再独立核验。
 
 整体状态仍为 **HOLD**；本文件只记录 antenna 准备，不代表 antenna 已修复。
+
+## 7. 已启动状态（2026-12-16 18:10）
+
+- 已启动独立 ECO 副本 antenna runner：round 1 `default` 模式；
+  输入 `/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb`；
+  输出 `/mnt/e/routed10_eco_antenna/rounds/`；日志
+  `/mnt/e/routed10_eco_antenna/logs/`、`runner.log`。
+- 保护后台 routed 回放的措施：
+  - antenna OpenROAD 子进程 nice=5、`oom_score_adj=1000`；
+  - 每 5 秒检查 `/proc/meminfo`，`MemAvailable < 2500 MB` 时主动终止
+    antenna 子进程（runner 返回 7），不会触碰 `Vtrace_dut`；
+  - 每轮启动前仍要求 `MemAvailable >= 24000 MB`；
+  - `--threads 2`，机器共 16 CPU，两个 routed 回放仍各占约 99.9% CPU。
+- 启动观测：两个 routed 进程（PID 938/6841）持续运行、`mismatches=0`；
+  antenna round 1 已加载输入并处于运行中；当前内存 guard 生效。

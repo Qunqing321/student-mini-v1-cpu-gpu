@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -69,8 +70,35 @@ def env_for_round(odb: Path, out: Path, drc: Path, ant: Path, mode: str, max_lay
     return env
 
 
+def child_preexec() -> None:
+    # Protect the background routed replays: if the kernel OOM killer fires, it
+    # should choose this antenna-repair OpenROAD process, never Vtrace_dut.
+    try:
+        os.nice(5)
+    except OSError:
+        pass
+    try:
+        Path("/proc/self/oom_score_adj").write_text("1000")
+    except OSError:
+        pass
+
+
+def stop_proc(proc: subprocess.Popen) -> None:
+    try:
+        proc.terminate()
+    except OSError:
+        return
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            proc.kill()
+        except OSError:
+            pass
+
+
 def run_round(index: int, mode: str, odb: Path, work: Path, tcl: Path,
-              max_layer: str, threads: int) -> dict:
+              max_layer: str, threads: int, min_avail_hard_mb: int) -> dict:
     suffix = MODE_SUFFIX.get(mode, "")
     if mode == "default":
         suffix = ""
@@ -87,9 +115,17 @@ def run_round(index: int, mode: str, odb: Path, work: Path, tcl: Path,
     started = time.monotonic()
     with log.open("w") as f:
         proc = subprocess.Popen([str(OPENROAD), "-exit", "-no_splash", "-threads", str(threads), str(tcl)],
-                                cwd=str(work), env=env, stdout=f, stderr=subprocess.STDOUT)
+                                cwd=str(work), env=env, stdout=f, stderr=subprocess.STDOUT,
+                                preexec_fn=child_preexec)
+        hard_abort = False
         while proc.poll() is None:
-            time.sleep(20)
+            time.sleep(5)
+            avail_now = mem_available_mb()
+            if avail_now >= 0 and avail_now < min_avail_hard_mb:
+                print(f"[round {index} {mode}] HARD MEMORY GUARD: MemAvailable={avail_now} MB < {min_avail_hard_mb} MB; terminating antenna OpenROAD", flush=True)
+                stop_proc(proc)
+                hard_abort = True
+                break
     text = log.read_text(errors="replace")
     before = re.findall(r"^STUDENT_MINI_ANTENNA_BEFORE (\d+)", text, re.M)
     after = re.findall(r"^STUDENT_MINI_ANTENNA_AFTER (\d+)", text, re.M)
@@ -101,6 +137,7 @@ def run_round(index: int, mode: str, odb: Path, work: Path, tcl: Path,
                  after=int(after[-1]) if after else None,
                  drc=int(violations[-1]) if violations else None,
                  skipped=skipped, returncode=proc.returncode,
+                 hard_memory_abort=hard_abort,
                  out=str(out) if out.exists() else None)
     print(f"[round {index} {mode}] done rc={entry['returncode']} before={entry['before']} "
           f"after={entry['after']} drc={entry['drc']} {entry['seconds']}s", flush=True)
@@ -118,6 +155,8 @@ def main() -> int:
     ap.add_argument("--modes", default=",".join(DEFAULT_MODES))
     ap.add_argument("--min-avail-mb", type=int, default=24000,
                     help="abort before launching if MemAvailable is below this; protects background replays")
+    ap.add_argument("--min-avail-hard-mb", type=int, default=2500,
+                    help="proactively terminate the antenna OpenROAD child if MemAvailable drops below this")
     ap.add_argument("--preflight", action="store_true")
     args = ap.parse_args()
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
@@ -145,6 +184,7 @@ def main() -> int:
         "max_rounds": args.max_rounds,
         "modes": modes,
         "min_avail_mb": args.min_avail_mb,
+        "min_avail_hard_mb": args.min_avail_hard_mb,
         "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "rounds": [],
         "status": "PREFLIGHT_ONLY" if args.preflight else "RUNNING",
@@ -152,7 +192,7 @@ def main() -> int:
     print(f"input={args.input} ({args.input.stat().st_size} bytes)")
     print(f"workdir={args.workdir} tcl={args.tcl}")
     print(f"mem_total={total} MB mem_available={avail} MB min_required={args.min_avail_mb} MB")
-    print(f"modes={modes} max_rounds={args.max_rounds} threads={args.threads} max_layer={args.max_layer}")
+    print(f"modes={modes} max_rounds={args.max_rounds} threads={args.threads} max_layer={args.max_layer} min_hard_mb={args.min_avail_hard_mb}")
     if args.preflight:
         if avail >= 0 and avail < args.min_avail_mb:
             print("PREFLIGHT_WARN: MemAvailable below threshold; do not launch now (protect background replays)")
@@ -175,9 +215,15 @@ def main() -> int:
         skipped = False
         round_results = []
         for mode in modes:
-            entry = run_round(index, mode, odb, args.workdir, args.tcl, args.max_layer, args.threads)
+            entry = run_round(index, mode, odb, args.workdir, args.tcl, args.max_layer, args.threads,
+                              args.min_avail_hard_mb)
             round_results.append(entry)
             state["rounds"].append(entry)
+            if entry.get("hard_memory_abort"):
+                print(f"ABORT round {index} {mode}: hard memory guard triggered", flush=True)
+                state["status"] = "ABORTED_HARD_MEMORY_GUARD"
+                state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
+                return 7
             if entry["returncode"] != 0 or entry["before"] is None:
                 print(f"ERROR: round {index} {mode} failed", flush=True)
                 state["status"] = "ERROR"
