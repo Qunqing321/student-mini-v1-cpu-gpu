@@ -6,7 +6,7 @@
 > - `gate_1000_results.json` 已改为 `RTL_BOUNDARY_REPLAY_ONLY`（不是 routed gate）；`results.json`/`promotion.json`/`README.md` 已统一为 HOLD、candidate_gate_1000=false、promote=false。
 > - 新 10×10 mm routed flopmap top `boundary-10/6_final.v` 的 gate 回放正在后台运行；完成后才有 routed gate 1000 条原始日志。
 > - 新 route 独立 STA：setup +344.74 ns、hold 0.00 VIOLATED；`6_report` 失败于 PSM-0069 bank_24/VDD；天线 36,768 pin violations；`6_final.sdc` 未生成；仍非最终签核 PASS。
-> - A1.4 版本绑定已补 `version_binding.json` / `VERSION_BINDING.md`；A2 的 candidate 逐题 1000 题记录、A3.5 的 12 会话 routed token、B2.1/B2.2 仍缺；A3.2 仍为答非所问；A4.1 仍受外部工具链限制。
+> - A1.4 版本绑定已补 `version_binding.json` / `VERSION_BINDING.md`；A2 的 candidate 逐题 1000 题记录、A3.5 的 12 会话 routed token 仍缺；B2.1/B2.2 原主改动历史记录缺失，已由 2026-12-16 预注册 `baseline_flags_on` 新实验补充（`measurements/b2_prediction_new_experiment.md`）；A3.2 仍为答非所问；A4.1 仍受外部工具链限制。
 > - `verify_all.py` 与 `verify_candidate_numbers.py` 的硬编码盘符路径已改为相对路径，并加入 status/gate 一致性检查。
 
 
@@ -31,8 +31,8 @@
 | B1.2 长连线手算 | 有（初稿） | `measurements/b1_elmore_vs_spef.csv`、`b1_elmore_spef_raw.json` | SPEF R*C/2 vs STA 连线延时；10 ns +13.8%，12 ns -17.8% |
 | B1.3 功耗手算 | 有（初稿） | `measurements/b1_power_alpha_cv2f_data.csv`、`b1_handcalc.md` | α=0.023126；SPEF 线电容 1120.47 pF；手算 8.40 mW vs switching 43.28 mW / 动态 168.24 mW |
 | B1.4 解释偏差 | 有（初稿） | `measurements/b1_handcalc.md` | 偏差%+原因+支持数据已写 |
-| B2.1 先预测 | 缺失 | `measurements/b2_predictions.md` | 无历史预测记录，不编造 |
-| B2.2 再验证 | 缺预测 | `measurements/b2_predictions.md` | 只有事后实测，需真实预测才能得分 |
+| B2.1 先预测 | 补充新实验 | `measurements/b2_prediction_new_experiment.md` | 2026-12-16 先写预测再做 `baseline_flags_on`；原主改动历史预测仍缺、不编造 |
+| B2.2 再验证 | 有（新实验） | `measurements/b2_prediction_new_experiment.md` | 预测 vs 实测并列表 + 偏差百分比 + 交互模型解释 |
 | B2.3 讲取舍 | 有（初稿） | `measurements/b2_tradeoffs.md` | 仓库内真实方案对比，未用 C1 数据 |
 | B3.1 时序方程 | 有（初稿） | `measurements/b3_timing_equations.md` | 10 ns +0.290/+0.202；12 ns +0.071/+0.346；已代入真实路径数值 |
 | B3.2 测试条件 | 有（初稿） | `report_sections_b3_c.md`；`power_activity_results.json`；`fullsoc_physical_results.json` | 条件表已写清 10 ns/12 ns 区分 |
@@ -46,7 +46,7 @@
 | C4 反思与迁移 | 有（初稿） | `report_sections_b3_c.md`、`measurements/b1_handcalc.md` | 手算失效点 + 3 条可验证迁移预测 |
 | D.1 算子变快 | 有 | `results.json`：几何平均 1.2851× (+28.51%) | 三大算子分别 1.110×/1.113×/1.718× |
 | D.2 有效晋升 | FAIL | `release-entry.json`：`promote=false`、`candidate_gate_1000=false` | routed gate 修通前 0 分 |
-| D.3 说清原因 | 有（已跑消融） | `measurements/d3_ablation.md`、`d3_ablation_results.json`、`ablations/*/run_weather/console.log` | full / p3_only / nano_only / flags_off 四组同 harness 实测，1000 records + 11 tokens 均一致 |
+| D.3 说清原因 | 有（已跑消融） | `measurements/d3_ablation.md`、`d3_ablation_results.json`、`ablations/*/run_weather/console.log` | full / p3_only / nano_only / flags_off / baseline_flags_on 五组同 harness 实测，1000 records + 11 tokens 均一致 |
 | D.4 小模型变快 | 有（RTL） | `results.json`：Nano E2E 12,581,881→9,530,542（−24.25%） | 主指标 P3 full session E2E；10 ns/12 ns 口径需写清 |
 | D.5 代价报全 | 有 | `results.json` area/power/traffic/fallback；`power_activity_results.json` | 功耗/面积/流量/无回退均有；工作负载功耗为 routed top 30-seed |
 

@@ -8,7 +8,10 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = Path(os.environ.get("ABLATION_ROOT", r"E:/candidate_nano_sw_report/ablations"))
+_default_abl = ROOT / "ablations"
+if not _default_abl.exists():
+    _default_abl = Path(r"E:/candidate_nano_sw_report/ablations")
+BASE = Path(os.environ.get("ABLATION_ROOT", str(_default_abl)))
 OUT = ROOT / "measurements/d3_ablation_results.json"
 variants = sys.argv[1:] or ["full_check", "p3_only", "nano_only"]
 

@@ -1,6 +1,6 @@
 # candidate_nano_sw 评分补充工作区
 
-> 2026-12-15 更新：当前状态补充见 `STATUS_ADDENDUM.md`。旧 10 ns/12 ns 结论仍保留为历史；新 10×10 routed gate 回放正在后台运行，尚未完成，状态仍为 HOLD。
+> 2026-12-17 更新：当前状态补充见 `STATUS_ADDENDUM.md` 与 `measurements/mapped5_fixed_gate_replay.md`。旧 fullsoc 失败已更正为 ad-hoc `sram_wrap` 接线 bug；修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns `nanosw` routed gate 回放尚未完成，状态仍为 HOLD。
 
 基线版本：`sources/experiments/p3-opt/candidate_nano_sw`（release id `cpu-p3-nano-sw`）
 
@@ -10,27 +10,28 @@
   - 12 ns fullsoc: setup +0.071342 ns, hold +0.345554 ns, DRC 0, antenna 0, GDS 443,907,878 bytes
   - 10 ns top: setup +0.290046 ns, hold +0.202292 ns, DRC 0, antenna 0, GDS 400,973,334 bytes
 - RTL 证据：1000/1000 records，12/12 Nano（RTL boundary replay，不是 routed gate）
-- Routed gate：FAIL，0 UART bytes，网表不启动；`candidate_gate_1000=false`，`promote=false`，`status=HOLD`
-- 根因：`student_mini_cpu_sram_32x1024` 是 provisional 同步 SRAM 适配器，读延迟与 RTL 异步 cache/regfile 不匹配
+- 修正后通用 mapped 网表全量回放：**PASS**（134,101,816 cycles，1000/1000 records，0 mismatch，11/11 weather Nano tokens；`is_routed_gate=false`）
+- Routed gate：尚无完成 PASS 的 routed 1000 条日志；旧 fullsoc 网表失败，规范 10 ns `nanosw` 与旧 1 MHz `boundary-10` 回放仍在运行；`candidate_gate_1000=false`，`promote=false`，`status=HOLD`
+- 根因更正：旧 fullsoc 失败来自 `sram_wrap` 两处 ad-hoc 接线 bug（截断 wdata、寄存后的读地址），不是同步 SRAM 宏读延迟本质不匹配
 
 ## 第一阶段完成状态
 
 - 证据盘点：`evidence_index.json`、`evidence_map.md`
 - 最终报告：`candidate_nano_sw_report.md`、`report_sections_b3_c.md`
 - B1 手算：`measurements/b1_handcalc.md` + `b1_logic_effort_vs_sta.csv`、`b1_elmore_vs_spef.csv`、`b1_power_alpha_cv2f_data.csv`
-- B2：`measurements/b2_tradeoffs.md`、`b2_predictions.md`（B2.1 无历史预测，如实记录）
+- B2：`measurements/b2_tradeoffs.md`、`b2_predictions.md`（历史预测如实记录）；新增预注册实验 `measurements/b2_prediction_new_experiment.md`（先预测 `baseline_flags_on`，再回放验证并解释偏差）
 - B3/B4/C：`measurements/b3_timing_equations.md`、`report_sections_b3_c.md`
 - D.3 消融：`measurements/d3_ablation.md`、`d3_ablation_results.json`、`d3_ablation_results.csv`
-  - full / p3_only / nano_only / flags_off 四组同 harness 实测，1000 records + 11 tokens 均一致
+  - full / p3_only / nano_only / flags_off / baseline_flags_on 五组同 harness 实测，1000 records + 11 tokens 均一致
 - A4：`scripts/verify_all.py`、`verify_candidate_numbers.py`（21/21 PASS）、`reproduce_candidate_nano_sw.sh`、`collect_evidence.py`
 - 关键日志：`logs/`（含 nano q06 console、4 个消融 console 与 BIOS）
 
 ## 尚未完成/如实披露
 
-- B2.1 无改动前预测记录，不编造
+- B2.1 原主改动历史预测缺失如实记录、不编造；已新增 2026-12-16 先预测再验证的 `baseline_flags_on` 对照实验（`measurements/b2_prediction_new_experiment.md`）
 - A3.2 √5 答非所问，按清单扣分
 - A4.1 完整从零安装的一键流程受外部工具链/镜像限制；当前提供可校验入口与重建命令
-- D.2 / A2 优化后门级：routed gate FAIL，留待第 2 阶段（同步存储 RTL 适配/重签核）
+- D.2 / A2 优化后门级：修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns `nanosw` routed gate 回放尚未完成，完成后再签核
 - 第 2、3 阶段尚未开始
 
 ## 工作规则

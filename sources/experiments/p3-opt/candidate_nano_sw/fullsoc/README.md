@@ -13,9 +13,16 @@ The physical implementation is complete and clean:
 - final report at 12 ns: setup +0.071 ns, hold +0.346 ns, TNS 0
 - GDS 443,907,878 bytes, all 25 bank GDS cells matched
 
-The routed **gate functional replay fails**: the netlist never emits UART.
-The storage adapter is provisional and its synchronous macro read latency does
-not match the asynchronous RTL cache/register-file reads. See
+The old fullsoc routed **gate functional replay fails**: the netlist never
+emits UART. **Correction (2026-12-17):** the failure came from two ad-hoc
+`sram_wrap` wiring bugs (byte-truncated `wdata` and extra registered SRAM read
+address), not from synchronous macro read latency. After fixing those two bugs,
+the corrected generic mapped netlist completed the full 134,101,816-cycle trace
+with 1000/1000 records, 0 mismatches and exact weather Nano tokens; see
+`mapped5_fixed_replay_summary.json` and
+`../report/measurements/mapped5_fixed_gate_replay.md`. That is mapping-level
+gate evidence, not a routed signoff. The canonical 10 ns `nanosw` routed top
+physical signoff is PASS and its routed gate replay is in progress. See
 `../physical/fullsoc_physical_results.json` and `../CORRECTION.md`.
 
 ## Rebuild outline
@@ -42,3 +49,13 @@ violations, PSM-0069 bank_24/VDD, no 6_final.sdc). See
 
 `fullsoc/fullsoc_trace_1000.log` in this directory is the **RTL boundary**
 trace console (1000 records), not a routed gate log.
+
+## 2026-12-17 update
+
+The ad-hoc `sram_wrap` bugs are fixed in
+`/mnt/e/sram_routed_trace_replay/mapped5_fixed.v`; the full generic mapped gate
+replay passed 134,101,816 cycles with 1000/1000 records, 0 mismatches and
+11/11 weather Nano tokens exact (`mapped5_fixed_replay_summary.json`,
+`mapped5_fixed_trace_1000.log`). The canonical 10 ns `nanosw` routed top
+(`6_final.v` SHA `e7853cb0...`, physical PASS) is the 100 MHz signoff object;
+its routed gate replay build is running separately and is not yet PASS.

@@ -31,6 +31,7 @@ REQUIRED = [
     "measurements/routed10_elmore_vs_spef.csv",
     "measurements/b2_tradeoffs.md",
     "measurements/b2_predictions.md",
+    "measurements/b2_prediction_new_experiment.md",
     "measurements/b3_timing_equations.md",
     "measurements/d3_ablation.md",
     "measurements/d3_ablation_results.json",
@@ -64,6 +65,7 @@ if dp.exists():
         "p3_only": (52396.97, 10579343),
         "nano_only": (79816.85, 9216244),
         "flags_off": (58293.82, 13057823),
+        "baseline_flags_on": (89352.40, 10911211),
     }
     for v, (p3, nano) in expect.items():
         got = by.get(v)

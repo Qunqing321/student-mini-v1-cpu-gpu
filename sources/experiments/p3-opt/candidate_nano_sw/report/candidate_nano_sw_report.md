@@ -1,6 +1,6 @@
 # CPU P3 + Nano 软件候选最终报告（candidate_nano_sw，第一阶段收尾稿）
 
-> 状态：`HOLD`（旧 12 ns fullsoc/10 ns CPU top 物理实现完成；RTL 1000/1000 + 12/12 Nano；旧 routed gate 失败；新 10×10 routed gate 回放正在后台运行，尚未完成）。
+> 状态：`HOLD`（旧 12 ns fullsoc/10 ns CPU top 物理实现完成；RTL 1000/1000 + 12/12 Nano；旧 fullsoc 网表因 ad-hoc `sram_wrap` 接线 bug 失败，修正后通用 mapped 网表全量回放 PASS；规范 10 ns `nanosw` routed top 物理 PASS，routed gate 回放尚未完成）。
 > 数据基线：`sources/experiments/p3-opt/candidate_nano_sw`（release id `cpu-p3-nano-sw`）。
 > 本报告不使用 Desktop `report.html` 的 C1 `cpu-p3-cfu-w8a8` 数据。
 > **2026-12-15 当前状态补充见 `STATUS_ADDENDUM.md`；新 10×10 routed top 的 STA/签核缺口与后台回放进度以该文件为准。**
@@ -53,21 +53,22 @@
 ### 2.5 当前阻塞（不可写成已通过）
 
 - `release-entry.json`：`status=HOLD`，`candidate_gate_1000=false`，`promote=false`
-- 旧 routed gate 功能回放：FAIL，observed UART bytes = 0，expected first UART cycle = 4150，旧 SRAM-macro mapped/routed netlist 不启动
-- 根因：`student_mini_cpu_sram_32x1024` 是 `PROVISIONAL` 同步 SRAM 适配器（`whole_core_equivalence=false`），读延迟与 RTL 异步 cache/regfile 不匹配
-- 之前的 `gate_1000 PASS` 已由 `CORRECTION.md` 更正为 RTL boundary replay，不是 routed gate；`fullsoc_physical_results.json` 明确状态 `PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL`
-- 新路径：10×10 mm、1 MHz flopmap full-SoC `boundary-10/6_final.v` 的 routed gate 逐周期回放正在后台运行；完成后才能重评 A2/A3.5/D.2。新 route 独立 STA 为 setup +344.74 ns、hold 0.00（VIOLATED），`6_report` 失败于 `PSM-0069 bank_24/VDD`，天线 36,768 pin violations，尚不能写成最终签核 PASS（详见 `STATUS_ADDENDUM.md`）
+- 旧 fullsoc routed gate 功能回放：FAIL，observed UART bytes = 0，expected first UART cycle = 4150。**2026-12-17 根因更正**：失败来自 `full_soc_banked5.v` / `mapped5_merged.v` 中 ad-hoc `sram_wrap` 两处接线错误（`wdata` 被截断为低 8 位；SRAM 读地址误用已寄存的 `sram_adr0[9:0]` 多一拍），并非同步 SRAM 宏本质上不能做门级功能验证（见 `measurements/mapped5_fixed_gate_replay.md`）
+- 修正后通用 mapped 网表 `mapped5_fixed.v` 全量回放 **PASS**：134,101,816 cycles、`mismatches=0`、1000/1000 `STUDENT_CPU` records、0 record mismatch、11/11 weather Nano tokens 一致（`fullsoc/mapped5_fixed_replay_summary.json`）。这是 mapping-level gate 证据，`is_routed_gate=false`，不是 routed 签核 PASS
+- 之前的 `gate_1000 PASS` 已由 `CORRECTION.md` 更正为 RTL boundary replay，不是 routed gate；`fullsoc_physical_results.json` 明确状态 `PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL`（并含 2026-12-17 更正块）
+- 100 MHz 最终签核对象：规范 10 ns `nanosw` routed top（`6_final.v` SHA-256 `e7853cb0...`，26 万+ stdcells、12 macros、25 banks），`physical/top_physical_results.json` PASS：setup +0.290046 ns、hold +0.202292 ns、Fmax 102.987 MHz、DRC 0、antenna 0。其 routed gate 回放构建/运行在 `/mnt/e/sram_routed_trace_replay/obj_nanosw10` 进行中，尚未完成
+- 旧 1 MHz `boundary-10` flopmap full-SoC 与 ECO routed gate 回放仍在并行保留运行（未触碰）；完成前不能写成 routed PASS（详见 `STATUS_ADDENDUM.md`）
 
 ## 3. A 合规与可复现
 
 - **A1 SPEC**：类型/范围/舍入/版本绑定遵循 `SPEC.json`；候选不改数值合同和 CPU core/ISA。A1.4 的硬件/模型/测试集/工具链版本与 SHA 已汇总到 `version_binding.json` / `VERSION_BINDING.md`；A1.2/A1.3 的 1000 条基线与场景覆盖见 `report/measurements/a1_cpu_case_coverage.json`。
-- **A2**：RTL 1000/1000；已从 `nano12/q00-console.log` 提取 candidate RTL 1000 题逐题记录 `cpu_records_candidate.jsonl`（0 payload mismatch；与 baseline `data/records/cpu.jsonl` 对齐，见 `cpu_records_candidate_summary.json` / `report/measurements/a1_cpu_case_coverage.json`）。CPU 优化后 routed gate 回放仍在运行（旧 SRAM-macro routed gate FAIL），baseline-routed 与 candidate-routed 逐题门级结果仍缺，四格仍不齐，按当前口径系数 ≤ ×0.7。
+- **A2**：RTL 1000/1000；已从 `nano12/q00-console.log` 提取 candidate RTL 1000 题逐题记录 `cpu_records_candidate.jsonl`（0 payload mismatch；与 baseline `data/records/cpu.jsonl` 对齐，见 `cpu_records_candidate_summary.json` / `report/measurements/a1_cpu_case_coverage.json`）。修正后通用 mapped 网表全量回放 PASS（mapping-level gate，非 routed）；规范 10 ns routed top 与旧 1 MHz flopmap routed 回放仍在运行，baseline-routed 与 candidate-routed 逐题门级结果仍缺，四格仍不齐，按当前口径系数 ≤ ×0.7。
 - **A3 Nano**：
   - A3.1 12 冻结题 token 一致：1/1
   - A3.2 开放问题：√5 回答“我无法获知实时天气”答非所问，报告已如实说明（按 0/1）
   - A3.3 不编造：回答未编造事实（1/1）
   - A3.4 讲清原因：已写入词表/训练域/参数量原因（1/1）；依据 `data/nano/model-card.json`（11,344 参数、1 层、hidden=16、vocab=256、context=32）的解释见 `measurements/a3_nano_interpretation.md`
-  - A3.5 真实执行：RTL 1000/1000 与 12/12 Nano 复现；旧 routed gate FAIL；新 10×10 routed gate 回放只覆盖 weather 单会话（11 tokens）且仍在运行，12 个冻结会话的 routed token 证据仍未补齐（按实际门级缺口记）
+  - A3.5 真实执行：RTL 1000/1000 与 12/12 Nano 复现；修正后通用 mapped 网表全量回放覆盖 weather 单会话 11 tokens 一致（mapping-level gate）；旧 1 MHz routed 回放只覆盖 weather 且仍在运行，规范 10 ns routed 回放尚未完成，12 个冻结会话的 routed token 证据仍未补齐（按实际门级缺口记）
 - **A4 复现**：
   - `scripts/verify_candidate_numbers.py`：21/21 数字一致性检查通过
   - `scripts/verify_all.py`：统一校验入口（数字 + 消融 + 证据索引）
@@ -94,8 +95,8 @@
 
 ### B2 设计取舍与预测（详见 `measurements/b2_tradeoffs.md`、`b2_predictions.md`）
 
-- **B2.1 先预测**：现有材料中未找到改动前带日期/版本的预测算式和数值；不事后编造，按无证据处理。
-- **B2.2 再验证**：无改动前预测则不做事后“预测”对照；只列实测。
+- **B2.1 先预测**：原主改动的事前预测记录缺失，不编造；新增预注册实验 `baseline_flags_on`，在 2026-12-16 23:50:57 先写下算式和预测值（P1≈24,916.8、P2≈41,284.5、P3≈64,493.3、Nano≈9,054,600），之后才构建/回放，见 `measurements/b2_prediction_new_experiment.md`。
+- **B2.2 再验证**：新实验实测 P1 19,845.60 / P2 33,804.77 / P3 89,352.40 / Nano 10,911,211，预测误差 P1 −20.4%、P2 −18.1%、P3 +38.5%、Nano +20.5%；偏差原因（源码 × flags/布局强交互，可加模型失效）与数据见 `measurements/b2_prediction_new_experiment.md`。
 - **B2.3 取舍**：仓库内真实方案对比表（`candidate` / `candidate_cfu` / `candidate_nano_sw` / `nano-gain`，不使用 C1 的 E2/F2/F1）：
   - `candidate`：Nano 130.058 ms（比 baseline 慢 +3.37%），Nano 不达标；
   - `candidate_cfu`：RTL 算子 +44.66% / Nano −30.54%，但物理/门级/功耗未做；
@@ -116,26 +117,27 @@
 
 - **B4.1 一图一论点**：每张表对应单一论点（逻辑努力表→逐级误差；Elmore 表→连线误差；时序方程→slack 一致；消融表→因果归因）。
 - **B4.2 口径不混**：硬件周期 ÷100 MHz 与仿真 wall-clock 分开；10 ns top 与 12 ns fullsoc 分开；RTL boundary replay 与 routed gate 分开。
-- **B4.3 来源与未完成**：baseline 包、候选目录、外部工具（OpenROAD/OpenSTA/Verilator/KLayout/OpenRAM）已列；未完成 routed gate、10 ns fullsoc 重签核、延迟门级仿真、完整从零安装脚本、B2.1 预预测记录。
+- **B4.3 来源与未完成**：baseline 包、候选目录、外部工具（OpenROAD/OpenSTA/Verilator/KLayout/OpenRAM）已列；未完成 routed gate、10 ns fullsoc 重签核、延迟门级仿真、完整从零安装脚本；原主改动 B2.1 历史预测仍无记录，已用新预注册实验补充（见 `b2_prediction_new_experiment.md`）。
 
 ## 5. C 理解（详见 `report_sections_b3_c.md`）
 
 - **C1 原理**：三算子 P1 稀疏注意力 / P2 分段注意力 split-KV 合并 / P3 W8A8 MoE SwiGLU；数值格式链 INT8→INT32→Q5.11/Q1.15/FP32→INT8→BF16；CPU VexRiscv 标量 4 KiB cache vs GPU Vortex 1c2w4t SIMT；候选只改 CPU 固件/ROM，16×16 特化与 ROM 12,800 边界已说明。
 - **C2 瓶颈**：P3 贡献总周期降幅约 10.71M / 12.92M = 82.9%；ibus −47.17%，dbus −7.51%；关键路径为 SRAM 读出→DBus/DFI（10 ns slack +0.290，12 ns +0.071）；由此预测更短 P3 循环降低总周期、整会话收益小于算子收益（−24.25% vs −41.8%），与实测一致。
-- **C3 实验设计**：同 input/seeds/clock/model；四组消融 + `nano-gain` 负结果对照；测量边界（annotation、OpenRAM internal 排除、窗口 instrumentation 93/94/96 cycles、零延迟门级、RTL/gate 分离）已写；排除“改输入/少跑题/降精度”解释（4 变体 1000 records + 11 tokens 全部一致）。
+- **C3 实验设计**：同 input/seeds/clock/model；五组消融 + `nano-gain` 负结果对照；测量边界（annotation、OpenRAM internal 排除、窗口 instrumentation 93/94/96 cycles、零延迟门级、RTL/gate 分离）已写；排除“改输入/少跑题/降精度”解释（5 变体 1000 records + 11 tokens 全部一致）。
 - **C4 反思与迁移**：手算模型失效点（逻辑努力低估 23.3%、Elmore ±13.8/−17.8%、αCV²f 仅 19.4% switching）有数据；迁移预测 3 条（更高 RC 工艺误差增大、更大 I-cache 削弱 ibus 收益、同步存储适配需重测周期）及验证方法已写。
 
 ## 6. D 优化
 
 - **D.1 算子变快**：几何平均 1.2851×（+28.51%，按算子均值）≥5%；已从 `nano12/q00-console.log` 提取 candidate RTL 逐题记录 `cpu_records_candidate.jsonl`（1000 条，0 payload mismatch），逐题几何平均 1.2768×（+27.68%），仍超过 5%；缺的是 baseline-routed / candidate-routed 的逐题门级记录（不改变 RTL 逐题结论，但 D.2 仍需门级）
-- **D.2 有效晋升**：`promote=false`、`candidate_gate_1000=false`、routed gate 回放尚未完成；新 10×10 route 仍有 hold 0.00 VIOLATED、天线 36,768 pin violations、PSM-0069 bank_24/VDD 未连接、无 6_final.sdc，且 1 MHz 与旧 100 MHz 条件不同 → 0/2（修通 routed gate、签核并统一条件后才可改）
+- **D.2 有效晋升**：`promote=false`、`candidate_gate_1000=false`；修正后通用 mapped 网表全量回放 PASS（非 routed），规范 10 ns `nanosw` routed top 物理 PASS 但 routed gate 回放尚未完成；旧 1 MHz 10×10 route 仍有 hold/天线/PSM 缺口且与 100 MHz 条件不同 → 0/2（完成规范 10 ns routed gate 1000 条回放并更新四格后才可改）
 - **D.3 说清原因**：已完成逐项关闭消融（`measurements/d3_ablation.md`）：
   - baseline P3 77,619.5 / Nano 12,581,881
   - `full_check` P3 45,167.57 / Nano 9,530,542（−24.25%）
   - `p3_only` P3 52,396.97（1.481×）/ Nano 10,579,343（−15.92%）
   - `nano_only` P3 79,816.85（0.973×）/ Nano 9,216,244（−26.75%）
   - `flags_off` P3 58,293.82（1.331×）/ Nano 13,057,823（比 baseline 慢 +3.78%）
-  - 结论：P3 收益主要来自 P3 scalar/operator 源码；Nano 收益决定性依赖 Nano expert 源码 + `-O2`/gc-sections flags；full 与 nano_only 的 3.3% 差异说明代码布局取舍；四变体 1000 records + 11 tokens 0 mismatch
+  - `baseline_flags_on` P1 19,845.60 / P2 33,804.77 / P3 89,352.40 / Nano 10,911,211（−13.28%）
+  - 结论：P3 收益主要来自 P3 scalar/operator 源码；Nano 收益决定性依赖 Nano expert 源码 + `-O2`/gc-sections flags；full 与 nano_only 的 3.3% 差异说明代码布局取舍；五变体 1000 records + 11 tokens 0 mismatch
 - **D.4 小模型变快**：主指标 P3 full session E2E，−24.25%（≥2%）→ 2/2
 - **D.5 代价报全**：旧 10 ns top 的 area/power/energy/traffic 数据齐全（面积 +0.25%、P3 power −3.26%、energy −27.30/−27.76/−40.19%、traffic cycles −27.14%、ibus −47.17%、dbus −7.51%）；但新 10×10 routed top 尚未有 30-seed power/energy/area 对比，且 antenna/PSM 物理代价未纳入；最终 routed 版本的 D.5 仍需补齐（不得把旧数字当作新 route 的实测）
 
@@ -153,8 +155,8 @@
 
 ## 9. 无法补项（如实披露）
 
-- `B2.1` 无改动前预测记录，不编造。
+- `B2.1` 原主改动无历史预测记录、不编造；新增预注册 `baseline_flags_on` 新实验提供先预测-再验证证据（`measurements/b2_prediction_new_experiment.md`）。
 - `A3.2` √5 回答为“我无法获知实时天气”，答非所问，按清单扣分。
-- `D.2`/A2 优化后门级：routed gate FAIL，需同步存储 RTL 适配/重新签核，属于第 2 阶段。
+- `D.2`/A2 优化后门级：旧 fullsoc routed gate FAIL（ad-hoc `sram_wrap` 接线 bug）；修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns routed gate 回放尚未完成，需完成后再签核。
 - `A4.1` 从零安装的一键全流程受外部工具链/镜像限制，当前提供可校验入口与重建命令；未夸大全自动。
 > 新 10×10 route 的 B1/B3 手算与 ECO 预研补充见 `measurements/routed10_b1_handcalc.md`、`measurements/routed10_b3_timing_equations.md`、`measurements/routed10_eco_status.md`。

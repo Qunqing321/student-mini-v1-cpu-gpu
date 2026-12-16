@@ -115,6 +115,35 @@
         "2": 1095978,
         "3": 914267
       }
+    },
+    {
+      "variant": "baseline_flags_on",
+      "record_lines": 1000,
+      "p1_mean_cycles": 19845.6,
+      "p2_mean_cycles": 33804.77,
+      "p3_mean_cycles": 89352.4,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 10911211,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 269756,
+        "2": 487935,
+        "3": 1771075
+      }
     }
   ]
 }

@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = Path(os.environ.get("ABLATION_ROOT", r"E:/candidate_nano_sw_report/ablations"))
-variants = ["full_check", "p3_only", "nano_only", "flags_off"]
+variants = ["full_check", "p3_only", "nano_only", "flags_off", "baseline_flags_on"]
 recs = {}
 for v in variants:
     p = BASE / v / "run_weather/console.log"

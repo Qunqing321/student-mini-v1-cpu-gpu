@@ -12,13 +12,21 @@ The full-SoC physical implementation was completed and is clean:
 - GDS: 443,907,878 bytes, 12 SRAM macros + 25 ROM banks, all 25 bank GDS cells
   matched (the earlier CPU-top GDS had empty bank frames)
 
-The routed gate netlist does not boot. The storage adapter
-`student_mini_cpu_sram_32x1024` is explicitly marked `PROVISIONAL`,
-`whole_core_equivalence=false` and `physical_flow_ready=false` in
-`map_student_mini_cpu_storage.py`. The RTL caches and register file read
-asynchronously, while the OpenRAM macro registers `dout1` on `negedge clk1`;
-the wrapper does not add a matching read pipeline. The gate netlist therefore
-never reaches the first UART character (expected at cycle 4150).
+The old routed gate netlist does not boot, and still remains FAIL. **Correction
+(2026-12-17):** this was caused by two ad-hoc wiring bugs in the provisional
+`sram_wrap` of `full_soc_banked5.v`/`mapped5_merged.v`, not by synchronous SRAM
+macros being inherently non-gate-functional:
+
+1. `sram_wrap.wdata` truncated four 32-bit shifted values into the low byte;
+2. both SRAM instances read from the already-registered `sram_adr0[9:0]`,
+   adding one extra cycle.
+
+The truncated store data corrupted stack/return values and the netlist failed
+around cycle 4150. After fixing only those two bugs, the corrected generic
+mapped netlist passed the full 134,101,816-cycle trace with 1000/1000 records,
+0 mismatches and exact weather Nano tokens; see
+`report/measurements/mapped5_fixed_gate_replay.md` and
+`fullsoc/mapped5_fixed_replay_summary.json`.
 
 Consequences:
 
@@ -119,4 +127,20 @@ The 5_1 GRT was retried:
 The DRT refuses the congested guide. On a 32 GB host the flop-cache
 full-SoC cannot be globally routed. A 64 GB host, an async-read cache macro, or
 a synchronous-memory RTL adaptation (with re-measured cycles) is required.
-No routed 1000-record UART log exists.
+No routed 1000-record UART log exists. (The SRAM-adapter root-cause claim in this
+section was corrected on 2026-12-17; see the sixth update below.)
+
+## Sixth update (2026-12-17): canonical 10 ns top and corrected mapped replay
+
+- The canonical mapped top `top_final.v` (SHA-256 `61fae782...`) has the correct
+  12-macro SRAM wiring and is byte-identical to the baseline canonical top; the
+  ad-hoc `sram_wrap` bugs are not present there.
+- The canonical `nanosw` 10 ns routed top has physical PASS: setup +0.290046 ns,
+  hold +0.202292 ns, Fmax 102.987 MHz, DRC 0, antenna 0.
+- The corrected generic mapped netlist (`mapped5_fixed.v`) completed the full
+  134,101,816-cycle trace: 1000/1000 CPU records, 0 mismatches, 11/11 weather
+  Nano tokens exact. This is mapping-level gate evidence (`is_routed_gate=false`),
+  not a routed signoff.
+- The canonical 10 ns routed top gate replay build/run is in progress separately
+  (`/mnt/e/sram_routed_trace_replay/obj_nanosw10`). Release stays HOLD until the
+  routed gate log is complete. See `report/measurements/mapped5_fixed_gate_replay.md`.

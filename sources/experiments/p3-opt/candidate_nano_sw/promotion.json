@@ -55,6 +55,6 @@
       8,
       4
     ],
-    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route was not gate-functional."
+    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route failed due to corrected ad-hoc sram_wrap wiring bugs; corrected generic mapped replay passed full trace."
   }
 }

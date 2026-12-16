@@ -213,3 +213,33 @@ top 的最终签核也尚未完成。
   `routed10_antenna_preflight.txt`；脚本 `report/scripts/routed10_antenna_runner.py`、
   `routed10_antenna_round.tcl`、`routed10_analyze_antenna_log.py`。
 - 后台 routed 回放未受影响；antenna 修复尚未启动，整体仍 `HOLD`。
+
+## 2026-12-17 追加：sram_wrap 根因更正与通用 mapped 网表全量 PASS
+
+- **根因更正**：旧 fullsoc mapped/routed 网表不启动的真实原因是
+  `full_soc_banked5.v` / `mapped5_merged.v` 中两个 ad-hoc `\sram_wrap` 接线错误：
+  1. `sram_wrap.wdata` 把 4 个 32-bit 移位值拼接进 32-bit 端口，实际截断到低 8 位；
+  2. 两个 SRAM 实例读地址取自已经寄存的 `sram_adr0[9:0]`，比 RTL 多一拍。
+  修正后栈 store/load 不再损坏返回地址；此前“同步 SRAM 宏读延迟与 RTL 异步
+  cache/regfile 不匹配导致网表不启动”的归因已撤销。
+- 修正网表 `/mnt/e/sram_routed_trace_replay/mapped5_fixed.v`（SHA-256
+  `e33c586f...`）在 25 个 `banks-nanosw` combinational ROM banks +
+  `sram_sync_model.v` + `sky130_clean_lib_baseline.v` 上完成全量逐周期回放：
+  **134,101,816 cycles、mismatches=0、1000/1000 STUDENT_CPU records、
+  0 record mismatch、11/11 weather Nano tokens 一致，validation PASS**。
+  证据：`fullsoc/mapped5_fixed_replay_summary.json`、
+  `fullsoc/mapped5_fixed_trace_1000.log`、
+  `fullsoc/mapped5_fixed_trace_run.log`、`report/measurements/mapped5_fixed_gate_replay.md`。
+  这是 mapping-level gate 证据（`is_routed_gate=false`），不是 routed 签核 PASS。
+- **100 MHz 规范签核对象**：规范 mapped top `top_final.v`（SHA-256 `61fae782...`，
+  与基线规范 top 逐字节一致，SRAM 接线正确）对应 ORFS `nanosw` 10 ns routed top
+  `6_final.v`（SHA-256 `e7853cb0...`）；`physical/top_physical_results.json` 为
+  PASS：setup +0.290046 ns、hold +0.202292 ns、Fmax 102.987 MHz、DRC 0、antenna 0。
+  其 routed gate 回放 Verilator 构建在 `/mnt/e/sram_routed_trace_replay/obj_nanosw10`
+  进行中，尚未完成 1000 条日志。
+- 旧 1 MHz `boundary-10` 原网表与 ECO 网表 routed 回放仍保持运行未被触碰
+  （上次观测分别为 126M/134.1M 与 107M/134.1M cycles，`mismatches=0`）。
+- `results.json` / `gate_1000_results.json` / `release-entry.json` / `promotion.json`
+  / `physical/fullsoc_physical_results.json` 已同步更正说明，但 `status` 仍为
+  `HOLD`、`candidate_gate_1000=false`、`promote=false`：在规范 10 ns routed gate
+  1000 条回放完成并补齐其余签核项前不得晋升。

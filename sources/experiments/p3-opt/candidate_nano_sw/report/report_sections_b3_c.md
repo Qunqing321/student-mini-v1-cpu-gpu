@@ -53,7 +53,8 @@
 - 合计 1000 题周期从 47,585,882 降到 34,670,602（−12,915,280 cycles，−27.14%）。其中 P3 贡献约 10.71M cycles（330×(77,619.5−45,167.6)=10.71M），占总降幅约 82.9%，说明 P3 计算是主要瓶颈；P1/P2 合计约 2.20M cycles。
 - 访存流量：ibus 15,287,872→8,076,832 bytes（−47.17%），dbus 7,344,766→6,793,254（−7.51%），说明取指/代码布局是重要辅助瓶颈；P3 循环代码缩短与 `--gc-sections` 使指令流量大幅下降。
 - 关键路径（静态时序）：10 ns top 最差 setup 为 `data_mem_quad0.0.0.storage → VexRiscv.dBusWishbone_DAT_MISO_regNext[22]`，slack +0.290 ns（12.72−12.43）；12 ns fullsoc 最差为 `data_mem_quad3.0.0.storage → dfi_p0_wrdata[112]`，slack +0.071 ns（11.50−11.43）。关键路径位于 SRAM 读出到数据总线/DFI 输出，不在 P3 组合计算内部。
-- 由此预测：继续减少 P3 软件周期会继续降低 P1/P2/P3 总周期；整会话收益小于算子收益（P3 算子 −41.8% vs Nano E2E −24.25%），因为会话还包含 P1/P2、RMSNorm、LM head、路由和运行开销。该方向与实测一致；但改动前预测记录缺失（B2.1）。
+- 消融进一步验证瓶颈归因（`measurements/d3_ablation.md`）：`p3_only` 中 P3 仍为 52,396.97 cycles（1.481×），说明 P3 周期主要来自 P3 scalar/operator 源码；`nano_only` 中 P3 回到 79,816.85（0.973×），而 Nano E2E 达到 9,216,244（−26.75%），说明 Nano 会话瓶颈在 Nano expert 与编译/布局而非 P3 单算子；`flags_off` Nano 13,057,823（比 baseline 慢 +3.78%），说明编译选项/code layout 对会话耗时影响很大；`baseline_flags_on` Nano 10,911,211（−13.28%）但 P3 为 89,352.40（比 baseline 慢 +15.1%），说明源码 × flags/布局存在强交互。
+- 由此预测：继续减少 P3 软件周期会继续降低 P1/P2/P3 总周期；整会话收益小于算子收益（P3 算子 −41.8% vs Nano E2E −24.25%），因为会话还包含 P1/P2、RMSNorm、LM head、路由和运行开销；而 `nano_only` 比完整 candidate 快约 3.3% 说明代码布局/取指对 Nano 仍有可见影响。该方向与实测一致；原主改动历史预测记录缺失（B2.1），已用 2026-12-16 预注册 `baseline_flags_on` 实验补充见 `measurements/b2_prediction_new_experiment.md`。
 
 ## C3 实验设计
 
@@ -67,7 +68,7 @@
 ## C4 反思与迁移
 
 - 手算模型失效点（有数据）：逻辑努力模型未计入连线电容，10 ns 关键路径手算 3.59 ns vs STA 4.68 ns（-23.3%），其中 net19540 单网连线 0.63 ns；Elmore 分布 RC 近似与 STA 偏差 +13.8%/-17.8%；αCV²f 线电容估算仅占 switching 的 19.4%，因为忽略 clock/sequential internal（76 mW/84.7 mW）。依据：B1 表。
-- 失败反思：routed gate 失败根因是存储 mapping 语义（同步 SRAM macro vs RTL 异步读）而非 P3 优化逻辑；修复必须做同步存储 RTL 适配或门级等价 storage macro，并重新测周期与重新签核，不能只改仿真脚本。
+- 失败反思（2026-12-17 更正）：旧 fullsoc routed gate 失败根因是 ad-hoc `sram_wrap` 两处接线 bug（截断 `wdata`、寄存后的读地址），而非 P3 优化逻辑，也不是同步 SRAM 宏本质不匹配；修正后通用 mapped 网表全量回放 PASS（非 routed），规范 10 ns routed gate 回放仍待完成。原“必须改同步存储 RTL”的结论撤销。
 - 迁移预测（可验证）：
   1. 若换到互连 RC 更高/驱动更弱的工艺，SPEF 连线延时占比会从当前 1.09/4.68 ns（约 23%）上升，B1 逻辑努力模型低估会加剧；验证方法：用同网表抽取新工艺 SPEF 重新跑 STA，比较连线延时占比。
   2. 若把 I-cache 增大到显著大于当前 4 KiB，候选的 ibus 收益应缩小（因为当前 −47.17% ibus 很大程度来自取指路径/代码布局）；验证方法：同一 firmware 在不同 I-cache 配置的 RTL 复现，比较 ibus bytes 与 P1/P2/P3 cycles。

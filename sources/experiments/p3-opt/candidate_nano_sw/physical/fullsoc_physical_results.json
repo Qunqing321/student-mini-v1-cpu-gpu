@@ -2,6 +2,27 @@
   "schema_version": 1,
   "kind": "candidate-nanosw-full-soc-routed-physical-results",
   "status": "PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL",
+  "correction_2026_12_17": {
+    "file": "report/measurements/mapped5_fixed_gate_replay.md",
+    "summary": "fullsoc/mapped5_fixed_replay_summary.json",
+    "root_cause": "two ad-hoc sram_wrap wiring bugs in full_soc_banked5.v/mapped5_merged.v (truncated wdata; registered read address), not inherent synchronous SRAM macro failure",
+    "mapped_gate_full_replay": {
+      "status": "PASS",
+      "is_routed_gate": false,
+      "checked_cycles": 134101816,
+      "records_seen": 1000,
+      "record_mismatches": 0,
+      "nano_tokens_match": true,
+      "netlist_sha256": "e33c586fbeb3cf64d12db4596d0a0943efd5dff2376a81f5dd9e0dfc483e7e50",
+      "console_sha256": "0d563ff93a9aa863e55c99f32ca5347c5d41dde1548c3ac18f3dad83f0f563b3"
+    },
+    "canonical_nanosw_10ns_top": {
+      "top_final_sha256": "61fae7826ea8a187a77044acdb06fa795c14851279d8ad6025fdc05ecaeeb32a",
+      "routed_netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
+      "physical_status": "physical/top_physical_results.json PASS (setup +0.290046 ns, hold +0.202292 ns, DRC 0, antenna 0)",
+      "routed_gate_replay": "in progress; not yet PASS"
+    }
+  },
   "design": "cpu_student_mini_physical_top_asic",
   "flow_variant": "fullsoc",
   "constraint": {
@@ -58,13 +79,13 @@
     "observed_uart_bytes": 0,
     "cycles_simulated": 9000000,
     "gatesim_port_mismatches": "95851 of 100000 checked cycles at 100k (two-state gate netlist vs RTL trace)",
-    "root_cause": "The storage mapping is structural only. student_mini_cpu_sram_32x1024 is explicitly marked PROVISIONAL, whole_core_equivalence=false and physical_flow_ready=false in map_student_mini_cpu_storage.py. The CPU caches and register file read asynchronously in RTL, while the mapped OpenRAM macro registers dout1 on negedge clk1; the wrapper does not add the matching read pipeline, so the gate netlist does not boot and emits no UART.",
-    "consequence": "No routed or mapped gate netlist 1000-record UART log exists. The only 1000-record console is the RTL boundary replay (nanosw-boundary-ref-trace/console.log). The earlier gate_1000_results.json claim is corrected accordingly."
+    "root_cause": "CORRECTED 2026-12-17: the failure was caused by two ad-hoc wiring bugs in the provisional sram_wrap of full_soc_banked5.v/mapped5_merged.v, not by synchronous SRAM macros being inherently non-gate-functional: (1) sram_wrap.wdata truncated four 32-bit shifted values to the low byte; (2) both SRAM instances read from the already-registered sram_adr0[9:0], adding one extra cycle. See report/measurements/mapped5_fixed_gate_replay.md.",
+    "consequence": "The old fullsoc mapped/routed netlist remains FAIL and has no 1000-record UART log. However, after fixing only those two sram_wrap bugs, the corrected generic mapped netlist /mnt/e/sram_routed_trace_replay/mapped5_fixed.v passed the full 134,101,816-cycle trace with 1000/1000 STUDENT_CPU records, 0 mismatches and 11/11 weather Nano tokens exact (see fullsoc/mapped5_fixed_replay_summary.json). That is mapping-level gate evidence, not a routed signoff; the canonical 10 ns nanosw routed top replay is separate and still in progress."
   },
   "honesty": {
     "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
     "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
-    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); flop-cache global route OOMs at 29.8 GB (30 iterations) and gives a congested guide at 5 iterations; DRT rejects the guide; no routed 1000-record UART log."
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; old full-SoC routed object is not gate-functional and remains FAIL; correction (2026-12-17): its failure came from two ad-hoc sram_wrap wiring bugs (byte-truncated wdata and extra registered SRAM read address), not from synchronous SRAM macros inherently failing. The corrected generic mapped netlist passed the full 134,101,816-cycle trace with 1000/1000 records and 0 mismatches (mapping-level gate evidence). Canonical 10 ns nanosw routed top physical signoff is PASS, routed gate replay is still in progress; release stays HOLD."
   },
   "boundary_flopmap_attempt": {
     "status": "FAIL",
@@ -105,7 +126,7 @@
       "gpl_iterations": 2810,
       "note": "The flop-mapped cache/ROM read muxes create high-fanout local congestion; global placement does not converge."
     },
-    "consequence": "Neither the SRAM-mapped full SoC (read latency) nor the flop-mapped boundary (memory init + congestion) can produce a valid routed 1000-record UART log. A proper synchronous-memory RTL adaptation with explicit pipeline/init semantics and re-measured cycles is required."
+    "consequence": "The flop-mapped boundary attempt remains invalid (memory initialization loss + placement congestion). The SRAM-mapped fullsoc failure was later corrected as two ad-hoc sram_wrap wiring bugs, not a read-latency limitation; the corrected generic mapped netlist passed the full 134,101,816-cycle trace (fullsoc/mapped5_fixed_replay_summary.json), while the canonical 10 ns routed top replay is still in progress."
   },
   "boundary_banked_attempt": {
     "status": "FAIL",

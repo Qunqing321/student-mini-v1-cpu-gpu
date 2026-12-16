@@ -18,8 +18,9 @@
 | `p3_only` | 只保留 candidate `student_mini_scalar.c` + `operator_scalar.c`；Nano 源码回退 baseline；Makefile flags 仍为 candidate | 12,180 | 23,144.04 | 40,372.39 | 52,396.97 | 10,579,343 | −15.92% | 1000/1000，11 tokens 一致 |
 | `nano_only` | 只保留 candidate `student_mini_native_nano.c`；P3/operator 源码回退 baseline；Makefile flags 仍为 candidate | 12,308 | 20,780.86 | 32,609.50 | 79,816.85 | 9,216,244 | **−26.75%** | 1000/1000，11 tokens 一致 |
 | `flags_off` | candidate 三份源码不变，但去掉 Nano `-O2` 与 `-ffunction-sections -fdata-sections -Wl,--gc-sections` | 12,784 | 21,664.62 | 36,259.30 | 58,293.82 | 13,057,823 | **+3.78%（变慢）** | 1000/1000，11 tokens 一致 |
+| `baseline_flags_on` | 三份源码全部回退 baseline，仅套用 candidate Makefile flags（B2.1 预注册预测实验） | 12,068 | 19,845.60 | 33,804.77 | 89,352.40 | 10,911,211 | −13.28% | 1000/1000，11 tokens 一致 |
 
-正确性验证：`scripts/compare_ablation_correctness.py` 确认四个变体 1000 条 record payload（status/primitive/bits/selected）彼此 **0 mismatch**，Nano 11 tokens 完全一致。
+正确性验证：`scripts/compare_ablation_correctness.py` 确认五个变体 1000 条 record payload（status/primitive/bits/selected）彼此 **0 mismatch**，Nano 11 tokens 完全一致。
 
 ## 因果分析
 
@@ -35,6 +36,7 @@
 - `p3_only`（Nano 源码回退）→ 10,579,343（−15.92%），仍因 flags/P3 共享代码有部分收益
 - `flags_off`（相同三份 candidate 源码，但去掉 Nano `-O2`/gc-sections）→ **13,057,823（比 baseline 还慢 +3.78%）**
 - 结论：**没有这些编译 flags，candidate 的 Nano 收益完全消失**；Nano expert 源码 + flags 是 Nano E2E 的主因，而 P3 scalar 的加入会因代码布局/取指与 Nano expert 发生交互（完整 candidate 比 `nano_only` 慢约 3.3%，但换来 P3 operator 1.718×）
+- `baseline_flags_on` 进一步显示：仅给 baseline 源码加 flags 就能把 Nano 从 12,581,881 降到 10,911,211（−13.28%），但只解释了完整 candidate −24.25% 的一部分；同一 flags 下 baseline P3 为 89,352.4（比 baseline 慢 +15.1%），而 candidate 源码+flags 为 45,167.57，说明 P3 收益需要源码与 flags 交互，不是线性可加（B2.2 预测偏差见 `measurements/b2_prediction_new_experiment.md`）。
 
 ### 3. P1/P2 加速不是单一 P3 内核造成的
 - `nano_only` P1 20,780.86 / P2 32,609.50 也很快（1.179×/1.252×），因为 `nano_only` 保留了 candidate Makefile 的 `-ffunction-sections -fdata-sections -Wl,--gc-sections` 与共享 `operator_scalar.c` 回退/布局影响
@@ -47,6 +49,7 @@
   - 关闭 P3 scalar/operator：P3 operator 从 1.718× 降到 0.973×，证明 P3 收益主要来自 P3 源码
   - 单独只开 Nano expert：Nano 达到 −26.75%，说明 full candidate 的 −24.25% 是保守值，代码布局存在取舍
 - 所有变体 1000 records 与 11 Nano tokens 均一致，排除“靠改输入/少跑题/降精度”的解释。
+- 新增 `baseline_flags_on` 显示源码 × flags 交互：仅 baseline 源码+flags 时 Nano −13.28% 但 P3 反而慢 15.1%，说明不能把各组件收益线性相加。
 
 ## 证据文件
 

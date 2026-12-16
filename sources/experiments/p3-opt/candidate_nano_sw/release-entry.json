@@ -162,7 +162,7 @@
       "status": "FAIL",
       "observed_uart_bytes": 0,
       "expected_first_uart_cycle": 4150,
-      "reason": "the mapped/routed gate netlist does not boot; no routed 1000-record UART log exists"
+      "reason": "old fullsoc mapped/routed netlist fails from two ad-hoc sram_wrap wiring bugs (corrected generic mapped netlist passes full trace); canonical 10 ns routed gate replay still in progress; no routed 1000-record UART log yet"
     }
   },
   "traffic": {
@@ -413,7 +413,7 @@
   },
   "corrections": [
     "The previous gate_1000 PASS was the RTL boundary console, not a gate-netlist replay. It is reclassified as RTL evidence.",
-    "The mapped/routed gate netlist does not boot: the provisional synchronous SRAM adapter changes cache/regfile read latency; whole_core_equivalence=false.",
+    "Correction (2026-12-17): the old fullsoc mapped/routed gate netlist failure was caused by two ad-hoc sram_wrap wiring bugs (byte-truncated wdata; extra registered SRAM read address), not inherent synchronous SRAM macro read-latency failure. The corrected generic mapped netlist passes the full 134,101,816-cycle trace (1000 records, 0 mismatches); canonical 10 ns routed gate replay is in progress and release remains HOLD.",
     "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist.",
     "The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists.",
     "Async 500x500 combinational ROM banks + flop caches boot, but the same 10 BAD_LENGTH records (110-119) remain. The CSR constant-ROM fix did not change them. This is a DMA/reference-SDRAM co-simulation divergence; a trace-driven replay is required. No routed 1000-record UART exists."

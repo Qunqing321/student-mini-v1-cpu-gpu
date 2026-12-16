@@ -26,8 +26,9 @@ banks; the CPU top is rerouted only because the new bank pin positions differ.
 | RTL records | **1000/1000**, 12 sessions, **12,000 checks, 0 mismatches** |
 | RTL Nano | **12/12** token-exact |
 | RTL boundary replay | **1000/1000**, 0 mismatches, 11-token weather Nano exact; **not a gate netlist** |
-| routed gate replay | **IN_PROGRESS** - background replay on `boundary-10/6_final.v`; not complete yet |
-| routed gate physical | 10×10 mm route GDS/DRC done; final signoff still pending (hold / antenna / PSM) |
+| corrected generic mapped gate replay | **PASS** - 134,101,816 cycles, 1000/1000 records, 0 mismatches, 11/11 weather Nano tokens; **not routed** |
+| routed gate replay | **IN_PROGRESS** - canonical 10 ns `nanosw` top replay build/run active; old `boundary-10` replay also still running (not complete) |
+| routed gate physical | canonical 10 ns `nanosw` top physical PASS (setup +0.290 / hold +0.202 ns, DRC 0, antenna 0); old 10×10 1 MHz route still has hold/antenna/PSM open |
 | P1 operator | 24,506.2 -> 22,075.2 cycles (1.110x) |
 | P2 operator | 40,836.5 -> 36,707.3 cycles (1.113x) |
 | P3 operator | 77,619.5 -> 45,167.6 cycles (1.718x) |
@@ -44,12 +45,13 @@ Evidence: `nano12/result.json`, `gate_1000_results.json` (RTL boundary replay on
 - 25/25 ROM banks: DRC 0, antenna 0, min setup **+2.26 ns**, min hold
   **+3.11 ns**; every routed bank netlist was swept over all 512 words and
   matches the BIOS image (25 banks x 512 = 12,800 words, 0 mismatches);
-- legacy 10 ns CPU top after five antenna-repair rounds: DRC **0**, antenna **0**,
+- canonical 10 ns `nanosw` CPU top after five antenna-repair rounds: DRC **0**, antenna **0**,
   setup **+0.290 ns**, hold **+0.202 ns**, Fmax **102.99 MHz**, area
-  **8,937,580 um^2**, 269,636 stdcells; 25 ROM-bank macros + 12 OpenRAM SRAM macros;
-  this legacy top is **not gate-functional** for the 1000-record console.
-- new functional 10×10 mm routed flopmap top: `boundary-10/6_final.v` / `.gds`
-  (483,829 stdcells, 25 ROM banks, 1 MHz); GDS generated, **DRC 0**;
+  **8,937,580 um^2**, 269,636 stdcells; 25 ROM-bank macros + 12 OpenRAM SRAM macros.
+  The canonical mapped `top_final.v` has the correct SRAM wiring; corrected generic
+  mapped netlist replay passes full trace; routed gate replay on the 10 ns top is in progress.
+- old 10×10 mm 1 MHz routed flopmap top: `boundary-10/6_final.v` / `.gds`
+  (483,829 stdcells, 25 ROM banks); GDS generated, **DRC 0**;
   standalone STA setup **+344.74 ns**, hold **0.00 VIOLATED**; final `6_report`
   failed on `PSM-0069 bank_24/VDD`, antenna check reports 36,768 pin violations;
   final signoff is still open and must not be reported as PASS.
@@ -101,9 +103,12 @@ python sources/experiments/p3-opt/candidate_nano_sw/nanosw_boundary_ref_trace_bu
 bash /mnt/d/student-mini-v1-cpu-gpu-build/run_nanosw_boundary_sim.sh
 python sources/experiments/p3-opt/candidate_nano_sw/verify_boundary_1000.py
 
-# routed 10x10 gate-netlist replay (currently IN_PROGRESS in background)
-# see /mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/
-# completion writes fullsoc/routed10_trace_1000.log and routed10_replay_summary.json
+# corrected generic mapped gate replay (PASS; not routed)
+# fullsoc/mapped5_fixed_replay_summary.json, fullsoc/mapped5_fixed_trace_1000.log
+
+# routed gate-netlist replay (IN_PROGRESS in background)
+# canonical 10 ns nanosw replay build/run: /mnt/e/sram_routed_trace_replay/obj_nanosw10
+# old 1 MHz boundary-10 replay: /mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/
 
 # routed top signoff / power
 python sources/experiments/p3-opt/candidate_nano_sw/collect_top_physical.py
@@ -115,12 +120,16 @@ python sources/experiments/p3-opt/candidate_nano_sw/nanosw_power.py
 - The previous `gate_1000_results.json` PASS is an **RTL boundary replay** with
   the reference SDRAM model, not a routed/mapped gate netlist. It is
   reclassified and the file is now `RTL_BOUNDARY_REPLAY_ONLY`.
-- The routed 10×10 flopmap gate-netlist replay is running in the background.
-  Until its complete 1000-record log and `routed10_replay_summary.json` exist,
-  `candidate_gate_1000` is false and `status` is HOLD.
-- The legacy 10 ns / 12 ns physical signoff belongs to a different (SRAM-macro)
-  implementation and cannot be used as D.2 gate-functional signoff for the new
-  routed flopmap top.
+- Correction (2026-12-17): the old fullsoc mapped/routed netlist failure was two
+  ad-hoc `sram_wrap` wiring bugs (byte-truncated wdata, extra registered SRAM read
+  address), not inherent synchronous SRAM macro failure. The corrected generic
+  mapped netlist passed the full 134,101,816-cycle trace with 1000/1000 records,
+  0 mismatches and exact weather Nano tokens (mapping-level gate evidence only).
+- The canonical 10 ns `nanosw` routed gate replay and old 1 MHz `boundary-10`
+  routed gate replay are still running. Until a complete routed 1000-record log
+  exists, `candidate_gate_1000` is false and `status` is HOLD.
+- The old 10×10 1 MHz physical signoff still has hold/antenna/PSM open; the
+  canonical 10 ns (`nanosw`) physical signoff is PASS but not yet gate-replayed.
 - The established Nano baseline 12,581,881 cycles is the baseline basis used by
   the accepted CPU evidence. The same-session RTL baseline is 12,077,850 cycles;
   both comparisons are reported and both exceed 10%.

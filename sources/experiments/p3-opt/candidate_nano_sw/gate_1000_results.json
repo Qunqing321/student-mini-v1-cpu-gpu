@@ -47,7 +47,7 @@
     "dbus_bytes": 6793254,
     "dma_bytes": 480
   },
-  "note": "RTL boundary replay of the full-SoC behavioral RTL with the reference SDRAM model; 1000 records and the 11-token weather Nano session compared. This is NOT a routed or mapped gate-netlist replay. The routed 10x10 gate replay is in progress in fullsoc/routed10_replay.",
+  "note": "RTL boundary replay of the full-SoC behavioral RTL with the reference SDRAM model; 1000 records and the 11-token weather Nano session compared. This is NOT a routed or mapped gate-netlist replay. Correction (2026-12-17): the corrected generic mapped netlist passed the full 134,101,816-cycle trace (fullsoc/mapped5_fixed_replay_summary.json, mapping-level gate evidence); canonical 10 ns nanosw routed gate replay is in progress separately.",
   "console_packaged": "gate/console.log",
   "boundary_packaged": "gate/boundary.v",
   "console_packaged_sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c",
@@ -58,7 +58,7 @@
     "observed_uart_bytes": 0,
     "expected_first_uart_cycle": 4150,
     "evidence": "D:/student-mini-v1-cpu-gpu-build/fullsoc-verilator",
-    "reason": "gate netlist does not boot; no routed 1000-record UART log exists"
+    "reason": "old fullsoc mapped/routed netlist had two ad-hoc sram_wrap wiring bugs (byte-truncated wdata, extra registered SRAM read address) and does not boot; corrected generic mapped replay passes (mapped5_fixed_replay_summary.json), canonical 10 ns routed replay still in progress"
   },
   "is_routed_gate": false,
   "routed10_replay": {

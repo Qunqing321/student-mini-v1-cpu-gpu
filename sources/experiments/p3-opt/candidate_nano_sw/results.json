@@ -133,7 +133,7 @@
     "boundary_sha256": "346374bd73c53b74b65a16c50916456e3e34d6195ffbb4a80e2653beb6b831e0",
     "cycles": 34670602,
     "is_routed_gate": false,
-    "note": "RTL boundary replay with reference SoC SDRAM model; not a routed or mapped gate-netlist replay. See fullsoc/routed10_replay for the in-progress routed replay."
+    "note": "RTL boundary replay with reference SoC SDRAM model; not a routed or mapped gate-netlist replay. The corrected generic mapped netlist later passed the full trace (fullsoc/mapped5_fixed_replay_summary.json); routed replays remain in progress."
   },
   "traffic": {
     "records": {
@@ -280,7 +280,7 @@
     "gds": "physical/gds_manifest.json",
     "power": "power_activity_results.json"
   },
-  "note": "CPU core/ISA/cache unchanged; firmware/ROM-only candidate. RTL 1000/1000 records and 12/12 Nano tokens pass. The earlier gate_1000 claim was reclassified as RTL boundary replay. A routed 10x10 flopmap gate-netlist replay is in progress; final signoff (hold/antenna/PSM/6_report) and the 12-session routed Nano evidence are still open.",
+  "note": "CPU core/ISA/cache unchanged; firmware/ROM-only candidate. RTL 1000/1000 records and 12/12 Nano tokens pass. The earlier gate_1000 claim was reclassified as RTL boundary replay. Correction (2026-12-17): the old fullsoc mapped-netlist failure was two ad-hoc sram_wrap wiring bugs, not synchronous SRAM macro failure; the corrected generic mapped netlist passed the full 134,101,816-cycle trace (1000 records, 0 mismatches). Canonical 10 ns nanosw routed gate replay is in progress; release remains HOLD.",
   "area": {
     "top_instance_area_um2": 8937580.0,
     "baseline_top_instance_area_um2": 8915120.0,
@@ -327,7 +327,7 @@
       8,
       4
     ],
-    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route was not gate-functional."
+    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route failed due to corrected ad-hoc sram_wrap wiring bugs; corrected generic mapped replay passed full trace."
   },
   "version_binding": "version_binding.json",
   "cpu_records_candidate": {
