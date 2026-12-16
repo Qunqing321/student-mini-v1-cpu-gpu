@@ -46,6 +46,7 @@ CORE_FILES = [
     CAND / "cpu_records_baseline_routed.jsonl",
     CAND / "cpu_records_baseline_routed_summary.json",
     CAND / "report/measurements/a2_baseline_routed_evidence.md",
+    CAND / "report/scripts/extract_baseline_routed_records.py",
     CAND / "fullsoc/baseline_routed_gate_run.log",
     CAND / "fullsoc/mapped5_fixed_replay_summary.json",
     CAND / "fullsoc/mapped5_fixed_trace_1000.log",

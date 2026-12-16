@@ -176,8 +176,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/cpu_records_baseline_routed_summary.json",
       "rel": "cpu_records_baseline_routed_summary.json",
       "exists": true,
-      "bytes": 1069,
-      "sha256": "c627bbaba6fc48deb6858b4aafa4a6f9a0b7b5d1013e448b7decec727c7b359c"
+      "bytes": 950,
+      "sha256": "c0c22e3fe529e72e9c5d3608d83d0de7ad6b0224cbb543889620f21adc561ea3"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_baseline_routed_evidence.md",
@@ -185,6 +185,13 @@
       "exists": true,
       "bytes": 2110,
       "sha256": "404b130d3213cbf10afcb632bcff82df1477e776ae9f619bd9f653687ea93a5f"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/extract_baseline_routed_records.py",
+      "rel": "report/scripts/extract_baseline_routed_records.py",
+      "exists": true,
+      "bytes": 4608,
+      "sha256": "0dc2da9bd720d0125a07acde1e25f3d2d457b60a9c5b96b9c449cdef14e11567"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/fullsoc/baseline_routed_gate_run.log",
@@ -2273,8 +2280,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/collect_evidence.py",
       "rel": "scripts/collect_evidence.py",
       "exists": true,
-      "bytes": 10163,
-      "sha256": "9fc7d0f7d461372361a231845916ffa732da4e55028cdf56a3296d01f03d6fae"
+      "bytes": 10228,
+      "sha256": "ae3d29183ebe3d8a4287d9ae75f876e1331429d0e5844b9ed2b092cfc3d70e47"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/compare_ablation_correctness.py",
@@ -2303,6 +2310,13 @@
       "exists": true,
       "bytes": 327,
       "sha256": "93c466321a926a305bde45a5c95b3af135e5544d43c5ca9a0ebd2e14113d7815"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/extract_baseline_routed_records.py",
+      "rel": "scripts/extract_baseline_routed_records.py",
+      "exists": true,
+      "bytes": 4608,
+      "sha256": "0dc2da9bd720d0125a07acde1e25f3d2d457b60a9c5b96b9c449cdef14e11567"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/extract_candidate_cpu_records.py",
