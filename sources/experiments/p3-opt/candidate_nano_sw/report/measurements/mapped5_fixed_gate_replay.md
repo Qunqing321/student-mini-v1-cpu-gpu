@@ -47,9 +47,9 @@ netlist 不能启动归因于“同步 SRAM 宏读延迟与 RTL 异步 cache/reg
 - `fullsoc/mapped5_fixed_trace_mismatch.log`（0 bytes）
 - `fullsoc/mapped5_fixed_replay_summary.json`（含所有输入/输出 SHA-256 与校验结果）
 
-这是**通用映射网表**（无 SRAM 硬宏）的功能门级证据，`is_routed_gate=false`；
-它证明候选 CPU 映射逻辑在修复 wrapper 后是门级功能正确的，但不能当作 routed
-gate 签核 PASS。
+这是 **Yosys mapped 行为网表**（无 `sky130_fd_sc_hd` 标准单元实例、无 SRAM 硬宏）
+的 mapping-level 诊断证据，`is_routed_gate=false`；它证明候选 CPU 的映射逻辑在修复
+wrapper 后是功能正确的，但不是标准单元门级网表，也不能当作 routed gate 签核 PASS。
 
 > 补充静态证明与 2x2 消融（两处缺陷各自单独修复仍在 cycle 4150 失配，二者同时修复才全量 0 mismatch）见 `measurements/phase2_root_cause_sram_mapping.md` / `.json` 与 `scripts/check_routed_sram_mapping.py`；原始 `fullsoc_6_final.v` 的 `din0[31:8]` 常量 0 与 `addr1` 来自 `sram_adr0` DFF 均已在布线网表上做机器检查。另：`mapped5_fixed.v` 是 Yosys 映射级行为网表，含 0 个 `sky130_fd_sc_hd` 单元，因此该 mapped 回放实际不依赖 clean cell library（该库用于原始 routed `fullsoc_6_final.v` 重放）。
 
