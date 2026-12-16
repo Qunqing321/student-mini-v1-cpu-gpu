@@ -65,3 +65,23 @@ substituted as the exact routed bank set.
 The fixed-trace diagnostics in `/mnt/e/sram_routed_trace_replay/out_nanosw10_*`
 used the overwritten combinational banks and are **not** routed-gate signoff
 evidence.
+
+## 5. UART IRQ workaround and `reg_banks_uarthack_gate` (2026-12-17)
+
+During functional gate replay of canonical `nanosw/6_final.v`, the original
+`nanosw-bios` (which enables UART TX IRQ bit 0 in `uart_init`) was found to hang
+in an IRQ0 loop. Root cause is in the inherited canonical/baseline top netlist:
+the synthesized `uart_irq` uses combinational `enable[0] & ~uart_tx_fifo_full`
+instead of the RTL sticky `uart_tx_pending` flop (0 occurrences of
+`uart_tx_pending`/`uart_pending_r[0]` in both `nanosw/6_final.v` and baseline
+`top_final.v`). The working baseline-official BIOS writes only RX enable (`2`)
+initially and gates TX enable only while its TX software ring is non-empty.
+
+For functional replay the firmware was rebuilt with the same TX-enable gating
+workaround (`firmware_workaround/uart_irq_workaround.patch`; only `uart.o`
+changed; candidate P3/Nano objects/image unchanged) and the 25 gate banks were
+re-synthesized from the patched BIOS ROM into
+`/mnt/e/sram_uarthack/reg_banks_uarthack_gate/` (hashes in
+`firmware_workaround/manifest.json`). The canonical top netlist itself is
+unchanged. Proof/diagnosis and full-replay provenance are recorded in
+`routed_gate_uart_irq_workaround.md`.
