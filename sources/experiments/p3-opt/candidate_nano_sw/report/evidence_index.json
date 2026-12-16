@@ -659,8 +659,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/STATUS_ADDENDUM.md",
       "rel": "report/STATUS_ADDENDUM.md",
       "exists": true,
-      "bytes": 18217,
-      "sha256": "3f3d9cd024fed5c01af8de1817e04d1d6e938c85e137145f1da47ebf935ccf88"
+      "bytes": 20169,
+      "sha256": "3fc77809e48640c6aba0daa8c211120680f2424c15b61f7fbff3877cb76a8563"
     }
   ],
   "build_artifacts": [
@@ -852,8 +852,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/STATUS_ADDENDUM.md",
       "rel": "STATUS_ADDENDUM.md",
       "exists": true,
-      "bytes": 18217,
-      "sha256": "3f3d9cd024fed5c01af8de1817e04d1d6e938c85e137145f1da47ebf935ccf88"
+      "bytes": 20169,
+      "sha256": "3fc77809e48640c6aba0daa8c211120680f2424c15b61f7fbff3877cb76a8563"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/ablations/baseline_flags_on/bios/Makefile",

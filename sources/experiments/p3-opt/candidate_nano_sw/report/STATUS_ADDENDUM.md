@@ -249,3 +249,30 @@ top 的最终签核也尚未完成。
 - 详细根因证据：`report/measurements/phase2_root_cause_sram_mapping.md`、`report/measurements/phase2_root_cause_sram_mapping.json`、`report/scripts/check_routed_sram_mapping.py`。
 - 原始布线网表 `fullsoc_6_final.v` 已机器检查：`sram.0.0/0.1.storage` 的 `din0[31:8]` 各 24/24 bits 接 `conb_1 .LO` 常量 0；`addr1[9:0]` 各 10/10 bits 经缓冲追溯到 `sram_adr0[9:0]` Q 端（读地址双重寄存）。
 - 2x2 消融（同 trace/模型）：原始 mapped5 100k 首失配 4150；仅修 wdata 20k 首失配 4150；仅修 read_address 20k 首失配 4150；两处同时修复后 134,101,816 cycles 0 mismatch、11/11 tokens 一致。证明两处缺陷各自独立必要；诊断补丁不是原始 routed netlist，原网表仍 FAIL、整体仍 HOLD。
+
+### 规范 10 ns top 的 latency cuts 与 routed gate 验证口径（2026-12-17 追加）
+
+- 规范 mapped top `top_final.v`（与基线规范 top 逐字节一致）带有基线 CPU
+  物理实现既有的两个 timing-foundation cut：
+  - `rom_request_boundary`：ROM 读 2-cycle（`read_latency_cycles=2`，banks
+    需为 combinational）；
+  - `dfi_output_boundary`：完整 DFI 输出 169-bit 单拍寄存器
+    （`dfi_output_latency_cycles=1`；综合后网表保留 168 个 flop，response[0]
+    被优化）。
+  基线脚本将这一定义为 latency-changed 候选：`cycle_equivalence=false`、
+  `performance_eligible=false`；正确验证口径是连接独立 SDRAM memory
+  environment 并比较 1000 条记录的 payload/状态/选择/原语与 Nano token 状态，
+  原始 cycles/instructions/bus counters 单独记录，不声称 cycle-equivalent。
+- 因此把 pre-cut boundary port trace（`nanosw-boundary-ref-trace/port-trace.txt`）
+  固定喂给 post-cut 规范 routed top 的严格周期对比会出现确定性的 DFI 边界
+  1-cycle 平移与 UART 时序差异（20k 前缀 `mismatches=15873` 等）；这是规范
+  cut 架构的预期结果，不是 P3/Nano 逻辑 bug。详见
+  `report/measurements/canonical_10ns_top_latency_cuts.md`。
+- 已按上述正确口径在 `/mnt/e/sram_routed_trace_replay/nanosw10_mem/` 构建
+  规范 `nanosw` routed top（`6_final.v` SHA `e7853cb0...`）+ 25 routed
+  banks + 12 SRAM sync model + `cpu_memory_environment` 的 Verilator
+  independent-memory harness；完整 1000 条记录 + weather Nano 回放正在运行/
+  待完成，完成前 routed gate 仍记 HOLD，不提前写成 PASS。
+- 修正后的通用 mapped 诊断网表 `mapped5_fixed.v` 的全量 PASS 仍只作为
+  pre-cut mapping-level 诊断证据（证明 sram_wrap 两处修复后的 P3/Nano 逻辑
+  正确），不等同于 post-cut routed top 的 cycle-equivalent 证明。
