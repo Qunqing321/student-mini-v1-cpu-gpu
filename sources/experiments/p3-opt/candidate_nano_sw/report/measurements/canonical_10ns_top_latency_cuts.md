@@ -10,9 +10,14 @@ timing-foundation cut boundaries introduced by the baseline CPU scripts:
 
 1. `rom_request_boundary` (`sources/scripts/student_mini_cpu_rom_request_cut.py`):
    captures the ROM request address and acknowledges after a **two-edge,
-   2-cycle ROM read** (`read_latency_cycles=2`). The 25 banks are therefore
-   expected to be **combinational** (`0` output flops), as in the ORFS `nanosw`
-   routed bank netlists.
+   2-cycle ROM read** (`read_latency_cycles=2`). The bank selector
+   `mini_rom_bank_q` is registered from that captured address, so the 25 banks
+   must **register their `data` outputs** on `sys_clk` (like the delivered
+   baseline banks and candidate physical bank abstracts with clocked LIB
+   timing). Combinational banks misalign data vs selector by one cycle; the
+   current 0-flop ORFS `nanosw` bank directory is a later 2026-12-12 rerun
+   overwrite, not the 300x300 registered banks used for top physical signoff
+   (see `candidate_bank_netlist_provenance.md`).
 2. `dfi_output_boundary` (`sources/scripts/student_mini_cpu_dfi_cut.py`):
    registers the complete **169-bit DFI output tuple** once
    (`dfi_output_latency_cycles=1`; 168 flops survived synthesis because one bit
@@ -35,8 +40,9 @@ post-cut routed `nanosw` top against that trace therefore shows deterministic
 one-cycle DFI boundary differences even when the CPU executes the correct
 firmware:
 
-- `obj_nanosw10` build (routed top + 25 routed banks + 12 SRAM macros +
-  `sky130_clean_lib_nanosw.v` + `sram_sync_model.v`) on the 20k prefix:
+- `obj_nanosw10` build (routed top + the overwritten 25 combinational ORFS
+  `nanosw` bank netlists + 12 SRAM macros + `sky130_clean_lib_nanosw.v` +
+  `sram_sync_model.v`) on the 20k prefix:
   `checked=20000 mismatches=15873 first=1` (strict compare); decoded
   differences are DFI output transitions shifted by one cycle and the reset
   cycle idle/reset values of `dfi_output_boundary`.
@@ -45,9 +51,13 @@ firmware:
   cut changes CPU timing relative to the pre-cut trace and the fixed input
   stream is not an independent memory environment.
 
-These strict-trace mismatches are expected from the documented canonical cut
-architecture, not evidence of a P3/Nano logic bug. They are retained as
-diagnostic data under `/mnt/e/sram_routed_trace_replay/out_nanosw10_*`.
+These strict-trace mismatches combined two effects: the expected canonical
+DFI cut latency and the later overwritten combinational bank netlists (which
+misalign bank data/selector and prevent correct boot). They are diagnostic
+only and retained under `/mnt/e/sram_routed_trace_replay/out_nanosw10_*`.
+The corrected gate replay uses registered candidate banks reconstructed from
+preserved `banks-nanosw-registered` (see below and
+`candidate_bank_netlist_provenance.md`).
 
 ## 3. Correct routed-gate harness
 

@@ -66,9 +66,13 @@ wrapper 后是功能正确的，但不是标准单元门级网表，也不能当
   **+0.202292 ns**、Fmax **102.987 MHz**、DRC 0、antenna 0、面积 8,937,580 µm²、
   269,636 stdcells、12 macros、25 banks；GDS 400,973,334 bytes（SHA-256
   `e7606dce...`）。
-- 25 个 `nanosw` routed ROM bank 网表为组合逻辑（0 flops，区别于基线30-flop
-  registered bank）；bank 内容与 candidate `sim_rom.init` 前 12,420 words 逐字一致
-  （尾部零填充）。
+- 当前 ORFS `nanosw` bank 目录（2026-12-12 重跑覆盖）是组合逻辑（0 flops、
+  500x500）；它**不是** top 物理签核使用的 2026-12-10 300x300 registered
+  candidate banks（bank abstracts 见 `physical/banks/`，clocked LIB）。规范 top
+  的 `mini_rom_bank_q` 要求 bank 寄存输出；组合 bank 会导致数据/选择错拍而不能
+  正常启动。详见 `candidate_bank_netlist_provenance.md`。candidate ROM 内容
+  在 `banks-nanosw` / `banks-nanosw-registered` 中都与 `sim_rom.init` 前
+  12,420 words 逐字一致（尾部零填充）。
 - 规范 10 ns routed top 的 Verilator 门级回放构建正在独立目录
   `/mnt/e/sram_routed_trace_replay/obj_nanosw10` 运行（尚未完成）；在 1000 条
   日志完成前 routed gate 仍是 **HOLD**，不得写成 PASS。

@@ -7,6 +7,7 @@
   "records": 1000,
   "expected_records": 1000,
   "record_mismatches": 0,
+  "mismatch_examples": [],
   "tokens": [
     67,
     69,
@@ -35,6 +36,6 @@
   ],
   "cpu_complete": true,
   "native_complete": true,
-  "provenance": "physical/cpu/top/6_final.v.gz decompressed SHA 61fae782... + 25 delivered routed banks; validated live SDRAM model; see qa_response_results.json baseline entry",
-  "note": "Extracted from the preserved baseline-timing-live-sdram-ext/run.log (routed baseline gate replay with live SDRAM model). Cycles match RTL because this is the delivered routed top with registered banks; verify payload comparison to golden."
+  "provenance": "physical/cpu/top/6_final.v.gz SHA 61fae782... + 25 delivered routed banks; validated live SDRAM model; see candidate/qa_response_results.json baseline section",
+  "note": "Baseline-routed place of A2; extracted from preserved baseline-timing-live-sdram-ext/run.log."
 }

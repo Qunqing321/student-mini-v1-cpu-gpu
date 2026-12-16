@@ -57,6 +57,7 @@ CORE_FILES = [
     CAND / "report/measurements/phase2_root_cause_sram_mapping.md",
     CAND / "report/measurements/phase2_root_cause_sram_mapping.json",
     CAND / "report/measurements/canonical_10ns_top_latency_cuts.md",
+    CAND / "report/measurements/candidate_bank_netlist_provenance.md",
     CAND / "report/scripts/check_routed_sram_mapping.py",
     CAND / "fullsoc/gate_top.sv",
     CAND / "fullsoc/replay_progress.cpp",

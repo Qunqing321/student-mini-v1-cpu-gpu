@@ -254,8 +254,13 @@ top 的最终签核也尚未完成。
 
 - 规范 mapped top `top_final.v`（与基线规范 top 逐字节一致）带有基线 CPU
   物理实现既有的两个 timing-foundation cut：
-  - `rom_request_boundary`：ROM 读 2-cycle（`read_latency_cycles=2`，banks
-    需为 combinational）；
+  - `rom_request_boundary`：ROM 读 2-cycle（`read_latency_cycles=2`）；bank
+    selector `mini_rom_bank_q` 又寄存一拍，因此 25 个 ROM bank 必须寄存 `data`
+    输出（与基线 bank 及候选物理 bank abstract 的 clocked LIB timing 一致）；
+    组合 bank 会使数据与 bank selector 错开一拍无法正常启动。2026-12-12 的
+    ORFS `nanosw` bank 目录是从 combinational `banks-nanosw` 重跑覆盖的
+    500x500/0-flop 结果，不是 top 物理签核使用的 300x300 registered banks；详见
+    `report/measurements/candidate_bank_netlist_provenance.md`；
   - `dfi_output_boundary`：完整 DFI 输出 169-bit 单拍寄存器
     （`dfi_output_latency_cycles=1`；综合后网表保留 168 个 flop，response[0]
     被优化）。
