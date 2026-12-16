@@ -1,0 +1,2 @@
+trace events=1046 end=100000
+DONE checked=99999 mismatches=95850 first=4150 cpu=0 native=0

@@ -243,3 +243,9 @@ top 的最终签核也尚未完成。
   / `physical/fullsoc_physical_results.json` 已同步更正说明，但 `status` 仍为
   `HOLD`、`candidate_gate_1000=false`、`promote=false`：在规范 10 ns routed gate
   1000 条回放完成并补齐其余签核项前不得晋升。
+
+### 根因静态证明与 2x2 消融补充（2026-12-17）
+
+- 详细根因证据：`report/measurements/phase2_root_cause_sram_mapping.md`、`report/measurements/phase2_root_cause_sram_mapping.json`、`report/scripts/check_routed_sram_mapping.py`。
+- 原始布线网表 `fullsoc_6_final.v` 已机器检查：`sram.0.0/0.1.storage` 的 `din0[31:8]` 各 24/24 bits 接 `conb_1 .LO` 常量 0；`addr1[9:0]` 各 10/10 bits 经缓冲追溯到 `sram_adr0[9:0]` Q 端（读地址双重寄存）。
+- 2x2 消融（同 trace/模型）：原始 mapped5 100k 首失配 4150；仅修 wdata 20k 首失配 4150；仅修 read_address 20k 首失配 4150；两处同时修复后 134,101,816 cycles 0 mismatch、11/11 tokens 一致。证明两处缺陷各自独立必要；诊断补丁不是原始 routed netlist，原网表仍 FAIL、整体仍 HOLD。

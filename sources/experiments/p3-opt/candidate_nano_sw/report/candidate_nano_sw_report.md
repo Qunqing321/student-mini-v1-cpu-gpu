@@ -139,7 +139,7 @@
   - `baseline_flags_on` P1 19,845.60 / P2 33,804.77 / P3 89,352.40 / Nano 10,911,211（−13.28%）
   - 结论：P3 收益主要来自 P3 scalar/operator 源码；Nano 收益决定性依赖 Nano expert 源码 + `-O2`/gc-sections flags；full 与 nano_only 的 3.3% 差异说明代码布局取舍；五变体 1000 records + 11 tokens 0 mismatch
 - **D.4 小模型变快**：主指标 P3 full session E2E，−24.25%（≥2%）→ 2/2
-- **D.5 代价报全**：旧 10 ns top 的 area/power/energy/traffic 数据齐全（面积 +0.25%、P3 power −3.26%、energy −27.30/−27.76/−40.19%、traffic cycles −27.14%、ibus −47.17%、dbus −7.51%）；但新 10×10 routed top 尚未有 30-seed power/energy/area 对比，且 antenna/PSM 物理代价未纳入；最终 routed 版本的 D.5 仍需补齐（不得把旧数字当作新 route 的实测）
+- **D.5 代价报全**：规范 10 ns `nanosw` 签核对象（routed netlist SHA `e7853cb0...`，SPEF SHA `be4266...`）已有完整 area/power/energy/traffic 证据（`measurements/d5_canonical_nanosw_top.json`，30 条逐 seed 记录在 `power_activity_results.json`）：面积 +0.25%（8,937,580 vs 8,915,120 µm²，bank 面积 −2.69%）、30-seed 平均功耗 P1 178.020 / P2 178.017 / P3 178.027 mW（相对 baseline −1.26/−1.53/−3.26%）、能量 −27.30/−27.76/−40.19%、traffic cycles −27.14% / ibus −47.17% / dbus −7.51%、annotation min 98.7445%（unannotated 1.2555%）；decomposition 已列明 OpenRAM internal power 排除、Nano 能量为基于 P3 power 的估计。旧 10×10 1 MHz route 的 30-seed power 仍需另行重测；规范 10 ns 对象在 D.5 上已齐，仅剩 routed gate 1000 条回放与最终签核
 
 ## 7. A4 复现入口
 

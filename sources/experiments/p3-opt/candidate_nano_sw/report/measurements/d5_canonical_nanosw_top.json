@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nanosw-d5-canonical-top-cost-evidence",
+  "status": "PASS_EVIDENCE_ON_CANONICAL_10NS_ROUTED_TOP_GATE_REPLAY_PENDING",
+  "signoff_object": {
+    "name": "canonical ORFS nanosw 10 ns CPU top (VexRiscv_Full_4k, 12 SRAM macros, 25 nanosw ROM banks)",
+    "mapped_top_final": "/mnt/d/student-mini-v1-cpu-gpu-build/top_final.v",
+    "mapped_top_final_sha256": "61fae7826ea8a187a77044acdb06fa795c14851279d8ad6025fdc05ecaeeb32a",
+    "routed_netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/nanosw/6_final.v",
+    "routed_netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
+    "spef_sha256": "be426603df956f34480ea7518ba460d88ce021bbbb44472bcb39446d7435641d",
+    "sdc_sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f",
+    "def_sha256": "8bbb748e3bfed598d0180c42d8b6d9a9b84d60a72438d452f6f119e479169a57",
+    "gds_sha256": "e7606dce3ef478aca4837cbb5c7347c682944454551e06e1e891e2f0a0faafc0",
+    "gds_bytes": 400973334,
+    "clock_ns": 10,
+    "clock_hz": 100000000,
+    "corner": {
+      "process": "sky130hd tt",
+      "voltage_v": 1.8,
+      "temperature_c": 25,
+      "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
+    }
+  },
+  "area": {
+    "top_instance_area_um2": 8937580.0,
+    "baseline_top_instance_area_um2": 8915120.0,
+    "top_area_delta_percent": 0.2519315499959651,
+    "bank_total_area_um2": 370787.09,
+    "baseline_bank_total_area_um2": 381043.16,
+    "bank_area_delta_percent": -2.69,
+    "stdcells": 269636
+  },
+  "power": {
+    "status": "PASS",
+    "kind": "candidate-nanosw-cpu-gate-activity-power",
+    "frequency_hz": 100000000,
+    "seeds_per_operator": 10,
+    "records": 30,
+    "window_instrumentation_cycles": [
+      93,
+      94,
+      96
+    ],
+    "trace": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-run/weather/port-trace-inputs.txt",
+    "console": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-run/weather/console.log",
+    "annotation_percent_min": 98.74454619552189,
+    "unannotated_percent_max": 1.255453804478113,
+    "summary_mean_mw": {
+      "p1": 178.01968944735205,
+      "p2": 178.01726021756267,
+      "p3": 178.02731292798495
+    },
+    "baseline_mean_mw": {
+      "p1": 180.29675245740847,
+      "p2": 180.78779445909186,
+      "p3": 184.02566716287117
+    },
+    "delta_vs_baseline_percent": {
+      "p1": -1.2629528702100912,
+      "p2": -1.5324785889547978,
+      "p3": -3.2595204393838184
+    },
+    "mean_energy_j": {
+      "p1": 2.239968364868872e-05,
+      "p2": 2.2439794872000136e-05,
+      "p3": 5.906020330036919e-05
+    },
+    "baseline_mean_energy_j": {
+      "p1": 3.080990096890817e-05,
+      "p2": 3.106428011180126e-05,
+      "p3": 9.875284760294614e-05
+    },
+    "energy_delta_percent": {
+      "p1": -27.297125455569066,
+      "p2": -27.763351375796727,
+      "p3": -40.19392378655092
+    },
+    "nano_energy_estimate": {
+      "basis": "P3 mean routed-gate power over the full-session E2E time; estimate, not a separate Nano SAIF window",
+      "baseline_ms": 125.819,
+      "candidate_ms": 95.305,
+      "baseline_mj": 22.399218485286138,
+      "candidate_mj": 16.966893058601606,
+      "reduction_percent": -24.252298937362394
+    },
+    "macro_power": {
+      "internal_power_groups_removed": {
+        "vortex_sp_32x1024_w4_TT_1p8V_25C.lib": 4
+      },
+      "note": "OpenRAM analytical internal power excluded; pin switching and leakage retained."
+    },
+    "vectorless_report": {
+      "status": "PASS",
+      "groups": {
+        "Sequential": {
+          "internal_w": 0.076,
+          "switching_w": 0.000764,
+          "leakage_w": 1.55e-07,
+          "total_w": 0.0768
+        },
+        "Combinational": {
+          "internal_w": 0.00222,
+          "switching_w": 0.00452,
+          "leakage_w": 1.22e-07,
+          "total_w": 0.00674
+        },
+        "Clock": {
+          "internal_w": 0.0467,
+          "switching_w": 0.038,
+          "leakage_w": 3.47e-08,
+          "total_w": 0.0847
+        },
+        "Macro": {
+          "internal_w": 969000000.0,
+          "switching_w": 0.0,
+          "leakage_w": 0.000422,
+          "total_w": 969000000.0
+        },
+        "Total": {
+          "internal_w": 969000000.0,
+          "switching_w": 0.0433,
+          "leakage_w": 0.000422,
+          "total_w": 969000000.0
+        }
+      },
+      "stdcell_clock_total_mw": 168.24,
+      "macro_internal_note": "OpenRAM analytical internal power is uncharacterised (9.69e8 W in the report); excluded."
+    },
+    "per_seed_records_file": "power_activity_results.json",
+    "per_seed_netlist_sha256_all_match": true,
+    "per_seed_spef_sha256_all_match": true,
+    "per_seed_output_mismatches_total": 0
+  },
+  "traffic": {
+    "records": {
+      "baseline": {
+        "cycles": 47585882,
+        "instructions": 23006955,
+        "ibus_bytes": 15287872,
+        "dbus_bytes": 7344766,
+        "dma_bytes": 480
+      },
+      "candidate": {
+        "cycles": 34670602,
+        "instructions": 19473310,
+        "ibus_bytes": 8076832,
+        "dbus_bytes": 6793254,
+        "dma_bytes": 480
+      },
+      "cycles_delta_percent": -27.14,
+      "ibus_delta_percent": -47.17,
+      "dbus_delta_percent": -7.51
+    },
+    "nano": {
+      "baseline": {
+        "cycles": 12077850,
+        "instructions": 7845041,
+        "ibus_bytes": 1979712,
+        "dbus_bytes": 1916236,
+        "dma_bytes": 0
+      },
+      "candidate": {
+        "cycles": 9530542,
+        "instructions": 6218094,
+        "ibus_bytes": 1536896,
+        "dbus_bytes": 1371424,
+        "dma_bytes": 0
+      }
+    }
+  },
+  "evidence_sha256": {
+    "power_activity_results.json": "eeebd3f6a21ad3d0622690a09e743255314b67611008d7e716be9a1d3259e1ca",
+    "results.json": "c7387782eb2471f554b3290222e58e6dfc5a9a1d866914337839bc9a5586d0be",
+    "physical/top_physical_results.json": "30ba5911f094a771ce520224ee07fcc796660ac64341d36ed5623dbf8ff54284"
+  },
+  "note": "D.5 cost evidence (area, 30-seed workload power/energy, traffic) is on the exact canonical nanosw 10 ns routed top netlist/SPEF (netlist sha e7853cb0..., spef be4266...). Final promotion still requires the canonical 10 ns routed gate 1000-record replay to complete; OpenRAM macro internal power is excluded and Nano energy is an estimate from P3 power over full-session time."
+}

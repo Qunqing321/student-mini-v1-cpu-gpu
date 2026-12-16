@@ -8,6 +8,7 @@
 > - 新 route 独立 STA：setup +344.74 ns、hold 0.00 VIOLATED；`6_report` 失败于 PSM-0069 bank_24/VDD；天线 36,768 pin violations；`6_final.sdc` 未生成；仍非最终签核 PASS。
 > - A1.4 版本绑定已补 `version_binding.json` / `VERSION_BINDING.md`；A2 的 candidate 逐题 1000 题记录、A3.5 的 12 会话 routed token 仍缺；B2.1/B2.2 原主改动历史记录缺失，已由 2026-12-16 预注册 `baseline_flags_on` 新实验补充（`measurements/b2_prediction_new_experiment.md`）；A3.2 仍为答非所问；A4.1 仍受外部工具链限制。
 > - `verify_all.py` 与 `verify_candidate_numbers.py` 的硬编码盘符路径已改为相对路径，并加入 status/gate 一致性检查。
+> - **2026-12-17 根因更正**：旧 fullsoc mapped/routed 失败来自 `full_soc_banked5.v` / `mapped5_merged.v` 的 `sram_wrap` 两处接线错误（`wdata` 截断为低 8 位；SRAM 读地址误用已寄存的 `sram_adr0[9:0]` 多一拍），不是同步 SRAM 宏本质不匹配。两处缺陷在原始 `fullsoc_6_final.v` 中由静态检查确认（`measurements/phase2_root_cause/routed_sram_static_check.json`）；2x2 消融显示各自单独修复仍在 cycle 4150 失配，同时修复后的通用 mapped 网表 `mapped5_fixed.v` 全量 134,101,816 cycles 0 mismatch（mapping-level gate，`is_routed_gate=false`，不是 routed 签核 PASS），证据见 `measurements/phase2_root_cause_sram_mapping.md` / `.json`。规范 10 ns `nanosw` routed gate 回放仍未完成，整体仍 `HOLD` / `candidate_gate_1000=false` / `promote=false`。
 
 
 状态说明：`有`=文件存在且可核对；`待补`=需要从构建目录或新实验补齐；`FAIL/HOLD`=现有记录明确失败。
