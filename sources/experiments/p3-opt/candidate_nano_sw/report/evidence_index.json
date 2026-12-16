@@ -128,7 +128,7 @@
       "rel": "physical/fullsoc_physical_results.json",
       "exists": true,
       "bytes": 30762,
-      "sha256": "7fc85432d060e2e188437c7775c5612409148a065c6725d2aad6b324a9785d5a"
+      "sha256": "7c6e66d0c542feddff792da304bc5e3cb029c0e8e769d583f3287b9c273fdf4e"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/gds_manifest.json",
@@ -310,7 +310,7 @@
       "rel": "report/measurements/routed10_antenna_prep.md",
       "exists": true,
       "bytes": 7684,
-      "sha256": "54bd3be4d33ae88da6fb0a0b7b416ac49f6686782140070ee503306d6af1222a"
+      "sha256": "a57d3aab3f5af75e9233e3005230452cbc45dc60112daf297fe974bd9b4d850f"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_original_summary.md",
@@ -675,7 +675,7 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
       "exists": true,
       "file_count": 10160,
-      "bytes": 10324507096
+      "bytes": 10324507403
     }
   ],
   "referenced_hints": [
@@ -766,8 +766,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/out-routed-full/console.log",
       "rel": "fullsoc-trace-routed10/out-routed-full/console.log",
       "exists": true,
-      "bytes": 171462,
-      "sha256": "c54d312df04f7dd1697ea4d0d48bf5028ef17fe7e2314b91773b8a45459b2bdd"
+      "bytes": 171769,
+      "sha256": "857fbc26d87f23c1f35e90d0a98226cb0e1331cddd96f5d5241568b984848043"
     }
   ],
   "report_workspace_files": [
@@ -1476,14 +1476,14 @@
       "rel": "measurements/routed10_antenna_prep.md",
       "exists": true,
       "bytes": 7684,
-      "sha256": "54bd3be4d33ae88da6fb0a0b7b416ac49f6686782140070ee503306d6af1222a"
+      "sha256": "a57d3aab3f5af75e9233e3005230452cbc45dc60112daf297fe974bd9b4d850f"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_runner_start.log",
       "rel": "measurements/routed10_antenna_runner_start.log",
       "exists": true,
       "bytes": 507,
-      "sha256": "643a103caf32f18d372656f35fe459bf68882270f782dba342cd9d30763fbe77"
+      "sha256": "763fbf374dc58c51b333b398e2770199d7cd0ef0620bbce3a12eeb1f5c8ad613"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_b1_handcalc.md",

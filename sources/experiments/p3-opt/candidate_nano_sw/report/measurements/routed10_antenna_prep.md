@@ -128,7 +128,7 @@ python3 /mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano
 
 整体状态仍为 **HOLD**；本文件只记录 antenna 准备，不代表 antenna 已修复。
 
-## 7. 已启动状态（2026-12-16 18:10）
+## 7. 已启动状态（2026-12-16 18:15）
 
 - 已启动独立 ECO 副本 antenna runner：round 1 `default` 模式；
   输入 `/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb`；

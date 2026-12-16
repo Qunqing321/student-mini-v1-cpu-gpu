@@ -640,7 +640,7 @@
         "background_replay_unaffected": true,
         "note": "Preparation only; antenna repair not started; overall HOLD",
         "launch": {
-          "started": "2026-12-16T18:10:22",
+          "started": "2026-12-16T18:15:08",
           "runner_log": "/mnt/e/routed10_eco_antenna/runner.log",
           "state": "/mnt/e/routed10_eco_antenna/antenna_run_state.json",
           "workdir": "/mnt/e/routed10_eco_antenna",
