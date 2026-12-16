@@ -142,3 +142,19 @@ python3 /mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano
   - `--threads 2`，机器共 16 CPU，两个 routed 回放仍各占约 99.9% CPU。
 - 启动观测：两个 routed 进程（PID 938/6841）持续运行、`mismatches=0`；
   antenna round 1 已加载输入并处于运行中；当前内存 guard 生效。
+
+## 8. Round 1 default 失败与 jumper-only 重试（2026-12-16）
+
+- Round 1 `default` 模式于 18:15:08 启动，19:57:44 失败（6155.6 秒）：
+  - 初始 antenna violations 为 11025 nets（36768 pins）；
+  - `repair_antennas` 已成功插入 78,060 个 diodes 并 legalize 1836 cells；
+  - 随后在 `repair_antennas` 内部 3D maze routing 报
+    `[ERROR GRT-0183] Net _0943571_: heap underflow during 3D maze routing`，
+    OpenROAD 返回码 1；未生成输出 ODB。
+  - 失败日志保留：
+    `report/measurements/routed10_antenna_round1_default_failed.log`。
+- 失败期间内存 guard 未触发（`hard_memory_abort=false`），两个 routed 回放
+  始终正常运行且 mismatches=0。
+- 已在同一 PSM/orientation 修复的 prefill ODB 上启动 `jumper_only` 重试
+  （19:59:43 启动）：仅做金属 jumper，不插入 78k diode；沿用 nice=5、
+  `oom_score_adj=1000`、2.5 GB hard guard 和 threads=2。

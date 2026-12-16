@@ -127,8 +127,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/fullsoc_physical_results.json",
       "rel": "physical/fullsoc_physical_results.json",
       "exists": true,
-      "bytes": 30762,
-      "sha256": "7c6e66d0c542feddff792da304bc5e3cb029c0e8e769d583f3287b9c273fdf4e"
+      "bytes": 31767,
+      "sha256": "300c37efb2144887e7db143840f1c35b15d42da704fd9e4916d43e62febecec5"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/gds_manifest.json",
@@ -309,8 +309,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_prep.md",
       "rel": "report/measurements/routed10_antenna_prep.md",
       "exists": true,
-      "bytes": 7684,
-      "sha256": "a57d3aab3f5af75e9233e3005230452cbc45dc60112daf297fe974bd9b4d850f"
+      "bytes": 8631,
+      "sha256": "ff01f841761656efbc96968842dd938530dbd84855989dfae17fce971e063202"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_original_summary.md",
@@ -674,8 +674,8 @@
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
       "exists": true,
-      "file_count": 10160,
-      "bytes": 10324507403
+      "file_count": 10161,
+      "bytes": 10324519973
     }
   ],
   "referenced_hints": [
@@ -759,15 +759,15 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/run-routed-full.log",
       "rel": "fullsoc-trace-routed10/run-routed-full.log",
       "exists": true,
-      "bytes": 4385,
-      "sha256": "50c6ca16ffed359d52d40c67e701b0d18c6c8678c198b88e5c55985250b4dbe1"
+      "bytes": 4819,
+      "sha256": "a71e29841d845e67e034c1799f20610be8a5c739fea5fdacbaf0caf6b92f51a1"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/out-routed-full/console.log",
       "rel": "fullsoc-trace-routed10/out-routed-full/console.log",
       "exists": true,
-      "bytes": 171769,
-      "sha256": "857fbc26d87f23c1f35e90d0a98226cb0e1331cddd96f5d5241568b984848043"
+      "bytes": 184081,
+      "sha256": "62648c8acbd5ba943409f12c60312bc613e97cf8572cd7f4415552eee55cb049"
     }
   ],
   "report_workspace_files": [
@@ -1475,8 +1475,29 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_prep.md",
       "rel": "measurements/routed10_antenna_prep.md",
       "exists": true,
-      "bytes": 7684,
-      "sha256": "a57d3aab3f5af75e9233e3005230452cbc45dc60112daf297fe974bd9b4d850f"
+      "bytes": 8631,
+      "sha256": "ff01f841761656efbc96968842dd938530dbd84855989dfae17fce971e063202"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_default_failed.log",
+      "rel": "measurements/routed10_antenna_round1_default_failed.log",
+      "exists": true,
+      "bytes": 21798,
+      "sha256": "be5181eaf2a9862578a7f037b63f0e7c089fcde12bf5135b7be754828f7065bd"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_jumper_start.log",
+      "rel": "measurements/routed10_antenna_round1_jumper_start.log",
+      "exists": true,
+      "bytes": 467,
+      "sha256": "04efcc8ed56736477160c40f40d627b9406d9d8adad10523307b943675481821"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_runner_failed.log",
+      "rel": "measurements/routed10_antenna_round1_runner_failed.log",
+      "exists": true,
+      "bytes": 606,
+      "sha256": "171cad53228ddc53bf9de53fa097ea948545a474c6e8f369f5fa0f103be2a419"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_runner_start.log",

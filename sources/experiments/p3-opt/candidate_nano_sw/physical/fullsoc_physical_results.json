@@ -538,7 +538,7 @@
         "note": "PSM connectivity fixed and checked on equivalent pre-fill ECO copy; final fill ODB readback confirms 50 met5 straps and 875 M4M5 vias; no final signoff or PROMOTE claim"
       },
       "antenna_prep": {
-        "status": "ANTENNA_REPAIR_RUNNING_ROUND1_DEFAULT_ON_ECO_COPY_WITH_MEMORY_GUARD",
+        "status": "ROUND1_DEFAULT_FAILED_GRT0183_RETRYING_JUMPER_ONLY",
         "evidence": "report/measurements/routed10_antenna_prep.md",
         "original_report": {
           "path": "/home/qunqing/OpenROAD-flow-scripts/flow/reports/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/drt_antennas.log",
@@ -653,7 +653,28 @@
             "threads": 2,
             "max_rounds": 8,
             "note": "antenna OpenROAD child is designed to be killed before any routed replay; background routed PIDs 938/6841 remain running"
+          },
+          "jumper_retry": {
+            "started": "2026-12-16T19:59:43",
+            "modes": [
+              "jumper"
+            ],
+            "log": "/mnt/e/routed10_eco_antenna/runner_jumper.log",
+            "safety": "same oom_score_adj=1000, nice=5, hard memory guard 2500 MB; background replays PID 938/6841 unaffected"
           }
+        },
+        "round1_default_failure": {
+          "started": "2026-12-16T18:15:08",
+          "ended": "2026-12-16T19:57:44",
+          "seconds": 6155.6,
+          "before_net_violations": 11025,
+          "diodes_inserted": 78060,
+          "legalized_cells": 1836,
+          "returncode": 1,
+          "error": "GRT-0183 Net _0943571_: heap underflow during 3D maze routing",
+          "log": "report/measurements/routed10_antenna_round1_default_failed.log",
+          "replays_affected": false,
+          "note": "failure occurred inside repair_antennas before detailed_route; no output ODB produced; rerouted replays continued with mismatches=0"
         }
       }
     }
