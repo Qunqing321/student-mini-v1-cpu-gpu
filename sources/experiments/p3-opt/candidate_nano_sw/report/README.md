@@ -9,7 +9,7 @@
 - 全 SoC 物理：`PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL`
   - 12 ns fullsoc: setup +0.071342 ns, hold +0.345554 ns, DRC 0, antenna 0, GDS 443,907,878 bytes
   - 10 ns top: setup +0.290046 ns, hold +0.202292 ns, DRC 0, antenna 0, GDS 400,973,334 bytes
-- RTL 证据：1000/1000 records，12/12 Nano（RTL boundary replay，不是 routed gate）
+- RTL 证据：1000/1000 records，12/12 Nano（RTL boundary replay，不是 routed gate）；baseline-routed 布局后网表逐题记录 1000/1000 payload exact 已提取（`cpu_records_baseline_routed.jsonl`，`measurements/a2_baseline_routed_evidence.md`）
 - 修正后通用 mapped 网表全量回放：**PASS**（134,101,816 cycles，1000/1000 records，0 mismatch，11/11 weather Nano tokens；`is_routed_gate=false`）
 - Routed gate：尚无完成 PASS 的 routed 1000 条日志；旧 fullsoc 网表失败，规范 10 ns `nanosw` 与旧 1 MHz `boundary-10` 回放仍在运行；`candidate_gate_1000=false`，`promote=false`，`status=HOLD`
 - 根因更正：旧 fullsoc 失败来自 `sram_wrap` 两处 ad-hoc 接线 bug（截断 wdata、寄存后的读地址），不是同步 SRAM 宏读延迟本质不匹配

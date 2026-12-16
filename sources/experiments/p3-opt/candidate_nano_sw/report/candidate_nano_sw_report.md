@@ -62,7 +62,7 @@
 ## 3. A 合规与可复现
 
 - **A1 SPEC**：类型/范围/舍入/版本绑定遵循 `SPEC.json`；候选不改数值合同和 CPU core/ISA。A1.4 的硬件/模型/测试集/工具链版本与 SHA 已汇总到 `version_binding.json` / `VERSION_BINDING.md`；A1.2/A1.3 的 1000 条基线与场景覆盖见 `report/measurements/a1_cpu_case_coverage.json`。
-- **A2**：RTL 1000/1000；已从 `nano12/q00-console.log` 提取 candidate RTL 1000 题逐题记录 `cpu_records_candidate.jsonl`（0 payload mismatch；与 baseline `data/records/cpu.jsonl` 对齐，见 `cpu_records_candidate_summary.json` / `report/measurements/a1_cpu_case_coverage.json`）。修正后通用 mapped 网表全量回放 PASS（mapping-level gate，非 routed）；规范 10 ns routed top 与旧 1 MHz flopmap routed 回放仍在运行，baseline-routed 与 candidate-routed 逐题门级结果仍缺，四格仍不齐，按当前口径系数 ≤ ×0.7。
+- **A2**：RTL 1000/1000；已从 `nano12/q00-console.log` 提取 candidate RTL 1000 题逐题记录 `cpu_records_candidate.jsonl`（0 payload mismatch；与 baseline `data/records/cpu.jsonl` 对齐，见 `cpu_records_candidate_summary.json` / `report/measurements/a1_cpu_case_coverage.json`）。**baseline-routed** 逐题记录已从保留的 delivered routed top + 25 delivered routed banks live-SDRAM 回放日志提取：`cpu_records_baseline_routed.jsonl`（1000 条、0 payload mismatch、11 tokens exact、`fullsoc/baseline_routed_gate_run.log`，见 `measurements/a2_baseline_routed_evidence.md`）。修正后通用 mapped 网表全量回放 PASS（mapping-level 诊断，非 routed）；**candidate-routed** 规范 10 ns `nanosw` routed top 的 independent-memory 回放尚在进行；四格中 baseline RTL / candidate RTL / baseline routed 已齐，candidate routed 完成后补齐。
 - **A3 Nano**：
   - A3.1 12 冻结题 token 一致：1/1
   - A3.2 开放问题：√5 回答“我无法获知实时天气”答非所问，报告已如实说明（按 0/1）
