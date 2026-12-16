@@ -22,6 +22,8 @@ pwr = json.loads((CAND / "power_activity_results.json").read_text(encoding="utf-
 top = json.loads((CAND / "physical/top_physical_results.json").read_text(encoding="utf-8"))
 full = json.loads((CAND / "physical/fullsoc_physical_results.json").read_text(encoding="utf-8"))
 promo = json.loads((CAND / "promotion.json").read_text(encoding="utf-8"))
+mapped = json.loads((CAND / "fullsoc/mapped5_fixed_replay_summary.json").read_text(encoding="utf-8"))
+d5 = json.loads((CAND / "report/measurements/d5_canonical_nanosw_top.json").read_text(encoding="utf-8"))
 
 chk("release status HOLD", r.get("status") == "HOLD", r.get("status"))
 chk("candidate_gate_1000 false", r["gates"].get("candidate_gate_1000") is False)
@@ -44,6 +46,18 @@ chk("baseline 12558/candidate 12420", res["rom"]["baseline_words"] == 12558 and 
 chk("results status matches release", res.get("status") == r.get("status"), (res.get("status"), r.get("status")))
 chk("promotion status matches release", promo.get("status") == r.get("status"), (promo.get("status"), r.get("status")))
 chk("promotion gate_1000 matches release", promo["gates"].get("candidate_gate_1000") == r["gates"].get("candidate_gate_1000"))
+chk("mapped5_fixed full replay PASS 134101816 cycles/1000 records",
+    mapped.get("status") == "PASS" and mapped.get("is_routed_gate") is False
+    and mapped.get("checked_cycles") == 134101816 and mapped.get("records_seen") == 1000
+    and mapped.get("record_mismatches") == 0 and mapped.get("nano_match") is True)
+chk("corrected root cause recorded",
+    "sram_wrap" in full.get("correction_2026_12_17", {}).get("root_cause", "")
+    and "truncated wdata" in r["corrections"][1])
+chk("canonical 10ns D.5 area/power summary matches results",
+    abs(d5["area"]["top_instance_area_um2"] - res["area"]["top_instance_area_um2"]) < 1e-6
+    and abs(d5["power"]["summary_mean_mw"]["p3"] - pwr["summary"]["p3"]["mean_total_mw"]) < 1e-9
+    and d5["power"]["records"] == 30
+    and d5["signoff_object"]["routed_netlist_sha256"] == res["top_physical"]["netlist_sha256"])
 
 passed = sum(1 for _, ok, _ in checks if ok)
 print(f"summary: {passed}/{len(checks)} checks passed")
