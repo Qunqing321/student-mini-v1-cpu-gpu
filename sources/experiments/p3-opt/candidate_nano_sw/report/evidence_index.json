@@ -127,8 +127,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/fullsoc_physical_results.json",
       "rel": "physical/fullsoc_physical_results.json",
       "exists": true,
-      "bytes": 32802,
-      "sha256": "b612be5ddc4f6d92d4532bc54eb868880c53a5c7dc55c808e07e4acd06d09e1d"
+      "bytes": 32439,
+      "sha256": "f32f4cfca94bf51ffe6719540ab7066b5a8b778c7105d22ba82fe1cf9b29c70c"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/gds_manifest.json",
@@ -309,8 +309,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_prep.md",
       "rel": "report/measurements/routed10_antenna_prep.md",
       "exists": true,
-      "bytes": 9716,
-      "sha256": "70d7ae5665244c0d86b38b9fe3a54dea529323fe176d8a3ed2d04d404cb445df"
+      "bytes": 9422,
+      "sha256": "5b75b9f5b4c17f48327f655a9ad672e857089ad26780afe96872ac9b945e2a10"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_original_summary.md",
@@ -675,7 +675,7 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
       "exists": true,
       "file_count": 10161,
-      "bytes": 10324539442
+      "bytes": 10324546161
     }
   ],
   "referenced_hints": [
@@ -759,15 +759,15 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/run-routed-full.log",
       "rel": "fullsoc-trace-routed10/run-routed-full.log",
       "exists": true,
-      "bytes": 5269,
-      "sha256": "8ebc8c58853b105e90dcfb30d51777d0fc34f5865d0b4b2d8a00de5258284029"
+      "bytes": 5619,
+      "sha256": "28d09712a2fe94b1645a7b05f0cf17871fc592f0100216f6fc8ddabac2049b3f"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/out-routed-full/console.log",
       "rel": "fullsoc-trace-routed10/out-routed-full/console.log",
       "exists": true,
-      "bytes": 202790,
-      "sha256": "df256f4fb67af45b5bd97a3ea262eeb890ef17d0ea9c3ad9138f3cfb454fccea"
+      "bytes": 209159,
+      "sha256": "9aa44187f4370360167ac6b7a4ced15f2668963ef1d05042a9c8b799e67649c4"
     }
   ],
   "report_workspace_files": [
@@ -1475,8 +1475,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_prep.md",
       "rel": "measurements/routed10_antenna_prep.md",
       "exists": true,
-      "bytes": 9716,
-      "sha256": "70d7ae5665244c0d86b38b9fe3a54dea529323fe176d8a3ed2d04d404cb445df"
+      "bytes": 9422,
+      "sha256": "5b75b9f5b4c17f48327f655a9ad672e857089ad26780afe96872ac9b945e2a10"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_default_failed.log",
@@ -1486,15 +1486,15 @@
       "sha256": "be5181eaf2a9862578a7f037b63f0e7c089fcde12bf5135b7be754828f7065bd"
     },
     {
-      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_jumper_guard_abort.log",
-      "rel": "measurements/routed10_antenna_round1_jumper_guard_abort.log",
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_jumper_failed.log",
+      "rel": "measurements/routed10_antenna_round1_jumper_failed.log",
       "exists": true,
       "bytes": 73604,
       "sha256": "0ac52a01b828493491fc49530c7cdcedf733d3f7bc87df234d919d1d50f6c231"
     },
     {
-      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_jumper_guard_abort_runner.log",
-      "rel": "measurements/routed10_antenna_round1_jumper_guard_abort_runner.log",
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed10_antenna_round1_jumper_runner.log",
+      "rel": "measurements/routed10_antenna_round1_jumper_runner.log",
       "exists": true,
       "bytes": 684,
       "sha256": "05b0ca0618e5438d5cde5260c6b6bbc8e78bc1db0993afce48488b87b54af8b2"

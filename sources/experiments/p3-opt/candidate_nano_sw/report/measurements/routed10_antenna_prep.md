@@ -159,19 +159,15 @@ python3 /mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano
   （19:59:43 启动）：仅做金属 jumper，不插入 78k diode；沿用 nice=5、
   `oom_score_adj=1000`、2.5 GB hard guard 和 threads=2。
 
-## 9. Jumper 重试与 hard guard 实际触发（2026-12-16）
+## 9. Jumper-only ???? hard memory guard?2026-12-16 21:45?
 
-- `jumper_only` 重试 19:59:43 启动，21:45:55 被 hard memory guard 终止：
-  - 已通过 `repair_antennas -jumper_only` 并进入 `detailed_route`；
-  - DRT 完成 design 读取、pin access、guide/track 查询，准备进入
-    track assignment；日志中该阶段 DRT 峰值 **19,480.82 MB**；
-  - 运行期间另有外部 OpenROAD 任务（`gpu_quadrant_partition_fault.tcl`，
-    ~3.9 GB RSS）占用内存，系统 `MemAvailable` 降到 **2467 MB**，低于
-    2500 MB 阈值；runner 按设计向 antenna OpenROAD 发送 SIGTERM（rc -15），
-    未生成输出 ODB。
-- Hard guard 生效结果：两个 routed 回放全程未被触碰，终止时观测
-  ECO 92,000,000 cycles、原网表 109,000,000 cycles、两边 mismatches=0。
-- 失败/终止日志保留：
-  `report/measurements/routed10_antenna_round1_jumper_guard_abort.log`。
-- 下一步：等外部 OpenROAD 任务退出后，在同一 prefill ODB 上重试
-  jumper-only；保持 `oom_score_adj=1000`、nice=5、2.5 GB hard guard。
+- Round 1 `jumper_only` ? 19:59:43 ???6155s ?????? 6372.1 ??
+  - ??? `detailed_route`?guide/init ???DRT ?? memory 19,480.82 MB??
+  - ??????? `global_place` ????? 5.9 GB???
+    `MemAvailable` ?? 2467 MB??? 2500 MB hard guard?
+  - runner ??????? antenna ??? OpenROAD ????rc=-15????? 7?
+    ???? `ROUND1_JUMPER_ABORTED_HARD_MEMORY_GUARD_WAITING_FOR_MEMORY_WINDOW`?
+  - ???`report/measurements/routed10_antenna_round1_jumper_failed.log`?
+- ?? routed ???????PID 6841/938 ?? 99.9% CPU?mismatches=0??
+- ????????/?????????????? prefill ODB ?? jumper ???
+  ????????
