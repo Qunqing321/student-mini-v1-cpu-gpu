@@ -3,7 +3,7 @@
   "kind": "candidate-nano-sw-cpu-version-binding",
   "status": "HOLD",
   "candidate_id": "cpu-p3-nano-sw",
-  "note": "Populated 2026-12-15. Candidate is CPU firmware/ROM-only; physical route is being re-signed on the 10x10 routed top. Missing evidence is marked explicitly.",
+  "note": "Populated 2026-12-15. Candidate is CPU firmware/ROM-only; physical route is being re-signed on the 10x10 routed top. Missing evidence is marked explicitly. 2026-12-17: RTL/Nano12/boundary evidence rebound to v2 UART-IRQ workaround BIOS ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502; v1 transcripts retained in git history only as historical reference.",
   "hardware": {
     "platform": "sky130hd",
     "process_corner": "tt",
@@ -15,9 +15,9 @@
     "rom_banks": 25,
     "rom_capacity_words": 12800,
     "baseline_bios_words": 12558,
-    "candidate_bios_words": 12420,
-    "bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
-    "sim_rom_sha256": "a101ea998122aaa59c9df12a539698779008e10d44ac348c0c8e7dd604943f7e",
+    "candidate_bios_words": 12428,
+    "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
     "legacy_10ns_top": {
       "clock_ns": 10.0,
       "setup_ws_ns": 0.290046,
@@ -62,6 +62,16 @@
       "path": "D:/student-mini-v1-cpu-gpu/sources/build/vexriscv-profiles/VexRiscv_Full_4k.v",
       "bytes": 342515,
       "sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc"
+    },
+    "firmware_workaround": {
+      "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+      "previous_bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+      "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
+      "sim_rom_words": 12800,
+      "patch": "sources/experiments/p3-opt/candidate_nano_sw/firmware_workaround/uart_irq_workaround.patch",
+      "patch_sha256": "f9fcfbffcd91bae3d9130d45d7b228c1b5af43e5ba574e3e85e4e9f71714733e",
+      "object_diff": "firmware_workaround/object_diff.json",
+      "rebind_manifest": "firmware_workaround/rtl_v2_rebind.json"
     }
   },
   "toolchain": {
@@ -106,9 +116,9 @@
       "sha256": "0dfddf5f962e2b39cc57ed713a6b9088db0955f3f51c60a853a745d457b7e8cd"
     },
     "rtl_boundary_console": {
-      "path": "D:/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/console.log",
-      "bytes": 225342,
-      "sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c"
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\gate\\console.log",
+      "bytes": 225343,
+      "sha256": "fd4bf5eccacb211064aa3be9a5b7b17d5983f37005c35f72ccc311743b84d582"
     },
     "rtl_inputs_manifest": {
       "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/rtl_inputs/manifest.json",
@@ -121,9 +131,9 @@
       "sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
     },
     "candidate_rtl_records": {
-      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate.jsonl",
-      "bytes": 1053412,
-      "sha256": "8abca576e40b6d1e1c95f76af796bbc99686b009e7bcc47de36e9252e3d9ed54"
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\cpu_records_candidate.jsonl",
+      "bytes": 1052387,
+      "sha256": "8993c421b1bc1cfd8f42b1d6856df2d354b1ae68a27e51441e37e18cda438d70"
     },
     "a4_input_seed_manifest": {
       "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a4_input_seed_manifest.json",
@@ -134,6 +144,11 @@
       "path": "D:/student-mini-v1-cpu-gpu/data/nano/model-card.json",
       "bytes": 21327,
       "sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a"
+    },
+    "rtl_replay_source": {
+      "path": "E:/sram_uarthack/rtl_v2/sim_v2.v",
+      "bytes": 622609,
+      "sha256": "714419a9e5dc309948c758254546221cdb35b909c7881ec1143da242c95a3f90"
     }
   },
   "candidate_sources": {
@@ -329,5 +344,15 @@
       "bytes": 1735,
       "sha256": "d49e90ff95bf5836391c26aab512a11bdee6370485a30793ed1ecff222d4a24d"
     }
+  },
+  "firmware_rebind": {
+    "version": "v2",
+    "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "bios_words": 12428,
+    "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
+    "previous_bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+    "previous_bios_words": 12420,
+    "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
+    "manifest": "firmware_workaround/rtl_v2_rebind.json"
   }
 }

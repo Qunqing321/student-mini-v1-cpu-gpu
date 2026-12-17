@@ -1,5 +1,7 @@
 # candidate_nano_sw 证据对应表（初始盘点）
 
+> **2026-12-17 v2 firmware rebind**：RTL/Nano12/boundary 证据已全部 rebind 到 v2 UART-IRQ workaround BIOS（`ef145c32...`，12,428 words）；12/12 sessions（1000 records each，0 mismatch）与 1000-record weather 重放通过；v1 transcript 仅作 git 历史。`nano12/result.json`、`results.json`、`version_binding.json`、`gate_1000_results.json`、`cpu_records_candidate.*` 均带 v2 hash/firmware_rebind；详见 `measurements/firmware_version_binding.md` 与 `firmware_workaround/rtl_v2_rebind.json`。D.3 消融日志/D.5 power activity 为 v1-BIOS 历史测量（已披露）。
+
 > **2026-12-15 状态更新（优先于下表旧条目，详见 `STATUS_ADDENDUM.md`）**
 
 > 新 10×10 route 追加证据：`measurements/routed10_b1_handcalc.md`、`measurements/routed10_b3_timing_equations.md`、`measurements/routed10_physical_status.md`、`measurements/routed10_eco_status.md`、`measurements/routed10_spef_stats.json`、`measurements/routed10_elmore_vs_spef.csv`、`measurements/routed10_logic_effort_vs_sta.csv`、`measurements/routed10_power_summary.json`。

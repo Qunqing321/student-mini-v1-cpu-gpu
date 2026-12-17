@@ -145,5 +145,6 @@
         "3": 1771075
       }
     }
-  ]
+  ],
+  "version_note": "Ablation logs were collected with v1 BIOS (45157020..., 12420 words), not rerun for the v2 rebind (ef145c32..., 12428 words). Candidate P3/Nano software objects are identical; v2 full_check rerun gives P1 22074.71 / P2 36707.86 / P3 45167.45 / Nano 9530424, <0.01% difference with identical payloads/tokens. Historical v1-BIOS evidence only."
 }

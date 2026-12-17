@@ -11,7 +11,7 @@
     "parent_implementation": "cpu",
     "core_sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc",
     "source": "sources/experiments/p3-opt/candidate_nano_sw",
-    "change": "P3 scalar and Nano expert firmware/ROM rebuild only; no CPU core RTL/ISA/cache change. 25 ROM banks re-hardened and the CPU top rerouted to the new bank abstracts.",
+    "change": "P3 scalar and Nano expert firmware/ROM rebuild only; no CPU core RTL/ISA/cache change. 25 ROM banks re-hardened and the CPU top rerouted to the new bank abstracts. v2 UART-IRQ workaround rebind applied to RTL/Nano12 evidence.",
     "hardware_changed": false,
     "rom_rehardened": true,
     "top_rerouted": true
@@ -28,13 +28,13 @@
   },
   "rom": {
     "status": "PASS",
-    "words": 12420,
+    "words": 12428,
     "capacity_words": 12800,
-    "headroom_words": 380,
+    "headroom_words": 372,
     "baseline_words": 12558,
     "fits_hardened_rom": true,
-    "bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
-    "sim_rom_sha256": "a101ea998122aaa59c9df12a539698779008e10d44ac348c0c8e7dd604943f7e"
+    "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed"
   },
   "banks": {
     "banks_with_abstract": 25,
@@ -95,17 +95,17 @@
     "operator_cycles": {
       "p1": {
         "baseline": 24506.2,
-        "candidate": 22075.2,
+        "candidate": 22074.7,
         "speedup": 1.1101
       },
       "p2": {
         "baseline": 40836.5,
-        "candidate": 36707.3,
+        "candidate": 36707.9,
         "speedup": 1.1125
       },
       "p3": {
         "baseline": 77619.5,
-        "candidate": 45167.6,
+        "candidate": 45167.4,
         "speedup": 1.7185
       },
       "geometric_speedup": 1.2851,
@@ -114,24 +114,24 @@
     "nano_metrics": {
       "primary_metric": "P3 full session E2E",
       "established_baseline_cycles": 12581881,
-      "established_candidate_cycles": 9530542,
+      "established_candidate_cycles": 9530424,
       "established_reduction_percent": 24.25,
       "same_session_baseline_cycles": 12077850,
-      "same_session_candidate_cycles": 9530542,
+      "same_session_candidate_cycles": 9530424,
       "same_session_reduction_percent": 21.09,
       "p1_first_token": {
         "baseline_cycles": 4088885,
-        "candidate_cycles": 3119046,
+        "candidate_cycles": 3118971,
         "reduction_percent": 23.72
       },
       "p2_decode": {
         "baseline_cycles": 798872.2,
-        "candidate_cycles": 641124.2,
+        "candidate_cycles": 641119.9,
         "reduction_percent": 19.75
       },
       "p3_full": {
         "baseline_cycles": 12077850,
-        "candidate_cycles": 9530542,
+        "candidate_cycles": 9530424,
         "reduction_percent": 21.09
       },
       "tokens": [
@@ -152,20 +152,43 @@
     "evidence": "nano12/result.json"
   },
   "gate_1000": {
-    "status": "FAIL",
-    "style": "RTL boundary replay with the reference SoC SDRAM model (not a gate netlist)",
+    "status": "RTL_BOUNDARY_REPLAY_ONLY",
+    "style": "RTL full-SoC behavioral replay with reference SDRAM model (not a gate netlist); v2 UART-IRQ workaround BIOS",
     "records_seen": 1000,
     "record_mismatches": 0,
     "token_match": true,
-    "cycles": 34670602,
-    "console_sha256": "f1671979d4cc4a0b7438ace6896199b39b1133f777232d6a415e31eb6d42990c",
-    "boundary_sha256": "346374bd73c53b74b65a16c50916456e3e34d6195ffbb4a80e2653beb6b831e0",
+    "cycles": 34670586,
+    "console_sha256": "fd4bf5eccacb211064aa3be9a5b7b17d5983f37005c35f72ccc311743b84d582",
     "evidence": "gate_1000_results.json",
     "routed_gate": {
-      "status": "FAIL",
+      "status": "SUPERSEDED_BY_V2_RUN",
+      "old_status": "FAIL",
       "observed_uart_bytes": 0,
       "expected_first_uart_cycle": 4150,
-      "reason": "old fullsoc mapped/routed netlist fails from two ad-hoc sram_wrap wiring bugs (corrected generic mapped netlist passes full trace); canonical 10 ns routed gate replay still in progress; no routed 1000-record UART log yet"
+      "reason": "Old fullsoc mapped/routed netlist failed due to two ad-hoc sram_wrap wiring bugs (corrected generic mapped netlist passes full trace); canonical 10 ns routed-gate replay with v2 workaround BIOS is tracked separately; no final routed signoff yet."
+    },
+    "traffic": {
+      "cycles": 34670586,
+      "instructions": 19473310,
+      "ibus_bytes": 8076832,
+      "dbus_bytes": 6793190,
+      "dma_bytes": 480
+    },
+    "note": "v2 firmware rebind: RTL boundary replay with reference SoC SDRAM model (not a gate netlist). Canonical 10ns routed-gate evidence tracked separately.",
+    "is_routed_gate": false,
+    "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
+    "replay_source": {
+      "rtl_source": "/mnt/e/sram_uarthack/rtl_v2/sim_v2.v",
+      "rtl_source_sha256": "714419a9e5dc309948c758254546221cdb35b909c7881ec1143da242c95a3f90",
+      "base_rtl": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-bios/soc/gateware/sim.v",
+      "base_rtl_sha256": "db4829461e0442a13330847edd2d6460c4eaf0f18a457fff697d3bc25a343236",
+      "wrapper": "/mnt/e/sram_uarthack/rtl_v2/rtl_wrapper_v2.v",
+      "wrapper_sha256": "54ef9824a59d3e6d5fc2fadc6b340618c9b9a16f408cfaf322f8f151f8b3d37b",
+      "sim_rom": "/mnt/e/sram_uarthack/rtl_v2/sim_rom.init",
+      "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
+      "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+      "note": "Full-SoC behavioral RTL (sim.v) with only ROM array depth expanded from 0:12419 to 0:12799 for the 12,428-word v2 BIOS; simulated by Verilator with the reference SDRAM model."
     }
   },
   "traffic": {
@@ -178,10 +201,10 @@
         "dma_bytes": 480
       },
       "candidate": {
-        "cycles": 34670602,
+        "cycles": 34670586,
         "instructions": 19473310,
         "ibus_bytes": 8076832,
-        "dbus_bytes": 6793254,
+        "dbus_bytes": 6793190,
         "dma_bytes": 480
       },
       "cycles_delta_percent": -27.14,
@@ -197,10 +220,10 @@
         "dma_bytes": 0
       },
       "candidate": {
-        "cycles": 9530542,
+        "cycles": 9530424,
         "instructions": 6218094,
         "ibus_bytes": 1536896,
-        "dbus_bytes": 1371424,
+        "dbus_bytes": 1371584,
         "dma_bytes": 0
       }
     }
@@ -311,7 +334,8 @@
     "The routed CPU top is separately signed off after antenna repair: setup +0.290 ns, hold +0.202 ns, DRC 0, antenna 0, 25 bank and 12 SRAM macros.",
     "The established Nano baseline 12,581,881 cycles is the gate-level baseline basis used by the accepted CPU evidence; the same-session RTL baseline is 12,077,850. Both comparisons are reported.",
     "All 12,800 ROM words are functionally swept on the 25 routed bank netlists; every bank and word matches the BIOS image.",
-    "Power activity is measured on the routed top over the 30 P1/P2/P3 traffic windows; the mapped gate netlist is the functional 1000-record gate."
+    "Power activity is measured on the routed top over the 30 P1/P2/P3 traffic windows; the mapped gate netlist is the functional 1000-record gate.",
+    "2026-12-17 v2 rebind: all RTL/Nano12/boundary console evidence was regenerated with the v2 UART-IRQ workaround BIOS (bios.bin SHA-256 ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502, 12,428 words / 49,712 bytes) and rebound in nano12/result.json, results.json, version_binding.json, gate_1000_results.json and cpu_records_candidate.*; only libbase/uart.o and the relinked BIOS differ from v1 (firmware_workaround/object_diff.json). 12/12 sessions (12,000 record checks, 0 mismatches) and 11/11 weather tokens are exact; payload/status/selected/primitive match v1, while cycles change slightly (e.g. weather Nano 9,530,542 -> 9,530,424 cycles). v1 transcripts are superseded and retained only in git history. Ablation experiment logs remain v1-BIOS historical evidence and are labelled as such in firmware_version_binding.md."
   ],
   "evidence": {
     "results": "results.json",
@@ -420,6 +444,17 @@
     "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist.",
     "The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists.",
     "Async 500x500 combinational ROM banks + flop caches boot, but the same 10 BAD_LENGTH records (110-119) remain. The CSR constant-ROM fix did not change them. This is a DMA/reference-SDRAM co-simulation divergence; a trace-driven replay is required. No routed 1000-record UART exists.",
-    "Correction (2026-12-17): the packaged canonical CPU-top GDS (SHA e7606dce...) already contains and places all 25 populated 300x300 um ROM bank cells; the earlier empty-bank-frame metadata note was stale and is corrected by physical/gds_bankframes_audit.json."
-  ]
+    "Correction (2026-12-17): the packaged canonical CPU-top GDS (SHA e7606dce...) already contains and places all 25 populated 300x300 um ROM bank cells; the earlier empty-bank-frame metadata note was stale and is corrected by physical/gds_bankframes_audit.json.",
+    "Correction (2026-12-17): RTL/Nano12/boundary evidence rebound to v2 UART-IRQ workaround BIOS; old v1 transcripts are historical only. Candidate BIOS is now 12,428 words (372 words spare in 12,800-word ROM)."
+  ],
+  "firmware_rebind": {
+    "version": "v2",
+    "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "bios_words": 12428,
+    "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
+    "previous_bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+    "previous_bios_words": 12420,
+    "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
+    "manifest": "firmware_workaround/rtl_v2_rebind.json"
+  }
 }

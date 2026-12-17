@@ -8,7 +8,7 @@
   "parent_core": "VexRiscv_Full_4k",
   "parent_core_sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc",
   "parent_bios_words": 12558,
-  "candidate_bios_words": 12420,
+  "candidate_bios_words": 12428,
   "layer": "algorithm+runtime",
   "change": "firmware/ROM only; CPU core RTL/ISA unchanged",
   "status": "HOLD",
@@ -56,5 +56,15 @@
       4
     ],
     "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route failed due to corrected ad-hoc sram_wrap wiring bugs; corrected generic mapped replay passed full trace."
+  },
+  "firmware_rebind": {
+    "version": "v2",
+    "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "bios_words": 12428,
+    "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
+    "previous_bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+    "previous_bios_words": 12420,
+    "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
+    "manifest": "firmware_workaround/rtl_v2_rebind.json"
   }
 }

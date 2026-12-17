@@ -16,29 +16,40 @@ banks; the CPU top is rerouted only because the new bank pin positions differ.
 |---|---:|
 | hardened ROM capacity | 12,800 words |
 | baseline BIOS | 12,558 words |
-| candidate BIOS | **12,420 words** |
-| spare | 380 words |
+| candidate BIOS (v2 UART-IRQ workaround, current evidence) | **12,428 words** |
+| spare | 372 words |
+
+> Firmware/evidence version binding (2026-12-17): RTL / Nano12 / boundary
+> evidence has been **rebound to v2 BIOS**
+> (`ef145c32...`, 49,712 bytes, 12,428 words). Original v1 BIOS
+> (`45157020...`, 12,420 words) enabled UART TX IRQ permanently and hangs on
+> the canonical routed top, whose synthesized UART IRQ is a level; v1
+> transcripts are superseded and kept only in git history. Only
+> `libbase/uart.o` and the relinked BIOS differ
+> (`firmware_workaround/object_diff.json`); validation and before/after
+> hashes are in `firmware_workaround/rtl_v2_rebind.json` and
+> `report/measurements/firmware_version_binding.md`.
 
 ## Results
 
 | check | result |
 |---|---|
-| RTL records | **1000/1000**, 12 sessions, **12,000 checks, 0 mismatches** |
-| RTL Nano | **12/12** token-exact |
-| RTL boundary replay | **1000/1000**, 0 mismatches, 11-token weather Nano exact; **not a gate netlist** |
-| corrected generic mapped gate replay | **PASS** - 134,101,816 cycles, 1000/1000 records, 0 mismatches, 11/11 weather Nano tokens; **not routed** |
-| routed gate replay | **IN_PROGRESS** - canonical 10 ns `nanosw` top replay build/run active; old `boundary-10` replay also still running (not complete) |
+| RTL records (v2) | **1000/1000**, 12 sessions, **12,000 checks, 0 mismatches** |
+| RTL Nano (v2) | **12/12** token-exact |
+| RTL boundary replay (v2) | **1000/1000**, 0 mismatches, 11-token weather Nano exact; **not a gate netlist** |
+| corrected generic mapped gate replay | **PASS** - 134,101,816 cycles, 1000/1000 records, 0 mismatches, 11/11 weather Nano tokens; **not routed** (v1-BIOS diagnostic) |
+| routed gate replay | **IN_PROGRESS** - canonical 10 ns `nanosw` top v2 weather 1000-record replay and 12 per-question routed sessions active; not complete |
 | routed gate physical | canonical 10 ns `nanosw` top physical PASS (setup +0.290 / hold +0.202 ns, DRC 0, antenna 0); old 10×10 1 MHz route still has hold/antenna/PSM open |
-| P1 operator | 24,506.2 -> 22,075.2 cycles (1.110x) |
-| P2 operator | 40,836.5 -> 36,707.3 cycles (1.113x) |
-| P3 operator | 77,619.5 -> 45,167.6 cycles (1.718x) |
-| three-operator geometric | **1.2851x (+28.51%)** |
-| weather Nano E2E | 12,581,881 -> **9,530,542 cycles (-24.25%)**; 125.819 -> 95.305 ms |
-| Nano P1 first token | 4,088,885 -> 3,119,046 cycles (-23.72%) |
-| Nano P2 decode mean | 798,872 -> 641,124 cycles/token (-19.75%) |
-| Nano P3 full session | 12,077,850 -> 9,530,542 cycles (-21.09%, same-session RTL basis) |
+| P1 operator (v2 RTL) | 24,506.2 -> 22,074.7 cycles (1.110x) |
+| P2 operator (v2 RTL) | 40,836.5 -> 36,707.9 cycles (1.113x) |
+| P3 operator (v2 RTL) | 77,619.5 -> 45,167.4 cycles (1.718x) |
+| three-operator geometric | **1.2851x (+28.51%)**; per-case geometric 1.2769x (+27.69%) |
+| weather Nano E2E (v2 RTL) | 12,581,881 -> **9,530,424 cycles (-24.25%)**; 125.819 -> 95.304 ms |
+| Nano P1 first token (v2 RTL) | 4,088,885 -> 3,118,971 cycles (-23.72%) |
+| Nano P2 decode mean (v2 RTL) | 798,872 -> 641,120 cycles/token (-19.75%) |
+| Nano P3 full session (v2 RTL) | 12,077,850 -> 9,530,424 cycles (-21.09%, same-session RTL basis) |
 
-Evidence: `nano12/result.json`, `gate_1000_results.json` (RTL boundary replay only), `cpu_records_candidate.jsonl` / `cpu_records_candidate_summary.json`, `version_binding.json`.
+Evidence: `nano12/result.json`, `gate_1000_results.json` (v2 RTL boundary replay only), `cpu_records_candidate.jsonl` / `cpu_records_candidate_summary.json`, `version_binding.json`, `firmware_workaround/rtl_v2_rebind.json`.
 
 ## Physical
 
@@ -85,9 +96,15 @@ over the 1000 records:
 | D-bus bytes | 7,344,766 | 6,793,254 | -7.51% |
 | DMA bytes | 480 | 480 | 0 |
 
-The Nano session traffic also falls: 12,077,850 -> 9,530,542 cycles,
+> The table above is the v1-BIOS routed-top activity window retained for the
+> D.5 power calculation (`power_activity_results.json`). The v2 RTL rebound
+> counters are cycles 47,585,882 -> 34,670,586, instructions 23,006,955 ->
+> 19,473,310, I-bus 15,287,872 -> 8,076,832, D-bus 7,344,766 -> 6,793,190,
+> DMA 480 -> 480 (same deltas to 2 decimals).
+
+The v2 Nano session traffic also falls: 12,077,850 -> 9,530,424 cycles,
 7,845,041 -> 6,218,094 instructions, 1,979,712 -> 1,536,896 I-bus bytes,
-1,916,236 -> 1,371,424 D-bus bytes, DMA 0.  No constrained metric regresses.
+1,916,236 -> 1,371,584 D-bus bytes, DMA 0.  No constrained metric regresses.
 
 ## Reproduce
 
@@ -135,8 +152,15 @@ python sources/experiments/p3-opt/candidate_nano_sw/nanosw_power.py
   both comparisons are reported and both exceed 10%.
 - Power SAIF is from the legacy routed top activity over the 30 traffic windows;
   the new 10×10 routed netlist does not yet have a 30-seed power report.
-- Missing until filled: candidate per-question CPU operator records (A2/D.1),
-  B2.1 pre-change prediction, and 12-session routed Nano token reproduction.
+- v2 firmware rebind (2026-12-17): all RTL/Nano12/boundary evidence is now
+  bound to `ef145c32...` (12,428 words); v1 evidence is historical only.
+  `firmware_workaround/object_diff.json` proves only UART driver/relink
+  changed. D.3 ablation logs and D.5 power activity remain v1-BIOS historical;
+  they are labelled as such in `report/measurements/firmware_version_binding.md`.
+- Missing until filled: 12-session **routed** Nano token reproduction and the
+  canonical 10 ns routed 1000-record weather replay (both running); B2.1
+  original pre-change prediction (new pre-registered B2.1 experiment is
+  packaged); A4.1 one-click from-scratch install remains partial.
 - Fallback: the delivered baseline BIOS (12,558 words) still fits the same
   25 x 512 ROM, and the delivered baseline package is unchanged; reverting only
   rebuilds the baseline ROM banks/top, with no ISA or software-ABI change.

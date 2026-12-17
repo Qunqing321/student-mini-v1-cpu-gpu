@@ -91,5 +91,8 @@
       "record_mismatches": 0,
       "token_match": true
     }
-  ]
+  ],
+  "firmware": "v2 UART-IRQ workaround BIOS",
+  "bios_bin_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+  "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed"
 }

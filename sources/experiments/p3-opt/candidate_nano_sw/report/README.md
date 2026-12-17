@@ -1,5 +1,7 @@
 # candidate_nano_sw 评分补充工作区
 
+> 2026-12-17 v2 firmware rebind：当前 RTL/Nano12/boundary 证据已重绑到 v2 BIOS（`ef145c32...`，12,428 words），12/12 sessions + 1000-record weather RTL 重放通过；D.3 消融/D.5 power activity 保留为 v1-BIOS 历史测量并已披露。详见 `measurements/firmware_version_binding.md`。
+
 > 2026-12-17 更新：当前状态补充见 `STATUS_ADDENDUM.md` 与 `measurements/mapped5_fixed_gate_replay.md`。旧 fullsoc 失败已更正为 ad-hoc `sram_wrap` 接线 bug；修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns `nanosw` routed gate 回放尚未完成，状态仍为 HOLD。
 
 基线版本：`sources/experiments/p3-opt/candidate_nano_sw`（release id `cpu-p3-nano-sw`）

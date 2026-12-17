@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nanosw-firmware-uarthack-object-diff",
+  "status": "PASS",
+  "common_files_compared": 197,
+  "changed_files": [
+    {
+      "path": "bios/bios.bin",
+      "old": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+      "new": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+      "old_bytes": 49680,
+      "new_bytes": 49712
+    },
+    {
+      "path": "bios/bios.elf",
+      "old": "1fb15aeaafbc4a916b1c300f535f2c7e81527f7e5a4e2d4876da633faff54638",
+      "new": "c4ce4a47a90a8e6afc837cdd4f71b4e7a8ca5c11f19f26ed57039b0294408054",
+      "old_bytes": 445468,
+      "new_bytes": 448816
+    },
+    {
+      "path": "bios/bios.elf.map",
+      "old": "01381b53c7051c58444fc35b83bd6fea95961abffc1fddade7c77683d5e2ba4b",
+      "new": "2553e9a53452660721707124f287fd1055a2d2fa284cd11c045c6c9ab3b7395d",
+      "old_bytes": 4960876,
+      "new_bytes": 4960915
+    },
+    {
+      "path": "libbase/libbase.a",
+      "old": "1397962ed94538d5a794a05def646192a60e90a72fdb9cab81efdcf7dcda19c2",
+      "new": "38b7a41f5d1caec637384dd965330172f8c08b117a0e2e8dec0dbec8406cb6cb",
+      "old_bytes": 1082410,
+      "new_bytes": 1085346
+    },
+    {
+      "path": "libbase/uart.d",
+      "old": "bc738ee9469805c5cb84a7a681e41572e763e8d0d93bfbb181a3ea273a699b61",
+      "new": "738273b0301e943e1633f2def372d929b453bcc819c7aec46bb409c8ccb4c872",
+      "old_bytes": 2928,
+      "new_bytes": 2859
+    },
+    {
+      "path": "libbase/uart.o",
+      "old": "496f8fa9bbbbffe50dc724dd467538f5a49dd2411eca0d9a465af367275ff3ab",
+      "new": "123f0cacd223b15ca8a3d556e4533489a9f259a3750220ca660aa6ac961e601a",
+      "old_bytes": 108448,
+      "new_bytes": 111384
+    }
+  ],
+  "only_old": [],
+  "only_new": [
+    "bios/make.log"
+  ],
+  "note": "Only libbase/uart.o source object/dependency and relinked archive/BIOS files differ; all 191 other common software objects/files, including all candidate P3/Nano objects, are byte-identical."
+}

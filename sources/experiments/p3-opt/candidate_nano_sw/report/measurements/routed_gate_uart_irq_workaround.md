@@ -104,11 +104,20 @@ from the patched BIOS ROM are at
   with `--sdram-model` and the workaround BIOS boots and prints the normal
   LiteX banner lines (`UARTLINE 4475`, `8417`, `12088`, ... in the 50k
   diagnostic), where the original BIOS produced no bytes.
-- Full independent-SDRAM routed-gate replay of the 1000 CPU records + 11-token
-  weather Nano is running in:
-  `/mnt/e/sram_uarthack/out_gatesim_full/`
-  (program `/mnt/e/sram_uarthack/prog_uarthack_gatesim/program.txt`; driver
-  `gatesim_candidate` with `--timing-only --sdram-model
-  .../nanosw-bios/soc/gateware`; console + timestamps captured separately).
-  Results are pending completion; no PASS claim is made until the transcript
-  comparison and per-case extraction complete.
+- **v2 RTL / Nano12 rebind completed** (separate from routed gate): unchanged
+  `VexRiscv_Full_4k` RTL rerun with v2 BIOS (ROM depth expanded to 12,800
+  words) passed 12/12 per-question sessions (1000 records each, 0 mismatches,
+  exact tokens) and the 1000-record q06 weather replay; see
+  `firmware_workaround/rtl_v2_rebind.json` and
+  `report/measurements/firmware_version_binding.md`. Current evidence files
+  (`nano12/*`, `gate/console.log`, `cpu_records_candidate.*`) are bound to the
+  v2 BIOS hash.
+- Full independent-SDRAM routed-gate replay of the canonical 10 ns top with
+  v2 BIOS + 25 reconstructed registered gate banks is running in:
+  `/mnt/e/sram_uarthack/out_verilator_full2/` (weather 1000 CPU records +
+  11-token Nano, minimal fast Verilator harness), and 12 per-question
+  sessions q00..q11 in `/mnt/e/sram_uarthack/nano12_routed/qXX/`.
+  Results are pending completion; no routed PASS claim is made until the
+  transcripts pass the finalizers/validators
+  (`/mnt/e/sram_routed_trace_replay/finalize_uarthack_verilator.py` and
+  `/mnt/e/sram_uarthack/validate_nano12_routed.py`) and summaries are packaged.

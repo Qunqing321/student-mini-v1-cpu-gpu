@@ -281,3 +281,34 @@ top 的最终签核也尚未完成。
 - 修正后的通用 mapped 诊断网表 `mapped5_fixed.v` 的全量 PASS 仍只作为
   pre-cut mapping-level 诊断证据（证明 sram_wrap 两处修复后的 P3/Nano 逻辑
   正确），不等同于 post-cut routed top 的 cycle-equivalent 证明。
+
+## 2026-12-17 追加：v2 BIOS rebind（RTL/Nano12/boundary）
+
+- 规范 10 ns routed top 的 UART IRQ 为电平（无 sticky `uart_tx_pending`），原 v1
+  BIOS（`45157020...`，12,420 words）永久开启 TX IRQ 导致 IRQ0 死循环；用最小
+  `libbase/uart.o` 补丁重建 v2 BIOS（`ef145c32...`，12,428 words，49,712 bytes），
+  197 文件对象对比仅 `uart.o`/`libbase.a`/BIOS 重链接变化
+  （`firmware_workaround/object_diff.json`）。
+- **已将全部 RTL/Nano12/boundary 证据 rebind 到 v2**：用未改动的 VexRiscv_Full_4k
+  RTL（`sim.v` ROM 数组深度扩到 0:12799 以容纳 12,428 words）重跑 12 个 per-question
+  session 与 q06 weather 1000-record 边界回放。结果：12/12 sessions 各 1000 records，
+  12,000 checks 0 mismatch，tokens 全一致；weather 1000/1000 records、0 mismatch、
+  11/11 tokens。payload/status/selected/primitive 与 v1 一致，cycle 仅小幅变化：
+  - 算子均值 P1 24,506.2→22,074.7、P2 40,836.5→36,707.9、P3 77,619.5→45,167.4，
+    几何平均 **1.2851× (+28.51%)**，逐题几何 1.2769× (+27.69%)；
+  - weather Nano E2E 12,581,881→**9,530,424** cycles（−24.25%）；same-session
+    12,077,850→9,530,424（−21.09%）；P1 first token 4,088,885→3,118,971（−23.72%）；
+    P2 decode 798,872.2→641,119.9（−19.75%）。
+- 已更新 `nano12/result.json`、`nano12/verification.json`、`nano12/q00..q11-console.log`、
+  `gate/console.log`、`gate_1000_results.json`、`cpu_records_candidate.jsonl/.summary.json`、
+  `report/measurements/d1_cpu_per_case_summary.json`、`results.json`、`release-entry.json`、
+  `promotion.json`、`version_binding.json`。v1 transcripts 已取代，仅存 git 历史；
+  before/after SHA、session cycle delta 见 `firmware_workaround/rtl_v2_rebind.json`。
+- **披露**：D.3 消融日志和 D.5 power activity 窗口仍为 v1-BIOS 历史测量（未重跑）；
+  其 payload/tokens 与 v2 一致，cycle 差异 <0.01%；已在
+  `measurements/firmware_version_binding.md` 明确标为 v1 历史，不作为 v2 RTL 证据。
+- 规范 10 ns routed-gate v2 运行状态：weather 1000-record 全量回放
+  `/mnt/e/sram_uarthack/out_verilator_full2/` 与 12 个 per-question routed sessions
+  `/mnt/e/sram_uarthack/nano12_routed/qXX/`（canonical top + 25 reconstructed registered
+  gate banks + independent SDRAM model）仍在运行；完成前 release 仍 `HOLD`、
+  `candidate_gate_1000=false`、`promote=false`。

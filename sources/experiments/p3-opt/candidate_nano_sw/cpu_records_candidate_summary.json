@@ -2,9 +2,9 @@
   "schema_version": 1,
   "kind": "candidate-nano-sw-cpu-rtl-per-case-records",
   "status": "PASS",
-  "source_console": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\nano12\\q00-console.log",
-  "source_console_sha256": "735e0c355623b8ae5f54d11ce94e250602e853c622245f1c278605a81406fcba",
-  "baseline_records": "D:\\student-mini-v1-cpu-gpu\\data\\records\\cpu.jsonl",
+  "source_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q00-console.log",
+  "source_console_sha256": "36ddbf8595d7a134c5d366301f38980563f62ec91a6a07f213de21ef4c9d9f55",
+  "baseline_records": "/mnt/d/student-mini-v1-cpu-gpu/data/records/cpu.jsonl",
   "records": 1000,
   "record_mismatches": 0,
   "mismatch_examples": [],
@@ -12,28 +12,28 @@
     "p1": {
       "records": 330,
       "baseline_mean_cycles": 24506.17575757576,
-      "candidate_mean_cycles": 22075.248484848486,
-      "mean_ratio_of_means": 1.1101200412034211,
-      "geometric_mean_per_case_speedup": 1.1356522662881618
+      "candidate_mean_cycles": 22074.71212121212,
+      "mean_ratio_of_means": 1.110147014512012,
+      "geometric_mean_per_case_speedup": 1.1357794229537943
     },
     "p2": {
       "records": 340,
       "baseline_mean_cycles": 40836.51470588235,
-      "candidate_mean_cycles": 36707.26764705883,
-      "mean_ratio_of_means": 1.1124912673568168,
-      "geometric_mean_per_case_speedup": 1.1195119966067864
+      "candidate_mean_cycles": 36707.864705882355,
+      "mean_ratio_of_means": 1.1124731725225736,
+      "geometric_mean_per_case_speedup": 1.119694111107696
     },
     "p3": {
       "records": 330,
       "baseline_mean_cycles": 77619.48181818181,
-      "candidate_mean_cycles": 45167.57272727273,
-      "mean_ratio_of_means": 1.7184780392530197,
-      "geometric_mean_per_case_speedup": 1.6436509079057118
+      "candidate_mean_cycles": 45167.44545454546,
+      "mean_ratio_of_means": 1.718482881576614,
+      "geometric_mean_per_case_speedup": 1.6435654847921273
     }
   },
-  "geometric_mean_operator_means_speedup": 1.2850997726994133,
-  "geometric_mean_per_case_speedup": 1.2767854092960464,
-  "geometric_gain_percent": 28.509977269941334,
+  "geometric_mean_operator_means_speedup": 1.2851044204294093,
+  "geometric_mean_per_case_speedup": 1.2768813003173476,
+  "geometric_gain_percent": 28.51044204294093,
   "note": "Candidate RTL per-record data extracted from q00-console.log; cycles are from the VexRiscv RTL replay. Routed-netlist per-case results and pre-optimization routed-netlist per-case results are still missing; this file fills only the candidate RTL side of A2/D.1.",
   "evidence": {
     "jsonl": "cpu_records_candidate.jsonl",

@@ -144,3 +144,24 @@ section was corrected on 2026-12-17; see the sixth update below.)
 - The canonical 10 ns routed top gate replay build/run is in progress separately
   (`/mnt/e/sram_routed_trace_replay/obj_nanosw10`). Release stays HOLD until the
   routed gate log is complete. See `report/measurements/mapped5_fixed_gate_replay.md`.
+
+## Seventh update (2026-12-17): firmware/evidence v2 rebind
+
+- Root cause of canonical routed-top boot failure with original v1 BIOS
+  (`45157020...`): synthesized top has no sticky UART TX-pending flop and exposes
+  a level `uart_irq`, while v1 enables TX IRQ permanently. v2 workaround BIOS
+  (`ef145c32...`, 12,428 words) gates TX enable like baseline-official firmware;
+  object diff shows only `libbase/uart.o` + relinked BIOS changed
+  (`firmware_workaround/object_diff.json`).
+- All RTL / Nano12 / boundary evidence was rebound to v2 by rerunning unchanged
+  `VexRiscv_Full_4k` RTL with the v2 BIOS (`sim.v` ROM depth expanded to 12,800
+  words): 12/12 sessions ×1000 records with 0 mismatches and exact tokens;
+  1000-record weather replay 0 mismatches + 11/11 tokens. Metrics change only
+  slightly (e.g. weather Nano 9,530,542 -> 9,530,424 cycles; P3 mean 45,167.57
+  -> 45,167.45). Evidence files, `results.json`, `release-entry.json`,
+  `promotion.json`, `version_binding.json` now carry v2 hashes and
+  `firmware_rebind` blocks; v1 transcripts are superseded/historical only.
+- D.3 ablation logs and D.5 power activity windows remain v1-BIOS historical
+  measurements and are explicitly disclosed (not rerun for v2). Routed-gate
+  weather + q00..q11 v2 sessions are still pending; release remains HOLD,
+  `candidate_gate_1000=false`, `promote=false`.

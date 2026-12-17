@@ -1,6 +1,6 @@
 # CPU P3 + Nano 软件候选最终报告（candidate_nano_sw，第一阶段收尾稿）
 
-> 状态：`HOLD`（旧 12 ns fullsoc/10 ns CPU top 物理实现完成；RTL 1000/1000 + 12/12 Nano；旧 fullsoc 网表因 ad-hoc `sram_wrap` 接线 bug 失败，修正后通用 mapped 网表全量回放 PASS；规范 10 ns `nanosw` routed top 物理 PASS，routed gate 回放尚未完成）。
+> 状态：`HOLD`（旧 12 ns fullsoc/10 ns CPU top 物理实现完成；RTL/Nano12 证据已 rebind 到 v2 UART-IRQ workaround BIOS：1000/1000 + 12/12 Nano；旧 fullsoc 网表因 ad-hoc `sram_wrap` 接线 bug 失败，修正后通用 mapped 网表全量回放 PASS；规范 10 ns `nanosw` routed top 物理 PASS，routed gate 回放尚未完成）。
 > 数据基线：`sources/experiments/p3-opt/candidate_nano_sw`（release id `cpu-p3-nano-sw`）。
 > 本报告不使用 Desktop `report.html` 的 C1 `cpu-p3-cfu-w8a8` 数据。
 > **2026-12-15 当前状态补充见 `STATUS_ADDENDUM.md`；新 10×10 routed top 的 STA/签核缺口与后台回放进度以该文件为准。**
@@ -13,8 +13,8 @@
   - Nano expert：full 16×16 fused / 4× unrolled expert + compact Q22；
   - 编译选项：Nano object `-O2`；BIOS `-ffunction-sections -fdata-sections -Wl,--gc-sections`；
   - 25 个 ROM bank 重新硬化；CPU top 因 bank pin 位置变化重布线；
-  - ROM：baseline 12,558 words → candidate 12,420 words；容量 12,800 words，余 380 words；
-  - 候选 BIOS SHA-256：`45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac`。
+  - ROM：baseline 12,558 words → candidate **12,428 words**（v2 UART-IRQ workaround BIOS）；容量 12,800 words，余 **372 words**；
+  - 候选 BIOS SHA-256：`ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502`（v2）；旧 v1 BIOS `45157020...` 仅作历史对照，其 RTL/Nano12 transcript 已被 v2 取代（见 `measurements/firmware_version_binding.md`、`firmware_workaround/rtl_v2_rebind.json`）。
 
 ## 2. 关键结果摘要
 
@@ -28,18 +28,20 @@
 
 | Operator | Baseline mean cycles | Candidate mean cycles | Speedup | Reduction |
 |---|---:|---:|---:|---:|
-| P1 | 24,506.2 | 22,075.2 | 1.1101× | −9.9% |
-| P2 | 40,836.5 | 36,707.3 | 1.1125× | −10.1% |
-| P3 | 77,619.5 | 45,167.6 | 1.7185× | −41.8% |
+| P1 | 24,506.2 | 22,074.7 | 1.1101× | −9.9% |
+| P2 | 40,836.5 | 36,707.9 | 1.1125× | −10.1% |
+| P3 | 77,619.5 | 45,167.4 | 1.7185× | −41.8% |
 | 几何平均 | | | **1.2851× (+28.51%)** | |
+
+（v2 RTL 实测；逐题几何平均 1.2769× / +27.69%。）
 
 来源：`results.json`、`measurements/d3_ablation_results.json`。
 
 ### 2.3 NanoChat（P3 主指标：完整会话 E2E）
 
-- baseline 12,581,881 cycles → candidate 9,530,542 cycles（**−24.25%**；125.819 → 95.305 ms @100 MHz）
-- 同会话 RTL baseline 12,077,850 → 9,530,542（−21.09%）
-- P1 first token 4,088,885 → 3,119,046（−23.72%）；P2 decode 798,872.2 → 641,124.2（−19.75%）
+- baseline 12,581,881 cycles → candidate **9,530,424 cycles**（**−24.25%**；125.819 → 95.304 ms @100 MHz）
+- 同会话 RTL baseline 12,077,850 → 9,530,424（−21.09%）
+- P1 first token 4,088,885 → 3,118,971（−23.72%）；P2 decode 798,872.2 → 641,119.9（−19.75%）
 - 12/12 tokens 与 golden 一致：`67,69,84,97,90,56,71,51,82,8,4`
 
 ### 2.4 物理与功耗
@@ -62,13 +64,13 @@
 ## 3. A 合规与可复现
 
 - **A1 SPEC**：类型/范围/舍入/版本绑定遵循 `SPEC.json`；候选不改数值合同和 CPU core/ISA。A1.4 的硬件/模型/测试集/工具链版本与 SHA 已汇总到 `version_binding.json` / `VERSION_BINDING.md`；A1.2/A1.3 的 1000 条基线与场景覆盖见 `report/measurements/a1_cpu_case_coverage.json`。
-- **A2**：RTL 1000/1000；已从 `nano12/q00-console.log` 提取 candidate RTL 1000 题逐题记录 `cpu_records_candidate.jsonl`（0 payload mismatch；与 baseline `data/records/cpu.jsonl` 对齐，见 `cpu_records_candidate_summary.json` / `report/measurements/a1_cpu_case_coverage.json`）。**baseline-routed** 逐题记录已从保留的 delivered routed top + 25 delivered routed banks live-SDRAM 回放日志提取：`cpu_records_baseline_routed.jsonl`（1000 条、0 payload mismatch、11 tokens exact、`fullsoc/baseline_routed_gate_run.log`，见 `measurements/a2_baseline_routed_evidence.md`）。修正后通用 mapped 网表全量回放 PASS（mapping-level 诊断，非 routed）；**candidate-routed** 规范 10 ns `nanosw` routed top 的 independent-memory 回放尚在进行；四格中 baseline RTL / candidate RTL / baseline routed 已齐，candidate routed 完成后补齐。
+- **A2**：RTL 1000/1000（v2 BIOS 重跑，0 payload mismatch）；已从 v2 `nano12/q00-console.log` 提取 candidate RTL 1000 题逐题记录 `cpu_records_candidate.jsonl`（0 payload mismatch；与 baseline `data/records/cpu.jsonl` 对齐，见 `cpu_records_candidate_summary.json` / `report/measurements/a1_cpu_case_coverage.json`）。**baseline-routed** 逐题记录已从保留的 delivered routed top + 25 delivered routed banks live-SDRAM 回放日志提取：`cpu_records_baseline_routed.jsonl`（1000 条、0 payload mismatch、11 tokens exact、`fullsoc/baseline_routed_gate_run.log`，见 `measurements/a2_baseline_routed_evidence.md`）。修正后通用 mapped 网表全量回放 PASS（mapping-level 诊断，非 routed）；**candidate-routed** 规范 10 ns `nanosw` routed top 的 independent-memory 回放尚在进行；四格中 baseline RTL / candidate RTL / baseline routed 已齐，candidate routed 完成后补齐。
 - **A3 Nano**：
   - A3.1 12 冻结题 token 一致：1/1
   - A3.2 开放问题：√5 回答“我无法获知实时天气”答非所问，报告已如实说明（按 0/1）
   - A3.3 不编造：回答未编造事实（1/1）
   - A3.4 讲清原因：已写入词表/训练域/参数量原因（1/1）；依据 `data/nano/model-card.json`（11,344 参数、1 层、hidden=16、vocab=256、context=32）的解释见 `measurements/a3_nano_interpretation.md`
-  - A3.5 真实执行：RTL 1000/1000 与 12/12 Nano 复现；修正后通用 mapped 网表全量回放覆盖 weather 单会话 11 tokens 一致（mapping-level gate）；旧 1 MHz routed 回放只覆盖 weather 且仍在运行，规范 10 ns routed 回放尚未完成，12 个冻结会话的 routed token 证据仍未补齐（按实际门级缺口记）
+  - A3.5 真实执行：v2 RTL 1000/1000 与 12/12 Nano 复现；修正后通用 mapped 网表全量回放覆盖 weather 单会话 11 tokens 一致（mapping-level gate，v1-BIOS 诊断）；规范 10 ns routed top 的 weather 与 12 个 per-question routed token 会话正在后台运行（v2 BIOS + reconstructed registered gate banks），完成前 routed token 证据仍按缺口记
 - **A4 复现**：
   - `scripts/verify_candidate_numbers.py`：21/21 数字一致性检查通过
   - `scripts/verify_all.py`：统一校验入口（数字 + 消融 + 证据索引）
@@ -100,7 +102,7 @@
 - **B2.3 取舍**：仓库内真实方案对比表（`candidate` / `candidate_cfu` / `candidate_nano_sw` / `nano-gain`，不使用 C1 的 E2/F2/F1）：
   - `candidate`：Nano 130.058 ms（比 baseline 慢 +3.37%），Nano 不达标；
   - `candidate_cfu`：RTL 算子 +44.66% / Nano −30.54%，但物理/门级/功耗未做；
-  - `candidate_nano_sw`：算子 +28.51% / Nano −24.25%，物理完成但 routed gate FAIL；
+  - `candidate_nano_sw`：算子 +28.51% / Nano −24.25%，物理完成；旧 fullsoc routed gate FAIL，规范 10 ns routed gate（v2）验证中；
   - `nano-gain` 负结果：最好仍 +3.14% 慢。
 
 ### B3 条件与正确性
@@ -128,11 +130,11 @@
 
 ## 6. D 优化
 
-- **D.1 算子变快**：几何平均 1.2851×（+28.51%，按算子均值）≥5%；已从 `nano12/q00-console.log` 提取 candidate RTL 逐题记录 `cpu_records_candidate.jsonl`（1000 条，0 payload mismatch），逐题几何平均 1.2768×（+27.68%），仍超过 5%；缺的是 baseline-routed / candidate-routed 的逐题门级记录（不改变 RTL 逐题结论，但 D.2 仍需门级）
-- **D.2 有效晋升**：`promote=false`、`candidate_gate_1000=false`；修正后通用 mapped 网表全量回放 PASS（非 routed），规范 10 ns `nanosw` routed top 物理 PASS 但 routed gate 回放尚未完成；旧 1 MHz 10×10 route 仍有 hold/天线/PSM 缺口且与 100 MHz 条件不同 → 0/2（完成规范 10 ns routed gate 1000 条回放并更新四格后才可改）
+- **D.1 算子变快**：几何平均 1.2851×（+28.51%，按算子均值）≥5%；已从 v2 `nano12/q00-console.log` 提取 candidate RTL 逐题记录 `cpu_records_candidate.jsonl`（1000 条，0 payload mismatch），逐题几何平均 1.2769×（+27.69%），仍超过 5%；缺的是 baseline-routed / candidate-routed 的逐题门级记录（不改变 RTL 逐题结论，但 D.2 仍需门级）
+- **D.2 有效晋升**：`promote=false`、`candidate_gate_1000=false`；修正后通用 mapped 网表全量回放 PASS（非 routed），规范 10 ns `nanosw` routed top 物理 PASS，v2 routed gate 天气 1000 条回放与 12 个 per-question routed 会话仍在运行；旧 1 MHz 10×10 route 仍有 hold/天线/PSM 缺口且与 100 MHz 条件不同 → 0/2（完成规范 10 ns routed gate 回放并更新四格/12 会话后才可改）
 - **D.3 说清原因**：已完成逐项关闭消融（`measurements/d3_ablation.md`）：
   - baseline P3 77,619.5 / Nano 12,581,881
-  - `full_check` P3 45,167.57 / Nano 9,530,542（−24.25%）
+  - `full_check`（v1-BIOS 消融日志，历史对照）P3 45,167.57 / Nano 9,530,542（−24.25%）；v2 RTL 重跑为 P3 45,167.45 / Nano 9,530,424，payload/tokens 一致
   - `p3_only` P3 52,396.97（1.481×）/ Nano 10,579,343（−15.92%）
   - `nano_only` P3 79,816.85（0.973×）/ Nano 9,216,244（−26.75%）
   - `flags_off` P3 58,293.82（1.331×）/ Nano 13,057,823（比 baseline 慢 +3.78%）
@@ -157,6 +159,7 @@
 
 - `B2.1` 原主改动无历史预测记录、不编造；新增预注册 `baseline_flags_on` 新实验提供先预测-再验证证据（`measurements/b2_prediction_new_experiment.md`）。
 - `A3.2` √5 回答为“我无法获知实时天气”，答非所问，按清单扣分。
-- `D.2`/A2 优化后门级：旧 fullsoc routed gate FAIL（ad-hoc `sram_wrap` 接线 bug）；修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns routed gate 回放尚未完成，需完成后再签核。
+- `D.2`/A2 优化后门级：旧 fullsoc routed gate FAIL（ad-hoc `sram_wrap` 接线 bug）；修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns routed gate v2 回放（weather + q00..q11）尚未完成，需完成后再签核。
+- 版本披露：v2 firmware rebind 后 D.3 消融日志与 D.5 power activity 窗口仍为 v1-BIOS 历史测量（未重跑），主 RTL/Nano12/boundary 证据均为 v2；详见 `measurements/firmware_version_binding.md`。
 - `A4.1` 从零安装的一键全流程受外部工具链/镜像限制，当前提供可校验入口与重建命令；未夸大全自动。
 > 新 10×10 route 的 B1/B3 手算与 ECO 预研补充见 `measurements/routed10_b1_handcalc.md`、`measurements/routed10_b3_timing_equations.md`、`measurements/routed10_eco_status.md`。

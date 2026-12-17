@@ -2,6 +2,8 @@
 
 目标：对 `candidate_nano_sw` 的改动逐项关闭，确认 P3 算子收益与 Nano E2E 收益来自哪里。
 
+> **版本披露（2026-12-17）**：下表五个消融变体的日志是在 v1 BIOS（`45157020...`，12,420 words）下采集的，未随 candidate RTL/Nano12 主证据一起 rebind 到 v2（`ef145c32...`，12,428 words）。v1 与 v2 的 candidate P3/Nano 代码对象逐字节相同，仅 UART driver/BIOS 重链接不同；v2 重跑 `full_check` 为 P1 22,074.71 / P2 36,707.86 / P3 45,167.45 / Nano 9,530,424 cycles（与下表 full_check 差异 <0.01%，1000 records 与 11 tokens 完全一致）。因此消融结论仍成立，但表中数字明确属于 v1-BIOS 历史测量，不作为 v2 RTL 证据；见 `firmware_version_binding.md`。
+
 ## 实验条件
 
 所有变体由同一 `build_candidate.py` 参数构建（同一 input image `7de13d49...`，同一 baseline inputs），
