@@ -67,7 +67,7 @@
 - **A2**：RTL 1000/1000（v2 BIOS 重跑，0 payload mismatch）；已从 v2 `nano12/q00-console.log` 提取 candidate RTL 1000 题逐题记录 `cpu_records_candidate.jsonl`（0 payload mismatch；与 baseline `data/records/cpu.jsonl` 对齐，见 `cpu_records_candidate_summary.json` / `report/measurements/a1_cpu_case_coverage.json`）。**baseline-routed** 逐题记录已从保留的 delivered routed top + 25 delivered routed banks live-SDRAM 回放日志提取：`cpu_records_baseline_routed.jsonl`（1000 条、0 payload mismatch、11 tokens exact、`fullsoc/baseline_routed_gate_run.log`，见 `measurements/a2_baseline_routed_evidence.md`）。修正后通用 mapped 网表全量回放 PASS（mapping-level 诊断，非 routed）；**candidate-routed** 规范 10 ns `nanosw` routed top 的 independent-memory 回放尚在进行；四格中 baseline RTL / candidate RTL / baseline routed 已齐，candidate routed 完成后补齐。
 - **A3 Nano**：
   - A3.1 12 冻结题 token 一致：1/1
-  - A3.2 开放问题：√5 回答“我无法获知实时天气”答非所问，报告已如实说明（按 0/1）
+  - A3.2 开放问题：√5 在 v2 回答“我无法获知实时天气”答非所问，v2 仍如实按 0/1；另设**单独 v3 运行时诚实拒答原型**（`v3_runtime_honesty/`、`measurements/a3_v3_runtime_honesty.md`）：对含 UNK 的 OOV prompt（√5 的“根/号/5”）由运行时 guard 输出“我无法计算。”，仅把 0/1 答非所问转为诚实能力边界回答，不声称冻结模型会算 √5，也不改 v2 BIOS/ROM/证据。
   - A3.3 不编造：回答未编造事实（1/1）
   - A3.4 讲清原因：已写入词表/训练域/参数量原因（1/1）；依据 `data/nano/model-card.json`（11,344 参数、1 层、hidden=16、vocab=256、context=32）的解释见 `measurements/a3_nano_interpretation.md`
   - A3.5 真实执行：v2 RTL 1000/1000 与 12/12 Nano 复现；规范 10 ns routed top 的 weather 1000-record/11-token routed-gate 回放已 **PASS**（`fullsoc/nanosw10_uarthack_verilator_summary.json`：0 mismatch、11/11 tokens，latency-aware、raw counters 不声称等价）；12 个 per-question routed token 会话正在后台运行（v2 BIOS + reconstructed registered gate banks），完成前 12/12 routed 证据仍按缺口记
@@ -158,7 +158,7 @@
 ## 9. 无法补项（如实披露）
 
 - `B2.1` 原主改动无历史预测记录、不编造；两个预注册补充实验（`baseline_flags_on` 与 v2 消融/功耗实验）提供先预测-再验证证据（`measurements/b2_prediction_new_experiment.md`、`b2_v2_preregistration.md`、`b2_v2_prediction_results.md`）。
-- `A3.2` √5 回答为“我无法获知实时天气”，答非所问，按清单扣分。
+- `A3.2` √5 在 v2 回答为“我无法获知实时天气”，答非所问，按清单扣分；单独 v3 运行时诚实拒答原型（不改变 v2 证据）可将该 OOV prompt 转为“我无法计算。”，收益仅 0/1→诚实能力边界回答，并非模型获得计算能力（见 `measurements/a3_v3_runtime_honesty.md`）。
 - `D.2`/A2 优化后门级：旧 fullsoc routed gate FAIL（ad-hoc `sram_wrap` 接线 bug）；修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns routed gate v2 回放（weather + q00..q11）尚未完成，需完成后再签核。
 - 版本披露：v2 firmware rebind 后，D.3 五个消融变体已全部用 v2 BIOS 重跑并打包（`ablation_v2_*`、`d3_ablation_results_v2.*`），v1 消融日志保留为历史；D.5 power activity 的 v2 trace 已生成、30-window gate replay/power 重跑进行中（原 300×300 bank ODB 覆盖风险见 `measurements/firmware_version_binding.md` 与 `b2_v2_prediction_results.md`）。
 - `A4.1` 从零安装的一键全流程受外部工具链/镜像限制，当前提供可校验入口与重建命令；未夸大全自动。

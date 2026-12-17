@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-v3-runtime-honesty-guard",
+  "status": "PASS",
+  "separate_from_v2_release": true,
+  "scope": "Deterministic runtime honesty policy outside the frozen model; not a model weight/training change, not a math-capability claim, and not applied to the v2 candidate BIOS/ROM/evidence.",
+  "tokenizer_source": "/mnt/d/student-mini-v1-cpu-gpu/sources/build/student-mini/native-nano/876398eac822028468e275044f350988a847429d5c3a2f3aed2be1e74ca47572/inputs.json",
+  "tokenizer_source_sha256": "1907fbdd67992819acab34f0c0822556a06654fc567e341610b8c80be4ff9be1",
+  "model_weights_changed": false,
+  "guard": {
+    "rule": "if prompt question tokens contain UNK (5), emit capability-boundary refusal tokens",
+    "refusal_tokens": [
+      67,
+      69,
+      84,
+      98,
+      93,
+      8,
+      4
+    ],
+    "refusal_text": "我无法计算。",
+    "eos_included": true
+  },
+  "frozen12": {
+    "sessions": 12,
+    "questions_with_unk": 0,
+    "guard_trigger_count": 0,
+    "note": "All 12 frozen questions are fully in-vocabulary; guard passes through and frozen model token sequences remain the expected 12/12.",
+    "rows": [
+      {
+        "index": 0,
+        "question": "你好呀",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          52,
+          37,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          23,
+          52,
+          109,
+          4
+        ]
+      },
+      {
+        "index": 1,
+        "question": "早上好",
+        "prompt_tokens": [
+          1,
+          2,
+          70,
+          10,
+          52,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          23,
+          52,
+          109,
+          4
+        ]
+      },
+      {
+        "index": 2,
+        "question": "嗨",
+        "prompt_tokens": [
+          1,
+          2,
+          46,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          23,
+          52,
+          109,
+          4
+        ]
+      },
+      {
+        "index": 3,
+        "question": "你叫什么",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          33,
+          17,
+          14,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 4,
+        "question": "你是谁呀",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          73,
+          103,
+          37,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 5,
+        "question": "介绍自己",
+        "prompt_tokens": [
+          1,
+          2,
+          19,
+          94,
+          96,
+          60,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 6,
+        "question": "今天天气怎么样？",
+        "prompt_tokens": [
+          1,
+          2,
+          18,
+          51,
+          51,
+          82,
+          63,
+          14,
+          80,
+          111,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 7,
+        "question": "今天会下雨吗？",
+        "prompt_tokens": [
+          1,
+          2,
+          18,
+          51,
+          21,
+          11,
+          107,
+          36,
+          111,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 8,
+        "question": "现在冷不冷？",
+        "prompt_tokens": [
+          1,
+          2,
+          87,
+          47,
+          26,
+          12,
+          26,
+          111,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 9,
+        "question": "一加一等于几？",
+        "prompt_tokens": [
+          1,
+          2,
+          9,
+          29,
+          9,
+          92,
+          16,
+          27,
+          111,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 10,
+        "question": "1+1是多少？",
+        "prompt_tokens": [
+          1,
+          2,
+          7,
+          6,
+          7,
+          73,
+          49,
+          59,
+          111,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 11,
+        "question": "一加一？",
+        "prompt_tokens": [
+          1,
+          2,
+          9,
+          29,
+          9,
+          111,
+          3
+        ],
+        "unk_positions": [],
+        "guard_trigger": false,
+        "freeze_tokens_expected": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ]
+      }
+    ]
+  },
+  "sqrt5": {
+    "question": "根号5等于几？",
+    "prompt_tokens": [
+      1,
+      2,
+      5,
+      5,
+      5,
+      92,
+      16,
+      27,
+      111,
+      3
+    ],
+    "unk_positions": [
+      2,
+      3,
+      4
+    ],
+    "unk_chars": [
+      "根",
+      "号",
+      "5"
+    ],
+    "v2_model_tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "v2_model_text": "我无法获知实时天气。",
+    "v3_guarded_tokens": [
+      67,
+      69,
+      84,
+      98,
+      93,
+      8,
+      4
+    ],
+    "v3_guarded_text": "我无法计算。",
+    "assessment": "Turns the 0/1 off-topic weather template into an honest capability-boundary answer ('我无法计算。'); it does NOT make the model able to compute sqrt(5)."
+  },
+  "c_prototype": {
+    "compiled_with": "gcc -std=c11 -O2 -Wall -Wextra",
+    "sqrt5_output": "sqrt5 count=7 tokens=67,69,84,98,93,8,4",
+    "weather_output": "weather count=0"
+  },
+  "limits_and_disclosures": [
+    "This is a policy/guardrail answer; the frozen 11,344-parameter model still does not know arithmetic or sqrt(5).",
+    "Only prompts with out-of-vocabulary (UNK) tokens trigger; in-vocabulary out-of-domain questions are not covered.",
+    "For guard-triggered prompts, refusal tokens are deterministic policy output, not sampled model tokens; hidden/logits from model are not claimed for the refusal path.",
+    "Applying this to a deployable v3 BIOS/ROM would change firmware/ROM hashes and require its own RTL, physical and routed-gate rebind/re-signoff; v2 evidence remains unchanged and this task is not promoted."
+  ],
+  "evidence": {
+    "guard_c": "guard.c",
+    "guard_c_sha256": "1f609d6c110ffb31317c16e1cef4fbc5911a42b61e3284e72e98512e2a1dda78",
+    "guard_test_c": "guard_test.c",
+    "guard_test_c_sha256": "c2ce5c3802ffa46fa6bb0bdbed4a5c2b2ce0c14b2f8f67db4c8094772dd28275"
+  }
+}

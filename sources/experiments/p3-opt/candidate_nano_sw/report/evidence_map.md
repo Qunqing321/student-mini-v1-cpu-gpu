@@ -23,7 +23,7 @@
 | A1.4 版本绑定 | 部分有 | `results.json`、`physical/*.json`、`data/nano/model-card.json` | 需要整理 CPU 核心/ROM/模型/测试集/工具链版本索引 |
 | A2 算子算对（CPU） | 待补门级 | `nano12/result.json` RTL；`release-entry.json` `candidate_gate_1000=false` | 优化后 routed gate FAIL（0 UART），A2 系数当前 ×0.7 |
 | A3.1 12 道冻结题 | 有 | `nano12/result.json`、`nano12/qNN-console.log` | 12/12 token-exact |
-| A3.2 开放问题 | 有但答非所问 | `nano12/result.json` 或 Nano 会话记录 | √5 回答“我无法获知实时天气”，按清单 0/1（CPU/GPU 各扣 1） |
+| A3.2 开放问题 | v2 答非所问；v3 单独原型诚实拒答 | `nano12/result.json`；`v3_runtime_honesty/result.json`、`measurements/a3_v3_runtime_honesty.md` | v2 √5 回答“我无法获知实时天气”按 0/1；单独 v3 OOV guard 转成“我无法计算。”（仅 0/1→诚实能力边界，不改 v2 证据，不声称会算 √5） |
 | A3.3 不编造 | 有 | Nano 回答记录 | 未编造事实；天气模板答非所问另计 |
 | A3.4 讲清原因 | 待补报告 | 需写词表/训练域/参数量解释 | 现有 JSON 有 tokens/UNK 位置，需写入报告 |
 | A3.5 真实执行 | 有（RTL） | `nano12/result.json`；`power_activity_results.json` | 10 ns top 路由网表有 30-seed 功耗活动窗口，但路由 gate 1000 未通过 |
