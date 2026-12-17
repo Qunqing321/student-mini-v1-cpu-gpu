@@ -15,15 +15,15 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/CORRECTION.md",
       "rel": "CORRECTION.md",
       "exists": true,
-      "bytes": 7352,
-      "sha256": "1d054ada160ea38807938875bc793ebfdba14a5a1b4e22fb905bd2af79c4cc8e"
+      "bytes": 7471,
+      "sha256": "2938ffff30ed23c39ad92dce23cffcaed05a3bb5e7dfd4366883e5deb7b3d8f3"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/release-entry.json",
       "rel": "release-entry.json",
       "exists": true,
-      "bytes": 15440,
-      "sha256": "e0b6eca7040087ccb1a3060f6544791f0ce22250f890a490ca18e036dee735ae"
+      "bytes": 15642,
+      "sha256": "d7ba288cca925f34d75d83a6154f3bd0568dbeb3f9eff046b180dc1ce22be0c9"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/results.json",
@@ -120,8 +120,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/top_physical_results.json",
       "rel": "physical/top_physical_results.json",
       "exists": true,
-      "bytes": 1082,
-      "sha256": "30ba5911f094a771ce520224ee07fcc796660ac64341d36ed5623dbf8ff54284"
+      "bytes": 1650,
+      "sha256": "8dc7b32d9820776c280a5fe5b8282367f1f7e555712d6e9f960e5fc6a3cb4253"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/fullsoc_physical_results.json",
@@ -134,8 +134,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/gds_manifest.json",
       "rel": "physical/gds_manifest.json",
       "exists": true,
-      "bytes": 9257,
-      "sha256": "8d1c7262491e11fb5ea9b83b453aeb7f17c0608f9b0748df8c95ca63c2291ab1"
+      "bytes": 10351,
+      "sha256": "35937c40e7562c19c7b1b68d085bb0cbe90d0020504aba047008e9d3152cdb93"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/fullsoc/README.md",
@@ -276,6 +276,27 @@
       "exists": true,
       "bytes": 6298,
       "sha256": "aefb5da0c6487caa4b1b4d362087d4101767c603f06305499736d0c3eabde2a3"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/gds_bank_frame_audit.md",
+      "rel": "report/measurements/gds_bank_frame_audit.md",
+      "exists": true,
+      "bytes": 1957,
+      "sha256": "d8f6fe23c42ae995a2a5f3a44ed22cf7c324ef53c0956d80b0d662675691124e"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/gds_bankframes_audit.json",
+      "rel": "physical/gds_bankframes_audit.json",
+      "exists": true,
+      "bytes": 5764,
+      "sha256": "2d8ec70b568701b116601e9fd977a3ac3f80668b0ef9f561af0f085e604cc00f"
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/audit_gds_bankframes.rb",
+      "rel": "report/scripts/audit_gds_bankframes.rb",
+      "exists": true,
+      "bytes": 807,
+      "sha256": "5ebe66b0d4ae13cc5b85b29012157039e8f29e424c1506d7ce69f1375ccbf4fc"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/firmware_workaround/README.md",
@@ -1759,6 +1780,13 @@
       "sha256": "b49ed9408b580a7e1605c793a169fd435dc81e447298ef222f7e49973786c8af"
     },
     {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/gds_bank_frame_audit.md",
+      "rel": "measurements/gds_bank_frame_audit.md",
+      "exists": true,
+      "bytes": 1957,
+      "sha256": "d8f6fe23c42ae995a2a5f3a44ed22cf7c324ef53c0956d80b0d662675691124e"
+    },
+    {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/mapped5_fixed_gate_replay.md",
       "rel": "measurements/mapped5_fixed_gate_replay.md",
       "exists": true,
@@ -2319,6 +2347,13 @@
       "sha256": "003cc00e5b508374e98299b3cda253e391639e52c5ee5602f2afe6dc5d26a5f6"
     },
     {
+      "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/audit_gds_bankframes.rb",
+      "rel": "scripts/audit_gds_bankframes.rb",
+      "exists": true,
+      "bytes": 807,
+      "sha256": "5ebe66b0d4ae13cc5b85b29012157039e8f29e424c1506d7ce69f1375ccbf4fc"
+    },
+    {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/build_a2_four_place_summary.py",
       "rel": "scripts/build_a2_four_place_summary.py",
       "exists": true,
@@ -2336,8 +2371,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/collect_evidence.py",
       "rel": "scripts/collect_evidence.py",
       "exists": true,
-      "bytes": 10525,
-      "sha256": "339d79d1e48f886fc946ae55dcda8feec7376a54f8250b26d6850dc13f71ed02"
+      "bytes": 10688,
+      "sha256": "c9285df006091aa11d8e8d0f2f8d24f9b727b4278080c4bf11173f451be669ac"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/compare_ablation_correctness.py",

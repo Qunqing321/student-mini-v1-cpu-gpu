@@ -17,7 +17,8 @@
       "sha256": "39c8beb9ccbcb8560180cfd98cf163b9f712f5e55dd20db153f2d0f6b98903e4"
     },
     "top_def": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/nanosw/6_final.def",
-    "bank_gds": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_%02d/nanosw/6_1_merged.gds"
+    "bank_gds": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_%02d/nanosw/6_1_merged.gds",
+    "bank_gds_note": "Standalone bank GDS paths in the ORFS nanosw directory were overwritten 2026-12-12 by the combinational 500x500 bank rerun; the listed bank bytes/sha256 are the 2026-12-10 metadata snapshot. The packaged top GDS embeds the original 300x300 bank cells."
   },
   "top": {
     "name": "cpu_student_mini_physical_top_asic",
@@ -190,7 +191,17 @@
   "validation": [
     "def2stream reported all LEF cells have matching GDS/OAS cells and no orphan cells",
     "KLayout top-cell bbox matches the DEF DIEAREA (5200 x 4600 um)",
-    "top GDS contains 25 ROM bank macros and 12 SRAM macros"
+    "top GDS contains 25 ROM bank macros and 12 SRAM macros",
+    "KLayout 0.30.0 direct audit confirms 25/25 populated bank cell definitions (nonzero shapes/instances, 300x300 um) and 25/25 placed bank instances in the top cell"
   ],
-  "note": "GDS files are kept in the build directory and are not committed; no new DRC/LVS was run on the stream (the routed-stage DRC/antenna results are unchanged)."
+  "note": "GDS files are kept in the build directory and are not committed; no new DRC/LVS was run on the stream (the routed-stage DRC/antenna results are unchanged).",
+  "top_cell_content_audit": {
+    "path": "physical/gds_bankframes_audit.json",
+    "sha256": "2d8ec70b568701b116601e9fd977a3ac3f80668b0ef9f561af0f085e604cc00f",
+    "status": "PASS",
+    "bank_cells_with_shapes": 25,
+    "bank_cells_placed": 25,
+    "klayout_cells": 422,
+    "note": "Corrected 2026-12-17: direct KLayout audit confirms all 25 student_mini_cpu_rom_bank_XX cell definitions are populated (nonzero shapes/instances, 300x300 um bbox) and instantiated in the top cell; streamout log reports all LEF cells matched GDS/OAS cells and no orphan cells. The previous empty-frame note was stale. See physical/gds_bankframes_audit.json."
+  }
 }

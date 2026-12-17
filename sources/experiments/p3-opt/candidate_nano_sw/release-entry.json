@@ -74,8 +74,11 @@
       "instances": 2131484,
       "bank_instances": 25,
       "sram_instances": 12,
-      "bank_frames_populated": false,
-      "bank_frames_note": "The CPU-top merge log reports 'LEF Cell student_mini_cpu_rom_bank_XX has no matching GDS/OAS cell'; the 25 bank frames are empty. The new full-SoC GDS includes all 25 bank GDS files and is populated."
+      "bank_frames_populated": true,
+      "bank_frames_note": "Corrected 2026-12-17: direct KLayout audit confirms all 25 student_mini_cpu_rom_bank_XX cell definitions are populated (nonzero shapes/instances, 300x300 um bbox) and instantiated in the top cell; streamout log reports all LEF cells matched GDS/OAS cells and no orphan cells. The previous empty-frame note was stale. See physical/gds_bankframes_audit.json.",
+      "bank_frames_verified": true,
+      "bank_frame_audit": "physical/gds_bankframes_audit.json",
+      "bank_frame_audit_sha256": "2d8ec70b568701b116601e9fd977a3ac3f80668b0ef9f561af0f085e604cc00f"
     },
     "netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
     "spef_sha256": "be426603df956f34480ea7518ba460d88ce021bbbb44472bcb39446d7435641d",
@@ -416,6 +419,7 @@
     "Correction (2026-12-17): the old fullsoc mapped/routed gate netlist failure was caused by two ad-hoc sram_wrap wiring bugs (byte-truncated wdata; extra registered SRAM read address), not inherent synchronous SRAM macro read-latency failure. The corrected generic mapped netlist passes the full 134,101,816-cycle trace (1000 records, 0 mismatches); canonical 10 ns routed gate replay is in progress and release remains HOLD.",
     "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist.",
     "The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists.",
-    "Async 500x500 combinational ROM banks + flop caches boot, but the same 10 BAD_LENGTH records (110-119) remain. The CSR constant-ROM fix did not change them. This is a DMA/reference-SDRAM co-simulation divergence; a trace-driven replay is required. No routed 1000-record UART exists."
+    "Async 500x500 combinational ROM banks + flop caches boot, but the same 10 BAD_LENGTH records (110-119) remain. The CSR constant-ROM fix did not change them. This is a DMA/reference-SDRAM co-simulation divergence; a trace-driven replay is required. No routed 1000-record UART exists.",
+    "Correction (2026-12-17): the packaged canonical CPU-top GDS (SHA e7606dce...) already contains and places all 25 populated 300x300 um ROM bank cells; the earlier empty-bank-frame metadata note was stale and is corrected by physical/gds_bankframes_audit.json."
   ]
 }

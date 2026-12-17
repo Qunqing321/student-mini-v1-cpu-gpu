@@ -10,7 +10,7 @@ The full-SoC physical implementation was completed and is clean:
 - route: DRC 0, antenna 0 (9 rounds)
 - final report at 12 ns: setup +0.071 ns, hold +0.346 ns, TNS 0
 - GDS: 443,907,878 bytes, 12 SRAM macros + 25 ROM banks, all 25 bank GDS cells
-  matched (the earlier CPU-top GDS had empty bank frames)
+  matched (direct KLayout audit 2026-12-17: the packaged CPU-top GDS contains all 25 populated 300x300 um bank cells and 25 placed instances; the earlier empty-frame note was stale)
 
 The old routed gate netlist does not boot, and still remains FAIL. **Correction
 (2026-12-17):** this was caused by two ad-hoc wiring bugs in the provisional

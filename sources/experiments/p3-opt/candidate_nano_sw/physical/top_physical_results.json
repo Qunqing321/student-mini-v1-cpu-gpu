@@ -32,6 +32,11 @@
     "cells": 221,
     "instances": 2131484,
     "bank_instances": 25,
-    "sram_instances": 12
+    "sram_instances": 12,
+    "bank_frames_populated": true,
+    "bank_frames_verified": true,
+    "bank_frames_note": "Corrected 2026-12-17: direct KLayout audit confirms all 25 student_mini_cpu_rom_bank_XX cell definitions are populated (nonzero shapes/instances, 300x300 um bbox) and instantiated in the top cell; streamout log reports all LEF cells matched GDS/OAS cells and no orphan cells. The previous empty-frame note was stale. See physical/gds_bankframes_audit.json.",
+    "bank_frame_audit": "gds_bankframes_audit.json",
+    "bank_frame_audit_sha256": "2d8ec70b568701b116601e9fd977a3ac3f80668b0ef9f561af0f085e604cc00f"
   }
 }
