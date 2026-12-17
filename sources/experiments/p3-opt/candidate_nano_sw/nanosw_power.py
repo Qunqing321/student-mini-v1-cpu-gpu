@@ -64,6 +64,9 @@ def main() -> int:
     parser.add_argument("--console", type=Path, default=BUILD / "nanosw-run/weather/console.log")
     parser.add_argument("--output", type=Path, default=REPO / "sources/experiments/p3-opt/candidate_nano_sw/power_activity_results.json")
     parser.add_argument("--power-only", action="store_true", help="reuse the completed 30-window replay and only run OpenROAD power")
+    parser.add_argument("--work-dir", type=Path, default=None, help="fresh or existing gatesim/power work directory")
+    parser.add_argument("--gate-bank-dir", type=Path, default=None, help="optional directory with v2 reconstructed gate bank netlists")
+    parser.add_argument("--bank-physical-root", type=Path, default=None, help="optional root containing per-bank nanosw physical result dirs")
     args = parser.parse_args()
 
     top_dir = FLOW / "results/sky130hd" / TOP / "nanosw"
@@ -71,7 +74,7 @@ def main() -> int:
     banks = []
     for i in range(25):
         name = f"student_mini_cpu_rom_bank_{i:02d}"
-        directory = FLOW / "results/sky130hd" / name / "nanosw"
+        directory = (args.bank_physical_root / name) if args.bank_physical_root else (FLOW / "results/sky130hd" / name / "nanosw")
         lib = REPO / f"sources/experiments/p3-opt/candidate_nano_sw/physical/banks/{name}/{name}_typ.lib"
         banks.append(dict(index=i, module=name,
                           files={e: directory / f"6_final.{e}" for e in ("v", "odb", "sdc", "spef")},
@@ -93,7 +96,7 @@ def main() -> int:
     if any(w["ordinal"] not in counters for w in workloads):
         raise SystemExit("console is missing one of the 30 traffic counters")
 
-    work = BUILD / "nanosw-gate-power"
+    work = args.work_dir if args.work_dir is not None else (BUILD / "nanosw-gate-power")
     work.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     sim_dir = work / "replay"
@@ -103,8 +106,9 @@ def main() -> int:
         windows = {w["index"]: w for w in sim["windows"]}
     else:
         engine = gp.build_engine(work)
+        bank_netlists = [f"{bank['module']}={(args.gate_bank_dir / (bank['module'] + '.v')) if args.gate_bank_dir else bank['files']['v']}" for bank in banks]
         program = gp.compile_netlist(work, top_v, TOP, [SRAM], work / "compile.log",
-                                     modules=[f"{bank['module']}={bank['files']['v']}" for bank in banks])
+                                     modules=bank_netlists)
         sim_dir.mkdir(exist_ok=True)
         command = [str(engine), str(program / "program.txt"), str(program / "saifmap.txt"), str(args.trace), str(sim_dir),
                    "--windows", ",".join(map(str, WINDOWS)), "--stop", "--mismatch-log", "200"]

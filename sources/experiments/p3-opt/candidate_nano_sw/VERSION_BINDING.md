@@ -31,8 +31,7 @@
   `firmware_workaround/object_diff.json`). All current RTL/Nano12/boundary
   evidence is rebound to v2; details in
   `report/measurements/firmware_version_binding.md`.
-- D.3 ablation logs and D.5 power activity windows remain v1-BIOS historical
-  measurements (not rerun for the v2 rebind); differences are disclosed there.
+- D.3 ablation logs have been rerun/rebuilt with v2 BIOS (`report/logs/ablation_v2_*`, `d3_ablation_results_v2.*`); v1 logs remain historical. D.5 v2 RTL trace + 30-window replay/power is running; original 300x300 bank physical ODB overwrite is disclosed in `report/measurements/firmware_version_binding.md`.
 
 ## 工具链
 
@@ -72,5 +71,5 @@
   （patched `uart.c` 同哈希）
 - `firmware_workaround/manifest.json`（v2 BIOS + 25 gate banks + canonical top）
 - `firmware_workaround/object_diff.json` SHA-256 `60665fb9a4c5ac6e28f544f4f9f6fafe78866479c26e75e59b1b41472c116e9f`
-- `firmware_workaround/rtl_v2_rebind.json` SHA-256 `4727d11e406ce3451e45817208e33bd46542958daba6f40f41240f6cb30e0cf7`
+- `firmware_workaround/rtl_v2_rebind.json` SHA-256 `3e8c502ec5b425c49b618f74d7972c99a06c0eeaaaf0e24b71c84f3885413939`
 - `report/measurements/firmware_version_binding.md` SHA-256 `3299b853cc9b3a9c3be58c5e781cecd48d13e1eff39edbd5d8b39ee1fac33e90`

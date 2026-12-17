@@ -8,9 +8,14 @@ BASE = Path(os.environ.get("ABLATION_ROOT", r"E:/candidate_nano_sw_report/ablati
 variants = ["full_check", "p3_only", "nano_only", "flags_off", "baseline_flags_on"]
 recs = {}
 for v in variants:
-    p = BASE / v / "run_weather/console.log"
+    p = ROOT / "logs" / f"ablation_v2_{v}_console.log"
+    if not p.is_file():
+        p = BASE / v / "run_weather/console.log"
     if not p.is_file():
         p = ROOT / "logs" / f"ablation_{v}_console.log"
+    if not p.is_file():
+        print("MISSING", v, p)
+        continue
     s = p.read_text(encoding="utf-8", errors="replace")
     d = {}
     for l in s.splitlines():

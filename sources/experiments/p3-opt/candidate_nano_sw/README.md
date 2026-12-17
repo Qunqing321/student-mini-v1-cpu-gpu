@@ -38,7 +38,7 @@ banks; the CPU top is rerouted only because the new bank pin positions differ.
 | RTL Nano (v2) | **12/12** token-exact |
 | RTL boundary replay (v2) | **1000/1000**, 0 mismatches, 11-token weather Nano exact; **not a gate netlist** |
 | corrected generic mapped gate replay | **PASS** - 134,101,816 cycles, 1000/1000 records, 0 mismatches, 11/11 weather Nano tokens; **not routed** (v1-BIOS diagnostic) |
-| routed gate replay | **IN_PROGRESS** - canonical 10 ns `nanosw` top v2 weather 1000-record replay and 12 per-question routed sessions active; not complete |
+| routed gate replay | **weather PASS** - canonical 10 ns `nanosw` v2 weather 1000-record + 11-token routed-gate replay PASS (latency-aware, 0 mismatch, `fullsoc/nanosw10_uarthack_verilator_summary.json`); 12 per-question routed sessions running; final routed 12/12 signoff pending |
 | routed gate physical | canonical 10 ns `nanosw` top physical PASS (setup +0.290 / hold +0.202 ns, DRC 0, antenna 0); old 10×10 1 MHz route still has hold/antenna/PSM open |
 | P1 operator (v2 RTL) | 24,506.2 -> 22,074.7 cycles (1.110x) |
 | P2 operator (v2 RTL) | 40,836.5 -> 36,707.9 cycles (1.113x) |
@@ -155,8 +155,10 @@ python sources/experiments/p3-opt/candidate_nano_sw/nanosw_power.py
 - v2 firmware rebind (2026-12-17): all RTL/Nano12/boundary evidence is now
   bound to `ef145c32...` (12,428 words); v1 evidence is historical only.
   `firmware_workaround/object_diff.json` proves only UART driver/relink
-  changed. D.3 ablation logs and D.5 power activity remain v1-BIOS historical;
-  they are labelled as such in `report/measurements/firmware_version_binding.md`.
+  changed. D.3 ablation logs were rerun with v2 BIOS (`ablation_v2_*`,
+  `d3_ablation_results_v2.*`); v1 logs remain historical. D.5 v2 trace is
+  generated and 30-window power rerun is in progress, with the overwritten
+  300x300 bank ODB caveat disclosed in `report/measurements/firmware_version_binding.md`.
 - Missing until filled: 12-session **routed** Nano token reproduction and the
   canonical 10 ns routed 1000-record weather replay (both running); B2.1
   original pre-change prediction (new pre-registered B2.1 experiment is

@@ -61,11 +61,11 @@ if dp.exists():
     d = json.loads(dp.read_text(encoding="utf-8"))
     by = {x["variant"]: x for x in d.get("variants", [])}
     expect = {
-        "full_check": (45167.57, 9530542),
-        "p3_only": (52396.97, 10579343),
-        "nano_only": (79816.85, 9216244),
-        "flags_off": (58293.82, 13057823),
-        "baseline_flags_on": (89352.40, 10911211),
+        "full_check": (45167.45, 9530424),
+        "p3_only": (52400.78, 10575856),
+        "nano_only": (79956.12, 9218161),
+        "flags_off": (58320.28, 13057905),
+        "baseline_flags_on": (89366.72, 10911729),
     }
     for v, (p3, nano) in expect.items():
         got = by.get(v)

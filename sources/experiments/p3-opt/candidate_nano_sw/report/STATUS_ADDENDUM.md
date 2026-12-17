@@ -312,3 +312,11 @@ top 的最终签核也尚未完成。
   `/mnt/e/sram_uarthack/nano12_routed/qXX/`（canonical top + 25 reconstructed registered
   gate banks + independent SDRAM model）仍在运行；完成前 release 仍 `HOLD`、
   `candidate_gate_1000=false`、`promote=false`。
+
+## 2026-12-17 追加：weather routed-gate PASS、D.3 v2 消融重跑完成
+
+- 规范 10 ns canonical routed-gate weather 回放（v2 BIOS + reconstructed registered gate banks + independent SDRAM）完成 **PASS**：`fullsoc/nanosw10_uarthack_verilator_summary.json`，1000/1000 records、payload 0 mismatch、11/11 weather tokens 一致；console SHA `d1b3cf...`，总 150,024,723 cycles（latency-changed routed gate，raw counters 不声称与 RTL 等价）；打包 console `fullsoc/nanosw10_uarthack_verilator_console.log` 与 counter comparison。
+- **D.3 五个消融变体已全部用 v2 BIOS 重跑**：`d3_ablation_results_v2.json/.csv`、`report/logs/ablation_v2_*`；全部 1000/1000 records、payload 0 mismatch、11/11 tokens。v2 实测：full_check P1 22,074.71 / P2 36,707.86 / P3 45,167.45 / Nano 9,530,424；p3_only 23,143.29 / 40,372.01 / 52,400.78 / 10,575,856；nano_only 20,776.78 / 32,595.24 / 79,956.12 / 9,218,161；flags_off 21,654.83 / 36,245.99 / 58,320.28 / 13,057,905；baseline_flags_on 19,844.40 / 33,804.68 / 89,366.72 / 10,911,729。v1 消融结果复制为 `d3_ablation_results_v1.*` 保留为历史。
+- **B2.1 补充实验 2**：预测在回放前提交（`3afbbf4`，`b2_v2_preregistration.md` SHA `b0a02d...`）；D.3 实测预测相对误差最大 0.175%，但严格 ±2 cycles/±500 cycles 区间在部分变体被证伪（如 nano_only P3 +139.27 cycles、p3_only Nano -3,487 cycles），说明 BIOS 时序偏移与代码布局交互；payload/tokens 全一致。详见 `b2_v2_prediction_results.md`。
+- **D.5 v2**：v2 RTL port trace 已生成（87858 行，SHA `a8e5721b...`，console 与 v2 q06 一致），30-window gate replay + OpenROAD power 正在后台运行。原 300x300 registered bank ORFS ODB 已被 12-12 的 500x500 组合 bank 覆盖，v2 bank 内部功耗的物理口径缺口如实保留。
+- q00..q11 12 个 routed 会话已恢复运行；release 仍 HOLD，最终 12/12 routed token 与 signoff 完成后才更新 gate/promote。

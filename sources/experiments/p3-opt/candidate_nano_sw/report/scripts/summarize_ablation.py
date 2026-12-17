@@ -17,7 +17,9 @@ variants = sys.argv[1:] or ["full_check", "p3_only", "nano_only"]
 
 rows = []
 for v in variants:
-    p = BASE / v / "run_weather" / "console.log"
+    p = ROOT / "logs" / f"ablation_v2_{v}_console.log"
+    if not p.is_file():
+        p = BASE / v / "run_weather" / "console.log"
     if not p.is_file():
         p = ROOT / "logs" / f"ablation_{v}_console.log"
     if not p.is_file():

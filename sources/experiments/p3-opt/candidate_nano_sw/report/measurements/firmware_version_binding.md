@@ -70,14 +70,28 @@
      798,872.2 -> 641,119.9 (-19.75%);
    - per-session native cycle deltas vs v1 range from -791 to +627 cycles
      (e.g. q06 weather -118 cycles); see rebind manifest.
-4. **Version disclosure for auxiliary experiments:** the D.3 ablation logs
-   (`report/logs/ablation_*`, `d3_ablation_results.json`) and D.5
-   power/activity windows were produced earlier with v1 BIOS/RTL activity and
-   were **not** rerun for this rebind. Their payload/tokens are identical to
-   v2 (same candidate P3/Nano code and image; only UART driver differs), and
-   their reported cycle differences are <0.01% (e.g. `full_check` v1
-   45,167.57 / 9,530,542 vs v2 45,167.45 / 9,530,424), but they remain
-   labelled v1-BIOS historical measurements rather than v2 RTL evidence.
+4. **Version disclosure for auxiliary experiments:**
+   - **D.3 ablation RESOLVED (2026-12-17):** all five variants were rebuilt/
+     replayed with v2 BIOS and packaged as `report/logs/ablation_v2_*`
+     (`d3_ablation_results_v2.json/.csv` and current
+     `d3_ablation_results.json/.csv`). All five pass 1000/1000 records
+     (payload 0 mismatch vs golden, cross-variant 0 mismatch) and 11/11
+     tokens. v1-BIOS logs (`report/logs/ablation_*` without `_v2_`,
+     `d3_ablation_results_v1.*`) remain as historical evidence only.
+     Pre-registered prediction vs actual: relative errors <=0.175%, but the
+     strict ±2 cycle/±500 cycle interval assumption was falsified for some
+     variants (BIOS timing shift interacts with code layout), documented in
+     `b2_v2_prediction_results.md`.
+   - **D.5 power activity (v2) still in progress / physical bank caveat:**
+     v2 RTL port trace is generated (`/mnt/e/trace_v2/weather/port-trace-inputs.txt`,
+     SHA `a8e5721b...`, console matches v2 q06 `0a328b14...`); 30-window gate
+     replay + OpenROAD power is running. Original 300x300 registered bank
+     ORFS ODBs were overwritten on 2026-12-12 by 500x500 combinational banks,
+     so bank-internal power cannot be recalculated on the exact original
+     physical bank ODBs without reconstruction; v1 `power_activity_results.json`
+     remains the signed-off historical power evidence until the v2 rerun
+     completes and its physical scope is disclosed. No claim of full v2 D.5
+     power consistency is made yet.
 5. v1 and v2 share the same candidate P3/Nano software objects; no claim is
    made that old v1 transcripts carry the v2 BIOS hash. All primary RTL /
    Nano12 / boundary evidence files listed in (1) carry v2 hashes.

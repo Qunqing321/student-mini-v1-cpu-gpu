@@ -70,7 +70,7 @@
   - A3.2 开放问题：√5 回答“我无法获知实时天气”答非所问，报告已如实说明（按 0/1）
   - A3.3 不编造：回答未编造事实（1/1）
   - A3.4 讲清原因：已写入词表/训练域/参数量原因（1/1）；依据 `data/nano/model-card.json`（11,344 参数、1 层、hidden=16、vocab=256、context=32）的解释见 `measurements/a3_nano_interpretation.md`
-  - A3.5 真实执行：v2 RTL 1000/1000 与 12/12 Nano 复现；修正后通用 mapped 网表全量回放覆盖 weather 单会话 11 tokens 一致（mapping-level gate，v1-BIOS 诊断）；规范 10 ns routed top 的 weather 与 12 个 per-question routed token 会话正在后台运行（v2 BIOS + reconstructed registered gate banks），完成前 routed token 证据仍按缺口记
+  - A3.5 真实执行：v2 RTL 1000/1000 与 12/12 Nano 复现；规范 10 ns routed top 的 weather 1000-record/11-token routed-gate 回放已 **PASS**（`fullsoc/nanosw10_uarthack_verilator_summary.json`：0 mismatch、11/11 tokens，latency-aware、raw counters 不声称等价）；12 个 per-question routed token 会话正在后台运行（v2 BIOS + reconstructed registered gate banks），完成前 12/12 routed 证据仍按缺口记
 - **A4 复现**：
   - `scripts/verify_candidate_numbers.py`：21/21 数字一致性检查通过
   - `scripts/verify_all.py`：统一校验入口（数字 + 消融 + 证据索引）
@@ -97,8 +97,8 @@
 
 ### B2 设计取舍与预测（详见 `measurements/b2_tradeoffs.md`、`b2_predictions.md`）
 
-- **B2.1 先预测**：原主改动的事前预测记录缺失，不编造；新增预注册实验 `baseline_flags_on`，在 2026-12-16 23:50:57 先写下算式和预测值（P1≈24,916.8、P2≈41,284.5、P3≈64,493.3、Nano≈9,054,600），之后才构建/回放，见 `measurements/b2_prediction_new_experiment.md`。
-- **B2.2 再验证**：新实验实测 P1 19,845.60 / P2 33,804.77 / P3 89,352.40 / Nano 10,911,211，预测误差 P1 −20.4%、P2 −18.1%、P3 +38.5%、Nano +20.5%；偏差原因（源码 × flags/布局强交互，可加模型失效）与数据见 `measurements/b2_prediction_new_experiment.md`。
+- **B2.1 先预测**：原主改动的事前预测记录缺失，不编造；现有**两个**先预测后实测的预注册补充实验：(1) 2026-12-16 `baseline_flags_on`（预测 P1≈24,916.8 / P2≈41,284.5 / P3≈64,493.3 / Nano≈9,054,600），(2) 2026-12-17 09:05 提交 `3afbbf4` 的 v2 消融/功耗实验（预测 v2 相对 v1 偏移及各变体均值；预测文件 SHA 已记录），见 `measurements/b2_prediction_new_experiment.md`、`measurements/b2_v2_preregistration.md`。
+- **B2.2 再验证**：实验 1 实测 P1 19,845.60 / P2 33,804.77 / P3 89,352.40 / Nano 10,911,211（v1），误差 −20.4% / −18.1% / +38.5% / +20.5%，表明源码 × flags/布局强交互；实验 2 的 v2 D.3 实测误差最大 0.175%（但严格 ±2 cycles/±500 cycles 区间在部分变体被证伪，说明 BIOS 时序偏移与代码布局也交互），payload/tokens 全一致，见 `measurements/b2_v2_prediction_results.md`。
 - **B2.3 取舍**：仓库内真实方案对比表（`candidate` / `candidate_cfu` / `candidate_nano_sw` / `nano-gain`，不使用 C1 的 E2/F2/F1）：
   - `candidate`：Nano 130.058 ms（比 baseline 慢 +3.37%），Nano 不达标；
   - `candidate_cfu`：RTL 算子 +44.66% / Nano −30.54%，但物理/门级/功耗未做；
@@ -134,11 +134,11 @@
 - **D.2 有效晋升**：`promote=false`、`candidate_gate_1000=false`；修正后通用 mapped 网表全量回放 PASS（非 routed），规范 10 ns `nanosw` routed top 物理 PASS，v2 routed gate 天气 1000 条回放与 12 个 per-question routed 会话仍在运行；旧 1 MHz 10×10 route 仍有 hold/天线/PSM 缺口且与 100 MHz 条件不同 → 0/2（完成规范 10 ns routed gate 回放并更新四格/12 会话后才可改）
 - **D.3 说清原因**：已完成逐项关闭消融（`measurements/d3_ablation.md`）：
   - baseline P3 77,619.5 / Nano 12,581,881
-  - `full_check`（v1-BIOS 消融日志，历史对照）P3 45,167.57 / Nano 9,530,542（−24.25%）；v2 RTL 重跑为 P3 45,167.45 / Nano 9,530,424，payload/tokens 一致
-  - `p3_only` P3 52,396.97（1.481×）/ Nano 10,579,343（−15.92%）
-  - `nano_only` P3 79,816.85（0.973×）/ Nano 9,216,244（−26.75%）
-  - `flags_off` P3 58,293.82（1.331×）/ Nano 13,057,823（比 baseline 慢 +3.78%）
-  - `baseline_flags_on` P1 19,845.60 / P2 33,804.77 / P3 89,352.40 / Nano 10,911,211（−13.28%）
+  - `full_check`（v2-BIOS 当前消融结果）P3 45,167.45 / Nano 9,530,424（−24.25%）；v1 历史结果（P3 45,167.57 / Nano 9,530,542）保存在 `d3_ablation_results_v1.*` 与旧日志；5 个 v2 变体均 1000/1000 records、0 mismatch、11/11 tokens
+  - `p3_only` P3 52,400.78（1.481×）/ Nano 10,575,856（−15.94%）
+  - `nano_only` P3 79,956.12（0.971×）/ Nano 9,218,161（−26.73%）
+  - `flags_off` P3 58,320.28（1.331×）/ Nano 13,057,905（比 baseline 慢 +3.78%）
+  - `baseline_flags_on` P1 19,844.40 / P2 33,804.68 / P3 89,366.72 / Nano 10,911,729（−13.27%，v2 重跑）
   - 结论：P3 收益主要来自 P3 scalar/operator 源码；Nano 收益决定性依赖 Nano expert 源码 + `-O2`/gc-sections flags；full 与 nano_only 的 3.3% 差异说明代码布局取舍；五变体 1000 records + 11 tokens 0 mismatch
 - **D.4 小模型变快**：主指标 P3 full session E2E，−24.25%（≥2%）→ 2/2
 - **D.5 代价报全**：规范 10 ns `nanosw` 签核对象（routed netlist SHA `e7853cb0...`，SPEF SHA `be4266...`）已有完整 area/power/energy/traffic 证据（`measurements/d5_canonical_nanosw_top.json`，30 条逐 seed 记录在 `power_activity_results.json`）：面积 +0.25%（8,937,580 vs 8,915,120 µm²，bank 面积 −2.69%）、30-seed 平均功耗 P1 178.020 / P2 178.017 / P3 178.027 mW（相对 baseline −1.26/−1.53/−3.26%）、能量 −27.30/−27.76/−40.19%、traffic cycles −27.14% / ibus −47.17% / dbus −7.51%、annotation min 98.7445%（unannotated 1.2555%）；decomposition 已列明 OpenRAM internal power 排除、Nano 能量为基于 P3 power 的估计。旧 10×10 1 MHz route 的 30-seed power 仍需另行重测；规范 10 ns 对象在 D.5 上已齐，仅剩 routed gate 1000 条回放与最终签核
@@ -157,9 +157,9 @@
 
 ## 9. 无法补项（如实披露）
 
-- `B2.1` 原主改动无历史预测记录、不编造；新增预注册 `baseline_flags_on` 新实验提供先预测-再验证证据（`measurements/b2_prediction_new_experiment.md`）。
+- `B2.1` 原主改动无历史预测记录、不编造；两个预注册补充实验（`baseline_flags_on` 与 v2 消融/功耗实验）提供先预测-再验证证据（`measurements/b2_prediction_new_experiment.md`、`b2_v2_preregistration.md`、`b2_v2_prediction_results.md`）。
 - `A3.2` √5 回答为“我无法获知实时天气”，答非所问，按清单扣分。
 - `D.2`/A2 优化后门级：旧 fullsoc routed gate FAIL（ad-hoc `sram_wrap` 接线 bug）；修正后通用 mapped 网表全量回放 PASS（非 routed）；规范 10 ns routed gate v2 回放（weather + q00..q11）尚未完成，需完成后再签核。
-- 版本披露：v2 firmware rebind 后 D.3 消融日志与 D.5 power activity 窗口仍为 v1-BIOS 历史测量（未重跑），主 RTL/Nano12/boundary 证据均为 v2；详见 `measurements/firmware_version_binding.md`。
+- 版本披露：v2 firmware rebind 后，D.3 五个消融变体已全部用 v2 BIOS 重跑并打包（`ablation_v2_*`、`d3_ablation_results_v2.*`），v1 消融日志保留为历史；D.5 power activity 的 v2 trace 已生成、30-window gate replay/power 重跑进行中（原 300×300 bank ODB 覆盖风险见 `measurements/firmware_version_binding.md` 与 `b2_v2_prediction_results.md`）。
 - `A4.1` 从零安装的一键全流程受外部工具链/镜像限制，当前提供可校验入口与重建命令；未夸大全自动。
 > 新 10×10 route 的 B1/B3 手算与 ECO 预研补充见 `measurements/routed10_b1_handcalc.md`、`measurements/routed10_b3_timing_equations.md`、`measurements/routed10_eco_status.md`。

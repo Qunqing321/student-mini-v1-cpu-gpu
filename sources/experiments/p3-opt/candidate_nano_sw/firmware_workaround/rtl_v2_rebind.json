@@ -349,36 +349,84 @@
       "sha256": "14f6e9e778094baff3f697d1956f05b5e160202b733a47a79bc3184f39899b44"
     },
     "report/measurements/firmware_version_binding.md": {
-      "bytes": 5026,
-      "sha256": "3299b853cc9b3a9c3be58c5e781cecd48d13e1eff39edbd5d8b39ee1fac33e90"
+      "bytes": 5969,
+      "sha256": "6eb35576d3677ea1e818555faf35a75c587d580a7536c06a3d9eec78330dc8fd"
     },
     "report/measurements/routed_gate_uart_irq_workaround.md": {
       "bytes": 6944,
       "sha256": "598e2d0b94aae1ccd4bd3d665db3243aad2452e598b9787c92c8f7186a8b2226"
     },
     "report/measurements/d3_ablation.md": {
-      "bytes": 6488,
-      "sha256": "d130d407853a2d91762088fd8824b15d2ff148a75cfe89615ba65eb537a870ee"
+      "bytes": 6587,
+      "sha256": "f03b2c1e0beaf17fa97aa9aa059957f580ae174a5c6fe6b1037992e93d09e98b"
     },
     "report/measurements/d3_ablation_results.json": {
+      "bytes": 7302,
+      "sha256": "ce69fafdb9309b6b1093a69df1d558ea048810c7a6d118d558cbaf238776fdb3"
+    },
+    "report/measurements/d3_ablation_results.csv": {
+      "bytes": 1587,
+      "sha256": "d05d19fdf2f423346543c69f9e481b809362408b165ad15a5bd8d12e3c7cb39f"
+    },
+    "report/measurements/d3_ablation_results_v1.json": {
       "bytes": 3135,
       "sha256": "8008088195f9dd890be1449c5ab89f42426f721f4195a900f5f5f7152d665065"
     },
+    "report/measurements/d3_ablation_results_v1.csv": {
+      "bytes": 891,
+      "sha256": "f73040fd20b35615d26747960a162da9b66ca40331460cbc038cd8ce3d5fbbc5"
+    },
+    "report/measurements/d3_ablation_results_v2.json": {
+      "bytes": 7094,
+      "sha256": "c82613e7d22974cbc3fb8ba5a72898f702b503fed164c19118e9f7380798c52d"
+    },
+    "report/measurements/d3_ablation_results_v2.csv": {
+      "bytes": 1587,
+      "sha256": "d05d19fdf2f423346543c69f9e481b809362408b165ad15a5bd8d12e3c7cb39f"
+    },
+    "report/measurements/b2_predictions.md": {
+      "bytes": 2399,
+      "sha256": "cafe8d7f3db7be7748b5a2ee3e6ec9f2e94f613e20138803e8059e3c024661ff"
+    },
+    "report/measurements/b2_prediction_new_experiment.md": {
+      "bytes": 4397,
+      "sha256": "ad760be6fefc5df53810944d7171229cfbe2b01212b5dee1ae643167a0021bfe"
+    },
+    "report/measurements/b2_v2_preregistration.md": {
+      "bytes": 3807,
+      "sha256": "b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0"
+    },
+    "report/measurements/b2_v2_prediction_results.md": {
+      "bytes": 3652,
+      "sha256": "7f8beacefa39ca0b2155a596f06bfa015de17eb098ce95f75ddb179bda3d18de"
+    },
+    "report/logs/b2_v2_preregistration.sha256": {
+      "bytes": 104,
+      "sha256": "6004e98c0b9ec155fbddc5959becabba147883a9c245ffc33f877e7c6b0b20cf"
+    },
+    "fullsoc/nanosw10_uarthack_verilator_summary.json": {
+      "bytes": 10728,
+      "sha256": "380ee98f0046ca8df7a99a7335ac739a36131a71de2a096a2563a7cabba6a219"
+    },
+    "fullsoc/nanosw10_uarthack_counter_comparison.json": {
+      "bytes": 461360,
+      "sha256": "64b6c859dffeb414722f7257e70b4ad21586a1754fd912ee7339b35bd53b2653"
+    },
     "README.md": {
-      "bytes": 9526,
-      "sha256": "0e8dc35608487e19eeb964867f645a7eb3c0028ea977247f215811dfa0e42ddd"
+      "bytes": 9633,
+      "sha256": "6115dcb3b4229fb72b5d98a1651a931413b0f82061763bfe85adef6365320de7"
     },
     "CORRECTION.md": {
       "bytes": 8837,
       "sha256": "b520b8c5ef3c93c0305e712dea60ed9c7eef62ec2d030f3b49791c6116c45ff4"
     },
     "report/candidate_nano_sw_report.md": {
-      "bytes": 18879,
-      "sha256": "876adc12f722394344e532aa00b2ade84ca37cee24ac86314b07f4a15cdc7696"
+      "bytes": 19611,
+      "sha256": "e74197a43aae6357ea42636aa271f29be052f5dfd1c9b119d32a749488175123"
     },
     "report/STATUS_ADDENDUM.md": {
-      "bytes": 22863,
-      "sha256": "17325ef35a649f01eefd328b8f79354d52a7a59a1f99b02d5d009c324a7f5c3f"
+      "bytes": 24860,
+      "sha256": "8b25f92ad6bdc3d2dd77d0b3c6dd81e59dea3d490c0e5091a3e1cd5c4469be29"
     },
     "report/evidence_map.md": {
       "bytes": 9746,
@@ -392,13 +440,25 @@
       "bytes": 5697,
       "sha256": "8dec5b851b8f0ba82bcdfd9da5c634fdc8a295a2d3093e7615a7ff0bdc9e5fc0"
     },
+    "nanosw_power.py": {
+      "bytes": 12879,
+      "sha256": "374e460d70befe30aa9b1fd27197bc4786702f05c0772074db3429a74ec536e7"
+    },
     "report/scripts/verify_candidate_numbers.py": {
       "bytes": 6606,
       "sha256": "bda5f81210bcbf0bf7a6af96988844634662ced45f30c46b89660ea70e5c5ffb"
     },
     "report/scripts/collect_evidence.py": {
-      "bytes": 10857,
-      "sha256": "c32cca2e8687eae0583c1277e35a84089bda460932a4357d04e7d56867df39d6"
+      "bytes": 11332,
+      "sha256": "2bc367f6a65d5702a7aa564135bfc4833501adbafa7cc91878befaafa8f1db31"
+    },
+    "report/scripts/compare_ablation_correctness.py": {
+      "bytes": 1349,
+      "sha256": "4ca482550042c07d261f8894cdbe09d65464f1078429cc7513b6c8928254f5fd"
+    },
+    "report/scripts/summarize_ablation.py": {
+      "bytes": 2582,
+      "sha256": "825abae22508eb5206ff1d681278a16f515356347cfc4067c2b033bcee1ea11a"
     },
     "nano12/q00-console.log": {
       "bytes": 215266,

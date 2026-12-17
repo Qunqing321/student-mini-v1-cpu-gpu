@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "kind": "canonical-nanosw-10ns-routed-gate-independent-sdram-verilator-replay",
+  "status": "PASS",
+  "is_routed_gate": true,
+  "cycle_equivalence": false,
+  "performance_eligible": false,
+  "latency_contract": {
+    "read_latency_cycles": 2,
+    "dfi_output_latency_cycles": 1,
+    "note": "Canonical post-cut top has rom_request_boundary and dfi_output_boundary; payload/status/selection/primitive and Nano token states match the pre-cut RTL reference; raw hardware counters are latency-changed and preserved separately."
+  },
+  "signoff_object": {
+    "top_netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/nanosw/6_final.v",
+    "top_netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
+    "bank_gate_netlists": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate",
+    "bank_gate_manifest": "/mnt/e/sram_uarthack/uarthack_manifest.json",
+    "bank_gate_manifest_sha256": "1b8517e9bd4af9baf620de2b19cf921bce3973b234b1385c57e96630ecb0958c",
+    "bank_note": "25 reconstructed registered candidate gate banks synthesized from preserved banks-nanosw-registered behavior with the patched BIOS ROM contents; original ORFS 2026-12-10 routed bank netlists were overwritten 2026-12-12 (see candidate_bank_netlist_provenance.md).",
+    "cell_function_library": "/mnt/e/sram_routed_trace_replay/sky130_clean_lib_reg.v",
+    "cell_function_library_sha256": "6babcf297294162f37fca35da4958334473c9acb370b05486282b91f63e2fa10",
+    "sram_macro_model": "/mnt/e/sram_routed_trace_replay/sram_sync_model.v",
+    "sram_macro_model_sha256": "c66e7d3a0cee49a330f725fbb401850c7b198464aedc19436f4a3c64932aaea3",
+    "sdram_model": "/mnt/d/student-mini-v1-cpu-gpu-build/sdram_model.h",
+    "sdram_model_sha256": "f62092bdb5094ae6f4894b6ef27174205fe001b01c3e72fdfd1f1ff4a44b0968",
+    "sdram_init_dir": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-bios/soc/gateware",
+    "simulator": "Verilator 5.055 --cc --exe --build on canonical top + banks + SRAM models + C++ independent SDRAM model"
+  },
+  "firmware_workaround": {
+    "required_by": "canonical/baseline routed top netlist lacks uart_tx_pending / uart_pending_r[0] flops; uart_irq is combinational enable[0] & ~tx_fifo_full",
+    "original_bios_bin_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+    "patched_bios_bin": "/mnt/e/sram_uarthack/nanosw-bios-uarthack/soc/software/bios/bios.bin",
+    "patched_bios_bin_bytes": 49712,
+    "patched_bios_bin_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "patched_bios_elf_sha256": "c4ce4a47a90a8e6afc837cdd4f71b4e7a8ca5c11f19f26ed57039b0294408054",
+    "patched_uart_c_sha256": "48d0384cd685eaf9fdc70f1538ba213ef90392c9ff15ec498b5e90d2beec4e1f",
+    "patch": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/firmware_workaround/uart_irq_workaround.patch",
+    "note": "Only libbase uart.o changed: init enables RX only; uart_write enables TX|RX when queued; uart_isr disables TX when ring drained. Candidate P3/Nano code and image unchanged.",
+    "bios_banner_reference": " BIOS CRC passed (efd16abe)",
+    "bios_banner_actual": " BIOS CRC passed (efd16abe)"
+  },
+  "replay_harness": {
+    "wrapper": "/mnt/e/sram_uarthack/nanosw10_mem_minimal/wrapper.sv",
+    "wrapper_sha256": "95dd03cf8c6c8359eba927aa0697bc9ed8c32dc6741d97298b1ec187a1ab79fb",
+    "driver_source": "/mnt/e/sram_uarthack/nanosw10_mem_minimal/minimal_driver.cpp",
+    "driver_source_sha256": "1e622547770a1624351ec83bfbfaa7c4aaebf367b264ef73ad4b9f08b00bfd43",
+    "driver_binary": "/mnt/e/sram_uarthack/nanosw10_mem_minimal/obj_min/Vcpu_boundary_replay",
+    "driver_binary_sha256": "f0749cddf0fc7044b0db365854785f696618c7c69c10e8dfb15a88d2cf036d2d",
+    "sdram_init_sim_mem_1_sha256": "aa0e61756f9f061f0f3e136bcbdeabe3234fc7b5fb1ffd6889568a094e4b642d",
+    "sdram_init_sim_mem_2_sha256": "b5a62116545f906db3d346047458262bcd948dee694826418a1fe0bf2430698a",
+    "sdram_init_sim_mem_3_sha256": "4a59e84705edaae43fa5d9502262fee3155e15b495e3d6bd33a3abd680569258",
+    "sdram_init_sim_mem_4_sha256": "3ed809603caccaa90dc6a402fe4addf667c9b95cb5ae3735a97a623064e73787",
+    "note": "Minimal wrapper drives canonical top DFI pins directly; independent C++ SdramModel (sdram_model.h) handles SDRAM commands and read pipeline; no reference CPU trace drives DUT; UART sampled at low phase each cycle as in memory_replay_main."
+  },
+  "outputs": {
+    "actual_console": "/mnt/e/sram_uarthack/out_verilator_full2/console.log",
+    "actual_console_sha256": "d1b3cfa903aa6a09db2921ecea5be3b38826ebc51016b6eb5fcf6208178484e9",
+    "actual_console_bytes": 225277,
+    "packaged_console": "fullsoc/nanosw10_uarthack_verilator_console.log",
+    "stdout_log": "/mnt/e/sram_uarthack/out_verilator_full2/stdout.log",
+    "stdout_log_sha256": "0ea51a197963b8344b1fc5e537404e2c7e68da76fd2d3211a1b708392865986e",
+    "sim_cycles_line": "cycles=150024723 uart_bytes=226326 uart_lines=1050 cpu_complete=1 native_complete=1",
+    "progress_log": "/mnt/e/sram_uarthack/out_verilator_full2/progress.log",
+    "progress_log_sha256": "bb44666c1a0918bbac889b4faaa1d8a579abd2e3deeea3009e5ac402cbbf8ef0",
+    "progress_tail": [
+      "PROGRESS cycle=150000000 uart_bytes=226218 uart_lines=1047"
+    ],
+    "exit_code": "0"
+  },
+  "functional": {
+    "records_seen": 1000,
+    "records_expected": 1000,
+    "payload_mismatches": 0,
+    "mismatch_examples": [],
+    "cpu_complete": true,
+    "native_complete": true,
+    "tokens_actual": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "tokens_reference": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "tokens_match": true,
+    "joined_result": {
+      "baseline_records": 1000,
+      "native_completion": true,
+      "cycle_equivalence": false,
+      "independent_external_memory": true,
+      "performance_eligible": false,
+      "native_counter_comparison": {
+        "reference": {
+          "cycles": 9530424,
+          "instructions": 6218094,
+          "ibus_bytes": 1536896,
+          "dbus_bytes": 1371584,
+          "dma_bytes": 0,
+          "token_elapsed_cycles": [
+            3118971,
+            3694362,
+            4283746,
+            4886250,
+            5502572,
+            6137436,
+            6786666,
+            7448117,
+            8129226,
+            8821136,
+            9530170
+          ],
+          "operator_cycles": {
+            "1": 280452,
+            "2": 518736,
+            "3": 557507
+          }
+        },
+        "actual": {
+          "cycles": 9927585,
+          "instructions": 6218094,
+          "ibus_bytes": 1536896,
+          "dbus_bytes": 1371584,
+          "dma_bytes": 0,
+          "token_elapsed_cycles": [
+            3265438,
+            3863061,
+            4475315,
+            5101288,
+            5741798,
+            6401239,
+            7075819,
+            7763352,
+            8471114,
+            9190202,
+            9927275
+          ],
+          "operator_cycles": {
+            "1": 300853,
+            "2": 574936,
+            "3": 576195
+          }
+        },
+        "delta": {
+          "cycles": 397161,
+          "instructions": 0,
+          "ibus_bytes": 0,
+          "dbus_bytes": 0,
+          "dma_bytes": 0
+        }
+      }
+    }
+  },
+  "raw_counters": {
+    "reference_native": {
+      "cycles": 9530424,
+      "instructions": 6218094,
+      "ibus_bytes": 1536896,
+      "dbus_bytes": 1371584,
+      "dma_bytes": 0,
+      "token_elapsed_cycles": [
+        3118971,
+        3694362,
+        4283746,
+        4886250,
+        5502572,
+        6137436,
+        6786666,
+        7448117,
+        8129226,
+        8821136,
+        9530170
+      ],
+      "operator_cycles": {
+        "1": 280452,
+        "2": 518736,
+        "3": 557507
+      }
+    },
+    "actual_native": {
+      "cycles": 9927585,
+      "instructions": 6218094,
+      "ibus_bytes": 1536896,
+      "dbus_bytes": 1371584,
+      "dma_bytes": 0,
+      "token_elapsed_cycles": [
+        3265438,
+        3863061,
+        4475315,
+        5101288,
+        5741798,
+        6401239,
+        7075819,
+        7763352,
+        8471114,
+        9190202,
+        9927275
+      ],
+      "operator_cycles": {
+        "1": 300853,
+        "2": 574936,
+        "3": 576195
+      }
+    },
+    "per_record_comparison_count": 1000,
+    "first_record": {
+      "ordinal": 0,
+      "reference": {
+        "cycles": 12958,
+        "instructions": 5977,
+        "ibus_bytes": 6304,
+        "dbus_bytes": 2695,
+        "dma_bytes": 0
+      },
+      "actual": {
+        "cycles": 14526,
+        "instructions": 5977,
+        "ibus_bytes": 6304,
+        "dbus_bytes": 2695,
+        "dma_bytes": 0
+      },
+      "delta": {
+        "cycles": 1568,
+        "instructions": 0,
+        "ibus_bytes": 0,
+        "dbus_bytes": 0,
+        "dma_bytes": 0
+      }
+    },
+    "last_record": {
+      "ordinal": 999,
+      "reference": {
+        "cycles": 124395,
+        "instructions": 65533,
+        "ibus_bytes": 36512,
+        "dbus_bytes": 31928,
+        "dma_bytes": 0
+      },
+      "actual": {
+        "cycles": 133511,
+        "instructions": 65533,
+        "ibus_bytes": 36512,
+        "dbus_bytes": 31928,
+        "dma_bytes": 0
+      },
+      "delta": {
+        "cycles": 9116,
+        "instructions": 0,
+        "ibus_bytes": 0,
+        "dbus_bytes": 0,
+        "dma_bytes": 0
+      }
+    },
+    "sum_actual_delta": {
+      "cycles": 2052418,
+      "instructions": 0,
+      "ibus_bytes": 0,
+      "dbus_bytes": 0,
+      "dma_bytes": 0
+    }
+  },
+  "disclosures": [
+    "Canonical top 6_final.v is used unchanged; it contains documented latency cuts (rom_request_boundary 2-cycle, dfi_output_boundary 1-cycle).",
+    "Original candidate ORFS routed bank netlists were overwritten 2026-12-12; functional replay uses 25 reconstructed registered gate banks from preserved banks-nanosw-registered behavior with patched BIOS ROM contents.",
+    "Original nanosw-bios enables UART TX IRQ permanently and hangs the canonical top in IRQ0 because the synthesized top simplifies tx-pending to FIFO-not-full; the only firmware change is the UART IRQ gating workaround. BIOS CRC line therefore changed; CPU/Nano workload code and image are unchanged.",
+    "Independent SDRAM model is used; the canonical top drives its own DFI; no reference CPU trace drives the DUT.",
+    "Raw cycle/instruction/bus counters are latency-changed by canonical cuts and firmware UART workaround; only payload/status/selection/primitive and Nano token states are claimed equal; performance claims must use RTL counters."
+  ]
+}
