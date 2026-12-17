@@ -57,3 +57,7 @@ All candidate RTL evidence has been rebound to this v2 BIOS:
 - `report/measurements/firmware_version_binding.md` documents the binding
   decision, including that D.3 ablation logs and D.5 power activity remain
   v1-BIOS historical measurements (not rerun).
+
+## v2final physical closure (2026-12-18)
+
+v2 BIOS registered banks were physically rebuilt at 300×300/met4/density 0.25; top rerouted with these abstracts; GDS/STA/DRC/PSM/antenna and D.5 30-window power passed. Routed-gate weather 1000-record and q00..q11 12/12 sessions passed on v2final top/bank netlists. See `v2final_physical_closure.json`.

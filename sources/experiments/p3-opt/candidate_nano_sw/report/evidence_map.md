@@ -63,3 +63,11 @@
 - Routed gate：FAIL，observed_uart_bytes=0，expected_first_uart_cycle=4150
 
 > - 新增/更新证据：`cpu_records_candidate.jsonl` / `cpu_records_candidate_summary.json`（candidate RTL 1000 题逐题，0 payload mismatch；逐题几何平均 1.2768×）；`measurements/a1_cpu_case_coverage.json`（baseline 1000 题全部 PASS，bit mismatch 0）；`measurements/a3_nano_interpretation.md`（A3.4 解释）；`measurements/routed10_physical_status.md`（新 10×10 route 独立 STA/DRC/天线/PSM 状态）。
+
+## 2026-12-18 v2final 完整物理闭环（最终状态）
+
+- 新签核对象：v2final top netlist `bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15`，GDS `b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e`；25 个 v2final registered banks（300×300/met4/density 0.25）全部重做。
+- 物理：top setup +0.759638 ns / hold +0.254039 ns / Fmax 108.22 MHz / DRC 0 / antenna 0 / PSM clean；banks 25/25 DRC 0、antenna 0、min setup +1.861 ns、min hold +3.129 ns；banks 功能 sweep 12,800 words 0 mismatch。
+- 功能：v2final routed-gate weather 1000/1000 records、11/11 tokens；q00..q11 12/12 sessions、12,000 records、0 payload mismatch、tokens exact；A2 四格 PASS。
+- D.5：v2final top+bank 30-seed activity power 30-record PASS；P1/P2/P3 184.662/186.218/177.363 mW；annotation min 98.6267%。
+- Release：`status=PROMOTE`，全部 gates true，`promote=true`。旧 v1canonical top/bank 证据与旧 legacy bank power 披露被 v2final 完整闭环取代，旧文件只在 git 历史保留。

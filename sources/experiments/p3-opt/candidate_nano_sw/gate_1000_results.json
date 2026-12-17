@@ -48,12 +48,25 @@
   "console_packaged_sha256": "fd4bf5eccacb211064aa3be9a5b7b17d5983f37005c35f72ccc311743b84d582",
   "style": "RTL full-SoC behavioral replay with reference SDRAM model (not a gate netlist); v2 UART-IRQ workaround BIOS",
   "routed_gate": {
-    "status": "SUPERSEDED_BY_V2_RUN",
-    "old_status": "FAIL",
-    "observed_uart_bytes": 0,
-    "expected_first_uart_cycle": 4150,
-    "evidence": "D:/student-mini-v1-cpu-gpu-build/fullsoc-verilator",
-    "reason": "Old fullsoc mapped/routed netlist failed due to legacy sram_wrap wiring bugs (historical). Canonical 10ns routed-gate replay uses v2 workaround BIOS and is tracked separately."
+    "status": "PASS",
+    "is_routed_gate": true,
+    "physical_closure": "v2final",
+    "evidence": "fullsoc/nanosw10_uarthack_verilator_summary.json",
+    "summary_sha256": "860dfc9ff7a4834f360e0ba5a60fbd3b670cc3422dd98abf5224981013d09d10",
+    "routed_console": "fullsoc/nanosw10_uarthack_verilator_console.log",
+    "routed_console_sha256": "d1b3cfa903aa6a09db2921ecea5be3b38826ebc51016b6eb5fcf6208178484e9",
+    "records_seen": 1000,
+    "record_mismatches": 0,
+    "tokens_match": true,
+    "nano12_summary": "fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+    "nano12_summary_sha256": "82378f0676d70e348fa25859cf714c89968813822462a974ec91d38b72482cbc",
+    "nano12_sessions_pass": 12,
+    "nano12_records_checked": 12000,
+    "nano12_payload_mismatches": 0,
+    "nano12_token_exact": 12,
+    "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+    "gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+    "note": "Canonical 10ns v2final routed gate replay (full v2 physical closure): weather 1000 records/11 tokens PASS and q00..q11 12/12 sessions 12000 records/0 mismatches PASS; latency-aware, payload/tokens exact, raw counters latency-changed."
   },
   "is_routed_gate": false,
   "routed10_replay": {
@@ -102,5 +115,6 @@
     "previous_bios_words": 12420,
     "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
     "manifest": "firmware_workaround/rtl_v2_rebind.json"
-  }
+  },
+  "routed_gate_pass": true
 }

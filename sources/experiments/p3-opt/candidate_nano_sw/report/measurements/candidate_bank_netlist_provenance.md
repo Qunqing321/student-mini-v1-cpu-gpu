@@ -85,3 +85,8 @@ re-synthesized from the patched BIOS ROM into
 `firmware_workaround/manifest.json`). The canonical top netlist itself is
 unchanged. Proof/diagnosis and full-replay provenance are recorded in
 `routed_gate_uart_irq_workaround.md`.
+
+## 6. v2final full physical closure（2026-12-18）
+
+此前第 3 节的 ORFS nanosw bank ODB 被覆盖与第 5 节的 reconstructed gate banks 已由完整 v2final 物理闭环取代：
+25 个 registered bank 用 v2 BIOS 行为源（`banks-uarthack-registered`）重新在 300×300/met4/density 0.25 下综合/布局布线/生成 abstract/GDS/ODB/SPEF，top 使用新 v2final bank abstracts 重新路由、antenna repair、finish、GDS merge，随后 D.5 power、routed-gate weather 与 q00..q11 12 sessions 全部在新物理对象上重跑。不再有 legacy bank ODB 复用披露；旧数据仅历史。

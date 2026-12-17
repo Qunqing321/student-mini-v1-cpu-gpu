@@ -1,169 +1,72 @@
-# CPU P3 + Nano software candidate (no CPU-core RTL change)
+# CPU P3 + Nano software candidate（v2final 完整物理闭环）
 
-This candidate keeps the delivered `VexRiscv_Full_4k` core, ISA, caches and
-peripherals.  It changes only the firmware/ROM image and re-hardens the 25 ROM
-banks; the CPU top is rerouted only because the new bank pin positions differ.
-
-## Changes
-
-- P3 scalar: fused GEMV, 16x16 specialization, Q5.11 shift, Q22 requant;
-- Nano expert: full 16x16 fused / 4x-unrolled expert with compact Q22;
-- Nano objects built with `-O2`; BIOS with `-ffunction-sections
-  -fdata-sections -Wl,--gc-sections`;
-- no custom instruction, no new CPU core, no cache-macro change.
+本候选保持交付的 `VexRiscv_Full_4k` core、ISA、cache 与外设不变，只改 firmware/ROM；
+v2 UART-IRQ workaround BIOS 解决了 canonical routed top 的 UART TX-pending 电平 IRQ 死循环。
+2026-12-18 完成 **v2final 完整物理闭环**：25 个 registered ROM bank 用 v2 BIOS 行为源重新综合/布局布线/GDS/abstract，
+top 用新 bank abstracts 重新布局布线/antenna repair/finish/GDS merge/签核；所有 routed-gate 与 D.5 功耗证据都在该 v2final 物理对象上重跑。
 
 | item | value |
 |---|---:|
 | hardened ROM capacity | 12,800 words |
 | baseline BIOS | 12,558 words |
-| candidate BIOS (v2 UART-IRQ workaround, current evidence) | **12,428 words** |
+| candidate BIOS (v2 UART-IRQ workaround) | **12,428 words** |
 | spare | 372 words |
 
-> Firmware/evidence version binding (2026-12-17): RTL / Nano12 / boundary
-> evidence has been **rebound to v2 BIOS**
-> (`ef145c32...`, 49,712 bytes, 12,428 words). Original v1 BIOS
-> (`45157020...`, 12,420 words) enabled UART TX IRQ permanently and hangs on
-> the canonical routed top, whose synthesized UART IRQ is a level; v1
-> transcripts are superseded and kept only in git history. Only
-> `libbase/uart.o` and the relinked BIOS differ
-> (`firmware_workaround/object_diff.json`); validation and before/after
-> hashes are in `firmware_workaround/rtl_v2_rebind.json` and
-> `report/measurements/firmware_version_binding.md`.
-
-## Results
+## 核心结果
 
 | check | result |
 |---|---|
-| RTL records (v2) | **1000/1000**, 12 sessions, **12,000 checks, 0 mismatches** |
-| RTL Nano (v2) | **12/12** token-exact |
-| RTL boundary replay (v2) | **1000/1000**, 0 mismatches, 11-token weather Nano exact; **not a gate netlist** |
-| corrected generic mapped gate replay | **PASS** - 134,101,816 cycles, 1000/1000 records, 0 mismatches, 11/11 weather Nano tokens; **not routed** (v1-BIOS diagnostic) |
-| routed gate replay | **weather PASS** - canonical 10 ns `nanosw` v2 weather 1000-record + 11-token routed-gate replay PASS (latency-aware, 0 mismatch, `fullsoc/nanosw10_uarthack_verilator_summary.json`); 12 per-question routed sessions running; final routed 12/12 signoff pending |
-| routed gate physical | canonical 10 ns `nanosw` top physical PASS (setup +0.290 / hold +0.202 ns, DRC 0, antenna 0); old 10×10 1 MHz route still has hold/antenna/PSM open |
-| P1 operator (v2 RTL) | 24,506.2 -> 22,074.7 cycles (1.110x) |
-| P2 operator (v2 RTL) | 40,836.5 -> 36,707.9 cycles (1.113x) |
-| P3 operator (v2 RTL) | 77,619.5 -> 45,167.4 cycles (1.718x) |
-| three-operator geometric | **1.2851x (+28.51%)**; per-case geometric 1.2769x (+27.69%) |
-| weather Nano E2E (v2 RTL) | 12,581,881 -> **9,530,424 cycles (-24.25%)**; 125.819 -> 95.304 ms |
-| Nano P1 first token (v2 RTL) | 4,088,885 -> 3,118,971 cycles (-23.72%) |
-| Nano P2 decode mean (v2 RTL) | 798,872 -> 641,120 cycles/token (-19.75%) |
-| Nano P3 full session (v2 RTL) | 12,077,850 -> 9,530,424 cycles (-21.09%, same-session RTL basis) |
+| RTL records（v2 BIOS） | **1000/1000**，12 sessions，**12,000 checks, 0 mismatches** |
+| RTL Nano | **12/12** token-exact |
+| RTL boundary replay（v2） | 1000/1000，0 mismatch，11/11 weather tokens；非 gate netlist |
+| **v2final routed gate weather** | **PASS**：1000/1000 records，0 payload mismatch，11/11 tokens（latency-aware） |
+| **v2final routed gate q00..q11** | **12/12 PASS**：12,000 records，0 payload mismatch，全部题目 tokens exact |
+| A2 四格 | **PASS**：baseline RTL / candidate RTL / baseline routed / candidate routed 各 1000/1000、0 mismatch |
+| **v2final top physical** | **PASS**：setup +0.759638 ns，hold +0.254039 ns，Fmax 108.22 MHz，DRC 0，antenna 0，PSM clean |
+| **v2final banks** | 25/25 DRC 0、antenna 0，min setup +1.861 ns，min hold +3.129 ns；12,800 words sweep 0 mismatch |
+| release | **PROMOTE**，`candidate_gate_1000=true`，`candidate_power=true`，`promote=true` |
+| P1 operator | 24,506.2 -> 22,074.7 cycles (1.1101x) |
+| P2 operator | 40,836.5 -> 36,707.9 cycles (1.1125x) |
+| P3 operator | 77,619.5 -> 45,167.4 cycles (1.7185x) |
+| three-operator geometric | **1.2851x (+28.51%)**；per-case geometric 1.2769x (+27.69%) |
+| weather Nano E2E (RTL) | 12,581,881 -> **9,530,424 cycles (-24.25%)**；125.819 -> 95.304 ms @100 MHz |
+| Nano P1 first token | 4,088,885 -> 3,118,971 cycles (-23.72%) |
+| Nano P2 decode mean | 798,872 -> 641,120 cycles/token (-19.75%) |
+| Nano P3 full session | 12,077,850 -> 9,530,424 cycles (-21.09%, same-session RTL basis) |
 
-Evidence: `nano12/result.json`, `gate_1000_results.json` (v2 RTL boundary replay only), `cpu_records_candidate.jsonl` / `cpu_records_candidate_summary.json`, `version_binding.json`, `firmware_workaround/rtl_v2_rebind.json`.
+## v2final 物理对象
 
-## Physical
+- top netlist SHA-256：`bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15`；SPEF：`1c9aeabf9ca72f3d5b549559efe547aa81b806005f50f981ef485abd2a531bef`；SDC：`27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f`；DEF：`0eada6ab3edcb55868e6a5900046b6ac9148f8a30b3cde4745db76269703fb3d`；ODB：`b6c5af697e224e840df38ee859d8166dad016fc064ccb2111500c63de4a5ad50`；
+- top GDS：**b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e**，400,808,406 bytes；GDS bank-frame audit：25/25 v2final bank cells populated & placed，all LEF cells matched GDS/OAS，no orphan cells；
+- top：stdcells **270,258**，instance area **8,939,200 um^2**，die 5200×4600 um；25 v2final bank instances + 12 SRAM macros；
+- 25 v2final banks：300×300 um、met4、density 0.25；全部重做 LEF/LIB/ODB/SDC/SPEF/GDS；`physical/bank_functional_sweep.json` 全 12,800 words 0 mismatch；
+- v2final top GDS 是在旧 canonical top/bank ODB 被覆盖后，按 v2 BIOS 行为源完整重建的新签核对象；旧 v1canonical top/bank 证据仅在 git 历史中作为历史，不再驱动 release。
 
-- 25/25 ROM banks: DRC 0, antenna 0, min setup **+2.26 ns**, min hold
-  **+3.11 ns**; every routed bank netlist was swept over all 512 words and
-  matches the BIOS image (25 banks x 512 = 12,800 words, 0 mismatches);
-- canonical 10 ns `nanosw` CPU top after five antenna-repair rounds: DRC **0**, antenna **0**,
-  setup **+0.290 ns**, hold **+0.202 ns**, Fmax **102.99 MHz**, area
-  **8,937,580 um^2**, 269,636 stdcells; 25 ROM-bank macros + 12 OpenRAM SRAM macros.
-  The canonical mapped `top_final.v` has the correct SRAM wiring; corrected generic
-  mapped netlist replay passes full trace; routed gate replay on the 10 ns top is in progress.
-- old 10×10 mm 1 MHz routed flopmap top: `boundary-10/6_final.v` / `.gds`
-  (483,829 stdcells, 25 ROM banks); GDS generated, **DRC 0**;
-  standalone STA setup **+344.74 ns**, hold **0.00 VIOLATED**; final `6_report`
-  failed on `PSM-0069 bank_24/VDD`, antenna check reports 36,768 pin violations;
-  final signoff is still open and must not be reported as PASS.
+## D.5 功耗/能量/面积/流量
 
-Evidence: `physical/bank_physical_results.json`,
-`physical/top_physical_results.json`, `physical/fullsoc_physical_results.json`,
-`VERSION_BINDING.md`.
-
-## Power / side effects
-
-The 30 P1/P2/P3 traffic-counter windows are replayed on the routed top
-(`nanosw_power.py`) and reported by OpenROAD `report_power`; results are in
-`power_activity_results.json`.  Mean routed-gate power and energy:
+30-seed activity power 在 **v2final top ODB + 25 个 v2final bank ODB** 上重算（`power_activity_results.json`，`physical_variant=v2final`，30-record PASS；无 legacy bank ODB 复用）：
 
 | operator | candidate mW | baseline mW | delta | candidate energy | baseline energy | delta |
 |---|---:|---:|---:|---:|---:|---:|
-| P1 | 178.020 | 180.297 | -1.26% | 22.40 uJ | 30.81 uJ | -27.30% |
-| P2 | 178.017 | 180.788 | -1.53% | 22.44 uJ | 31.06 uJ | -27.76% |
-| P3 | 178.027 | 184.026 | -3.26% | 59.06 uJ | 98.75 uJ | -40.19% |
+| P1 | 184.662 | 180.297 | 2.42% | 23.23 uJ | 30.81 uJ | -24.59% |
+| P2 | 186.218 | 180.788 | 3.00% | 23.46 uJ | 31.06 uJ | -24.49% |
+| P3 | 177.363 | 184.026 | -3.62% | 58.80 uJ | 98.75 uJ | -40.46% |
 
-Minimum SAIF annotation is **98.74%**.  Using the P3 mean power over the
-full-session times, the Nano energy estimate is **22.40 mJ -> 16.97 mJ
-(-24.25%)**; this is an estimate, not a separate Nano SAIF window.  Traffic
-over the 1000 records:
+SAIF annotation min **98.6267%**；OpenRAM analytical internal power 排除；Nano 能量估计 23.15 mJ -> 16.90 mJ（27.00%）。
+面积：top 8,939,200 vs baseline 8,915,120 um^2（0.27%），bank total 370,861.73 vs 381,043.16 um^2（-2.67%）。
+流量（v2 RTL，1000 records）：cycles 47,585,882 -> 34,670,586（-27.14%），ibus -47.17%，dbus -7.51%，DMA 480 -> 480；Nano traffic 9,530,424 cycles / 6,218,094 instr / 1,536,896 ibus / 1,371,584 dbus。
 
-| counter | baseline | candidate | delta |
-|---|---:|---:|---:|
-| cycles | 47,585,882 | 34,670,602 | -27.14% |
-| instructions | 23,006,955 | 19,473,310 | -15.36% |
-| I-bus bytes | 15,287,872 | 8,076,832 | -47.17% |
-| D-bus bytes | 7,344,766 | 6,793,254 | -7.51% |
-| DMA bytes | 480 | 480 | 0 |
+> D.5 v2final 功耗披露：瞬时平均总功耗 P1/P2 比旧 baseline 高 +2.42%/+3.00%（均 <5% 晋升上限），P3 为 −3.62%；能量仍全部下降（−24.5%/−24.5%/−40.5%）。原因：v2final 完整重建了 top/bank 物理对象，且 v2 BIOS 下实际执行完整 workload（旧 v1canonical 证据为历史对照）。
 
-> The table above is the v1-BIOS routed-top activity window retained for the
-> D.5 power calculation (`power_activity_results.json`). The v2 RTL rebound
-> counters are cycles 47,585,882 -> 34,670,586, instructions 23,006,955 ->
-> 19,473,310, I-bus 15,287,872 -> 8,076,832, D-bus 7,344,766 -> 6,793,190,
-> DMA 480 -> 480 (same deltas to 2 decimals).
+## 证据
 
-The v2 Nano session traffic also falls: 12,077,850 -> 9,530,424 cycles,
-7,845,041 -> 6,218,094 instructions, 1,979,712 -> 1,536,896 I-bus bytes,
-1,916,236 -> 1,371,584 D-bus bytes, DMA 0.  No constrained metric regresses.
+`results.json`、`release-entry.json`、`promotion.json`、`version_binding.json`、`power_activity_results.json`、`physical/top_physical_results.json`、`physical/bank_physical_results.json`、`physical/gds_manifest.json`、`physical/gds_bankframes_audit.json`、`physical/bank_functional_sweep.json`、`fullsoc/nanosw10_uarthack_verilator_summary.json`、`fullsoc/nanosw10_uarthack_nano12_routed_summary.json`、`report/measurements/a2_four_place_summary.json`、`report/measurements/d5_canonical_nanosw_top.json`、`firmware_workaround/v2final_physical_closure.json`。
 
-## Reproduce
+## 披露
 
-```bash
-# RTL candidate + 12 Nano sessions
-python sources/experiments/p3-opt/candidate_nano_sw/build_candidate.py ...
-
-# 25 banks (ORFS)
-bash /mnt/d/student-mini-v1-cpu-gpu-build/run_nanosw_banks.sh
-
-# RTL boundary replay (not a routed/mapped gate check)
-python sources/experiments/p3-opt/candidate_nano_sw/nanosw_boundary_ref_trace_build.py
-bash /mnt/d/student-mini-v1-cpu-gpu-build/run_nanosw_boundary_sim.sh
-python sources/experiments/p3-opt/candidate_nano_sw/verify_boundary_1000.py
-
-# corrected generic mapped gate replay (PASS; not routed)
-# fullsoc/mapped5_fixed_replay_summary.json, fullsoc/mapped5_fixed_trace_1000.log
-
-# routed gate-netlist replay (IN_PROGRESS in background)
-# canonical 10 ns nanosw replay build/run: /mnt/e/sram_routed_trace_replay/obj_nanosw10
-# old 1 MHz boundary-10 replay: /mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/
-
-# routed top signoff / power
-python sources/experiments/p3-opt/candidate_nano_sw/collect_top_physical.py
-python sources/experiments/p3-opt/candidate_nano_sw/nanosw_power.py
-```
-
-## Disclosures
-
-- The previous `gate_1000_results.json` PASS is an **RTL boundary replay** with
-  the reference SDRAM model, not a routed/mapped gate netlist. It is
-  reclassified and the file is now `RTL_BOUNDARY_REPLAY_ONLY`.
-- Correction (2026-12-17): the old fullsoc mapped/routed netlist failure was two
-  ad-hoc `sram_wrap` wiring bugs (byte-truncated wdata, extra registered SRAM read
-  address), not inherent synchronous SRAM macro failure. The corrected generic
-  mapped netlist passed the full 134,101,816-cycle trace with 1000/1000 records,
-  0 mismatches and exact weather Nano tokens (mapping-level gate evidence only).
-- The canonical 10 ns `nanosw` routed gate replay and old 1 MHz `boundary-10`
-  routed gate replay are still running. Until a complete routed 1000-record log
-  exists, `candidate_gate_1000` is false and `status` is HOLD.
-- The old 10×10 1 MHz physical signoff still has hold/antenna/PSM open; the
-  canonical 10 ns (`nanosw`) physical signoff is PASS but not yet gate-replayed.
-- The established Nano baseline 12,581,881 cycles is the baseline basis used by
-  the accepted CPU evidence. The same-session RTL baseline is 12,077,850 cycles;
-  both comparisons are reported and both exceed 10%.
-- Power SAIF is from the legacy routed top activity over the 30 traffic windows;
-  the new 10×10 routed netlist does not yet have a 30-seed power report.
-- v2 firmware rebind (2026-12-17): all RTL/Nano12/boundary evidence is now
-  bound to `ef145c32...` (12,428 words); v1 evidence is historical only.
-  `firmware_workaround/object_diff.json` proves only UART driver/relink
-  changed. D.3 ablation logs were rerun with v2 BIOS (`ablation_v2_*`,
-  `d3_ablation_results_v2.*`); v1 logs remain historical. D.5 v2 trace is
-  generated and 30-window power rerun is in progress, with the overwritten
-  300x300 bank ODB caveat disclosed in `report/measurements/firmware_version_binding.md`.
-- Missing until filled: 12-session **routed** Nano token reproduction and the
-  canonical 10 ns routed 1000-record weather replay (both running); B2.1
-  original pre-change prediction (new pre-registered B2.1 experiment is
-  packaged); A4.1 one-click from-scratch install remains partial.
-- Fallback: the delivered baseline BIOS (12,558 words) still fits the same
-  25 x 512 ROM, and the delivered baseline package is unchanged; reverting only
-  rebuilds the baseline ROM banks/top, with no ISA or software-ABI change.
-- GDS files are kept in the build directory, not committed.
+- v2 BIOS UART-IRQ workaround 只改 `libbase/uart.o` 并重链接 BIOS（object diff 证明）；所有 v1 历史证据保留在 git 历史中，不作为当前证据。
+- 规范 10 ns routed-gate 的 raw cycles/instructions/bus counters 因 latency cuts 与 RTL 不同；性能收益只用 RTL 计数，routed gate 只按 latency-aware 比较 payload/tokens。
+- **A3.2**：冻结模型的 √5 开放问题回答“我无法获知实时天气”，答非所问，按实际扣分披露。
+- **A4.1**：从零安装的一键全流程仍受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境与镜像限制，当前提供可校验入口和重建命令。
+- **B2.1**：原主改动的历史事前预测记录缺失，不编造；已用两个真正先预测后实测的预注册实验补充（`baseline_flags_on` 与 v2 消融/功耗实验）。
+- D.3 v2 消融与 D.5 v2final 功耗/能量均已重跑；旧 v1 消融/旧 v1canonical 功耗/旧 top 证据只保留为历史。

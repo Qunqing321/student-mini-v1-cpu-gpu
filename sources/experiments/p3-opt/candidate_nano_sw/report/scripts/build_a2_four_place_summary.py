@@ -27,7 +27,7 @@ def payload_from_baseline_row(r):
             "primitive": o.get("primitive", 0)}
 
 def payload_from_console_row(r):
-    for key in ("observation", "routed_gate_observation"):
+    for key in ("observation", "routed_gate_observation", "candidate_observation"):
         if key in r and isinstance(r[key], dict):
             x = r[key]
             if "status" in x and "bits" in x:

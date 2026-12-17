@@ -67,14 +67,16 @@ def main() -> int:
     parser.add_argument("--work-dir", type=Path, default=None, help="fresh or existing gatesim/power work directory")
     parser.add_argument("--gate-bank-dir", type=Path, default=None, help="optional directory with v2 reconstructed gate bank netlists")
     parser.add_argument("--bank-physical-root", type=Path, default=None, help="optional root containing per-bank nanosw physical result dirs")
+    parser.add_argument("--physical-variant", default="nanosw", help="ORFS FLOW_VARIANT directory for top and bank physical results (default nanosw; use v2final for full v2 closure)")
+    parser.add_argument("--gatesim-timeout-hours", type=float, default=6.0, help="gatesim replay timeout in hours (default 6)")
     args = parser.parse_args()
 
-    top_dir = FLOW / "results/sky130hd" / TOP / "nanosw"
+    top_dir = FLOW / "results/sky130hd" / TOP / args.physical_variant
     top_v, top_odb, top_sdc, top_spef = (top_dir / f"6_final.{e}" for e in ("v", "odb", "sdc", "spef"))
     banks = []
     for i in range(25):
         name = f"student_mini_cpu_rom_bank_{i:02d}"
-        directory = (args.bank_physical_root / name) if args.bank_physical_root else (FLOW / "results/sky130hd" / name / "nanosw")
+        directory = (args.bank_physical_root / name) if args.bank_physical_root else (FLOW / "results/sky130hd" / name / args.physical_variant)
         lib = REPO / f"sources/experiments/p3-opt/candidate_nano_sw/physical/banks/{name}/{name}_typ.lib"
         banks.append(dict(index=i, module=name,
                           files={e: directory / f"6_final.{e}" for e in ("v", "odb", "sdc", "spef")},
@@ -114,7 +116,7 @@ def main() -> int:
                    "--windows", ",".join(map(str, WINDOWS)), "--stop", "--mismatch-log", "200"]
         with (sim_dir / "gatesim.log").open("w") as log:
             code = subprocess.call(command, stdout=log, stderr=subprocess.STDOUT,
-                                   timeout=6 * 3600)
+                                   timeout=args.gatesim_timeout_hours * 3600)
         sim = json.loads((sim_dir / "gatesim.json").read_text())
         print("replay exit", code, "cycles", sim.get("cycles"), "windows", len(sim.get("windows", [])))
         if code or len(sim.get("windows", [])) != 30:
@@ -212,7 +214,7 @@ def main() -> int:
         note="nanosw routed top + 25 nanosw ROM banks; 30 P1/P2/P3 traffic-counter windows replayed from the "
              "nanosw RTL port trace. Outputs are not compared here; the 1000-record routed-gate UART replay is "
              "the functional gate.",
-        trace=str(args.trace), console=str(args.console),
+        trace=str(args.trace), console=str(args.console), physical_variant=args.physical_variant,
         window_instrumentation_cycles=instrumentation,
         corner=gp.CORNER, frequency_hz=100000000,
         macro_power=dict(internal_power_groups_removed=removed,

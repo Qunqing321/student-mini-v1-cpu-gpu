@@ -320,3 +320,11 @@ top 的最终签核也尚未完成。
 - **B2.1 补充实验 2**：预测在回放前提交（`3afbbf4`，`b2_v2_preregistration.md` SHA `b0a02d...`）；D.3 实测预测相对误差最大 0.175%，但严格 ±2 cycles/±500 cycles 区间在部分变体被证伪（如 nano_only P3 +139.27 cycles、p3_only Nano -3,487 cycles），说明 BIOS 时序偏移与代码布局交互；payload/tokens 全一致。详见 `b2_v2_prediction_results.md`。
 - **D.5 v2**：v2 RTL port trace 已生成（87858 行，SHA `a8e5721b...`，console 与 v2 q06 一致），30-window gate replay + OpenROAD power 正在后台运行。原 300x300 registered bank ORFS ODB 已被 12-12 的 500x500 组合 bank 覆盖，v2 bank 内部功耗的物理口径缺口如实保留。
 - q00..q11 12 个 routed 会话已恢复运行；release 仍 HOLD，最终 12/12 routed token 与 signoff 完成后才更新 gate/promote。
+
+## 2026-12-18 v2final 完整物理闭环（最终状态）
+
+- 新签核对象：v2final top netlist `bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15`，GDS `b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e`；25 个 v2final registered banks（300×300/met4/density 0.25）全部重做。
+- 物理：top setup +0.759638 ns / hold +0.254039 ns / Fmax 108.22 MHz / DRC 0 / antenna 0 / PSM clean；banks 25/25 DRC 0、antenna 0、min setup +1.861 ns、min hold +3.129 ns；banks 功能 sweep 12,800 words 0 mismatch。
+- 功能：v2final routed-gate weather 1000/1000 records、11/11 tokens；q00..q11 12/12 sessions、12,000 records、0 payload mismatch、tokens exact；A2 四格 PASS。
+- D.5：v2final top+bank 30-seed activity power 30-record PASS；P1/P2/P3 184.662/186.218/177.363 mW；annotation min 98.6267%。
+- Release：`status=PROMOTE`，全部 gates true，`promote=true`。旧 v1canonical top/bank 证据与旧 legacy bank power 披露被 v2final 完整闭环取代，旧文件只在 git 历史保留。

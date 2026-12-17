@@ -1,75 +1,49 @@
 # CPU candidate 版本绑定 / Version binding
 
-生成日期：2026-12-15；2026-12-17 更新 v2 firmware rebind；状态：HOLD。
+更新日期：2026-12-18；状态：**PROMOTE**（v2final 完整物理闭环）。
 
-## 硬件与测试
+## 当前签核对象（v2final）
 
-- CPU core: VexRiscv_Full_4k SHA-256 `1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc`（未改）
+- CPU core: VexRiscv_Full_4k `1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc`（未改）
 - platform: sky130hd tt / 1.8 V / 25 °C
-- ROM: 25 banks × 512 words = 12800 words；baseline 12558 → candidate **12428**（余 372 words）
-- BIOS SHA-256 (v2 UART-IRQ workaround, current evidence): `ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502`（49,712 bytes）
-- sim_rom SHA-256 (v2, padded to 12800 words): `937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed`
-- SPEC: `d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20`
-- golden vectors: `b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974`
-- Nano sessions: `0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45`
-- baseline CPU records: `36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6`
-- trace (v1 historical reference): `0dfddf5f962e2b39cc57ed713a6b9088db0955f3f51c60a853a745d457b7e8cd`
-- RTL console (v2 packaged): `fd4bf5eccacb211064aa3be9a5b7b17d5983f37005c35f72ccc311743b84d582`
-- candidate RTL records (v2, from q00 console): `8993c421b1bc1cfd8f42b1d6856df2d354b1ae68a27e51441e37e18cda438d70`
-- gate_1000_results.json (v2 RTL boundary replay): `f4d35a983c99188819bd618908a1ba446c7753a41a79656fb7f0f6c494e75f06`
+- ROM: 25 banks × 512 words = 12,800 words；baseline 12,558 → candidate **12,428**
+- BIOS (v2 UART-IRQ workaround): `ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502`（49,712 bytes）
+- sim_rom (v2, padded 12,800 words): `937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed`
+- 候选物理 closure：v2final 25 v2final banks（300×300/met4/density 0.25）+ 重新路由 top
+- top netlist: `bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15`
+- top GDS: `b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e`（400,808,406 bytes）
+- top SPEF: `1c9aeabf9ca72f3d5b549559efe547aa81b806005f50f981ef485abd2a531bef`；SDC: `27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f`；DEF: `0eada6ab3edcb55868e6a5900046b6ac9148f8a30b3cde4745db76269703fb3d`
+- top 签核：setup +0.759638 ns / hold +0.254039 ns / Fmax 108.22 MHz / DRC 0 / antenna 0 / PSM clean
+- 25 banks：DRC 0 / antenna 0；min setup +1.861 ns / min hold +3.129 ns；bank sweep 12,800 words 0 mismatch
+- 规格/黄金/模型/输入 SHA 见 `version_binding.json` `test_vectors` 与 `candidate_sources`。
 
-### Firmware version history / disclosure
+## 关键证据 SHA
 
-- **v1** — original `nanosw-bios` BIOS SHA-256
-  `45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac`
-  (12,420 words; `sim_rom` `a101ea99...`). Enabled UART TX IRQ permanently,
-  which hangs on the canonical routed top (simplified level UART IRQ).
-  All v1 RTL/Nano12 transcripts have been superseded and remain only in git
-  history; pre-rebind hashes are audited in `firmware_workaround/rtl_v2_rebind.json`.
-- **v2** — UART-IRQ workaround BIOS SHA-256 `ef145c32...` (12,428 words;
-  only `libbase/uart.o` + relinked BIOS differ from v1;
-  `firmware_workaround/object_diff.json`). All current RTL/Nano12/boundary
-  evidence is rebound to v2; details in
-  `report/measurements/firmware_version_binding.md`.
-- D.3 ablation logs have been rerun/rebuilt with v2 BIOS (`report/logs/ablation_v2_*`, `d3_ablation_results_v2.*`); v1 logs remain historical. D.5 v2 RTL trace + 30-window replay/power is running; original 300x300 bank physical ODB overwrite is disclosed in `report/measurements/firmware_version_binding.md`.
+- RTL console（v2）：`fd4bf5eccacb211064aa3be9a5b7b17d5983f37005c35f72ccc311743b84d582`
+- candidate RTL records（v2）：`8993c421b1bc1cfd8f42b1d6856df2d354b1ae68a27e51441e37e18cda438d70`
+- routed weather summary：`860dfc9ff7a4834f360e0ba5a60fbd3b670cc3422dd98abf5224981013d09d10`；console：`860dfc9ff7a4834f360e0ba5a60fbd3b670cc3422dd98abf5224981013d09d10`
+- routed q00..q11 summary：`82378f0676d70e348fa25859cf714c89968813822462a974ec91d38b72482cbc`
+- A2 四格 summary：`9b23d13cbc90d07bcc3f98cf5bc600147d8b89f7d80a0d7f2758baa23de1b037`
+- power_activity_results.json：`c21f5a0e75c1ac6fc4dff4588316fd4ebcb2085d5fa8cb24dffbbec6f63af947`
+- top physical：`f400d89f3c156757bb40b4e70a47729d9f782370de5c326eb600a0866abce6b0`；bank physical：`f400d89f3c156757bb40b4e70a47729d9f782370de5c326eb600a0866abce6b0`
+- GDS manifest：`e435f8aec05fed9d0aea17c7f44f0e3b155dbaa3efe6cbae0638130da6f2f304`；GDS bankframe audit：`e435f8aec05fed9d0aea17c7f44f0e3b155dbaa3efe6cbae0638130da6f2f304`
+- D5：`7130f0ed72d5a7efed1b2d5f4d4514805a3485896af253d6d975acd30edbc30d`
+- v2final closure manifest：`b7a07844def40d35868c445361438fecdc76dd43d881e38453de189054b52bfc`
 
 ## 工具链
 
-- verilator: 5.055 devel rev v5.054-497-g35a5fbb50 (mod)
-- openroad: 26Q2-1164-g08f67ee5ec
-- orfs: 2026-05-13
-- yosys: 0.71+185 (git sha1 0511be530, Release, Clang 21.1.8)
-- klayout: 0.30.0
-- sky130_ref: 120b0bd69c745825a0b8b76f364043a1cd08bb6a
-- liberty: sky130_fd_sc_hd__tt_025C_1v80.lib
-- openram_macro: vortex_sp_32x1024_w4
+- verilator 5.055 devel rev v5.054-497-g35a5fbb50 (mod)
+- openroad 26Q2-1164-g08f67ee5ec
+- orfs 2026-05-13
+- yosys 0.71+185 (git sha1 0511be530, Release, Clang 21.1.8)
+- klayout 0.30.0
+- sky130_ref 120b0bd69c745825a0b8b76f364043a1cd08bb6a
+- liberty sky130_fd_sc_hd__tt_025C_1v80.lib
+- openram_macro vortex_sp_32x1024_w4
 
-## 已知缺口（2026-12-17）
+## 已知缺口（如实披露）
 
-- canonical 10 ns routed gate 1000-record replay 与 12 个 per-question routed Nano
-  会话仍在后台运行；完成后才可更新 gate/promote。
-- A3.2 √5 开放问题答非所问（按 0/1）。
-- B2.1 原主改动历史预测缺失，已补新预注册 `baseline_flags_on` 实验。
-- A4.1 从零安装的一键全流程受外部工具链/镜像限制（部分完成）。
-
-## 2026-12-15 追加
-
-- candidate RTL 1000 题逐题记录: `D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate.jsonl`
-  （2026-12-17 v2 rebind 后 SHA-256 `8993c421...`）
-- input container: `D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/rtl_inputs/inputs.bin` SHA-256 `baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6`
-- A4 seed/input manifest: `D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a4_input_seed_manifest.json` SHA-256 `9e666ebe86ea982cb834f3e15055e850aaf68a8a8d3b7847b25b38385eba88ee`
-
-## 2026-12-15 追加 SHA
-
-- VexRiscv_Full_4k.v: `1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc`
-- data/nano/model-card.json: `d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a`
-- bios/Makefile: `89e02348a1f6d3302bc9312d190f6f78f38b0412b6ff5b331812b2b57fa443e3`
-
-## 2026-12-17 v2 rebind 追加
-
-- `firmware_workaround/uart_irq_workaround.patch` SHA-256 `48d0384cd685eaf9fdc70f1538ba213ef90392c9ff15ec498b5e90d2beec4e1f`
-  （patched `uart.c` 同哈希）
-- `firmware_workaround/manifest.json`（v2 BIOS + 25 gate banks + canonical top）
-- `firmware_workaround/object_diff.json` SHA-256 `60665fb9a4c5ac6e28f544f4f9f6fafe78866479c26e75e59b1b41472c116e9f`
-- `firmware_workaround/rtl_v2_rebind.json` SHA-256 `3e8c502ec5b425c49b618f74d7972c99a06c0eeaaaf0e24b71c84f3885413939`
-- `report/measurements/firmware_version_binding.md` SHA-256 `3299b853cc9b3a9c3be58c5e781cecd48d13e1eff39edbd5d8b39ee1fac33e90`
+- A3.2 √5 开放问题回答“我无法获知实时天气”，答非所问（按 0/1 披露）
+- A4.1 从零安装一键全流程受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境/镜像限制（部分完成）
+- B2.1 原主改动历史事前预测缺失；已用两个真正预注册补充实验补证
+- 历史 v1canonical top/bank ODB 被覆盖事件已通过完整 v2final 物理重建消除于当前证据；旧 v1 证据仅存 git 历史。

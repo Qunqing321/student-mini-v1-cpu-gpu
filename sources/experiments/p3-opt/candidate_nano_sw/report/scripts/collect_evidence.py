@@ -142,6 +142,14 @@ CORE_FILES = [
     CAND / "rtl_inputs/inputs.bin",
     CAND / "rtl_inputs/manifest.json",
     CAND / "report/STATUS_ADDENDUM.md",
+    CAND / "physical/bank_functional_sweep.json",
+    CAND / "report/measurements/a2_four_place_summary.json",
+    CAND / "cpu_records_routed_candidate_summary.json",
+    CAND / "cpu_records_routed_candidate.jsonl",
+    CAND / "cpu_records_candidate_routed_summary.json",
+    CAND / "cpu_records_candidate_routed.jsonl",
+    CAND / "fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+    CAND / "firmware_workaround/v2final_physical_closure.json",
 ]
 
 BUILD_CANDIDATES = [

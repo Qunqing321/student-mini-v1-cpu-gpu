@@ -23,8 +23,13 @@
 - 但严格区间假设被证伪：`nano_only` P3 +139.27 cycles、`flags_off` P3 +26.46 cycles、`baseline_flags_on` P3 +14.32 cycles，以及 `p3_only` Nano -3,487 cycles、`nano_only` Nano +1,917 cycles 都超过预测区间。说明 BIOS 代码/时序偏移会与不同源码/flags 的代码布局产生交互，不是可加的固定常数；后续若使用 cycle 级精确结论，必须对目标变体重跑，而不能拿 `full_check` 的偏移外推。
 - 同时，payload 与 tokens 完全不受影响，支持“v2 只改 UART driver，不改变 P3/Nano 计算与数值结果”的对象级结论（`firmware_workaround/object_diff.json`）。
 
-## D.5 功耗窗口预注册预测（重跑状态）
+## D.5 功耗窗口预注册预测（v2final 实测，预测部分被证伪）
 
-- 预测：30/30 窗口完成、output_mismatches=0；平均总功耗相对 v1（P1 178.020 / P2 178.017 / P3 178.027 mW）变化 <0.05%，能量变化 <0.1%，annotation min 约 98.74%。
-- 当前 v2 RTL port trace 已生成（`/mnt/e/trace_v2/weather/port-trace-inputs.txt`，SHA-256 `a8e5721b...`，87858 行；console SHA 与 v2 q06 `0a328b14...` 一致），30-window gatesim + OpenROAD power 重跑已启动，待完成后把实测与预测对照补入本节。
-- 物理 bank 缺口披露：原始 300×300 registered bank 的 ORFS ODB 已在 2026-12-12 被 500×500 组合 bank 覆盖；D.5 重跑将使用 v2 reconstructed registered gate banks 做 gate replay/SAIF，并在可恢复的物理对象上如实报告 bank 功耗口径，不把覆盖后的组合 bank ODB 冒充原 v1/v2 物理 bank。
+- 预注册预测：30/30 窗口完成、output_mismatches=0；平均总功耗相对旧 v1 canonical（P1 178.020 / P2 178.017 / P3 178.027 mW）变化 <0.05%，能量变化 <0.1%，annotation min 约 98.74%。
+- v2final 实测（`power_activity_results.json`，30-record PASS，top + 25 v2final bank physical ODB，无 legacy bank 复用）：
+  - 窗口/功能预测命中：30/30 窗口完成，output_mismatches total **0**；
+  - 平均总功耗 P1 **184.662** / P2 **186.218** / P3 **177.363 mW**；相对旧 v1 canonical 变化 **+3.731% / +4.607% / -0.373%**；
+  - 能量平均 P1/P2/P3 23.23/23.46/58.80 uJ；能量相对旧值变化 -24.59% / -24.49% / -40.46%；
+  - annotation min **98.6267%**。
+- 偏差分析（B2.2）：预测要求总功耗变化 <0.05%、能量 <0.1%，实测瞬时功耗 P1/P2 上升到 +2.42%/+3.00%、P3 -3.62%，能量下降 -24.5%/-24.5%/-40.5%——**“物理对象不变、仅 BIOS 小改动”的可加假设被证伪**。原因是旧 D.5 的 v1canonical 物理/活动基础与 v2final 完整重建的 top+bank 物理对象及 v2 BIOS 正常执行 workload 的活动不同；旧实现可能处于非 workload 活动状态（同时旧 gatesim 只做 activity-only、checked_cycles=0）。该偏差仍 <5% 晋升上限，且能量全部下降；v2final 结果作为最终 D.5 证据，不沿用旧 bank ODB/旧 activity。
+- 原 300×300 bank ODB 被覆盖的旧披露已通过 v2final 完整物理重建与 30-window 重跑消除于当前证据。

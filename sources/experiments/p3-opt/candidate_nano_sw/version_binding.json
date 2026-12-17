@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "kind": "candidate-nano-sw-cpu-version-binding",
-  "status": "HOLD",
+  "status": "PROMOTE",
   "candidate_id": "cpu-p3-nano-sw",
-  "note": "Populated 2026-12-15. Candidate is CPU firmware/ROM-only; physical route is being re-signed on the 10x10 routed top. Missing evidence is marked explicitly. 2026-12-17: RTL/Nano12/boundary evidence rebound to v2 UART-IRQ workaround BIOS ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502; v1 transcripts retained in git history only as historical reference.",
+  "note": "v2final full physical closure PASS 2026-12-18: new top/bank physical implementations, GDS, STA/DRC/antenna/PSM, D.5 30-window v2 power, routed-gate weather 1000-record + q00..q11 12/12 ALL PASS; PROMOTE.",
   "hardware": {
     "platform": "sky130hd",
     "process_corner": "tt",
@@ -20,14 +20,17 @@
     "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
     "legacy_10ns_top": {
       "clock_ns": 10.0,
-      "setup_ws_ns": 0.290046,
-      "hold_ws_ns": 0.202292,
+      "setup_ws_ns": 0.759638,
+      "hold_ws_ns": 0.254039,
       "drc_errors": 0,
       "antenna_violating_pins": 0,
-      "stdcells": 269636,
+      "stdcells": 270258,
       "sram_instances": 12,
-      "gate_functional": false,
-      "evidence": "physical/top_physical_results.json"
+      "gate_functional": true,
+      "netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+      "gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+      "evidence": "physical/top_physical_results.json",
+      "note": "v2final current top (supersedes v1canonical e7853cb0.../e7606dce...)"
     },
     "new_10x10_routed_top": {
       "clock_ns": 1000.0,
@@ -72,6 +75,30 @@
       "patch_sha256": "f9fcfbffcd91bae3d9130d45d7b228c1b5af43e5ba574e3e85e4e9f71714733e",
       "object_diff": "firmware_workaround/object_diff.json",
       "rebind_manifest": "firmware_workaround/rtl_v2_rebind.json"
+    },
+    "v2final_full_physical_closure": {
+      "status": "PASS",
+      "top_netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/v2final/6_final.v",
+      "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+      "top_gds": "/mnt/e/v2_closure/gds/top/cpu_student_mini_physical_top_asic.gds",
+      "top_gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+      "top_gds_bytes": 400808406,
+      "setup_ws_ns": 0.759638,
+      "hold_ws_ns": 0.254039,
+      "drc_errors": 0,
+      "antenna_violating_nets": 0,
+      "stdcells": 270258,
+      "instance_area_um2": 8939200.0,
+      "bank_physical_variant": "v2final",
+      "bank_min_setup_ws_ns": 1.86128,
+      "bank_min_hold_ws_ns": 3.12926,
+      "bank_functional_sweep": "physical/bank_functional_sweep.json",
+      "routed_gate_passed": true,
+      "routed_weather_summary": "fullsoc/nanosw10_uarthack_verilator_summary.json",
+      "routed_nano12_summary": "fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+      "power_activity_results": "power_activity_results.json",
+      "power_activity_results_sha256": "c21f5a0e75c1ac6fc4dff4588316fd4ebcb2085d5fa8cb24dffbbec6f63af947",
+      "note": "Full v2 physical closure: 25 v2final registered banks rebuilt from v2 BIOS behavioral sources, top rerouted, GDS/STA/DRC/PSM/antenna/power/routed-gate weather+12 Nano sessions all PASS."
     }
   },
   "toolchain": {
@@ -149,6 +176,51 @@
       "path": "E:/sram_uarthack/rtl_v2/sim_v2.v",
       "bytes": 622609,
       "sha256": "714419a9e5dc309948c758254546221cdb35b909c7881ec1143da242c95a3f90"
+    },
+    "routed_weather_summary": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/fullsoc/nanosw10_uarthack_verilator_summary.json",
+      "bytes": 5296,
+      "sha256": "860dfc9ff7a4834f360e0ba5a60fbd3b670cc3422dd98abf5224981013d09d10"
+    },
+    "routed_weather_console": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/fullsoc/nanosw10_uarthack_verilator_console.log",
+      "bytes": 225277,
+      "sha256": "d1b3cfa903aa6a09db2921ecea5be3b38826ebc51016b6eb5fcf6208178484e9"
+    },
+    "routed_nano12_summary": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+      "bytes": 39344,
+      "sha256": "82378f0676d70e348fa25859cf714c89968813822462a974ec91d38b72482cbc"
+    },
+    "a2_four_place_summary": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_four_place_summary.json",
+      "bytes": 2096,
+      "sha256": "9b23d13cbc90d07bcc3f98cf5bc600147d8b89f7d80a0d7f2758baa23de1b037"
+    },
+    "d5_canonical_top": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d5_canonical_nanosw_top.json",
+      "bytes": 6260,
+      "sha256": "83851e487e5d693fc88c7f4dd93b6d6ff400bd6e096c21fc7f1b3adea2a4eefc"
+    },
+    "physical_top_results": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/top_physical_results.json",
+      "bytes": 2749,
+      "sha256": "f400d89f3c156757bb40b4e70a47729d9f782370de5c326eb600a0866abce6b0"
+    },
+    "physical_bank_results": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/bank_physical_results.json",
+      "bytes": 37653,
+      "sha256": "5972d65cf1a181759c22fb7545c7f08a26d23454d77fcdf80179d27930b3ffab"
+    },
+    "physical_gds_manifest": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/gds_manifest.json",
+      "bytes": 9340,
+      "sha256": "e435f8aec05fed9d0aea17c7f44f0e3b155dbaa3efe6cbae0638130da6f2f304"
+    },
+    "power_activity_results": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/power_activity_results.json",
+      "bytes": 100012,
+      "sha256": "c21f5a0e75c1ac6fc4dff4588316fd4ebcb2085d5fa8cb24dffbbec6f63af947"
     }
   },
   "candidate_sources": {
@@ -231,7 +303,10 @@
     "baseline-routed and candidate-routed CPU operator 1000-case per-question/per-seed results not yet packaged (candidate-routed replay in progress)",
     "12 frozen Nano sessions on routed netlist not run; only weather session traced",
     "new 10x10 routed top has no 30-seed power/energy report yet; hold/antenna/PSM/6_final.sdc signoff open",
-    "B2.1 pre-change prediction record absent"
+    "B2.1 pre-change prediction record absent",
+    "A3.2 sqrt5 open question answer still irrelevant (disclosed)",
+    "A4.1 full one-click from-scratch install remains partial due external toolchain/images",
+    "B2.1 original pre-change historical prediction absent; two genuinely pre-registered supplementary experiments provided"
   ],
   "routed10_b1_b3_evidence": {
     "handcalc": {

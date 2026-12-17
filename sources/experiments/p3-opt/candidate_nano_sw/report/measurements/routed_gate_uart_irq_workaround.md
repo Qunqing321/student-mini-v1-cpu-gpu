@@ -121,3 +121,12 @@ from the patched BIOS ROM are at
   transcripts pass the finalizers/validators
   (`/mnt/e/sram_routed_trace_replay/finalize_uarthack_verilator.py` and
   `/mnt/e/sram_uarthack/validate_nano12_routed.py`) and summaries are packaged.
+
+## 5. v2final final verification（2026-12-18）
+
+v2final（新 top + 25 v2final registered banks）上最终验证：
+- routed-gate weather：1000/1000 records、0 payload mismatch、11/11 tokens PASS；
+- q00..q11：12/12 sessions、每会话 1000 records、12,000 records 合计 0 payload mismatch、全部 token exact PASS；
+- 物理：top DRC 0/antenna 0/PSM clean，setup +0.759638 / hold +0.254039 ns；25 banks DRC 0/antenna 0，12,800 words sweep 0 mismatch；
+- D.5 30-window power 在 v2final top/bank ODB 上 30-record PASS。
+证据见 `firmware_workaround/v2final_physical_closure.json`、`physical/top_physical_results.json`、`physical/bank_physical_results.json`、`fullsoc/nanosw10_uarthack_verilator_summary.json`、`fullsoc/nanosw10_uarthack_nano12_routed_summary.json`。

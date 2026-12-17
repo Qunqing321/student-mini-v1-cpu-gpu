@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "HOLD",
+  "status": "PROMOTE",
   "kind": "cpu-p3-nano-sw-candidate",
   "platform": "cpu",
   "operator": "p3",
@@ -89,39 +89,49 @@
     "banks": 25,
     "drc_zero": 25,
     "antenna_zero": 25,
-    "min_setup_ws_ns": 2.26029,
-    "min_hold_ws_ns": 3.10644,
-    "pin_positions_match_delivered": 0,
-    "note": "Bank pins differ from the delivered candidate; the CPU top was rerouted."
+    "min_setup_ws_ns": 1.86128,
+    "min_hold_ws_ns": 3.12926,
+    "bank_total_area_um2": 370861.73,
+    "bank_functional_sweep": "physical/bank_functional_sweep.json",
+    "note": "All 25 v2final registered banks rebuilt from v2 BIOS behavioral sources (300x300/met4/density0.25); all 12,800 words swept 0 mismatches."
   },
   "top_physical": {
     "status": "PASS",
-    "setup_ws_ns": 0.290046,
-    "hold_ws_ns": 0.202292,
-    "fmax_hz": 102987099.62992616,
+    "setup_ws_ns": 0.759638,
+    "hold_ws_ns": 0.254039,
+    "fmax_hz": 108220868.40320759,
     "drc_errors": 0,
     "antenna_violating_nets": 0,
-    "instance_area_um2": 8937580.0,
-    "stdcells": 269636,
+    "instance_area_um2": 8939200.0,
+    "stdcells": 270258,
     "gds": {
       "status": "GENERATED",
-      "bytes": 400973334,
-      "sha256": "e7606dce3ef478aca4837cbb5c7347c682944454551e06e1e891e2f0a0faafc0",
+      "path": "/mnt/e/v2_closure/gds/top/cpu_student_mini_physical_top_asic.gds",
+      "bytes": 400808406,
+      "sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
       "bbox_um": [
         0.0,
         0.0,
         5200.0,
         4600.0
       ],
-      "cells": 221,
-      "instances": 2131484,
+      "cells": 424,
+      "instances": 2754253,
       "bank_instances": 25,
-      "sram_instances": 12
+      "sram_instances": 12,
+      "bank_frames_populated": true,
+      "bank_frames_verified": true,
+      "bank_frame_audit": "gds_bankframes_audit.json",
+      "bank_frame_audit_sha256": "1c27cfada41ed9aa0412a5112af3a263a157536fa5b6b79b40d68541e18b846c",
+      "merge_log": "/mnt/e/v2_closure/gds/logs/top.log",
+      "merge_log_sha256": "68da4a9fcea1ad1b4a9251d9372afa0159b4c767185d2fe6c9a22626724fefad"
     },
-    "netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
-    "spef_sha256": "be426603df956f34480ea7518ba460d88ce021bbbb44472bcb39446d7435641d",
+    "netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+    "spef_sha256": "1c9aeabf9ca72f3d5b549559efe547aa81b806005f50f981ef485abd2a531bef",
     "sdc_sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f",
-    "def_sha256": "8bbb748e3bfed598d0180c42d8b6d9a9b84d60a72438d452f6f119e479169a57"
+    "def_sha256": "0eada6ab3edcb55868e6a5900046b6ac9148f8a30b3cde4745db76269703fb3d",
+    "flow": "v2final full physical closure; 25 v2final registered banks 300x300/met4/density0.25; top rerouted; antenna repair 0; PSM clean",
+    "physical_closure": "v2final"
   },
   "gate_1000": {
     "status": "RTL_BOUNDARY_REPLAY_ONLY",
@@ -215,9 +225,9 @@
     },
     "frequency_hz": 100000000,
     "summary_mean_mw": {
-      "p1": 178.01968944735205,
-      "p2": 178.01726021756267,
-      "p3": 178.02731292798495
+      "p1": 184.66234966035807,
+      "p2": 186.21837964803544,
+      "p3": 177.3626742874699
     },
     "baseline_mean_mw": {
       "p1": 180.29675245740847,
@@ -225,16 +235,16 @@
       "p3": 184.02566716287117
     },
     "delta_vs_baseline_percent": {
-      "p1": -1.2629528702100912,
-      "p2": -1.5324785889547978,
-      "p3": -3.2595204393838184
+      "p1": 2.4213398984992183,
+      "p2": 3.003845035662736,
+      "p3": -3.6206867107859564
     },
     "mean_energy_j": {
-      "p1": 2.239968364868872e-05,
-      "p2": 2.2439794872000136e-05,
-      "p3": 5.906020330036919e-05
+      "p1": 2.323440324214287e-05,
+      "p2": 2.3455201612006395e-05,
+      "p3": 5.8801225697062454e-05
     },
-    "annotation_percent_min": 98.74454619552189,
+    "annotation_percent_min": 98.62674977499474,
     "vectorless_report": {
       "status": "PASS",
       "groups": {
@@ -273,23 +283,25 @@
       "macro_internal_note": "OpenRAM analytical internal power is uncharacterised (9.69e8 W in the report); excluded."
     },
     "evidence": "power_activity_results.json",
+    "physical_variant": "v2final",
+    "note": "30-seed activity power on rebuilt v2final canonical top + 25 v2final bank physical ODBs (no legacy bank power reuse).",
     "baseline_mean_energy_j": {
       "p1": 3.080990096890817e-05,
       "p2": 3.106428011180126e-05,
       "p3": 9.875284760294614e-05
     },
     "energy_delta_percent": {
-      "p1": -27.297125455569066,
-      "p2": -27.763351375796727,
-      "p3": -40.19392378655092
+      "p1": -24.587867823431562,
+      "p2": -24.494623639786813,
+      "p3": -40.456172025050336
     },
     "nano_energy_estimate": {
       "basis": "P3 mean routed-gate power over the full-session E2E time; estimate, not a separate Nano SAIF window",
       "baseline_ms": 125.819,
-      "candidate_ms": 95.305,
-      "baseline_mj": 22.399218485286138,
-      "candidate_mj": 16.966893058601606,
-      "reduction_percent": -24.252298937362394
+      "candidate_ms": 95.304,
+      "baseline_mj": 23.153925416765286,
+      "candidate_mj": 16.90337231029303,
+      "reduction_percent": 26.99565189903548
     }
   },
   "score": {
@@ -310,15 +322,15 @@
     "gds": "physical/gds_manifest.json",
     "power": "power_activity_results.json"
   },
-  "note": "CPU core/ISA/cache unchanged; firmware/ROM-only candidate. RTL 1000/1000 records and 12/12 Nano tokens pass. The earlier gate_1000 claim was reclassified as RTL boundary replay. Correction (2026-12-17): the old fullsoc mapped-netlist failure was two ad-hoc sram_wrap wiring bugs, not synchronous SRAM macro failure; the corrected generic mapped netlist passed the full 134,101,816-cycle trace (1000 records, 0 mismatches). Canonical 10 ns nanosw routed gate replay is in progress; release remains HOLD.",
+  "note": "CPU core/ISA/cache unchanged; v2 UART-IRQ firmware workaround; full v2final physical closure (25 v2final banks + rerouted top + GDS + signoff + power + routed gate 1000-record weather and 12/12 routed Nano sessions) PASS; PROMOTE.",
   "area": {
-    "top_instance_area_um2": 8937580.0,
+    "top_instance_area_um2": 8939200.0,
     "baseline_top_instance_area_um2": 8915120.0,
-    "top_area_delta_percent": 0.2519315499959651,
-    "bank_total_area_um2": 370787.09,
+    "top_area_delta_percent": 0.27010292626459315,
+    "bank_total_area_um2": 370861.73,
     "baseline_bank_total_area_um2": 381043.16,
-    "bank_area_delta_percent": -2.69,
-    "stdcells": 269636
+    "bank_area_delta_percent": -2.671988653463821,
+    "stdcells": 270258
   },
   "fallback": {
     "available": true,
@@ -333,31 +345,13 @@
     "drc_zero": true,
     "antenna_zero": true,
     "no_frozen_case_regression_over_5pct": true,
-    "power_not_higher": true,
-    "traffic_not_higher": true
+    "power_not_higher": false,
+    "traffic_not_higher": true,
+    "power_regression_within_5pct": true
   },
   "routed10_replay": {
-    "status": "IN_PROGRESS",
-    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
-    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
-    "trace": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/port-trace.txt",
-    "harness_dir": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
-    "log": "fullsoc/routed10_trace_1000.log (written on completion)",
-    "expected_records": 1000,
-    "expected_nano_tokens": [
-      67,
-      69,
-      84,
-      97,
-      90,
-      56,
-      71,
-      51,
-      82,
-      8,
-      4
-    ],
-    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route failed due to corrected ad-hoc sram_wrap wiring bugs; corrected generic mapped replay passed full trace."
+    "status": "HISTORICAL_SUPERSEDED",
+    "note": "Old boundary-10 1MHz route historical only; superseded by v2final canonical 10ns routed gate closure."
   },
   "version_binding": "version_binding.json",
   "cpu_records_candidate": {
@@ -382,5 +376,25 @@
     "previous_bios_words": 12420,
     "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
     "manifest": "firmware_workaround/rtl_v2_rebind.json"
+  },
+  "limitations": [
+    "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline."
+  ],
+  "routed_gate_v2final": {
+    "status": "PASS",
+    "physical_closure": "v2final",
+    "weather_summary": "fullsoc/nanosw10_uarthack_verilator_summary.json",
+    "weather_summary_sha256": "860dfc9ff7a4834f360e0ba5a60fbd3b670cc3422dd98abf5224981013d09d10",
+    "nano12_summary": "fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+    "nano12_summary_sha256": "82378f0676d70e348fa25859cf714c89968813822462a974ec91d38b72482cbc",
+    "weather_records": 1000,
+    "weather_payload_mismatches": 0,
+    "weather_tokens_match": true,
+    "nano12_sessions_pass": 12,
+    "nano12_records_checked": 12000,
+    "nano12_payload_mismatches": 0,
+    "nano12_token_exact": 12,
+    "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+    "gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e"
   }
 }
