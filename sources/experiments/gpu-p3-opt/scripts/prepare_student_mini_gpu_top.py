@@ -221,7 +221,15 @@ def main():
         f'export PRE_RESIZE_TCL = {ROOT / "integration/student-mini/gpu_top_skip_empty_metrics.tcl"}',
         f'export PRE_DETAIL_PLACE_TCL = {ROOT / "integration/student-mini/gpu_top_skip_empty_metrics.tcl"}',
         'export GLOBAL_ROUTE_ARGS = -congestion_report_iter_step 5 -allow_congestion',
-        f'export PRE_GLOBAL_ROUTE_TCL = {ROOT / "integration/student-mini/grt_allow_congestion.tcl"}',
+        'export MAX_ROUTING_LAYER = met5',
+        f'export PRE_GLOBAL_ROUTE_TCL = {ROOT / "integration/student-mini/gpu_top_pre_grt_repair.tcl"}',
+        # The top has only the four hardened blocks and a small amount of channel logic; GRT repair
+        # would insert buffers inside the block bboxes (DPL cannot legalize) and the CTS timing
+        # repair sees the abstract I/O hold arcs of the blocks, so skip those and let the explicit
+        # antenna rounds and the full-chip STA handle sign-off.
+        'export SKIP_INCREMENTAL_REPAIR = 1',
+        'export SKIP_ANTENNA_REPAIR = 1',
+        'export SKIP_CTS_REPAIR_TIMING = 1',
         # clock tree to the four block clock pins: one leaf per block, buffered long wires, balanced levels, and a
         # buffer right at every block clk_i (gpu_top_clock_pin_buffers.tcl); without it one buffer drove three
         # blocks over ~1 mm of top wire and the slow edge failed the blocks' half-cycle paths (full-chip STA 2026-10-14)

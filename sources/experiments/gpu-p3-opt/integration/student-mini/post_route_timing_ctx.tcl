@@ -19,8 +19,9 @@ source $env(STUDENT_MINI_PLATFORM_DIR)/setRC.tcl
 set_propagated_clock [all_clocks]
 # same sequence as ORFS scripts/final_outputs.tcl (6_final.spef): extract, write the SPEF, time on the read-back SPEF
 define_process_corner -ext_model_index 0 X
-set_extraction_rules_file $env(STUDENT_MINI_PLATFORM_DIR)/rcx_patterns.rules
-extract_parasitics
+# OpenROAD 26Q2 replaced set_extraction_rules_file with the extract_parasitics
+# -ext_model_file form (same rcx_patterns.rules, same ORFS 6_final.spef model).
+extract_parasitics -ext_model_file $env(STUDENT_MINI_PLATFORM_DIR)/rcx_patterns.rules
 write_spef $env(STUDENT_MINI_SPEF)
 read_spef $env(STUDENT_MINI_SPEF)
 puts "STUDENT_MINI_RCX_TIMING wns=[sta::worst_slack -max] tns=[sta::total_negative_slack -max] hold=[sta::worst_slack -min]"

@@ -1,0 +1,221 @@
+{
+  "summary": {
+    "schema": "gpu-official-latency2-power-30-v1",
+    "workloads": 3,
+    "blocks": [
+      "q0",
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "top_level_measured": false,
+    "trace_boundary": "official latency-2 raw boundary + GPU fault physical top; base/cand RTL activity traces",
+    "base_average_block_power_mw": 1003.9225139116752,
+    "base_total_energy_mj": 4.048614550890067,
+    "base_min_annotation_percent": 96.34469337286782,
+    "base_max_unannotated_pins": 17900,
+    "base_replay_mismatched_cycles": 0,
+    "base_replay_races": 0,
+    "cand_average_block_power_mw": 1004.2181413712873,
+    "cand_total_energy_mj": 3.0567723525291495,
+    "cand_min_annotation_percent": 96.34469337286782,
+    "cand_max_unannotated_pins": 17900,
+    "cand_replay_mismatched_cycles": 0,
+    "cand_replay_races": 0,
+    "average_block_power_delta_percent": 0.029447238757529526,
+    "total_energy_delta_percent": -24.49831135796481,
+    "mean_workload_energy_delta_percent": -17.184208827022335,
+    "min_workload_energy_delta_percent": -48.18936270142673,
+    "max_workload_energy_delta_percent": -1.6126616197266297,
+    "min_workload_power_delta_percent": -0.018914237756773034,
+    "max_workload_power_delta_percent": 0.1257269107070691
+  },
+  "workloads": [
+    {
+      "ordinal": 0,
+      "workload": "p1-seed01",
+      "base": {
+        "blocks_mw": {
+          "q0": 309.276432642946,
+          "q1": 273.00557411217596,
+          "q2": 223.74341300746892,
+          "q3": 197.6882443996147
+        },
+        "total_mw": 1003.7136641622055,
+        "energy_mj": 0.9947806125511618,
+        "duration_ps": 991100000,
+        "cycles": 95699,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 99110,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      },
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.27551707281964,
+          "q1": 273.02364362549264,
+          "q2": 223.53005396144,
+          "q3": 197.69872026517984
+        },
+        "total_mw": 1003.5279349249321,
+        "energy_mj": 0.9773659616614391,
+        "duration_ps": 973930000,
+        "cycles": 93975,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 97393,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      },
+      "delta_power_percent": -0.01850420532318875,
+      "delta_energy_percent": -1.750602159913639
+    },
+    {
+      "ordinal": 330,
+      "workload": "p2-seed01",
+      "base": {
+        "blocks_mw": {
+          "q0": 309.25348438904626,
+          "q1": 272.9638435048401,
+          "q2": 223.90465770149606,
+          "q3": 197.77801445161458
+        },
+        "total_mw": 1003.900000046997,
+        "energy_mj": 1.0674769870499732,
+        "duration_ps": 1063330000,
+        "cycles": 102922,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 106333,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      },
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.24634041730314,
+          "q1": 272.9774079489288,
+          "q2": 223.69877903838648,
+          "q3": 197.78759260952944
+        },
+        "total_mw": 1003.7101200141478,
+        "energy_mj": 1.050262195380404,
+        "duration_ps": 1046380000,
+        "cycles": 101220,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104638,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      },
+      "delta_power_percent": -0.018914237756773034,
+      "delta_energy_percent": -1.6126616197266297
+    },
+    {
+      "ordinal": 660,
+      "workload": "p3-seed01",
+      "base": {
+        "blocks_mw": {
+          "q0": 309.42853163287515,
+          "q1": 273.2059087429662,
+          "q2": 223.86222695058677,
+          "q3": 197.65721019939517
+        },
+        "total_mw": 1004.1538775258233,
+        "energy_mj": 1.986356951288932,
+        "duration_ps": 1978140000,
+        "cycles": 194453,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 197814,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      },
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.1615695049986,
+          "q1": 274.12507739063585,
+          "q2": 223.3811508776853,
+          "q3": 197.748571401462
+        },
+        "total_mw": 1005.4163691747817,
+        "energy_mj": 1.0291441954873064,
+        "duration_ps": 1023600000,
+        "cycles": 99007,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102360,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      },
+      "delta_power_percent": 0.1257269107070691,
+      "delta_energy_percent": -48.18936270142673
+    }
+  ]
+}

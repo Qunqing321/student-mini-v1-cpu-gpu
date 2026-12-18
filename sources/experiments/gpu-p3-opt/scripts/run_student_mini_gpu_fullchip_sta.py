@@ -52,9 +52,22 @@ def main():
     key = hashlib.sha256(json.dumps(bindings, sort_keys=True).encode()).hexdigest()
     work = ROOT / 'work' / 'signoff' / 'fullchip-sta' / key
     work.mkdir(parents=True, exist_ok=True)
+    sdc_src = top_results / '6_final.sdc'
+    sdc_text = sdc_src.read_text()
+    sdc_fix = None
+    if 'create_clock -name io_clock' in sdc_text and not re.search(
+            r'set_clock_latency\s+\S+\s+\[get_clocks\s+\{?io_clock\}?\]', sdc_text):
+        # ORFS/OpenSTA write_sdc drops the virtual io_clock latency from the top constraint;
+        # restore the chip-edge budget latency from gpu_constraint.sdc for full-chip sign-off.
+        sdc_text = sdc_text.rstrip() + '\nset_clock_latency 4.5 [get_clocks {io_clock}]\n'
+        sdc_fix = 'appended set_clock_latency 4.5 for virtual io_clock'
+    sdc_use = sdc_src
+    if sdc_fix:
+        sdc_use = work / 'fullchip_fixed.sdc'
+        sdc_use.write_text(sdc_text)
     env = dict(STUDENT_MINI_LIBS=' '.join(str(p) for p in [STD_LIB, *args.sram_libs]),
                STUDENT_MINI_TOP_V=str(top_results / '6_final.v'), STUDENT_MINI_TOP_SPEF=str(top_results / '6_final.spef'),
-               STUDENT_MINI_SDC=str(top_results / '6_final.sdc'), STUDENT_MINI_BLOCKS=' '.join(triples),
+               STUDENT_MINI_SDC=str(sdc_use), STUDENT_MINI_BLOCKS=' '.join(triples),
                STUDENT_MINI_TOP=top.get('design', 'vortex_physical_top'), STUDENT_MINI_REPORT=str(work / 'fullchip.rpt'),
                PATH='/usr/bin:/bin')
     started = time.monotonic()
@@ -66,6 +79,7 @@ def main():
     hold = re.search(r'STUDENT_MINI_FULLCHIP_HOLD\s+worst slack min (\S+)\s+tns min (\S+)', text)
     black = re.findall(r'Warning 198: .* not found\. Creating black box', text)
     result = dict(status='HOLD', bindings=bindings, clock_period_ns=10, elapsed_seconds=time.monotonic() - started,
+                  sdc_fix=sdc_fix, sdc_used=str(sdc_use),
                   peak_rss_bytes=int(re.findall(r'Maximum resident set size \(kbytes\): (\d+)', text)[-1]) * 1024
                   if 'Maximum resident' in text else None)
     try:

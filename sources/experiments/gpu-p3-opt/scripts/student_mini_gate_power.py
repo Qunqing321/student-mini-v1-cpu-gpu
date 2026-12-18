@@ -191,6 +191,29 @@ def gpu_rule(port, bit):
     return []
 
 
+def gpu_rule_lat2(port, bit):
+    """Qualification rule for the adapted official latency-2 traces on the physical
+    top netlist: the top netlist writes the six SV ascending memory-handshake
+    vectors as descending [1:0]; run_lat2_gate_replays swaps those trace bits,
+    so bit parameter p in the engine's output order corresponds to port p."""
+    valid = lambda p: ('mem_req_valid_o', p)
+    rw = lambda p: ('mem_req_rw_o', p)
+    if port == 'mem_req_data_o':
+        p = bit // 512
+        return [valid(p), rw(p), ('mem_req_byteen_o', p * 64 + (bit % 512) // 8)]
+    if port == 'mem_req_byteen_o':
+        return [valid(bit // 64), rw(bit // 64)]
+    if port == 'mem_req_addr_o':
+        return [valid(bit // 26)]
+    if port == 'mem_req_tag_o':
+        return [valid(bit // 10)]
+    if port == 'mem_req_rw_o':
+        return [valid(bit)]
+    if port in ('host_rsp_data_o', 'host_rsp_error_o'):
+        return [('host_rsp_valid_o', 0)]
+    return []
+
+
 def gzip_file(path: Path) -> Path:
     target = path.with_suffix(path.suffix + '.gz')
     with path.open('rb') as src, target.open('wb') as raw:

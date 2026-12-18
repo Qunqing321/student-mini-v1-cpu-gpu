@@ -7,6 +7,7 @@ Insert a sky130 buf_2 at every block input/output pin, placed by the normal
 global placer in the channels, so the block-pin access is a short local wire.
 Function is unchanged (buffer-only).
 """
+import argparse
 import re
 from pathlib import Path
 
@@ -41,6 +42,10 @@ def sanitize(name):
 
 
 def main():
+    global CFG
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config-dir', type=Path, default=CFG)
+    CFG = parser.parse_args().config_dir.resolve()
     top = (CFG / 'top.v').read_text(errors='replace')
     wires = []
     insts = []
@@ -86,7 +91,9 @@ def main():
                     a, y = f'{new_net}[{i}]' if width > 1 else new_net, f'{net}[{i}]' if width > 1 else net
                 else:
                     raise SystemExit(f'bad direction {direction} {b} {port}')
-                insts.append(f'  {BUF} {nm} (.A({a}), .Y({y}));')
+                # sky130_fd_sc_hd__buf_2 has output pin X in the sky130HD Liberty/LEF;
+                # using .Y here made synthesis drop every top_port_buf instance.
+                insts.append(f'  {BUF} {nm} (.A({a}), .X({y}));')
             repl = f'.{port}({new_net})'
             new_body = new_body[:cm.start()] + repl + new_body[cm.end():]
             counters[b] = counters.get(b, 0) + 1

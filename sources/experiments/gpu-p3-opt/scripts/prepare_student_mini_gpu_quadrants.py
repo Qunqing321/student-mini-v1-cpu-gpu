@@ -27,7 +27,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-FLOW = '/home/soclab/src/orfs-clean-aabf2a/flow'
+FLOW = '/home/qunqing/orfs-aabf2a/flow'
 QUANTUM = 15.64
 NAMES = ('LL', 'LR', 'UL', 'UR')
 
