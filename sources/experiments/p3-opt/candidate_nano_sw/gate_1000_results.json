@@ -70,27 +70,8 @@
   },
   "is_routed_gate": false,
   "routed10_replay": {
-    "status": "IN_PROGRESS",
-    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
-    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
-    "trace": "/mnt/d/student-mini-v1-cpu-gpu-build/nanosw-boundary-ref-trace/port-trace.txt",
-    "harness_dir": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10",
-    "log": "fullsoc/routed10_trace_1000.log (written on completion)",
-    "expected_records": 1000,
-    "expected_nano_tokens": [
-      67,
-      69,
-      84,
-      97,
-      90,
-      56,
-      71,
-      51,
-      82,
-      8,
-      4
-    ],
-    "note": "Cycle-accurate routed-netlist replay still running; not a completed PASS. Earlier full-SoC SRAM-macro route was not gate-functional."
+    "status": "HISTORICAL_SUPERSEDED",
+    "note": "Old 1 MHz boundary-10 routed flopmap replay historical only; superseded by v2final canonical 10 ns routed gate closure (see routed_gate)."
   },
   "replay_source": {
     "rtl_source": "/mnt/e/sram_uarthack/rtl_v2/sim_v2.v",
@@ -116,5 +97,6 @@
     "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
     "manifest": "firmware_workaround/rtl_v2_rebind.json"
   },
-  "routed_gate_pass": true
+  "routed_gate_pass": true,
+  "historical_rtl_boundary_replay": true
 }

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-cpu-routed-cycle-disclosure",
+  "status": "DISCLOSURE_ONLY",
+  "performance_eligible": false,
+  "cycle_equivalence": false,
+  "note": "Routed-gate raw cycle counters are latency-changed by canonical 10ns latency cuts (ROM read 2 cycles, DFI output 1 cycle), BIOS v2 and independent SDRAM harness; they are NOT used for D.1/D.2 speedup claims. RTL 1000-record cycles are the optimization metric (all 1000 records faster, min 1.0238x). This file discloses the routed per-record cycle comparison for D.5 completeness.",
+  "sources": {
+    "baseline_routed_records": "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_baseline_routed.jsonl",
+    "baseline_routed_records_sha256": "6b75f50c1252dc9d94d2a7026ce01fb5fcd04ef24b847332523895f1765a6b52",
+    "candidate_routed_records": "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate_routed.jsonl",
+    "candidate_routed_records_sha256": "aef805ffdc9a1b67d064ed2a9398979780900a9e18598954eb7f034b88a2de8b",
+    "candidate_routed_summary": "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate_routed_summary.json",
+    "weather_summary": "sources/experiments/p3-opt/candidate_nano_sw/fullsoc/nanosw10_uarthack_verilator_summary.json"
+  },
+  "summary": {
+    "records": 1000,
+    "geometric_speedup_baseline_over_candidate": 1.185788477849977,
+    "geometric_gain_percent": 18.5788477849977,
+    "slower_records": 330,
+    "slower_over_5pct_records": 21,
+    "max_slowdown_percent": 9.146757679180894,
+    "max_slowdown_case": {
+      "ordinal": 240,
+      "case_id": "P1-MINI-25",
+      "operator": "p1",
+      "baseline_routed_cycles": 1465,
+      "candidate_routed_cycles": 1599,
+      "slowdown_percent": 9.146757679180894
+    },
+    "by_operator": {
+      "p1": {
+        "records": 330,
+        "geometric_speedup": 1.038582696543704,
+        "slower_records": 190,
+        "slower_over_5pct": 1
+      },
+      "p2": {
+        "records": 340,
+        "geometric_speedup": 1.0268370939268288,
+        "slower_records": 100,
+        "slower_over_5pct": 15
+      },
+      "p3": {
+        "records": 330,
+        "geometric_speedup": 1.570265749301465,
+        "slower_records": 40,
+        "slower_over_5pct": 5
+      }
+    }
+  },
+  "disclosure": "330/1000 routed per-record raw cycle counters are higher than baseline routed (21/1000 exceed +5%, max +9.15% at P1-MINI-25). Reasons: routed raw counters are latency-changed by canonical cuts/BIOS v2/independent SDRAM harness and are not cycle-equivalent to RTL; RTL operator evaluation has 0/1000 slower records (min speedup 1.0238x).",
+  "worst_records": [
+    {
+      "ordinal": 240,
+      "case_id": "P1-MINI-25",
+      "operator": "p1",
+      "baseline_routed_cycles": 1465,
+      "candidate_routed_cycles": 1599,
+      "speedup_ratio": 0.9161976235146967,
+      "slowdown_percent": 9.146757679180894
+    },
+    {
+      "ordinal": 444,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1180,
+      "candidate_routed_cycles": 1271,
+      "speedup_ratio": 0.9284028324154209,
+      "slowdown_percent": 7.711864406779667
+    },
+    {
+      "ordinal": 446,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1180,
+      "candidate_routed_cycles": 1271,
+      "speedup_ratio": 0.9284028324154209,
+      "slowdown_percent": 7.711864406779667
+    },
+    {
+      "ordinal": 448,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1180,
+      "candidate_routed_cycles": 1271,
+      "speedup_ratio": 0.9284028324154209,
+      "slowdown_percent": 7.711864406779667
+    },
+    {
+      "ordinal": 443,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1179,
+      "candidate_routed_cycles": 1268,
+      "speedup_ratio": 0.9298107255520505,
+      "slowdown_percent": 7.548770144189998
+    },
+    {
+      "ordinal": 447,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1179,
+      "candidate_routed_cycles": 1268,
+      "speedup_ratio": 0.9298107255520505,
+      "slowdown_percent": 7.548770144189998
+    },
+    {
+      "ordinal": 441,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1180,
+      "candidate_routed_cycles": 1269,
+      "speedup_ratio": 0.929866036249015,
+      "slowdown_percent": 7.54237288135593
+    },
+    {
+      "ordinal": 445,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1180,
+      "candidate_routed_cycles": 1269,
+      "speedup_ratio": 0.929866036249015,
+      "slowdown_percent": 7.54237288135593
+    },
+    {
+      "ordinal": 449,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1180,
+      "candidate_routed_cycles": 1269,
+      "speedup_ratio": 0.929866036249015,
+      "slowdown_percent": 7.54237288135593
+    },
+    {
+      "ordinal": 442,
+      "case_id": "P2-MINI-12",
+      "operator": "p2",
+      "baseline_routed_cycles": 1202,
+      "candidate_routed_cycles": 1292,
+      "speedup_ratio": 0.9303405572755418,
+      "slowdown_percent": 7.4875207986688785
+    }
+  ]
+}

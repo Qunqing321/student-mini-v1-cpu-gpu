@@ -1,7 +1,10 @@
 # Phase 2 root-cause closure: original SRAM-macro mapped/routed netlist failure
 
+> **历史归档说明（2026-12-18）**：本文件为 v2final 闭环前的历史过程/中间状态记录，其中的 HOLD / FAIL / in-progress / 待完成 仅为当时状态，不再代表当前交付。当前最终状态为 **PROMOTE**：v2final top/25 bank 物理签核 PASS，routed-gate weather 1000/1000 + q00..q11 12/12 sessions PASS，D.3 v2 五变体 PASS，D.5 v2final 30-window power PASS。最终口径见 `candidate_nano_sw_report.md`、`evidence_map.md`、`../release-entry.json`。
+
+
 Date: 2026-12-17 (Asia/Shanghai)  
-Status: **diagnostic root cause confirmed; original routed netlist remains FAIL; release remains `HOLD`, `candidate_gate_1000=false`, `promote=false`.**
+Status (historical 2026-12-17): diagnostic root cause confirmed for the old fullsoc object; superseded by 2026-12-18 v2final closure (`PROMOTE`, routed-gate weather 1000/1000 + q00..q11 12/12 PASS).
 
 Chinese summary: 原始 SRAM-macro 布线网表 `fullsoc_6_final.v` 功能回放失败的两个独立根因已定位：  
 (1) `sram.0.0/0.1.storage` 写数据 `din0[31:8]` 在布线网表中被常量 0 绑死，只有低 8 位有效；来源是 `mapped5_merged.v` 的 `sram_wrap.wdata` 只接 `wb_dat_w_i[7:0]`，上层 `full_soc_banked5.v` 把 128 位拼接 `.wdata({_0582_,_0579_,_0576_,_0573_})` 接到 32 位端口，Yosys 按 128→32 截断只留下 byte-lane 0。  

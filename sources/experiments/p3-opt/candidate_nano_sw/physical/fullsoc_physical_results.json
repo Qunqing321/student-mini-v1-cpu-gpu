@@ -711,5 +711,8 @@
         }
       }
     }
-  }
+  },
+  "historical_only": true,
+  "superseded_by": "v2final full physical closure (physical/top_physical_results.json, physical/bank_physical_results.json) + routed_gate v2final PASS (fullsoc/nanosw10_uarthack_*_summary.json)",
+  "superseded_note": "Old 12 ns fullsoc SRAM-macro physical object / old flopmap attempts are historical only; status PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL describes the old object, not the current v2final delivery."
 }

@@ -66,5 +66,7 @@
     "sram_wrap.wdata truncated four 32-bit shifted values into low byte; fixed to build_soc_coursesimsoc_coursesimsoc_ram_bus_dat_w",
     "both SRAM instances read from already-registered sram_adr0[9:0] adding one cycle; fixed to raw build_soc_coursesimsoc_coursesimsoc_ram_bus_adr[9:0] while keeping sram_adr0[10] bank select"
   ],
-  "note": "This is a mapping-level diagnostic: it proves the corrected mapped CPU candidate logic (P3/Nano) is functional over the full 134,101,816-cycle pre-cut RTL trace (1000 STUDENT_CPU records, 0 mismatches, 11 weather Nano tokens exact). It is NOT a sky130 standard-cell gate netlist and NOT a routed gate signoff; canonical 10 ns routed top verification is separate (latency-changed canonical top, independent memory environment) and was still in progress when this summary was written."
+  "note": "This is a mapping-level diagnostic: it proves the corrected mapped CPU candidate logic (P3/Nano) is functional over the full 134,101,816-cycle pre-cut RTL trace (1000 STUDENT_CPU records, 0 mismatches, 11 weather Nano tokens exact). It is NOT a sky130 standard-cell gate netlist and NOT a routed gate signoff; canonical 10 ns routed top verification is separate (latency-changed canonical top, independent memory environment) and was still in progress when this summary was written.",
+  "historical_diagnostic_superseded": true,
+  "historical_note": "Historical pre-cut mapping-level diagnostic; current delivery routed-gate evidence is v2final weather 1000/1000 + q00..q11 12/12 PASS (fullsoc/nanosw10_uarthack_verilator_summary.json, fullsoc/nanosw10_uarthack_nano12_routed_summary.json)."
 }

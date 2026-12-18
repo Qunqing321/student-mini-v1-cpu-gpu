@@ -34,7 +34,7 @@
   "geometric_mean_operator_means_speedup": 1.2851044204294093,
   "geometric_mean_per_case_speedup": 1.2768813003173476,
   "geometric_gain_percent": 28.51044204294093,
-  "note": "Candidate RTL per-record data extracted from q00-console.log; cycles are from the VexRiscv RTL replay. Routed-netlist per-case results and pre-optimization routed-netlist per-case results are still missing; this file fills only the candidate RTL side of A2/D.1.",
+  "note": "Candidate RTL per-record data extracted from v2 q00-console.log; cycles are from the VexRiscv RTL replay. Baseline/candidate RTL and baseline/candidate routed payload comparisons are complete in a2_four_place_summary.json; routed-gate raw cycles are latency-changed and disclosed separately.",
   "evidence": {
     "jsonl": "cpu_records_candidate.jsonl",
     "console": "nano12/q00-console.log"

@@ -1,5 +1,8 @@
 # Antenna 修复准备（boundary-10 ECO 副本，2026-12-16）
 
+> **历史归档说明（2026-12-18）**：本文件为 v2final 闭环前的历史过程/中间状态记录，其中的 HOLD / FAIL / in-progress / 待完成 仅为当时状态，不再代表当前交付。当前最终状态为 **PROMOTE**：v2final top/25 bank 物理签核 PASS，routed-gate weather 1000/1000 + q00..q11 12/12 sessions PASS，D.3 v2 五变体 PASS，D.5 v2final 30-window power PASS。最终口径见 `candidate_nano_sw_report.md`、`evidence_map.md`、`../release-entry.json`。
+
+
 状态：**准备完成，尚未启动 antenna 修复**。本阶段只解析原报告、准备独立
 ECO 副本上的修复脚本和内存保护；不改动后台 routed 回放、不修改原
 `boundary-10/6_final.*` 及界面 ECO 工件。

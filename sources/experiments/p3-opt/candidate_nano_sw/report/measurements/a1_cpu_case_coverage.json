@@ -51,5 +51,5 @@
     "response-hold": 30
   },
   "all_1000_pass": true,
-  "note": "Baseline RTL 1000-case coverage vs golden; candidate RTL q00 payload matches baseline 0 mismatch (cpu_records_candidate_summary.json). Pre/post routed netlist per-case coverage is still missing."
+  "note": "Baseline RTL and candidate RTL 1000-case coverage vs golden PASS; A2 four places (baseline RTL, candidate RTL, baseline routed, candidate routed) are all 1000/1000 payload exact (see a2_four_place_summary.json)."
 }

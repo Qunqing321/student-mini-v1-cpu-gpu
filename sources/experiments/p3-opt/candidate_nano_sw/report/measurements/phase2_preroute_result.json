@@ -1,0 +1,40 @@
+{
+  "console": "D:\\student-mini-v1-cpu-gpu-build\\fullsoc-trace-replay\\out-preroute-full\\console.log",
+  "console_sha256": "0d563ff93a9aa863e55c99f32ca5347c5d41dde1548c3ac18f3dad83f0f563b3",
+  "records_seen": 1000,
+  "records_expected": 1000,
+  "record_mismatches": 0,
+  "mismatch_examples": [],
+  "cpu_complete": true,
+  "native_complete": true,
+  "nano_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_match": true,
+  "status": "PASS",
+  "historical_only": true,
+  "historical_note": "Pre-v2final historical working status/measurement; superseded by 2026-12-18 v2final closure (PROMOTE: v2final top/25 bank signoff, routed-gate weather 1000/1000 + q00..q11 12/12 PASS, D.3 v2 and D.5 v2final power PASS). See candidate_nano_sw_report.md."
+}

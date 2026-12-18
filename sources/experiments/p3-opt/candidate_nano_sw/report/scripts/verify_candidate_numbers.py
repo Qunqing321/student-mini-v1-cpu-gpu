@@ -85,6 +85,60 @@ chk("v2 rebind manifest PASS", rebind["status"] == "PASS" and rebind["validation
 chk("candidate RTL records from v2 q00 console", csum["status"] == "PASS" and csum["records"] == 1000 and csum["record_mismatches"] == 0 and csum["source_console_sha256"] == sha(CAND / "nano12/q00-console.log"))
 chk("mapped5_fixed mapped gate replay PASS 134101816 cycles/1000 records", mapped.get("status") == "PASS" and mapped.get("is_routed_gate") is False and mapped.get("checked_cycles") == 134101816 and mapped.get("records_seen") == 1000 and mapped.get("record_mismatches") == 0 and mapped.get("nano_match") is True)
 chk("old fullsoc correction retained", "sram_wrap" in full.get("correction_2026_12_17", {}).get("root_cause", "") and "truncated wdata" in r["corrections"][1])
+# v2final state/disclosure/evidence-index consistency checks
+rc = json.loads((CAND / "report/measurements/routed_gate_cycle_comparison.json").read_text(encoding="utf-8"))
+rc_sum = rc.get("summary", {})
+chk("routed cycle disclosure matches records",
+    rc.get("status") == "DISCLOSURE_ONLY" and rc.get("performance_eligible") is False and rc.get("cycle_equivalence") is False
+    and rc_sum.get("records") == 1000 and rc_sum.get("slower_records") == 330 and rc_sum.get("slower_over_5pct_records") == 21
+    and abs(rc_sum.get("max_slowdown_percent", 0) - 9.146757679180894) < 1e-6
+    and abs(rc_sum.get("geometric_speedup_baseline_over_candidate", 0) - 1.185788477849977) < 1e-6
+    and rc["sources"]["baseline_routed_records_sha256"] == sha(CAND / "cpu_records_baseline_routed.jsonl")
+    and rc["sources"]["candidate_routed_records_sha256"] == sha(CAND / "cpu_records_candidate_routed.jsonl"))
+chk("final status historical markers consistent",
+    r.get("fullsoc_physical", {}).get("historical_only") is True
+    and r["gate_1000"].get("historical_rtl_boundary_replay") is True
+    and res["gate_1000"].get("historical_rtl_boundary_replay") is True
+    and res.get("routed_gate_cycle_disclosure", {}).get("summary", {}).get("slower_records") == 330
+    and any("330/1000" in s for s in res.get("limitations", [])))
+chk("version_binding d5 hash current",
+    vb["test_vectors"]["d5_canonical_top"]["sha256"] == sha(CAND / "report/measurements/d5_canonical_nanosw_top.json")
+    and vb["test_vectors"]["d5_canonical_top"]["sha256"] == "7130f0ed72d5a7efed1b2d5f4d4514805a3485896af253d6d975acd30edbc30d")
+evi = json.loads((CAND / "report/evidence_index.json").read_text(encoding="utf-8"))
+evi_by_rel = {e.get("rel"): e for e in evi.get("report_workspace_files", [])}
+chk("evidence_index binds routed disclosure and current d5",
+    evi_by_rel.get("measurements/routed_gate_cycle_comparison.json", {}).get("sha256") == sha(CAND / "report/measurements/routed_gate_cycle_comparison.json")
+    and evi_by_rel.get("measurements/d5_canonical_nanosw_top.json", {}).get("sha256") == sha(CAND / "report/measurements/d5_canonical_nanosw_top.json"))
+c1 = json.loads((CAND / "report/measurements/c1_experiments/c1_experiment_results.json").read_text(encoding="utf-8"))
+c1v = c1.get("format_variants", {}).get("bf16_trunc", {})
+chk("C1 host format/config experiment matches current sources",
+    c1.get("status") == "PASS" and c1.get("target_execution") is False and c1.get("rtl_evidence") is False
+    and c1["baseline_validation"]["records"] == 1000 and c1["baseline_validation"]["output_bits_mismatch_records"] == 0
+    and c1v.get("records_differing_from_baseline") == 543 and c1v.get("differing_output_values_total") == 3248
+    and c1["sources"]["vpath_operator_scalar_sha256"] == sha(CAND / "vpath/operator_scalar.c")
+    and c1["sources"]["vpath_student_mini_scalar_sha256"] == sha(CAND / "vpath/student_mini_scalar.c")
+    and c1["sources"]["inputs_sha256"] == sha(CAND / "rtl_inputs/inputs.bin"))
+sq = json.loads((CAND / "report/measurements/a3_sqrt5_open_question_rtl.json").read_text(encoding="utf-8"))
+chk("A3 sqrt5 v2 RTL open-question log verified",
+    sq.get("status") == "PASS" and sq.get("is_routed_gate") is False and sq.get("rtl_evidence") is True
+    and sq["actual_tokens"] == [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+    and sq["token_match_host_reference"] is True
+    and sq["cpu_records_checked"] == 1000 and sq["cpu_record_payload_mismatches"] == 0
+    and sq["console"]["sha256"] == sha(CAND / "report/logs/open_q_sqrt5_v2_rtl_console.log"))
+b1v = json.loads((CAND / "report/measurements/b1_v2final_summary.json").read_text(encoding="utf-8"))
+chk("B1 v2final handcalc matches packaged v2final report",
+    b1v.get("status") == "PASS"
+    and b1v["report_sha256"] == sha(CAND / "report/logs/nanosw_v2final_6_finish.rpt")
+    and abs(b1v["setup"]["slack_ns"] - 0.759638) < 1e-6
+    and abs(b1v["setup"]["logic_effort_calibrated_total_ns"] - 3.84) < 0.01
+    and abs(b1v["setup"]["data_path_total_ns"] - 4.73) < 0.01
+    and abs(b1v["elmore"]["elmore_sum_ns"] - 0.9213) < 0.001
+    and abs(b1v["elmore"]["sta_wire_sum_ns"] - 0.88) < 0.01
+    and b1v["elmore"]["spef_nets"] == 59202
+    and abs(b1v["elmore"]["spef_total_cap_pf"] - 1117.7148) < 0.01
+    and abs(b1v["power"]["p1_seed1_calc_alpha_cv2f_mw"] - 8.891) < 0.01
+    and abs(b1v["power"]["switching_total_mw"] - 42.84) < 0.02
+    and abs(b1v["hold"]["slack_ns"] - 0.254039) < 1e-6)
 
 passed = sum(1 for _, ok, _ in checks if ok)
 print(f"summary: {passed}/{len(checks)} checks passed")

@@ -1,8 +1,10 @@
 # Full-SoC physical prototype (candidate_nano_sw)
 
+> **最终状态（2026-12-18 v2final）**：当前交付为 `PROMOTE`；v2final routed-gate weather 1000/1000 records（0 payload mismatch、11/11 tokens）与 q00..q11 12/12 sessions（12,000 records、0 mismatch、tokens exact）均 PASS，见 `nanosw10_uarthack_verilator_summary.json`、`nanosw10_uarthack_nano12_routed_summary.json`、`nano12_routed_v2final/`。下面关于旧 fullsoc、旧 1 MHz boundary-10 的 “fails / in progress / not yet PASS” 均为历史过程记录，不再代表当前状态。
+
 This directory holds the reproducible configuration for the routed full-SoC
 top used to test whether the candidate firmware could emit the 1000-record UART
-log from a routed netlist.
+log from a routed netlist. 历史记录如下。
 
 ## Result
 

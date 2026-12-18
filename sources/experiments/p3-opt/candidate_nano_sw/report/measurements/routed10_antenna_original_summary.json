@@ -502,5 +502,7 @@
       "violating_pins": 4
     }
   ],
-  "max_ratio_overall": 110.1579
+  "max_ratio_overall": 110.1579,
+  "historical_only": true,
+  "historical_note": "Pre-v2final historical working status/measurement; superseded by 2026-12-18 v2final closure (PROMOTE: v2final top/25 bank signoff, routed-gate weather 1000/1000 + q00..q11 12/12 PASS, D.3 v2 and D.5 v2final power PASS). See candidate_nano_sw_report.md."
 }

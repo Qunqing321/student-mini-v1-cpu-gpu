@@ -142,7 +142,7 @@
     "console_sha256": "fd4bf5eccacb211064aa3be9a5b7b17d5983f37005c35f72ccc311743b84d582",
     "cycles": 34670586,
     "is_routed_gate": false,
-    "note": "v2 firmware rebind: RTL boundary replay of full-SoC behavioral RTL with reference SDRAM model; 1000 records and 11-token weather Nano; not a routed/mapped gate-netlist. Canonical 10ns routed-gate evidence tracked separately.",
+    "note": "Historical RTL boundary replay block (full-SoC behavioral RTL + reference SDRAM, not a routed/mapped gate-netlist). Current v2final routed-gate PASS is in routed_gate_v2final and fullsoc summaries.",
     "traffic": {
       "cycles": 34670586,
       "instructions": 19473310,
@@ -173,7 +173,8 @@
       "previous_bios_words": 12420,
       "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
       "manifest": "firmware_workaround/rtl_v2_rebind.json"
-    }
+    },
+    "historical_rtl_boundary_replay": true
   },
   "traffic": {
     "records": {
@@ -364,7 +365,7 @@
     "geometric_mean_operator_means_speedup": 1.2851044204294093,
     "geometric_mean_per_case_speedup": 1.2768813003173476,
     "geometric_gain_percent": 28.51044204294093,
-    "note": "Candidate RTL per-record data extracted from q00-console.log; fills candidate RTL side of A2/D.1. Baseline RTL is data/records/cpu.jsonl; baseline-routed and candidate-routed per-case results are still open (candidate-routed replay in progress).",
+    "note": "Candidate RTL per-record data extracted from v2 q00-console.log; fills candidate RTL side of A2/D.1. A2 four places (baseline RTL, candidate RTL, baseline routed, candidate routed) are all 1000/1000 payload exact (report/measurements/a2_four_place_summary.json).",
     "source_console_sha256": "36ddbf8595d7a134c5d366301f38980563f62ec91a6a07f213de21ef4c9d9f55"
   },
   "firmware_rebind": {
@@ -378,7 +379,8 @@
     "manifest": "firmware_workaround/rtl_v2_rebind.json"
   },
   "limitations": [
-    "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline."
+    "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline.",
+    "Routed-gate raw cycle counters are latency-changed by canonical 10ns latency cuts/BIOS v2/independent SDRAM harness (cycle_equivalence=false, performance_eligible=false); they are not used for D.1/D.2 speedup. Disclosure only: vs baseline routed records, 330/1000 routed raw cycles are higher (21/1000 >5%, max +9.15% at P1-MINI-25); RTL 1000-record cycles have 0/1000 slower records (min 1.0238x). See report/measurements/routed_gate_cycle_comparison.json."
   ],
   "routed_gate_v2final": {
     "status": "PASS",
@@ -396,5 +398,48 @@
     "nano12_token_exact": 12,
     "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
     "gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e"
+  },
+  "routed_gate_cycle_disclosure": {
+    "status": "DISCLOSURE_ONLY",
+    "performance_eligible": false,
+    "cycle_equivalence": false,
+    "evidence": "report/measurements/routed_gate_cycle_comparison.json",
+    "summary": {
+      "records": 1000,
+      "geometric_speedup_baseline_over_candidate": 1.185788477849977,
+      "geometric_gain_percent": 18.5788477849977,
+      "slower_records": 330,
+      "slower_over_5pct_records": 21,
+      "max_slowdown_percent": 9.146757679180894,
+      "max_slowdown_case": {
+        "ordinal": 240,
+        "case_id": "P1-MINI-25",
+        "operator": "p1",
+        "baseline_routed_cycles": 1465,
+        "candidate_routed_cycles": 1599,
+        "slowdown_percent": 9.146757679180894
+      },
+      "by_operator": {
+        "p1": {
+          "records": 330,
+          "geometric_speedup": 1.038582696543704,
+          "slower_records": 190,
+          "slower_over_5pct": 1
+        },
+        "p2": {
+          "records": 340,
+          "geometric_speedup": 1.0268370939268288,
+          "slower_records": 100,
+          "slower_over_5pct": 15
+        },
+        "p3": {
+          "records": 330,
+          "geometric_speedup": 1.570265749301465,
+          "slower_records": 40,
+          "slower_over_5pct": 5
+        }
+      }
+    },
+    "note": "330/1000 routed per-record raw cycle counters are higher than baseline routed (21/1000 exceed +5%, max +9.15% at P1-MINI-25). Reasons: routed raw counters are latency-changed by canonical cuts/BIOS v2/independent SDRAM harness and are not cycle-equivalent to RTL; RTL operator evaluation has 0/1000 slower records (min speedup 1.0238x)."
   }
 }

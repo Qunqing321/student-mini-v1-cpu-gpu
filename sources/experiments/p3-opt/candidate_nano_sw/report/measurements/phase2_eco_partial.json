@@ -1,0 +1,28 @@
+{
+  "console": "E:\\routed10_eco_replay\\out-eco-full\\console.log",
+  "console_sha256": "0f0e7a24c403b3f91f57f1ae9cd12b22ef27c896f489d7a8b860036bb8dd1a3a",
+  "records_seen": 877,
+  "records_expected": 1000,
+  "record_mismatches": 0,
+  "mismatch_examples": [],
+  "cpu_complete": false,
+  "native_complete": false,
+  "nano_tokens": [],
+  "nano_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_match": false,
+  "status": "IN_PROGRESS",
+  "historical_only": true,
+  "historical_note": "Pre-v2final historical working status/measurement; superseded by 2026-12-18 v2final closure (PROMOTE: v2final top/25 bank signoff, routed-gate weather 1000/1000 + q00..q11 12/12 PASS, D.3 v2 and D.5 v2final power PASS). See candidate_nano_sw_report.md."
+}

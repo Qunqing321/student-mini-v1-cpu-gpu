@@ -48,5 +48,7 @@
     "elmore_ns": {
       "*773361:D": 20.899221502186453
     }
-  }
+  },
+  "historical_only": true,
+  "historical_note": "Pre-v2final historical working status/measurement; superseded by 2026-12-18 v2final closure (PROMOTE: v2final top/25 bank signoff, routed-gate weather 1000/1000 + q00..q11 12/12 PASS, D.3 v2 and D.5 v2final power PASS). See candidate_nano_sw_report.md."
 }

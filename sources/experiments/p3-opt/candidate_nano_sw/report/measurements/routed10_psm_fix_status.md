@@ -1,5 +1,8 @@
 # ECO 副本 PSM 修复状态（2026-12-15）
 
+> **历史归档说明（2026-12-18）**：本文件为 v2final 闭环前的历史过程/中间状态记录，其中的 HOLD / FAIL / in-progress / 待完成 仅为当时状态，不再代表当前交付。当前最终状态为 **PROMOTE**：v2final top/25 bank 物理签核 PASS，routed-gate weather 1000/1000 + q00..q11 12/12 sessions PASS，D.3 v2 五变体 PASS，D.5 v2final 30-window power PASS。最终口径见 `candidate_nano_sw_report.md`、`evidence_map.md`、`../release-entry.json`。
+
+
 目标：在不触碰后台 routed gate 回放进程、不修改原
 `boundary-10/6_final.*` 及 `/mnt/e/routed10_eco_final` 旧 ECO 工件的前提下，
 在独立 ECO 副本上修复 PSM 电源连接失败。

@@ -191,7 +191,7 @@
       "dbus_bytes": 6793190,
       "dma_bytes": 480
     },
-    "note": "v2 firmware rebind: RTL boundary replay with reference SoC SDRAM model (not a gate netlist). Canonical 10ns routed-gate evidence tracked separately.",
+    "note": "Historical RTL boundary replay block (v2 BIOS; not a routed/mapped gate-netlist). The current v2final routed-gate PASS is in gate_1000.routed_gate (weather 1000 records + q00..q11 12/12 Nano sessions, latency-aware).",
     "is_routed_gate": false,
     "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
     "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
@@ -208,7 +208,8 @@
       "note": "Full-SoC behavioral RTL (sim.v) with only ROM array depth expanded from 0:12419 to 0:12799 for the 12,428-word v2 BIOS; simulated by Verilator with the reference SDRAM model."
     },
     "routed_gate_pass": true,
-    "physical_closure": "v2final"
+    "physical_closure": "v2final",
+    "historical_rtl_boundary_replay": true
   },
   "traffic": {
     "records": {
@@ -351,11 +352,11 @@
   },
   "disclosures": [
     "No CPU core RTL, ISA or cache change. Only firmware/ROM contents plus the physical re-hardening of the 25 ROM banks and the top reroute to their new pin positions.",
-    "The 1000-record gate check is the full-SoC mapped gate netlist with the 25 candidate ROM banks; its cycle count and traffic equal the RTL run exactly (134,101,817 cycles). The routed top's pin-level cut exposes the Nano trace UART but does not reproduce the per-record console UART, so that replay is not claimed as the 1000-record gate.",
-    "The routed CPU top is separately signed off after antenna repair: setup +0.290 ns, hold +0.202 ns, DRC 0, antenna 0, 25 bank and 12 SRAM macros.",
+    "Historical pre-v2final note: the old mapped-gate / old routed-top runs did not reproduce the per-record console; superseded by v2final full closure: current routed gate PASS = weather 1000/1000 records + q00..q11 12/12 sessions (fullsoc/nanosw10_uarthack_verilator_summary.json, fullsoc/nanosw10_uarthack_nano12_routed_summary.json).",
+    "Historical v1canonical top signoff was setup +0.290 ns / hold +0.202 ns; current v2final top signoff is setup +0.759638 ns / hold +0.254039 ns / Fmax 108.22 MHz / DRC 0 / antenna 0 / PSM clean (physical/top_physical_results.json).",
     "The established Nano baseline 12,581,881 cycles is the gate-level baseline basis used by the accepted CPU evidence; the same-session RTL baseline is 12,077,850. Both comparisons are reported.",
     "All 12,800 ROM words are functionally swept on the 25 routed bank netlists; every bank and word matches the BIOS image.",
-    "Power activity is measured on the routed top over the 30 P1/P2/P3 traffic windows; the mapped gate netlist is the functional 1000-record gate.",
+    "Power activity is measured on the v2final routed top + 25 v2final bank ODBs over 30 P1/P2/P3 traffic windows (power_activity_results.json, physical_variant=v2final); routed-gate functional evidence is the v2final latency-aware replay.",
     "2026-12-17 v2 rebind: all RTL/Nano12/boundary console evidence was regenerated with the v2 UART-IRQ workaround BIOS (bios.bin SHA-256 ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502, 12,428 words / 49,712 bytes) and rebound in nano12/result.json, results.json, version_binding.json, gate_1000_results.json and cpu_records_candidate.*; only libbase/uart.o and the relinked BIOS differ from v1 (firmware_workaround/object_diff.json). 12/12 sessions (12,000 record checks, 0 mismatches) and 11/11 weather tokens are exact; payload/status/selected/primitive match v1, while cycles change slightly (e.g. weather Nano 9,530,542 -> 9,530,424 cycles). v1 transcripts are superseded and retained only in git history. Ablation experiment logs remain v1-BIOS historical evidence and are labelled as such in firmware_version_binding.md.",
     "v2final full physical closure (2026-12-18): 25 registered ROM banks rebuilt from v2 BIOS behavioral sources with 300x300/met4/density0.25, top rerouted with new bank abstracts, DRC 0/antenna 0/PSM clean, new top GDS/netlist/SPEF/SDC/DEF/ODB, and all routed-gate evidence rerun on this v2final physical object. Previous v1canonical top/bank artifacts are historical only; original overwritten bank ODB disclosure no longer applies to current D.5/PASS evidence."
   ],
@@ -395,7 +396,7 @@
     "power_regression_within_5pct": true
   },
   "fullsoc_physical": {
-    "status": "PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL",
+    "status": "HISTORICAL_OLD_FULLSOC_PHYSICAL_SUPERSEDED_BY_v2final",
     "clock_ns": 12.0,
     "setup_ws_ns": 0.071342,
     "hold_ws_ns": 0.345554,
@@ -459,14 +460,17 @@
       "verilator_peak_rss_gb": 22.55,
       "machine_memory_gb": 23,
       "note": "mapped 380k-cell trace harness needs >=32 GB; generic harness ~20 h replay"
-    }
+    },
+    "historical_only": true,
+    "superseded_by": "physical_closure (v2final) + gate_1000.routed_gate PASS",
+    "superseded_note": "Old 12 ns fullsoc SRAM-macro physical object / old flopmap attempts are historical only. Current delivery uses v2final top + 25 v2final registered banks, with routed-gate weather 1000/1000 and q00..q11 12/12 PASS."
   },
   "corrections": [
     "The previous gate_1000 PASS was the RTL boundary console, not a gate-netlist replay. It is reclassified as RTL evidence.",
-    "Correction (2026-12-17): the old fullsoc mapped/routed gate netlist failure was caused by two ad-hoc sram_wrap wiring bugs (byte-truncated wdata; extra registered SRAM read address), not inherent synchronous SRAM macro read-latency failure. The corrected generic mapped netlist passes the full 134,101,816-cycle trace (1000 records, 0 mismatches); canonical 10 ns routed gate replay is in progress and release remains HOLD.",
-    "Promotion is held until a functional gate-equivalent storage mapping and a routed 1000-record UART log exist.",
-    "The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists.",
-    "Async 500x500 combinational ROM banks + flop caches boot, but the same 10 BAD_LENGTH records (110-119) remain. The CSR constant-ROM fix did not change them. This is a DMA/reference-SDRAM co-simulation divergence; a trace-driven replay is required. No routed 1000-record UART exists.",
+    "Correction (2026-12-17): the old fullsoc mapped/routed gate netlist failure was caused by two ad-hoc sram_wrap wiring bugs (byte-truncated wdata; extra registered SRAM read address), not inherent synchronous SRAM macro read-latency failure. The corrected generic mapped netlist passes the full 134,101,816-cycle trace (1000 records, 0 mismatches); canonical 10 ns routed gate replay is superseded by the 2026-12-18 v2final closure (weather 1000/1000 + q00..q11 12/12 PASS, status=PROMOTE).",
+    "Historical (2026-12-17): promotion was held until a functional gate-equivalent storage mapping and routed 1000-record UART log existed. Resolved 2026-12-18 by v2final full physical closure + routed-gate weather 1000/1000 + q00..q11 12/12 PASS; status=PROMOTE.",
+    "Historical failed attempt (superseded by v2final closure): The golden boundary RTL flopmap was also attempted: its partial gate log has 226 records with 10 BAD_LENGTH failures (ordinals 110-119), and its 495k-cell cache/ROM mux netlist does not converge in global placement (overflow 0.37). No routed 1000-record UART exists.",
+    "Historical failed attempt (superseded by v2final closure): Async 500x500 combinational ROM banks + flop caches boot, but the same 10 BAD_LENGTH records (110-119) remain. The CSR constant-ROM fix did not change them. This is a DMA/reference-SDRAM co-simulation divergence; a trace-driven replay is required. No routed 1000-record UART exists.",
     "Correction (2026-12-17): the packaged canonical CPU-top GDS (SHA e7606dce...) already contains and places all 25 populated 300x300 um ROM bank cells; the earlier empty-bank-frame metadata note was stale and is corrected by physical/gds_bankframes_audit.json.",
     "Correction (2026-12-17): RTL/Nano12/boundary evidence rebound to v2 UART-IRQ workaround BIOS; old v1 transcripts are historical only. Candidate BIOS is now 12,428 words (372 words spare in 12,800-word ROM)."
   ],
@@ -490,6 +494,7 @@
     "note": "Full v2 physical closure eliminates overwritten v1canonical bank ODB / legacy bank power disclosure; all physical and routed-gate evidence bound to v2final top and 25 v2final bank physical implementations."
   },
   "limitations": [
-    "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline."
+    "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline.",
+    "Routed-gate raw cycle counters are latency-changed by canonical 10ns latency cuts/BIOS v2/independent SDRAM harness (cycle_equivalence=false, performance_eligible=false); they are not used for D.1/D.2 speedup. Disclosure only: vs baseline routed records, 330/1000 routed raw cycles are higher (21/1000 >5%, max +9.15% at P1-MINI-25); RTL 1000-record cycles have 0/1000 slower records (min 1.0238x). See report/measurements/routed_gate_cycle_comparison.json."
   ]
 }

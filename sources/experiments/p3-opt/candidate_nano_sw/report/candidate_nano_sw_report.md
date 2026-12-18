@@ -30,6 +30,8 @@
 
 逐题几何平均 1.2769× (+27.69%)；证据 `results.json`、`cpu_records_candidate.jsonl`、`d3_ablation_results_v2.json`。
 
+**D.2 路由网表口径补充（保护性披露）**：baseline routed 与 candidate routed 均为 100 MHz / sky130hd tt 25 °C 1.8 V、同一 independent-SDRAM harness；按 routed raw cycles 计算，1000 题整体几何 **1.1858×**（P1 1.0386×、P2 1.0268×、P3 1.5703×），整体仍 >0.1%。但 routed raw counters 属 latency-changed（`cycle_equivalence=false`、`performance_eligible=false`），正式性能收益仍只用 RTL 周期；该口径只用于说明“即使按 routed raw counter，整体也非变慢”。逐题 330/1000 条 raw cycles 更高（21 条 >5%，最大 P1-MINI-25 +9.15%），已按 D.5 要求披露在 `measurements/routed_gate_cycle_comparison.json`。
+
 ### 2.3 NanoChat（P3 主指标：完整会话 E2E）
 
 - baseline 12,581,881 cycles -> candidate **9,530,424 cycles（−24.25%）**；125.819 -> 95.304 ms @100 MHz
@@ -46,8 +48,9 @@
   - P2 186.218 mW（3.00%）
   - P3 177.363 mW（-3.62%）
   - annotation min 98.6267%；OpenRAM analytical internal power 排除；能量 delta P1/P2/P3 -24.59/-24.49/-40.46%。
-- **D.5 功耗披露**：v2final 重建后的瞬时平均功耗 P1/P2 比旧 baseline 高 +2.42%/+3.00%（均 <5% 晋升上限），P3 为 −3.62%；能量仍全部下降（−24.47%/−24.50%/−40.53%）；原因是新物理重建与实际 v2 workload 活动，旧 v1canonical 数据仅作历史对照。
-- 流量（v2 RTL 1000 records）：cycles 47,585,882 -> 34,670,586（-27.14%），ibus -47.17%，dbus -7.51%，DMA 480 -> 480；面积 +0.27%（top），bank 面积 -2.67%；无约束回退。
+- **D.5 功耗披露**：v2final 重建后的瞬时平均功耗 P1/P2 比旧 baseline 高 +2.42%/+3.00%（均 <5% 晋升上限），P3 为 −3.62%；能量仍全部下降（−24.59%/−24.49%/−40.46%）；原因是新物理重建与实际 v2 workload 活动，旧 v1canonical 数据仅作历史对照。
+- 流量（v2 RTL 1000 records）：cycles 47,585,882 -> 34,670,586（-27.14%），ibus -47.17%，dbus -7.51%，DMA 480 -> 480；面积 +0.27%（top），bank 面积 -2.67%；无约束回退（RTL 1000 题无变慢，最小 1.0238×）。
+- **D.5 routed raw-cycle 披露（不计入 D.1 性能口径）**：v2final routed per-record 周期是 latency-changed 的原始计数（canonical 10ns latency cuts/BIOS v2/独立 SDRAM harness，`cycle_equivalence=false`、`performance_eligible=false`），与 RTL 不逐周期等价；相对 baseline routed 记录，1000 条中 330 条原始计数更高（21 条 >5%，最大 P1-MINI-25 +9.15%）。该口径只作代价披露，不用于性能收益结论；汇总与逐条来源见 `measurements/routed_gate_cycle_comparison.json`。
 
 ### 2.5 最终晋升状态
 
@@ -59,29 +62,30 @@
 
 - **A1**：SPEC/数值合同/工具链/硬件/测试版本绑定见 `version_binding.json`、`VERSION_BINDING.md`；A1.2/A1.3 case 覆盖见 `measurements/a1_cpu_case_coverage.json`。
 - **A2**：四格 PASS（`measurements/a2_four_place_summary.json`），candidate routed 逐题来自 v2final routed weather console（`cpu_records_candidate_routed.jsonl`）。
-- **A3**：A3.1 12/12 tokens；A3.2 √5 开放问题答非所问（如实扣分 0/1）；A3.3 不编造；A3.4 `a3_nano_interpretation.md`；A3.5 真实执行：v2 RTL 12/12 + v2final routed weather 1000 records + q00..q11 12/12 routed sessions PASS。
-- **A4**：`verify_candidate_numbers.py`、`verify_all.py` 全 PASS；`reproduce_candidate_nano_sw.sh` 提供校验与重建入口（完整从零安装仍受外部工具链镜像限制，A4.1 部分完成）；`evidence_index.json` 绑定全部文件 SHA。
+- **A3**：A3.1 12/12 tokens；A3.2 √5 开放问题答非所问（如实扣分 0/1）；v2 候选 RTL 原始日志现随包提供（`logs/open_q_sqrt5_v2_rtl_console.log`，1000 条 CPU records payload 0 mismatch；prompt_tokens=8，status=0 count=11，tokens `67,69,84,97,90,56,71,51,82,8,4`，与 `sources/experiments/p3-opt/nano_sqrt_results.json` host reference 一致；见 `measurements/a3_sqrt5_open_question_rtl.json`）；A3.3 不编造（答非所问非编造，依据原始回答）；A3.4 `a3_nano_interpretation.md`；A3.5 真实执行：v2 RTL 12/12 + v2final routed weather 1000 records + q00..q11 12/12 routed sessions PASS。该 √5 日志是 RTL 证据（非 routed gate）。
+- **A4**：`verify_candidate_numbers.py`、`verify_all.py` 全 PASS（41/41 checks）；`reproduce_candidate_nano_sw.sh` 提供校验与重建入口（完整从零安装仍受外部工具链镜像限制，A4.1 部分完成）；`evidence_index.json` 绑定全部文件 SHA；根目录 `verify_release.py` 的 MANIFEST 已同步修复。
 
 ## 4. B 报告
 
-- **B1**：手算/STA/Elmore/αCV²f 方法与表见 `measurements/b1_handcalc.md`、`b1_logic_effort_vs_sta.csv`、`b1_elmore_vs_spef.csv`、`b1_power_alpha_cv2f_data.csv`。历史 10 ns v1canonical top 手算保留；当前 v2final top 的 setup/hold 已更新为 +0.759638/+0.254039 ns（见 physical/top_physical_results.json）。
+- **B1**：v2final 当前对象手算/STA/Elmore/αCV²f 见 `measurements/b1_handcalc.md`、`measurements/b1_v2final_summary.json`、`b1_logic_effort_vs_sta_v2final.csv`、`b1_elmore_vs_spef_v2final.csv`、`b1_power_alpha_cv2f_data_v2final.csv`、`sky130_cell_caps_v2final.json`（复现脚本 `scripts/make_b1_v2final_tables.py`）。v2final 关键结论：11 级逻辑努力手算 3.84 ns vs STA 数据路径 4.73 ns（低估 18.8%）；Elmore 0.9213 vs STA 连线 0.88 ns（+4.7%）；αCV²f 8.891 mW vs switching 42.84 mW（20.75%）；SPEF 59202 nets / 1117.7148 pF；report_power 动态 stdcell 168.44 mW。当前 v2final top setup/hold = +0.759638/+0.254039 ns。
 - **B2.1**：原主改动历史预测缺失，不编造；两个真正预注册实验：`baseline_flags_on`（2026-12-16）与 v2 消融/功耗实验（2026-12-17，提交 `3afbbf4`）。预测误差、区间证伪与偏差分析见 `measurements/b2_prediction_new_experiment.md`、`b2_v2_prediction_results.md`。
 - **B2.2**：可加模型预测误差大（−20.4%~+38.5%），证明源码×flags/布局强交互；v2 预测相对误差 ≤0.175%，但严格 ±2 cycles/±500 cycles 区间在部分变体被证伪，证明 BIOS 时序偏移也与布局交互。
-- **B2.3**：方案取舍表见 `measurements/b2_tradeoffs.md`；candidate_nano_sw 相比 candidate/candidate_cfu 在物理可交付+软件收益+Nano 收益之间最均衡，全部闭环后 PROMOTE。
-- **B3**：v2final top 条件：sky130hd tt、25°C、1.8V、10 ns/100 MHz；B1/B3 表保留为方法与历史路径分析，最终数值以 v2final `physical/top_physical_results.json` 与 `6_report` 为准。
+- **B2.3**：方案取舍表见 `measurements/b2_tradeoffs.md`；candidate、candidate_cfu、candidate_nano_sw、nano-gain 的速度/面积/功耗/签核状态（含 candidate top area 8,938,110 um² 与 30-seed power 178.80 mW，CFU 只完成 RTL、物理/面积/功耗未做）并列比较；candidate_nano_sw 全部闭环后 PROMOTE。
+- **B3**：v2final top 条件：sky130hd tt、25°C、1.8V、10 ns/100 MHz；B3.1 方程见 `measurements/b3_timing_equations.md`：setup `12.94 − 12.18 = +0.76 ns`（+0.759638 ns），hold `3.14 − 2.89 = +0.25 ns`（+0.254039 ns），与 v2final `logs/nanosw_v2final_6_finish.rpt` 和 `physical/top_physical_results.json` 一致；旧 10ns/12ns 数值仅作历史附录。
 - **B4**：一表一论点；硬件周期/墙钟、RTL/routed gate、10ns/12ns 分开；来源与未完成项列出。
 
 ## 5. C 理解
 
 - 原理、瓶颈、实验设计、反思迁移详见 `report_sections_b3_c.md`；P3 贡献总周期降幅主因，P3 算子 −41.8% vs Nano 会话 −24.25% 与预测一致；失败根因（UART IRQ level、sram_wrap 两 bug、bank03 route 7 stubborn violations）均保留分析。
+- **C.1 格式/配置对照实验（host-only，2026-12-18）**：`measurements/c1_experiments/c1_experiment_summary.md` + `c1_experiment_results.json`（脚本 `run_c1_experiment.py`、`c1_host_harness.c`）。baseline host 对 golden output bits 1000/1000 一致；配置越界（P3 hidden/intermediate=32、rows=3、expert=2；P1/P2 topk=2、k=5、rows=3、n=9、split=3 等）实测返回 `BAD_DESCRIPTOR`/`BAD_LENGTH`/`NUMERIC_ERROR`；格式变体 BF16 RNE→截断改变 **543/1000 条记录、3248 个输出值**（P1/P2/P3 160/193/190），Q5.11/Q22 变体在交付 1000 条上 0 变化（scale 分布未落边界）。该实验不改 vpath/BIOS/ROM/A2/D 数据，不作为 RTL/目标执行证据。
 
 ## 6. D 优化与开销
 
 - **D.1**：几何平均 **1.2851× (+28.51%)**；逐题 1.2769×，≥5%。
-- **D.2**：全部门槛 PASS + PROMOTE，2/2。
+- **D.2**：全部门槛 PASS + PROMOTE，2/2；RTL 与 routed 四格全部算对（A2 four place 1000/1000），条件相同（sky130hd tt 25 °C 1.8 V 100 MHz）；RTL 整体几何 1.2851×；即使按 routed raw cycle 整体几何也为 1.1858×（P1/P2/P3 1.0386×/1.0268×/1.5703×），但 raw counters latency-changed 不作为正式性能口径。v2final 重新签核：setup +0.759638 ns / hold +0.254039 ns ≥ 0，DRC 0、antenna 0、PSM clean。
 - **D.3**：五变体 v2 消融全部 1000 records/11 tokens 一致；`d3_ablation_results_v2.json`；v1 日志保留历史。
 - **D.4**：Nano E2E −24.25%，2/2。
-- **D.5**：v2final top/bank 面积、30-seed power/energy、traffic、fallback 齐全；详见 `measurements/d5_canonical_nanosw_top.json`、`power_activity_results.json`。
+- **D.5**：v2final top/bank 面积、30-seed power/energy、traffic、fallback 齐全；详见 `measurements/d5_canonical_nanosw_top.json`、`power_activity_results.json`。RTL 1000 题无变慢；routed raw cycle 披露（330/1000 高于 baseline routed，21 条 >5%，最大 +9.15%，latency-changed、非性能口径）见 `measurements/routed_gate_cycle_comparison.json`。
 
 ## 7. 无法补项（如实披露）
 

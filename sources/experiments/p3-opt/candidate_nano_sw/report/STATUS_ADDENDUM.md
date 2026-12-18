@@ -1,8 +1,9 @@
-# CPU candidate 状态补充 / 2026-12-15
+# CPU candidate 状态补充 / 2026-12-15（历史过程记录）
 
-本文件是 `candidate_nano_sw_report.md` 与 `evidence_map.md` 的当前状态补充。
-结论仍是 **HOLD**：routed gate netlist 的 1000 条日志尚未完成，新 10×10 routed
-top 的最终签核也尚未完成。
+> **重要：本文件是 2026-12-15 至 2026-12-17 的历史过程记录，其中出现的 HOLD / FAIL / 待完成 / in-progress 只为当时状态。当前最终状态以本文件末尾的 2026-12-18 v2final 闭环和 `candidate_nano_sw_report.md` 为准：status=PROMOTE，所有 gates true，v2final top/25 bank/ routed-gate weather+Nano12/ D.3 v2/ D.5 v2final 全部 PASS。**
+
+本文件原为 `candidate_nano_sw_report.md` 与 `evidence_map.md` 的阶段性状态补充。
+以下历史段落保留当时的 HOLD 记录：routed gate netlist 的 1000 条日志当时尚未完成，新 10×10 routed top 的最终签核当时也尚未完成。
 
 ## 1. 正在运行的 routed gate 回放（后台，不影响已有工作包）
 

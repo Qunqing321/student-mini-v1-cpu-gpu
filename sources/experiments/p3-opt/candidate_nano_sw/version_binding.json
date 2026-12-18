@@ -34,7 +34,7 @@
     },
     "new_10x10_routed_top": {
       "clock_ns": 1000.0,
-      "note": "Functional routed flopmap netlist used by the in-progress 1000-record replay; not final signoff.",
+      "note": "Historical old 1 MHz boundary-10 routed flopmap attempt; superseded by v2final top + 25 v2final banks and v2final routed-gate weather/Nano12 PASS (see v2final_full_physical_closure).",
       "netlist": {
         "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
         "exists": false
@@ -59,7 +59,8 @@
         "no 6_final.sdc generated; standalone STA used 5_route.sdc",
         "antenna check reports 36768 pin violations",
         "hold slack reported 0.00 VIOLATED"
-      ]
+      ],
+      "historical_superseded": true
     },
     "cpu_core_file": {
       "path": "D:/student-mini-v1-cpu-gpu/sources/build/vexriscv-profiles/VexRiscv_Full_4k.v",
@@ -200,7 +201,7 @@
     "d5_canonical_top": {
       "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d5_canonical_nanosw_top.json",
       "bytes": 6260,
-      "sha256": "83851e487e5d693fc88c7f4dd93b6d6ff400bd6e096c21fc7f1b3adea2a4eefc"
+      "sha256": "7130f0ed72d5a7efed1b2d5f4d4514805a3485896af253d6d975acd30edbc30d"
     },
     "physical_top_results": {
       "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/top_physical_results.json",
@@ -300,13 +301,10 @@
     }
   },
   "known_gaps": [
-    "baseline-routed and candidate-routed CPU operator 1000-case per-question/per-seed results not yet packaged (candidate-routed replay in progress)",
-    "12 frozen Nano sessions on routed netlist not run; only weather session traced",
-    "new 10x10 routed top has no 30-seed power/energy report yet; hold/antenna/PSM/6_final.sdc signoff open",
-    "B2.1 pre-change prediction record absent",
-    "A3.2 sqrt5 open question answer still irrelevant (disclosed)",
-    "A4.1 full one-click from-scratch install remains partial due external toolchain/images",
-    "B2.1 original pre-change historical prediction absent; two genuinely pre-registered supplementary experiments provided"
+    "A3.2 sqrt5 open question answer is still irrelevant (weather template tokens 67,69,84,97,90,56,71,51,82,8,4), disclosed as 0/1; v2 RTL raw answer log is now packaged at report/logs/open_q_sqrt5_v2_rtl_console.log with summary report/measurements/a3_sqrt5_open_question_rtl.json",
+    "A4.1 full one-click from-scratch install remains partial due external LiteX/VexRiscv/ORFS/OpenRAM toolchain/images",
+    "B2.1 original pre-change historical prediction absent (not fabricated); two genuinely pre-registered supplementary experiments provided in report/measurements/b2_*.md",
+    "Routed-gate raw cycles are latency-changed/performance-ineligible; 330/1000 routed raw records are higher than baseline routed (21 >5%, max +9.15%), disclosed in report/measurements/routed_gate_cycle_comparison.json; RTL records have 0/1000 slower"
   ],
   "routed10_b1_b3_evidence": {
     "handcalc": {

@@ -1,0 +1,12 @@
+report,path,stage_idx,pin,cell,net,fanout,cin_pf,cout_pf,h,g,p,stage_effort_f,pred_delay_ns,sta_cell_delay_ns,err_pct
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],0,wire19253/X,sky130_fd_sc_hd__buf_2,net19680,1,0.001727,0.0024,1.39,1.0,1.0,1.39,0.0171,0.07,-75.5
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],1,wire19252/X,sky130_fd_sc_hd__buf_4,net19679,1,0.0024,0.01,4.167,1.0,1.0,4.167,0.037,0.09,-58.9
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],2,wire19251/X,sky130_fd_sc_hd__buf_6,net19678,1,0.00462,0.31,67.1,1.0,1.0,67.1,0.4879,0.4,22.0
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],3,wire19250/X,sky130_fd_sc_hd__buf_6,net19677,1,0.00462,0.01,2.165,1.0,1.0,2.165,0.0227,0.18,-87.4
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],4,wire19249/X,sky130_fd_sc_hd__buf_6,net19676,1,0.00462,0.002266,0.49,1.0,1.0,0.49,0.0107,0.08,-86.7
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],5,_63103_/X,sky130_fd_sc_hd__mux2_2,_14709_,2,0.002266,0.22,97.102,2.0,2.0,194.203,1.4058,0.88,59.8
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],6,_40310_/Y,sky130_fd_sc_hd__a222oi_1,_19860_,1,0.002258,0.01,4.429,2.5,2.0,11.072,0.0937,0.31,-69.8
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],7,_40312_/Y,sky130_fd_sc_hd__o21ai_2,_19862_,1,0.004544,0.07,15.404,2.5,2.0,38.509,0.2903,0.63,-53.9
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],8,place15599/X,sky130_fd_sc_hd__buf_4,net16026,6,0.0024,0.45,187.5,1.0,1.0,187.5,1.3506,0.69,95.7
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],9,_40337_/Y,sky130_fd_sc_hd__a221oi_1,_19884_,1,0.002307,0.01,4.335,2.5,2.0,10.838,0.092,0.39,-76.4
+nanosw_v2final_10ns,wire19253/X -> ... -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19],10,_40339_/Y,sky130_fd_sc_hd__o21ai_4,_04063_,1,0.00877,0.00877,1.0,2.5,2.0,2.5,0.0322,0.12,-73.1

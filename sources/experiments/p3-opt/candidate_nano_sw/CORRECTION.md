@@ -1,4 +1,6 @@
-# Correction: routed-gate CPU evidence
+# Correction: routed-gate CPU evidence（历史纠正记录）
+
+> **最终状态提示（2026-12-18）**：以下为 2026-12-15 至 2026-12-17 的历史纠正过程，其中 `HOLD` / `promote=false` / “No routed 1000-record UART log exists yet” 等只描述当时状态。当前交付已由 **v2final 完整物理闭环**取代：`status=PROMOTE`，v2final top + 25 registered banks 签核 PASS，routed-gate weather 1000/1000 records（0 payload mismatch、11/11 tokens）与 q00..q11 12/12 sessions（12,000 records、0 mismatch、tokens exact）均 PASS。请看 `candidate_nano_sw_report.md` 与 `STATUS_ADDENDUM.md` 文末。
 
 The earlier `gate_1000` claim was not a gate-netlist result. `gate_1000_results.json`
 and `nanosw-boundary-ref-trace/console.log` are produced by the **RTL boundary

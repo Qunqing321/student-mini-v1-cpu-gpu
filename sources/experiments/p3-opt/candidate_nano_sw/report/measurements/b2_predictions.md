@@ -17,7 +17,7 @@
    - 预测文件：`b2_v2_preregistration.md`；SHA-256 `b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0` 已记录并在回放前提交。
    - 先预测了 v2 BIOS 对 D.3 五个消融变体的定量偏移与 ±2 cycles / ±500 cycles 区间，以及 D.5 30 窗口功耗变化 <0.05% 的预测。
    - v2 D.3 **已重跑完成**：5 变体 1000/1000 records、0 mismatch、11/11 tokens；相对预测误差很小（最大 0.175%），但严格的 ±2 cycles / ±500 cycles 区间在多个变体被证伪（如 `nano_only` P3 +139.27 cycles、`p3_only` Nano -3,487 cycles），说明 BIOS 时序偏移也与源码/flags 布局交互。详见 `b2_v2_prediction_results.md` 与 `d3_ablation_results_v2.json`。
-   - D.5 v2 trace 已生成；30-window gate replay/power 正在重跑，实测对照将在完成后补入。
+   - D.5 v2final 实测已完成（30/30 窗口、output_mismatches=0，P1/P2/P3 184.662/186.218/177.363 mW）；预测“总功耗变化 <0.05%、能量变化 <0.1%”被证伪，偏差原因与实测对照已写入 `b2_v2_prediction_results.md`（预测部分被证伪，但偏差仍 <5% 晋升上限，能量全部下降）。
 
 ## 证据文件
 

@@ -1,5 +1,8 @@
 # 新 10×10 routed top B1 手算与实测对照（2026-12-15）
 
+> **历史归档说明（2026-12-18）**：本文件为 v2final 闭环前的历史过程/中间状态记录，其中的 HOLD / FAIL / in-progress / 待完成 仅为当时状态，不再代表当前交付。当前最终状态为 **PROMOTE**：v2final top/25 bank 物理签核 PASS，routed-gate weather 1000/1000 + q00..q11 12/12 sessions PASS，D.3 v2 五变体 PASS，D.5 v2final 30-window power PASS。最终口径见 `candidate_nano_sw_report.md`、`evidence_map.md`、`../release-entry.json`。
+
+
 本文件只对应 **10×10 mm flopmap full-SoC routed top**
 `boundary-10/6_final.v`（1 MHz，`core_clock = 1000 ns`），不把旧 10 ns CPU top
 或旧 12 ns SRAM-macro fullsoc 的数字混入。

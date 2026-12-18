@@ -25,5 +25,7 @@
   "alpha_cv2f_full_cap_mw_per_alpha": 45.663335,
   "alpha_for_reported_total_if_uniform": 0.398569,
   "alpha_0p1_estimate_mw": 4.5663,
-  "note": "vectorless report_power summary; macro internal power 0/not modeled; not a 30-seed workload SAIF measurement; alpha sensitivity uses total SPEF cap as a uniform upper-bound style check."
+  "note": "vectorless report_power summary; macro internal power 0/not modeled; not a 30-seed workload SAIF measurement; alpha sensitivity uses total SPEF cap as a uniform upper-bound style check.",
+  "historical_only": true,
+  "historical_note": "Pre-v2final historical working status/measurement; superseded by 2026-12-18 v2final closure (PROMOTE: v2final top/25 bank signoff, routed-gate weather 1000/1000 + q00..q11 12/12 PASS, D.3 v2 and D.5 v2final power PASS). See candidate_nano_sw_report.md."
 }

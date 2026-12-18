@@ -31,12 +31,12 @@
 - baseline P3 mean 77,619.5 → `p3_only` 52,400.78（**1.481×，−32.5%**）
 - `nano_only`（P3/operator 回退）P3 mean 79,956.12（0.971×，比 baseline 慢 3.0%）
 - `flags_off`（源码保留但编译 flags 去掉）P3 mean 58,320.28（1.331×，−24.9%），说明 P3 源码本身已有大部分收益，flags 再贡献约 8 个百分点
-- 完整 candidate P3 mean 45,167.57（1.718×，−41.8%）
+- 完整 candidate P3 mean 45,167.45（1.718×，−41.8%）
 
 ### 2. Nano E2E 收益的决定性来源是 Nano expert 源码 + 编译 flags（Nano `-O2` + gc-sections）
 - baseline 12,581,881 → `nano_only` 9,218,161（**−26.73%**）
 - 完整 candidate → 9,530,424（−24.25%）；`nano_only` 比完整 candidate 还快 312,263 cycles（约 −3.3%）
-- `p3_only`（Nano 源码回退）→ 10,579,343（−15.92%），仍因 flags/P3 共享代码有部分收益
+- `p3_only`（Nano 源码回退）→ 10,575,856（−15.94%），仍因 flags/P3 共享代码有部分收益
 - `flags_off`（相同三份 candidate 源码，但去掉 Nano `-O2`/gc-sections）→ **13,057,905（比 baseline 还慢 +3.78%）**
 - 结论：**没有这些编译 flags，candidate 的 Nano 收益完全消失**；Nano expert 源码 + flags 是 Nano E2E 的主因，而 P3 scalar 的加入会因代码布局/取指与 Nano expert 发生交互（完整 candidate 比 `nano_only` 慢约 3.3%，但换来 P3 operator 1.718×）
 - `baseline_flags_on` 进一步显示：仅给 baseline 源码加 flags 就能把 Nano 从 12,581,881 降到 10,911,729（−13.27%），但只解释了完整 candidate −24.25% 的一部分；同一 flags 下 baseline P3 为 89,366.72（比 baseline 慢 +15.1%），而 candidate 源码+flags 为 45,167.45，说明 P3 收益需要源码与 flags 交互，不是线性可加（B2.2 预测偏差见 `measurements/b2_prediction_new_experiment.md` 与 `b2_v2_prediction_results.md`）。

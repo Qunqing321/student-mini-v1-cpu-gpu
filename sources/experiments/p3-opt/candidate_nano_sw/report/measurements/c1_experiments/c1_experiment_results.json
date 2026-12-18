@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-c1-host-config-format-experiment",
+  "status": "PASS",
+  "target_execution": false,
+  "rtl_evidence": false,
+  "note": "Host/reference C1 experiment only; does not modify or replace RTL, BIOS, ROM, A2, D.1-D.5 evidence. Compiles candidate vpath scalar sources in a temp dir with library Q5/Q22 flags; baseline is bit-exact vs golden on delivered records.",
+  "sources": {
+    "harness": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c1_experiments/c1_host_harness.c",
+    "harness_sha256": "3bf39f2499cb6be00597f6753d32e63edc4eec0272ebc71b8d38840d608193a8",
+    "inputs": "sources/experiments/p3-opt/candidate_nano_sw/rtl_inputs/inputs.bin",
+    "inputs_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "golden_records": "data/records/cpu.jsonl",
+    "golden_records_sha256": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6",
+    "vpath_operator_scalar_sha256": "2a9566af28f316919a559e27d37275ce3aabf9c3002781b81c058ad32a1d8449",
+    "vpath_student_mini_scalar_sha256": "0f850c660eaeb83a1f0e6def7b17dd9c04bb014a1fc6a2f8a0be03e342a01b6a"
+  },
+  "baseline_validation": {
+    "records": 1000,
+    "status_counts": {
+      "OK": 770,
+      "BAD_LENGTH": 20,
+      "NUMERIC_ERROR": 150,
+      "WITNESS_UNAVAILABLE": 30,
+      "BAD_DESCRIPTOR": 30
+    },
+    "golden_status_counts": {
+      "OK": 770,
+      "BAD_LENGTH": 20,
+      "NUMERIC_ERROR": 150,
+      "BUS_ERROR": 30,
+      "BAD_DESCRIPTOR": 30
+    },
+    "output_bits_mismatch_records": 0,
+    "status_mismatch_records": 0,
+    "note": "Host kernel returns status 6 (unavailable witness) for the 30 BUS_ERROR records, which is equivalent to golden BUS_ERROR for output-bit validation; handshake/bus witnesses are target-adapter evidence in delivered records."
+  },
+  "format_variants": {
+    "bf16_trunc": {
+      "records": 1000,
+      "status_counts": {
+        "OK": 770,
+        "BAD_LENGTH": 20,
+        "NUMERIC_ERROR": 150,
+        "WITNESS_UNAVAILABLE": 30,
+        "BAD_DESCRIPTOR": 30
+      },
+      "records_differing_from_baseline": 543,
+      "differing_output_values_total": 3248,
+      "by_operator": {
+        "p1": 160,
+        "p2": 193,
+        "p3": 190
+      },
+      "by_scenario": {
+        "full-page": 20,
+        "tail-page": 10,
+        "causal": 10,
+        "noncausal": 10,
+        "shuffled-pages": 20,
+        "poison-padding": 20,
+        "random-maximum": 10,
+        "rne-positive-even": 30,
+        "rne-positive-odd": 30,
+        "rne-negative-even": 30,
+        "rne-negative-odd": 30,
+        "saturate-min": 30,
+        "saturate-max": 30,
+        "backpressure": 30,
+        "response-hold": 30,
+        "reset-recovery": 30,
+        "two-splits": 10,
+        "unequal-splits": 10,
+        "four-splits": 10,
+        "late-maximum": 10,
+        "arrival-order": 10,
+        "scale-min": 20,
+        "scale-max": 13,
+        "minimum": 10,
+        "balanced": 10,
+        "single-hot": 10,
+        "inactive-expert-poison": 10,
+        "route-tie": 10,
+        "route-one": 10,
+        "route-half": 10,
+        "row-permutation": 10,
+        "two-query-maximum": 10
+      },
+      "examples": [
+        {
+          "ordinal": 10,
+          "case_id": "P1-MINI-02",
+          "operator": "p1",
+          "scenario": "full-page",
+          "baseline_status": 0,
+          "variant_status": 0,
+          "differing_output_values": 2,
+          "baseline_bits": [
+            48424,
+            15715,
+            48596,
+            48471,
+            48483,
+            48313,
+            15463,
+            15823
+          ],
+          "variant_bits": [
+            48424,
+            15715,
+            48596,
+            48471,
+            48482,
+            48313,
+            15463,
+            15822
+          ]
+        },
+        {
+          "ordinal": 11,
+          "case_id": "P1-MINI-02",
+          "operator": "p1",
+          "scenario": "full-page",
+          "baseline_status": 0,
+          "variant_status": 0,
+          "differing_output_values": 3,
+          "baseline_bits": [
+            48577,
+            15488,
+            48415,
+            48592,
+            48591,
+            48445,
+            15774,
+            15774
+          ],
+          "variant_bits": [
+            48576,
+            15488,
+            48415,
+            48591,
+            48590,
+            48445,
+            15774,
+            15774
+          ]
+        },
+        {
+          "ordinal": 12,
+          "case_id": "P1-MINI-02",
+          "operator": "p1",
+          "scenario": "full-page",
+          "baseline_status": 0,
+          "variant_status": 0,
+          "differing_output_values": 2,
+          "baseline_bits": [
+            15748,
+            48169,
+            48198,
+            48482,
+            15688,
+            48426,
+            48328,
+            15772
+          ],
+          "variant_bits": [
+            15748,
+            48169,
+            48198,
+            48481,
+            15688,
+            48426,
+            48328,
+            15771
+          ]
+        },
+        {
+          "ordinal": 13,
+          "case_id": "P1-MINI-02",
+          "operator": "p1",
+          "scenario": "full-page",
+          "baseline_status": 0,
+          "variant_status": 0,
+          "differing_output_values": 5,
+          "baseline_bits": [
+            48348,
+            48567,
+            15078,
+            48557,
+            48525,
+            15710,
+            48491,
+            48516
+          ],
+          "variant_bits": [
+            48347,
+            48566,
+            15078,
+            48556,
+            48524,
+            15710,
+            48491,
+            48515
+          ]
+        },
+        {
+          "ordinal": 14,
+          "case_id": "P1-MINI-02",
+          "operator": "p1",
+          "scenario": "full-page",
+          "baseline_status": 0,
+          "variant_status": 0,
+          "differing_output_values": 3,
+          "baseline_bits": [
+            48258,
+            15385,
+            15513,
+            48379,
+            48601,
+            0,
+            48397,
+            15667
+          ],
+          "variant_bits": [
+            48258,
+            15384,
+            15512,
+            48379,
+            48601,
+            0,
+            48397,
+            15666
+          ]
+        }
+      ]
+    },
+    "q511_trunc": {
+      "records": 1000,
+      "status_counts": {
+        "OK": 770,
+        "BAD_LENGTH": 20,
+        "NUMERIC_ERROR": 150,
+        "WITNESS_UNAVAILABLE": 30,
+        "BAD_DESCRIPTOR": 30
+      },
+      "records_differing_from_baseline": 0,
+      "differing_output_values_total": 0,
+      "by_operator": {},
+      "by_scenario": {},
+      "examples": []
+    },
+    "q22_half_up": {
+      "records": 1000,
+      "status_counts": {
+        "OK": 770,
+        "BAD_LENGTH": 20,
+        "NUMERIC_ERROR": 150,
+        "WITNESS_UNAVAILABLE": 30,
+        "BAD_DESCRIPTOR": 30
+      },
+      "records_differing_from_baseline": 0,
+      "differing_output_values_total": 0,
+      "by_operator": {},
+      "by_scenario": {},
+      "examples": []
+    },
+    "q511_q10_precision": {
+      "records": 1000,
+      "status_counts": {
+        "OK": 770,
+        "BAD_LENGTH": 20,
+        "NUMERIC_ERROR": 150,
+        "WITNESS_UNAVAILABLE": 30,
+        "BAD_DESCRIPTOR": 30
+      },
+      "records_differing_from_baseline": 0,
+      "differing_output_values_total": 0,
+      "by_operator": {},
+      "by_scenario": {},
+      "examples": []
+    }
+  },
+  "config_tests": [
+    {
+      "mutation": "P1_valid_baseline",
+      "ordinal": 0,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 0,
+      "mutated_status_name": "OK",
+      "mutated_word_value": 826887757
+    },
+    {
+      "mutation": "P1_topk_2_invalid",
+      "ordinal": 0,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 2
+    },
+    {
+      "mutation": "P1_k_5_invalid",
+      "ordinal": 0,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 5
+    },
+    {
+      "mutation": "P1_rows_3_invalid",
+      "ordinal": 0,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 2,
+      "mutated_status_name": "BAD_LENGTH",
+      "mutated_word_value": 3
+    },
+    {
+      "mutation": "P1_n_9_invalid",
+      "ordinal": 0,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 2,
+      "mutated_status_name": "BAD_LENGTH",
+      "mutated_word_value": 9
+    },
+    {
+      "mutation": "P1_scale_inf_invalid",
+      "ordinal": 0,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 4,
+      "mutated_status_name": "NUMERIC_ERROR",
+      "mutated_word_value": 2139095040
+    },
+    {
+      "mutation": "P2_valid_baseline",
+      "ordinal": 330,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 0,
+      "mutated_status_name": "OK",
+      "mutated_word_value": 826887757
+    },
+    {
+      "mutation": "P2_split_3_invalid",
+      "ordinal": 330,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 3
+    },
+    {
+      "mutation": "P2_split_4_gt_n_invalid",
+      "ordinal": 330,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 2,
+      "mutated_status_name": "BAD_LENGTH",
+      "mutated_word_value": 4
+    },
+    {
+      "mutation": "P2_topk_2_invalid",
+      "ordinal": 330,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 2
+    },
+    {
+      "mutation": "P2_scale_inf_invalid",
+      "ordinal": 330,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 4,
+      "mutated_status_name": "NUMERIC_ERROR",
+      "mutated_word_value": 2139095040
+    },
+    {
+      "mutation": "P3_valid_baseline",
+      "ordinal": 670,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 0,
+      "mutated_status_name": "OK",
+      "mutated_word_value": 826887757
+    },
+    {
+      "mutation": "P3_hidden_32_invalid",
+      "ordinal": 670,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 32
+    },
+    {
+      "mutation": "P3_intermediate_32_invalid",
+      "ordinal": 670,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 32
+    },
+    {
+      "mutation": "P3_rows_3_invalid",
+      "ordinal": 670,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 3
+    },
+    {
+      "mutation": "P3_expert_2_invalid",
+      "ordinal": 670,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 1,
+      "mutated_status_name": "BAD_DESCRIPTOR",
+      "mutated_word_value": 2
+    },
+    {
+      "mutation": "P3_scale_inf_invalid",
+      "ordinal": 670,
+      "baseline_status": 0,
+      "baseline_status_name": "OK",
+      "mutated_status": 4,
+      "mutated_status_name": "NUMERIC_ERROR",
+      "mutated_word_value": 2139095040
+    }
+  ]
+}

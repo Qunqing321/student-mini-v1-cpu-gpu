@@ -25,4 +25,4 @@ cat <<'EOF'
   python sources/experiments/p3-opt/candidate_nano_sw/verify_routed10_1000.py  # after routed replay completes
   python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/extract_candidate_cpu_records.py
 EOF
-echo "note: routed gate 1000 replay is IN_PROGRESS (new 10x10 route); full rebuild requires external LiteX/VexRiscv/ORFS/OpenRAM environment."
+echo "note: v2final closure is PROMOTE (v2final routed weather 1000 + q00..q11 12/12 PASS); full rebuild requires external LiteX/VexRiscv/ORFS/OpenRAM environment."

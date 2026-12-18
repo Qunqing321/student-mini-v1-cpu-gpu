@@ -1,5 +1,7 @@
 # Firmware / evidence version binding decision（2026-12-17）
 
+> **最终状态（2026-12-18 v2final）**：以下历史章节中“routed-gate 仍在运行 / D.5 v2 still in progress / 物理 bank caveat”等表述只描述 2026-12-17 当时状态。当前最终：v2final 25 banks + top 完整重建签核 PASS，routed-gate weather 1000/1000 records + q00..q11 12/12 sessions PASS，D.5 30-window v2final 30-record PASS（P1/P2/P3 184.662/186.218/177.363 mW），release `PROMOTE`，全部 gates true。见文末 2026-12-18 最终状态与 `candidate_nano_sw_report.md`。
+
 ## Versions
 
 ### v1 — original candidate BIOS（historical only；no longer drives candidate evidence）

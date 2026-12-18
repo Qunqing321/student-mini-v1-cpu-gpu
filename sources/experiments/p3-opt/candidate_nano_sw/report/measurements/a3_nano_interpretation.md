@@ -29,8 +29,12 @@
 - 模型卡没有提供训练语料的逐文件清单；以上解释只用模型卡的结构/参数量/
   词表/上下文事实，不编造训练集内容。
 - 12 个冻结会话的 token 记录见 `nano12/result.json`、`nano12/verification.json`；
-  开放问题 √5 的失败记录见 `candidate_nano_sw_report.md` §A3.2（原始运行日志
-  未随候选包提供，按 0 分处理）。
+  开放问题 √5 已有候选 v2 BIOS RTL 原始运行日志（`logs/open_q_sqrt5_v2_rtl_console.log`，
+  摘要 `measurements/a3_sqrt5_open_question_rtl.json`：prompt_tokens=8、status=0 count=11、
+  tokens `67,69,84,97,90,56,71,51,82,8,4`，1000 条 CPU records payload 0 mismatch）；
+  该回答仍是天气模板，答非所问，因此 **A3.2 仍按 0/1**。同一 tokens 也见冻结模型 host reference
+  `sources/experiments/p3-opt/nano_sqrt_results.json`（`target_execution=false`），用于说明
+  回答原文不是编造事实。
 - 此解释同时说明：即使继续优化 CPU 周期，模型对未覆盖开放问题的回答也不会
   自动变正确；要改善 A3.2 需要重新训练/扩充模型或改变冻结题集（不属于本候选
   的硬件/固件优化）。
