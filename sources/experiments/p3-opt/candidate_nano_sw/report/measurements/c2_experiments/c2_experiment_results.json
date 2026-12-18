@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-c2-preregistered-fused-u2-experiment",
+  "status": "PASS",
+  "rtl_evidence": true,
+  "target_execution": true,
+  "note": "C.2 pre-registered single-factor causal experiment: only P3 scalar compile flags changed from -DP3_UNROLL=1 -DP3_SPLIT_GATE_UP=1 to -DP3_UNROLL=2 -DP3_SPLIT_GATE_UP=0 in candidate BIOS Makefile; same v2 RTL binary/input/clock/model; q06 weather session includes 1000 records + 11 tokens. Not a replacement for v2final release evidence; host/auxiliary experiment.",
+  "preregistration": {
+    "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_preregistration.md",
+    "sha256": "e2d7bc46aaf7f6a714fdabbd6e8299ddf7e8d11db36531f0284dba73aa7af0fa"
+  },
+  "change": "P3 scalar compile flags: -DP3_UNROLL=1 -DP3_SPLIT_GATE_UP=1 -> -DP3_UNROLL=2 -DP3_SPLIT_GATE_UP=0; all other flags/sources unchanged",
+  "rom": {
+    "bios_bytes": 49816,
+    "bios_words": 12454,
+    "capacity_words": 12800,
+    "bios_sha256": "b20fa809897734f1abdb7a80f4f9f7ca37bb518429113751dd89c661708180a2",
+    "sim_rom_sha256": "5e9f4e18701e35b9f9049f67a8311bec2e95d8172a01e6a9be12614cdeb9ef7a",
+    "bios_path": "sources/experiments/p3-opt/candidate_nano_sw/report/logs/c2_fused_u2_bios.bin"
+  },
+  "console": {
+    "path": "sources/experiments/p3-opt/candidate_nano_sw/report/logs/c2_fused_u2_console.log",
+    "bytes": 225246,
+    "sha256": "fb8576dc4f77232e4a767640213f3bb065c7dad22dd831499aeb9e65ce26007a"
+  },
+  "build_make_log": "sources/experiments/p3-opt/candidate_nano_sw/report/logs/c2_fused_u2_make.log",
+  "records": {
+    "count": 1000,
+    "payload_mismatch_count": 0,
+    "payload_mismatch_ordinals": []
+  },
+  "mean_cycles": {
+    "p1": {
+      "records": 330,
+      "mean_cycles": 21383.866666666665,
+      "mean_instructions": 12468.757575757576
+    },
+    "p2": {
+      "records": 340,
+      "mean_cycles": 35046.68529411765,
+      "mean_instructions": 19557.432352941178
+    },
+    "p3": {
+      "records": 330,
+      "mean_cycles": 41516.96363636364,
+      "mean_instructions": 23416.312121212122
+    }
+  },
+  "baseline_means": {
+    "p1": 22074.71,
+    "p2": 36707.86,
+    "p3": 45167.45
+  },
+  "nano": {
+    "status": 0,
+    "count": 11,
+    "cycles": 9538585,
+    "instructions": 6218094,
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "tokens_match": true,
+    "complete_line": "STUDENT_NATIVE_CPU_COMPLETE count=11 p1=1 p2=10 p3=42",
+    "boundary_complete_line": "CPU_BOUNDARY_REPLAY_COMPLETE cycles=131788402",
+    "status_line": "STUDENT_NATIVE_CPU status=0 count=11 cycles=0:9538585 instructions=0:6218094 ibus_bytes=0:1551296 dbus_bytes=0:1381952 dma_bytes=0:0"
+  },
+  "prediction_vs_observed": {
+    "P3_mean_cycles": {
+      "point": 42300,
+      "range": [
+        41600,
+        43000
+      ],
+      "observed": 41516.96363636364,
+      "error_pct_vs_point": -1.8511497958306427,
+      "within_range": false
+    },
+    "P1_mean_cycles": {
+      "baseline": 22074.71,
+      "observed": 21383.866666666665,
+      "delta": -690.8433333333342
+    },
+    "P2_mean_cycles": {
+      "baseline": 36707.86,
+      "observed": 35046.68529411765,
+      "delta": -1661.174705882353
+    },
+    "operator_geom_speedup": {
+      "baseline_v2": 1.2851044733992687,
+      "predicted_point": 1.3135,
+      "predicted_range": [
+        1.307,
+        1.321
+      ],
+      "observed": 1.3565799498387507,
+      "gain_pct": 35.65799498387507
+    },
+    "nano_e2e_cycles": {
+      "baseline": 9530424,
+      "predicted_point": 9495000,
+      "predicted_range": [
+        9490000,
+        9505000
+      ],
+      "observed": 9538585,
+      "delta": 8161,
+      "within_range": false
+    },
+    "payload_identical_prediction": {
+      "predicted_mismatches": 0,
+      "observed_mismatches": 0
+    },
+    "tokens_expected": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ]
+  },
+  "explanation": [
+    "P3 mean cycles 45,167.45 -> 41,516.96 (-8.08%), slightly better than predicted range -5.0%..-7.9% (point 42,300, error -1.85%). P3 mean instructions 26,395.8 -> 23,416.3 (-11.29%), inside predicted dynamic-instruction reduction 9.5%..13.3%: the loop-count bottleneck model for P3 kernel is supported.",
+    "P1/P2 were predicted unchanged (+/-0.2%), but observed 22,074.71 -> 21,383.87 (-3.13%) and 36,707.86 -> 35,046.69 (-4.53%) with nearly unchanged instruction counts (12,476.4->12,468.8; 19,545.5->19,557.4). Only the P3 compile flags changed; P1/P2 source and calls are identical. This is a code-layout/I-cache/BIOS link-address effect (same source x flags/layout interaction class observed in B2.2), not a direct P1/P2 kernel improvement.",
+    "Nano E2E was predicted 9,490,000..9,505,000 cycles (from assuming the changed P3 kernel is part of the Nano P3 operator); observed 9,538,585 cycles (+8,161, +0.086%). Reason: Nano uses the separate student_mini_native_nano.c expert object whose flags were unchanged; the changed student_mini_scalar.o only shifted BIOS layout/I-cache timing (Nano op3 557,507 -> 558,147, +0.11%; op1/op2 also shifted via layout). The prediction premise (same P3 kernel shared with Nano) was false, and the deviation is explained by layout and object scope.",
+    "Observed 3-operator geometric speedup vs delivered baseline is 1.3566x (+35.66%), above predicted 1.3135x (+31.35%) because P1/P2 gained an unmodeled layout speedup; relative to v2 candidate 1.2851x it is +5.56%. Payload prediction held exactly: 1000/1000 records 0 payload mismatch, 11/11 weather tokens identical, BIOS 12,454 words <= 12,800.",
+    "This pre-registered experiment is auxiliary C.2 evidence only; altering BIOS flags would require re-running full A2/physical/power/release gates before any promotion, so v2final release evidence is unchanged."
+  ]
+}

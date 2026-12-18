@@ -145,6 +145,19 @@ chk("B1 v2final handcalc matches packaged v2final report",
     and abs(b1v["power"]["p1_seed1_calc_alpha_cv2f_mw"] - 8.891) < 0.01
     and abs(b1v["power"]["switching_total_mw"] - 42.84) < 0.02
     and abs(b1v["hold"]["slack_ns"] - 0.254039) < 1e-6)
+c2 = json.loads((CAND / "report/measurements/c2_experiments/c2_experiment_results.json").read_text(encoding="utf-8"))
+c2p = CAND / "report/measurements/c2_experiments/c2_preregistration.md"
+c2m = c2.get("mean_cycles", {})
+c2n = c2.get("nano", {})
+chk("C2 pre-registered fused-u2 RTL experiment verified",
+    c2.get("status") == "PASS" and c2.get("rtl_evidence") is True
+    and c2.get("preregistration", {}).get("sha256") == sha(c2p) == "e2d7bc46aaf7f6a714fdabbd6e8299ddf7e8d11db36531f0284dba73aa7af0fa"
+    and c2["records"]["count"] == 1000 and c2["records"]["payload_mismatch_count"] == 0
+    and abs(c2m["p3"]["mean_cycles"] - 41516.96363636364) < 0.01
+    and abs(c2m["p3"]["mean_instructions"] - 23416.312121212122) < 0.01
+    and c2n.get("tokens_match") is True and c2n.get("cycles") == 9538585
+    and c2["console"]["sha256"] == sha(CAND / "report/logs/c2_fused_u2_console.log")
+    and c2["rom"]["bios_sha256"] == sha(CAND / "report/logs/c2_fused_u2_bios.bin"))
 
 passed = sum(1 for _, ok, _ in checks if ok)
 print(f"summary: {passed}/{len(checks)} checks passed")

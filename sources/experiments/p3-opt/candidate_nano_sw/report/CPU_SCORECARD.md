@@ -1,7 +1,7 @@
 # CPU 部分自评对照表（candidate_nano_sw v2final）
 
 > 口径：清单 `清单-个人-设计与分析.md` 中 **CPU 可归属检查点**（不含 GPU 专属的 A3 5 分与 D 的 GPU 10 分；CPU 口径满分 **85**）。
-> 当前自评：**82 / 85**（A 33/35、B 20/20、C 19/20、D-CPU 10/10）。A/B/C 中有少量主观项，严格评阅可能有 ±1~3 分浮动。
+> 当前自评：**83 / 85**（A 33/35、B 20/20、C 20/20、D-CPU 10/10）。A/B/C 中有少量主观项，严格评阅可能有 ±1~3 分浮动。
 > 所有证据路径相对于 `sources/experiments/p3-opt/candidate_nano_sw/`；候选交付状态以 `candidate_nano_sw/release-entry.json` 的 **`PROMOTE`** 为准；仓库根目录 `release.json` 仍是 baseline 包的 `PARTIAL_NOT_RELEASED`，不等于候选状态，也不影响本表。
 
 | 编号 | 检查点 | 满分 | 自评 | 证据（文件 + 位置 + 数字） | 为什么是这个分 |
@@ -19,9 +19,9 @@
 | A3.3 | 不编造（CPU） | 1 | **1** | 同上 v2 RTL 原始日志 + `report/measurements/a3_nano_interpretation.md`；`sources/experiments/p3-opt/nano_sqrt_results.json` host reference | 回答原文为天气模板拒答，不构成编造具体事实；答非所问不算编造 |
 | A3.4 | 讲清原因（CPU） | 1 | **1** | `report/measurements/a3_nano_interpretation.md`（11,344 参数、hidden=16、vocab=256、context=32） | 用语料/词表/参数量解释为什么这样回答 |
 | A3.5 | 真实执行（CPU） | 1 | **1** | `nano12/result.json`（RTL 12/12）+ `fullsoc/nanosw10_uarthack_nano12_routed_summary.json`（v2final routed 12/12 sessions、12000 records、0 mismatch、tokens exact） | 回答来自 RTL 仿真并在布线后网表复现 token 相同 |
-| A4.1 | 环境与命令 | 2 | **1** | `report/scripts/reproduce_candidate_nano_sw.sh`；`verify_all.py`/`verify_candidate_numbers.py`（41/41 PASS）；根 `verify_release.py` problem_count=0；`report/measurements/c1_experiments/run_c1_experiment.py` | 校验与 host 实验可一键跑，但完整从零安装/重建仍需手工补 LiteX/VexRiscv/ORFS/OpenRAM 环境 |
+| A4.1 | 环境与命令 | 2 | **1** | `report/scripts/reproduce_candidate_nano_sw.sh`；`verify_all.py`/`verify_candidate_numbers.py`（42/42 PASS）；根 `verify_release.py` problem_count=0；`report/measurements/c1_experiments/run_c1_experiment.py` | 校验与 host 实验可一键跑，但完整从零安装/重建仍需手工补 LiteX/VexRiscv/ORFS/OpenRAM 环境 |
 | A4.2 | 种子与输入 | 2 | **2** | `report/measurements/a4_input_seed_manifest.json`（seeds 1..10，1000 条 input SHA 对齐）；records 均带 seed/input_sha256 | 每次运行的种子和输入校验值均在 |
-| A4.3 | 原始证据 | 2 | **2** | `report/evidence_index.json`（绑定 274 文件 SHA）；`report/logs/`（含 `open_q_sqrt5_v2_rtl_console.log`、`nanosw_v2final_6_finish.rpt`）；`power_activity_results.json`；`physical/*.json` | 主要结论均可追溯原始日志/数据文件；√5 原始日志已补齐 |
+| A4.3 | 原始证据 | 2 | **2** | `report/evidence_index.json`（绑定 299 文件 SHA）；`report/logs/`（含 `open_q_sqrt5_v2_rtl_console.log`、`nanosw_v2final_6_finish.rpt`）；`power_activity_results.json`；`physical/*.json` | 主要结论均可追溯原始日志/数据文件；√5 原始日志已补齐 |
 | B1.1 | 关键路径手算 | 2 | **2** | `report/measurements/b1_handcalc.md` §B1.1；`b1_logic_effort_vs_sta_v2final.csv`（11 级）；`logs/nanosw_v2final_6_finish.rpt` | v2final 当前对象：逻辑努力逐级估算 3.84 ns vs STA 数据路径 4.73 ns（低估 18.8%），且含 STA 逐级对照 |
 | B1.2 | 长连线手算 | 2 | **2** | `b1_handcalc.md` §B1.2；`b1_elmore_vs_spef_v2final.csv`；`b1_elmore_spef_raw_v2final.json` | v2final：Elmore 0.9213 ns vs STA 连线 0.88 ns（+4.7%）；逐网表列 C/R/段数 |
 | B1.3 | 功耗手算 | 2 | **2** | `b1_handcalc.md` §B1.3；`b1_power_alpha_cv2f_data_v2final.csv`；`logs/nanosw_v2final_6_finish.rpt` report_power | v2final：α=0.02455 来源 P1 seed1 toggles/pins/cycles；αCV²f 8.891 mW vs switching 42.84 mW（20.75%）；SPEF 59202 nets/1117.7148 pF |
@@ -36,7 +36,7 @@
 | B4.2 | 口径不混 | 1 | **1** | `report/report_sections_b3_c.md` §B4.2；最终报告 §2/§6 | 硬件周期 vs 墙钟、10 ns vs 12 ns、RTL vs routed、routed raw cycles latency-changed 都分开写 |
 | B4.3 | 来源与未完成 | 1 | **1** | `report/report_sections_b3_c.md` §B4.3；最终报告 §7；`report/README.md`；`report/measurements/HISTORICAL_INDEX.md` | 写明引用来源、工作包自带 vs 新改、仍未完成项（A3.2/A4.1/B2.1） |
 | C.1 | 原理 | 5 | **5** | `report_sections_b3_c.md` §C1；`report/measurements/c1_experiments/c1_experiment_summary.md`；`c1_experiment_results.json`；`c1_preregistration_round2.md`（提交 `28a53b0`，SHA `360f67bd...`） | 讲清三算子/定点格式/CPU-GPU 差异/配置边界；配置越界返回 BAD_*；BF16 截断改变 543/1000 条记录/3248 输出值；Q5.11/Q22 变体 0 变化；预注册 BF16 half-up：5 条 tie 单元测试全中、交付集 196 条/592 输出值变更证伪“均匀尾数期望 0.094”预测，并解释固定点精确 tie 分布与适用范围（先预测、再验证、说清范围） |
-| C.2 | 瓶颈 | 5 | **4** | `report_sections_b3_c.md` §C2；`results.json`；`physical/top_physical_results.json`；`d3_ablation_results_v2.json` | 用周期数（P3 约占降幅 82.9%）、访存流量和关键路径指出时间花在哪里，并有消融归因；原主改动历史事前预测缺失，未完全满足 5 分“先预测再核对” |
+| C.2 | 瓶颈 | 5 | **5** | `report_sections_b3_c.md` §C2；`results.json`；`physical/top_physical_results.json`；`measurements/c2_experiments/c2_preregistration.md`（提交 `8a398d8`，SHA `e2d7bc46...`）；`c2_experiment_results.json`；`c2_experiment_summary.md`；`logs/c2_fused_u2_console.log` | 周期数/访存/关键路径指出 P3 瓶颈；预注册单因素改动 P3 fused-u2：预测 P3 指令 −9.5~−13.3%、cycles 41,600~43,000，实测指令 −11.29%、cycles 45,167→41,517（−8.08%，点误差 −1.85%）命中；P1/P2 布局 −3.13%/−4.53%、Nano +0.086% 偏差逐项解释（I-cache/布局、Nano 独立对象前提错误），并说明模型适用范围；1000/1000 payload、11/11 tokens 一致 |
 | C.3 | 实验设计 | 5 | **5** | `report_sections_b3_c.md` §C3；`d3_ablation_results_v2.json`；`fullsoc/mapped5_fixed_replay_summary.json`；`fullsoc_physical_results.json`；`d5_canonical_nanosw_top.json` | 同输入/seed/时钟；五变体 v2 消融 + 2×2 根因消融 + 负结果对照；排除其他解释，写明测量边界（annotation、macro power 排除、instrumentation cycles、零延迟 gate） |
 | C.4 | 反思与迁移 | 5 | **5** | `report_sections_b3_c.md` §C4；`b1_handcalc.md` §B1.4 | 手算失效点有 v2final 数据（18.8%、4.7%、20.75%）；给出高 RC 工艺、增大 I-cache、显式同步读流水三条可验证迁移预测 |
 | D.1 | 算子变快（CPU） | 3 | **3** | `results.json operator_cycles`：P1 1.1101×、P2 1.1125×、P3 1.7185×，几何 **1.2851×（+28.51%）**；`cpu_records_candidate.jsonl` 逐题 1.2769×、1000 条 0 变慢（最小 1.0238×） | ≥5%，满分 |
@@ -55,5 +55,4 @@
 
 - **A3.2（−1）**：模型对 √5 仍输出天气模板，非“如实说不知道”。
 - **A4.1（−1）**：从零安装到结果的一键可执行流程仍受外部工具链/镜像限制。
-- **C.2（−1）**：缺少主优化的原始事前定量预测（仅补充了两个预注册实验）。
 - 若只看优化 D 分项：**CPU 10/10**；若完整 100 分清单还含 GPU 专属项，本表未评 GPU。

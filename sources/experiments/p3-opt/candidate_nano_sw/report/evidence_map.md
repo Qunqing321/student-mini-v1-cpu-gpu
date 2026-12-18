@@ -16,7 +16,7 @@
 | A3.3 不编造 | PASS（原始 RTL 日志 + host reference） | `measurements/a3_sqrt5_open_question_rtl.json`；`logs/open_q_sqrt5_v2_rtl_console.log`；`measurements/a3_nano_interpretation.md` | 回答原文为天气模板拒答，不构成编造具体天气/事实；RTL 输出与 host reference tokens 一致 |
 | A3.4 讲清原因 | PASS | `measurements/a3_nano_interpretation.md` | 用 11,344 参数、hidden=16、vocab=256、context=32 解释 |
 | A3.5 真实执行 | **PASS** | `nano12/result.json`；`fullsoc/nanosw10_uarthack_verilator_summary.json`；`fullsoc/nanosw10_uarthack_nano12_routed_summary.json` | RTL 12/12 + v2final routed 12/12 sessions、12,000 records、0 mismatch、tokens exact |
-| A4.1 环境与命令 | 部分有 | `reproduce_candidate_nano_sw.sh`；`verify_all.py`；`verify_candidate_numbers.py` | 校验入口 41/41 PASS；从零安装/重建仍受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境限制 |
+| A4.1 环境与命令 | 部分有 | `reproduce_candidate_nano_sw.sh`；`verify_all.py`；`verify_candidate_numbers.py` | 校验入口 42/42 PASS；从零安装/重建仍受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境限制 |
 | A4.2 种子与输入 | 有 | `measurements/a4_input_seed_manifest.json`；`cpu_records_candidate.jsonl` | seeds 1..10，baseline/candidate input SHA 对齐 |
 | A4.3 原始证据 | 有（主要结论均可追溯） | `evidence_index.json`；`logs/`；`logs/open_q_sqrt5_v2_rtl_console.log`；`power_activity_results.json`；`physical/*.json` | 主要结论有原始记录/日志；√5 v2 RTL 原始日志与 `a3_sqrt5_open_question_rtl.json` 已补；个别仅为摘要/外部 build 路径 |
 | B1 模型与仿真对照 | **v2final 当前对象** | `measurements/b1_handcalc.md`；`b1_v2final_summary.json`；`b1_logic_effort_vs_sta_v2final.csv`；`b1_elmore_vs_spef_v2final.csv`；`b1_power_alpha_cv2f_data_v2final.csv`；`logs/nanosw_v2final_6_finish.rpt` | v2final 10ns：11 级逻辑努力 3.84 vs 4.73 ns（-18.8%）；Elmore 0.9213 vs 0.88 ns（+4.7%）；αCV²f 8.891 vs 42.84 mW（20.75%）；SPEF 59202 nets / 1117.7148 pF；动态 168.44 mW |
@@ -30,7 +30,7 @@
 | B4.2 口径不混 | 有 | `report_sections_b3_c.md`；最终报告 | 硬件周期/墙钟、10ns/12ns、RTL/routed 分开；routed raw cycles 明确 latency-changed |
 | B4.3 来源与未完成 | 有 | `report_sections_b3_c.md`；最终报告 §7；`README.md` | 引用、改动、未完成项列出；旧状态仅历史 |
 | C.1 原理 | 有（含预注册 host 格式/配置对照） | `report_sections_b3_c.md`；`SPEC.json`；`vpath/*.c`；`measurements/c1_experiments/c1_experiment_summary.md`；`c1_experiment_results.json`；`c1_preregistration_round2.md` | 三算子、定点格式、CPU/GPU 差异、16×16/ROM 容量边界；host-only 实测：配置越界返回对应 BAD_* 状态；BF16 RNE→截断改变 543/1000 条记录、3248 个输出值；Q5.11/Q22 变体 0 变化；预注册 BF16 half-up 5 条 tie 单元测试全中，但定量预测（期望 0.094 个值）被交付集 592 个输出/196 条记录证伪，原因与适用范围已写清 |
-| C.2 瓶颈 | 有 | `report_sections_b3_c.md`；`results.json`；`physical/top_physical_results.json` | P3 占总降幅约 82.9%、访存流量、关键路径与消融归因 |
+| C.2 瓶颈 | 有（含预注册 RTL 预测验证） | `report_sections_b3_c.md`；`results.json`；`physical/top_physical_results.json`；`measurements/c2_experiments/c2_preregistration.md`（提交 `8a398d8`）；`c2_experiment_results.json`；`c2_experiment_summary.md`；`logs/c2_fused_u2_console.log` | P3 占总降幅约 82.9%、访存流量与关键路径；预注册改动 P3 fused-u2：P3 指令 −11.29%、cycles 45,167→41,517（−8.08%）命中瓶颈模型；P1/P2 布局 −3.13%/−4.53%、Nano +0.086% 偏差已数据解释；1000/1000 payload、11/11 tokens 一致 |
 | C.3 实验设计 | 有 | `report_sections_b3_c.md`；`nano-gain/README.md`；`d3_ablation_results_v2.json`；`routed_gate_cycle_comparison.json` | 同输入/seed/时钟；五变体+2×2 消融；负结果；测量边界与周期口径披露 |
 | C.4 反思与迁移 | 有 | `report_sections_b3_c.md`；`measurements/b1_handcalc.md` | 手算失效点有数据；3 条可验证迁移预测 |
 | D.1 算子变快 | PASS | `results.json`；`cpu_records_candidate.jsonl`；`measurements/d1_cpu_per_case_summary.json` | 几何平均 1.2851×（+28.51%），逐题 1.2769×；RTL 1000 题无变慢 |
@@ -52,7 +52,7 @@
 
 ## CPU 评分总表
 
-- `CPU_SCORECARD.md`：逐检查点对照表，当前 CPU 口径自评 **82/85**（A 33/35、B 20/20、C 18/20、D-CPU 10/10）。
+- `CPU_SCORECARD.md`：逐检查点对照表，当前 CPU 口径自评 **83/85**（A 33/35、B 20/20、C 20/20、D-CPU 10/10）。
 
 ## 最终 release
 

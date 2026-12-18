@@ -63,7 +63,7 @@
 - **A1**：SPEC/数值合同/工具链/硬件/测试版本绑定见 `version_binding.json`、`VERSION_BINDING.md`；A1.2/A1.3 case 覆盖见 `measurements/a1_cpu_case_coverage.json`。
 - **A2**：四格 PASS（`measurements/a2_four_place_summary.json`），candidate routed 逐题来自 v2final routed weather console（`cpu_records_candidate_routed.jsonl`）。
 - **A3**：A3.1 12/12 tokens；A3.2 √5 开放问题答非所问（如实扣分 0/1）；v2 候选 RTL 原始日志现随包提供（`logs/open_q_sqrt5_v2_rtl_console.log`，1000 条 CPU records payload 0 mismatch；prompt_tokens=8，status=0 count=11，tokens `67,69,84,97,90,56,71,51,82,8,4`，与 `sources/experiments/p3-opt/nano_sqrt_results.json` host reference 一致；见 `measurements/a3_sqrt5_open_question_rtl.json`）；A3.3 不编造（答非所问非编造，依据原始回答）；A3.4 `a3_nano_interpretation.md`；A3.5 真实执行：v2 RTL 12/12 + v2final routed weather 1000 records + q00..q11 12/12 routed sessions PASS。该 √5 日志是 RTL 证据（非 routed gate）。
-- **A4**：`verify_candidate_numbers.py`、`verify_all.py` 全 PASS（41/41 checks）；`reproduce_candidate_nano_sw.sh` 提供校验与重建入口（完整从零安装仍受外部工具链镜像限制，A4.1 部分完成）；`evidence_index.json` 绑定全部文件 SHA；根目录 `verify_release.py` 的 MANIFEST 已同步修复。
+- **A4**：`verify_candidate_numbers.py`、`verify_all.py` 全 PASS（42/42 checks）；`reproduce_candidate_nano_sw.sh` 提供校验与重建入口（完整从零安装仍受外部工具链镜像限制，A4.1 部分完成）；`evidence_index.json` 绑定全部文件 SHA；根目录 `verify_release.py` 的 MANIFEST 已同步修复。
 
 ## 4. B 报告
 
@@ -79,6 +79,7 @@
 - 原理、瓶颈、实验设计、反思迁移详见 `report_sections_b3_c.md`；P3 贡献总周期降幅主因，P3 算子 −41.8% vs Nano 会话 −24.25% 与预测一致；失败根因（UART IRQ level、sram_wrap 两 bug、bank03 route 7 stubborn violations）均保留分析。
 - **C.1 格式/配置对照实验（host-only，2026-12-18）**：`measurements/c1_experiments/c1_experiment_summary.md` + `c1_experiment_results.json`（脚本 `run_c1_experiment.py`、`c1_host_harness.c`）。baseline host 对 golden output bits 1000/1000 一致；配置越界（P3 hidden/intermediate=32、rows=3、expert=2；P1/P2 topk=2、k=5、rows=3、n=9、split=3 等）实测返回 `BAD_DESCRIPTOR`/`BAD_LENGTH`/`NUMERIC_ERROR`；格式变体 BF16 RNE→截断改变 **543/1000 条记录、3248 个输出值**（P1/P2/P3 160/193/190），Q5.11/Q22 变体在交付 1000 条上 0 变化（scale 分布未落边界）。
 - **C.1 预注册 round 2（先预测再验证，2026-12-18）**：预测原件 `measurements/c1_experiments/c1_preregistration_round2.md`（SHA `360f67bd...`，预测后、运行前提交 `28a53b0`）预测 BF16 RNE→half-up 在 12320 个输出值中差异期望约 0.094、大概率 0 个，并预测 5 条定向 tie 单元测试；实测 5 条单元测试全中，但交付 1000 条中 **196 条记录、592 个输出值**改变（P1/P2/P3 20/2/174），定量预测被证伪；原因是固定点/power-of-two scale 产生大量精确 tie，均匀尾数假设失效，给出了格式差异可见性的适用范围边界。详见 `c1_experiment_summary.md` §3、`c1_experiment_results.json`。该实验不改 vpath/BIOS/ROM/A2/D 数据，不作为 RTL/目标执行证据。
+- **C.2 预注册因果实验（先预测、再 RTL 实测，2026-12-18）**：预测原件 `measurements/c2_experiments/c2_preregistration.md`（SHA `e2d7bc46...`，预测后、构建/运行前提交 `8a398d8`）：只改 P3 scalar 编译开关（`P3_UNROLL=1/P3_SPLIT_GATE_UP=1` → `2/0`），预测 P3 动态指令 −9.5~−13.3%、P3 cycles 45,167→41,600~43,000、P1/P2 基本不变、Nano E2E 约 9,495,000。RTL 实测（同 v2 binary/q06 输入）：P3 指令 −11.29%、cycles 45,167.45→**41,516.96（−8.08%）** 命中主瓶颈模型；P1/P2 因 BIOS 布局/I-cache 分别 −3.13%/−4.53%（未预测到、指令数几乎不变）；Nano E2E **9,538,585（+0.086%）** 而非下降，因 Nano 走独立 `student_mini_native_nano.c` 对象、预注册前提错误；1000/1000 payload、11/11 tokens 一致。偏差已逐项解释并写入 `c2_experiment_summary.md`、`c2_experiment_results.json`、`logs/c2_fused_u2_console.log`；该辅助实验不替换 v2final 发布证据。
 
 ## 6. D 优化与开销
 
