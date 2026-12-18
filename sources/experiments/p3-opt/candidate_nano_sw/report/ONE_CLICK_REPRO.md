@@ -1,10 +1,10 @@
 # CPU 候选一键复现（A4.1）
 
-本页给出一条从“安装最小工具”到“得到 CPU 结果”的可执行流程，适用于干净 Ubuntu 24.04 容器或已启用的 WSL/Linux。
+本页给出一条从“安装最小工具”到“得到 CPU 结果”的可执行流程，适用于干净 Ubuntu 24.04 容器或已启用的 WSL/Linux。所需最小包：`python3 gcc libc6-dev libstdc++6 ca-certificates`（`libc6-dev` 提供 C1 host 实验编译所需的 libc 头文件）。
 
 ## 方式 A：Docker 一次构建并运行
 
-仓库根目录已提供 `Dockerfile`（`FROM ubuntu:24.04`，安装 `python3 gcc libstdc++6 ca-certificates`，然后自动运行一键脚本）：
+仓库根目录已提供 `Dockerfile`（`FROM ubuntu:24.04`，安装 `python3 gcc libc6-dev libstdc++6 ca-certificates`，然后自动运行一键脚本）：
 
 ```bash
 docker build -t cpu-candidate-repro .
@@ -21,7 +21,7 @@ bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu
 bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh --with-sqrt5
 ```
 
-脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。
+脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libc6-dev libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。本仓库中的一次实测记录见 `logs/one_click_repro.log`（含 `--with-sqrt5`，最终输出 `ALL CHECKS PASSED`）。
 
 ## 一次运行完成的 5 步
 

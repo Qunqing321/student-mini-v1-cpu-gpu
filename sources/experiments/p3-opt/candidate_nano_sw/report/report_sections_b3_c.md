@@ -6,16 +6,17 @@
 
 | 条件 | 取值 | 证据 |
 |---|---|---|
-| 工艺/库 | sky130hd，`sky130_fd_sc_hd__tt_025C_1v80.lib` | `power_activity_results.json`、`logs/nanosw_6_finish.rpt` |
+| 工艺/库 | sky130hd，`sky130_fd_sc_hd__tt_025C_1v80.lib` | `power_activity_results.json`、`logs/nanosw_v2final_6_finish.rpt` |
 | 电压 | 1.8 V | 同上 |
 | 温度 | 25 °C | 同上 |
 | 工艺角 | tt | 同上 |
 | 工作频率/周期（CPU top / power） | 100 MHz / 10 ns | `physical/top_physical_results.json`、`power_activity_results.json` |
-| full SoC 物理约束 | 12 ns / 83.33 MHz（不可当作 10 ns 签核） | `physical/fullsoc_physical_results.json` |
+| full SoC 物理约束 | 12 ns / 83.33 MHz（历史 fullsoc 对象，不可当作 10 ns 签核） | `physical/fullsoc_physical_results.json` |
+| 翻转率/活动率 | 30 个窗口的功耗动态活动来自逐周期门级活动回放（SAIF annotation min 98.6267%）；手算对照用 P1 seed1 窗口平均翻转率 α = total_toggles/(total_pins×cycles) = 132,901,647/(417,768×12,958) = **0.02455 toggles/pin/cycle**（P2/P3 seed1 为 0.026514/0.023269） | `power_activity_results.json`、`measurements/b1_handcalc.md` §B1.3、`measurements/b1_power_alpha_cv2f_data_v2final.csv` |
 | 功耗活动窗口 | 30 个 P1/P2/P3 traffic-counter 窗口；窗口起止由固件计数器定义； instrumentation 偏差 93/94/96 cycles | `power_activity_results.json` |
-| 功耗活动来源 | routed top + 25 routed ROM banks 的门级活动回放；annotation min 98.7445%；OpenRAM macro internal power 未计入 | `power_activity_results.json` |
+| 功耗活动来源 | v2final routed top + 25 v2final routed ROM banks 的门级活动回放；annotation min 98.6267%；OpenRAM macro internal power 未计入 | `power_activity_results.json` |
 | RTL/门级口径 | 当前最终：RTL boundary replay 1000/1000 + v2final routed gate weather 1000/1000 + q00..q11 12/12 PASS；旧 fullsoc/旧 boundary-10 的 FAIL 仅为历史记录 | `release-entry.json`、`results.json`、`fullsoc/nanosw10_uarthack_*_summary.json`、`CORRECTION.md` |
-| 新 10×10 routed flopmap top | 1 MHz（1000 ns）；独立 STA setup +344.74 ns（MET），hold 0.00（VIOLATED）；GDS DRC 0；antenna 36,768 pin violations；`6_report` 失败于 PSM-0069 bank_24/VDD；`6_final.sdc` 未生成 | `measurements/routed10_physical_status.md`、`STATUS_ADDENDUM.md` |
+| 新 10×10 routed flopmap top（历史） | 1 MHz（1000 ns）；独立 STA setup +344.74 ns（MET），hold 0.00（VIOLATED）；GDS DRC 0；antenna 36,768 pin violations；`6_report` 失败于 PSM-0069 bank_24/VDD；`6_final.sdc` 未生成 | `measurements/routed10_physical_status.md`、`STATUS_ADDENDUM.md` |
 | 时序仿真假设 | 门级功能回放是零延迟仿真；时序由 OpenSTA STA 保证 | `physical/fullsoc_physical_results.json`、`CORRECTION.md` |
 
 ## B3.3 正确性论证
@@ -40,7 +41,7 @@
 
 - 引用/来源：baseline 包 `student-mini-v1-cpu-gpu`、candidate `sources/experiments/p3-opt/candidate_nano_sw`、旧候选 `candidate`/`candidate_cfu`/`nano-gain`；外部工具：OpenROAD/ORFS、OpenSTA、Verilator、KLayout、OpenRAM。
 - 哪些是包自带、哪些新改：baseline 数据/物理/功耗/释放文件不改；`candidate_nano_sw` 新增固件/ROM、25 bank 重硬化、top 重布线、RTL/power/物理证据；本补充目录新增手算/消融/报告。
-- 未完成（最终）：A3.2 √5 开放问题答非所问（0/1；v2 RTL 原始日志已随包提供于 `logs/open_q_sqrt5_v2_rtl_console.log`、`measurements/a3_sqrt5_open_question_rtl.json`，回答仍为天气模板 tokens）；A4.1 从零安装一键流程受外部工具链限制；B2.1 原主改动历史事前预测缺失（已用两个预注册补充实验补证）。v2final routed gate、10 ns top 签核、D.5 30-window v2final power 均已完成；routed raw cycles 为 latency-changed，非性能口径。
+- 未完成（最终）：A3.2 √5 开放问题答非所问（0/1；v2 RTL 原始日志已随包提供于 `logs/open_q_sqrt5_v2_rtl_console.log`、`measurements/a3_sqrt5_open_question_rtl.json`，回答仍为天气模板 tokens）；A4.1 一键复现脚本/Docker 可一次完成证据校验、C.1 host 实验与 v2 RTL 重放（实测日志 `logs/one_click_repro.log`），但完整 25 bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX 环境；B2.1 原主改动历史事前预测缺失（已用两个预注册补充实验补证）。v2final routed gate、10 ns top 签核、D.5 30-window v2final power 均已完成；routed raw cycles 为 latency-changed，非性能口径。
 
 ## C1 原理理解
 
@@ -56,8 +57,8 @@
 - 基线均值周期：P1 24,506.2、P2 40,836.5、P3 77,619.5；候选（v2 最终）：P1 22,074.7、P2 36,707.9、P3 45,167.4（`results.json`）。
 - 合计 1000 题周期从 47,585,882 降到 34,670,586（−12,915,296 cycles，−27.14%）。其中 P3 贡献约 10.71M cycles（330×(77,619.5−45,167.4)=10.71M），占总降幅约 82.9%，说明 P3 计算是主要瓶颈；P1/P2 合计约 2.20M cycles。
 - 访存流量：ibus 15,287,872→8,076,832 bytes（−47.17%），dbus 7,344,766→6,793,254（−7.51%），说明取指/代码布局是重要辅助瓶颈；P3 循环代码缩短与 `--gc-sections` 使指令流量大幅下降。
-- 关键路径（静态时序，历史路径分析）：旧 10 ns top 最差 setup 为 `data_mem_quad0.0.0.storage → VexRiscv.dBusWishbone_DAT_MISO_regNext[22]`，slack +0.290 ns（12.72−12.43）；旧 12 ns fullsoc 最差为 `data_mem_quad3.0.0.storage → dfi_p0_wrdata[112]`，slack +0.071 ns（11.50−11.43）。关键路径位于 SRAM 读出到数据总线/DFI 输出，不在 P3 组合计算内部。当前 v2final top 签核为 setup +0.759638 ns / hold +0.254039 ns / DRC 0 / antenna 0（`physical/top_physical_results.json`）。
-- 消融进一步验证瓶颈归因（`measurements/d3_ablation.md`）：`p3_only` 中 P3 仍为 52,396.97 cycles（1.481×），说明 P3 周期主要来自 P3 scalar/operator 源码；`nano_only` 中 P3 回到 79,816.85（0.973×），而 Nano E2E 达到 9,216,244（−26.75%），说明 Nano 会话瓶颈在 Nano expert 与编译/布局而非 P3 单算子；`flags_off` Nano 13,057,823（比 baseline 慢 +3.78%），说明编译选项/code layout 对会话耗时影响很大；`baseline_flags_on` Nano 10,911,211（−13.28%）但 P3 为 89,352.40（比 baseline 慢 +15.1%），说明源码 × flags/布局存在强交互。
+- 关键路径（静态时序，v2final 当前对象）：10 ns top 最差 setup 为 `data_mem_quad0.0.0.storage → VexRiscv.dBusWishbone_DAT_MISO_regNext[19]`，slack **+0.759638 ns**（12.94−12.18，其中数据路径 4.73 ns、连线 0.88 ns）；最差 hold slack **+0.254039 ns**（3.14−2.89）；DRC 0 / antenna 0（`logs/nanosw_v2final_6_finish.rpt`、`measurements/b3_timing_equations.md`、`physical/top_physical_results.json`）。关键路径位于 SRAM 读出到数据总线/DFI 输出，不在 P3 组合计算内部；旧 10 ns/12 ns 路径（+0.290/+0.202 等）仅为历史附录。
+- 消融进一步验证瓶颈归因（`measurements/d3_ablation.md`、`measurements/d3_ablation_results_v2.json`）：`p3_only` 中 P3 仍为 52,400.78 cycles（1.481×），说明 P3 周期主要来自 P3 scalar/operator 源码；`nano_only` 中 P3 回到 79,956.12（比 baseline 慢约 3.0%），而 Nano E2E 达到 9,218,161（−26.73%），说明 Nano 会话瓶颈在 Nano expert 与编译/布局而非 P3 单算子；`flags_off` Nano 13,057,905（比 baseline 慢 +3.78%），说明编译选项/code layout 对会话耗时影响很大；`baseline_flags_on` Nano 10,911,729（−13.27%）但 P3 为 89,366.72（比 baseline 慢 +15.1%），说明源码 × flags/布局存在强交互。
 - 由此预测：继续减少 P3 软件周期会继续降低 P1/P2/P3 总周期；整会话收益小于算子收益（P3 算子 −41.8% vs Nano E2E −24.25%），因为会话还包含 P1/P2、RMSNorm、LM head、路由和运行开销；而 `nano_only` 比完整 candidate 快约 3.3% 说明代码布局/取指对 Nano 仍有可见影响。该方向与实测一致；原主改动历史预测记录缺失（B2.1），已用 2026-12-16 预注册 `baseline_flags_on` 实验补充见 `measurements/b2_prediction_new_experiment.md`。
 - **C.2 预注册预测验证（2026-12-18，提交 `8a398d8`，先预测后构建/运行）**：`measurements/c2_experiments/c2_preregistration.md` 基于 P3 循环迭代瓶颈模型预测，把 P3 scalar 编译开关从 `-DP3_UNROLL=1 -DP3_SPLIT_GATE_UP=1` 改为 `-DP3_UNROLL=2 -DP3_SPLIT_GATE_UP=0` 后：P3 动态指令减少 9.5~13.3%、P3 mean cycles 从 45,167.45 降到 41,600~43,000（中心 42,300）、P1/P2 基本不变、Nano E2E 约降到 9,495,000。RTL 实测（同 v2 binary/q06 输入）：P3 instructions 26,395.8→**23,416.3（−11.29%，命中）**，P3 cycles 45,167.45→**41,516.96（−8.08%，略优于范围上限，点误差 −1.85%）**；但 P1/P2 分别降到 21,383.87（−3.13%）/35,046.69（−4.53%）——源码未变、指令数几乎不变，属 BIOS 布局/I-cache 效益，未被瓶颈模型预测；Nano E2E 9,538,585（+0.086%）而非下降，原因是 Nano 走独立 `student_mini_native_nano.c` 对象（flags 未变），预注册的“Nano 共享被改 P3 kernel”前提错误。1000/1000 payload 与 11/11 tokens 全部一致。结论：P3 主瓶颈模型成立，偏差有数据支持的布局/对象归属解释，并界定模型适用范围。详见 `measurements/c2_experiments/c2_experiment_results.json`、`c2_experiment_summary.md`、`logs/c2_fused_u2_console.log`（辅助实验，不改 v2final 发布证据）。
 
@@ -68,7 +69,7 @@
   - `nano-gain` 中多组变体（保持相同 image/inputs/RTL replay）：compact unroll+P3 split 12,976,863 cycles（+3.14%）、candidate scalar/operator+baseline Nano 13,368,849（+6.25%）、baseline scalar+operator+candidate Nano 13,391,902（+6.44%）等，说明单独微调 Nano/编译器不能解释负结果。
   - 方案对比（B2.3）覆盖软件 P3 `candidate`、CFU `candidate_cfu`、当前 `candidate_nano_sw`、负结果 `nano-gain`，避免把单一路线收益当成普适结论。
 - 替代解释检查：旧 fullsoc routed gate 失败经 2×2 消融证明来自 `sram_wrap` 两处接线 bug（非 P3 优化逻辑，也不是同步存储本质不匹配）；修正后 mapped 诊断网表与 v2final 规范 10 ns routed-gate（weather 1000/1000 + q00..q11 12/12）均 PASS，排除了“RTL 收益不适用于门级”的解释。旧 flopmap（226 records）、async bank+flop cache（149 records）与 trace harness OOM 作为历史失败对照保留在 `fullsoc_physical_results.json`。
-- 测量边界：annotation 98.7445%；OpenRAM internal power 排除；功率窗口统计含 instrumentation 93/94/96 cycles；门级零延迟；RTL boundary replay 与 routed gate 明确分开；B1 手算模型用 SPEF/STA 验证边界见 B1.4。
+- 测量边界：annotation 98.6267%；OpenRAM internal power 排除；功率窗口统计含 instrumentation 93/94/96 cycles；门级零延迟；RTL boundary replay 与 routed gate 明确分开；B1 手算模型用 SPEF/STA 验证边界见 B1.4。
 
 ## C4 反思与迁移
 
@@ -76,7 +77,7 @@
 - 失败反思（2026-12-17 更正，2026-12-18 v2final 闭环）：旧 fullsoc routed gate 失败根因是 ad-hoc `sram_wrap` 两处接线 bug（截断 `wdata`、寄存后的读地址），而非 P3 优化逻辑，也不是同步 SRAM 宏本质不匹配；修正后通用 mapped 网表全量回放 PASS（非 routed），规范 10 ns v2final routed-gate weather 1000/1000 + q00..q11 12/12 sessions 已 PASS。原“必须改同步存储 RTL”的结论撤销。
 - 预测模型边界（C.2 预注册实验，2026-12-18）：P3 kernel 的动态指令/循环模型能预测被改对象自身的收益（P3 指令 −11.29%、cycles −8.08%，预注册命中）；但 P1/P2 因 BIOS 代码布局/I-cache 额外下降 3~5%、Nano 因走独立 `student_mini_native_nano.c` 对象而非被改 kernel 反而 +0.086%。说明周期模型只在“被改对象实际执行路径 + 固定布局”内成立；跨对象/换布局时必须分别建模或重新测量。
 - 迁移预测（可验证）：
-  1. 若换到互连 RC 更高/驱动更弱的工艺，SPEF 连线延时占比会从当前 1.09/4.68 ns（约 23%）上升，B1 逻辑努力模型低估会加剧；验证方法：用同网表抽取新工艺 SPEF 重新跑 STA，比较连线延时占比。
+  1. 若换到互连 RC 更高/驱动更弱的工艺，SPEF 连线延时占比会从当前 0.88/4.73 ns（约 18.6%）上升，B1 逻辑努力模型低估会加剧；验证方法：用同网表抽取新工艺 SPEF 重新跑 STA，比较连线延时占比。
   2. 若把 I-cache 增大到显著大于当前 4 KiB，候选的 ibus 收益应缩小（因为当前 −47.17% ibus 很大程度来自取指路径/代码布局）；验证方法：同一 firmware 在不同 I-cache 配置的 RTL 复现，比较 ibus bytes 与 P1/P2/P3 cycles。
   3. 若把存储映射改为显式同步读流水且保持功能等价，cycles 会增加，当前 RTL 的 −41.8% P3/−24.25% Nano 不能直接沿用，必须重测；验证方法：同步化后同样 1000 records + 12 Nano sessions 重跑（当前尚未完成，标记为待验证）。
 

@@ -67,6 +67,6 @@ SAIF annotation min **98.6267%**；OpenRAM analytical internal power 排除；Na
 - v2 BIOS UART-IRQ workaround 只改 `libbase/uart.o` 并重链接 BIOS（object diff 证明）；所有 v1 历史证据保留在 git 历史中，不作为当前证据。
 - 规范 10 ns routed-gate 的 raw cycles/instructions/bus counters 因 latency cuts 与 RTL 不同；性能收益只用 RTL 计数，routed gate 只按 latency-aware 比较 payload/tokens。
 - **A3.2**：冻结模型的 √5 开放问题回答“我无法获知实时天气”，答非所问，按实际扣分披露。
-- **A4.1**：从零安装的一键全流程仍受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境与镜像限制，当前提供可校验入口和重建命令。
+- **A4.1**：一键 CPU 复现已提供（`report/one_click_reproduce_cpu.sh`、根 `Dockerfile`、`report/ONE_CLICK_REPRO.md`、实测日志 `report/logs/one_click_repro.log`，已实跑 `--with-sqrt5` 得到 `ALL CHECKS PASSED`）；完整 25 bank/top 物理与功耗从源码重建仍需外部 LiteX/VexRiscv/ORFS/OpenRAM 环境与镜像。
 - **B2.1**：原主改动的历史事前预测记录缺失，不编造；已用两个真正先预测后实测的预注册实验补充（`baseline_flags_on` 与 v2 消融/功耗实验）。
 - D.3 v2 消融与 D.5 v2final 功耗/能量均已重跑；旧 v1 消融/旧 v1canonical 功耗/旧 top 证据只保留为历史。

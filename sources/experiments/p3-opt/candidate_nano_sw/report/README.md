@@ -38,7 +38,7 @@ python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candid
 ```
 
 当前 `verify_all.py` / `verify_candidate_numbers.py` 为 43/43 PASS；统一入口：
-- **一键复现（A4.1）**：`report/one_click_reproduce_cpu.sh`（或仓库根 `Dockerfile`；详见 `report/ONE_CLICK_REPRO.md`）——从安装最小工具到得到结果一次跑完，约 2~4 分钟；
+- **一键复现（A4.1）**：`report/one_click_reproduce_cpu.sh`（或仓库根 `Dockerfile`；详见 `report/ONE_CLICK_REPRO.md`）——从安装最小工具到得到结果一次跑完，约 2~4 分钟；完整实跑日志见 `report/logs/one_click_repro.log`（含 `--with-sqrt5`，`ALL CHECKS PASSED`）；
 - `report/scripts/reproduce_candidate_nano_sw.sh verify`：校验候选 + 根 baseline 包；
 - `... host-c1`：重跑 C.1 host 格式/配置实验（需要 gcc）；
 - `... open-q-sqrt5`：通过打包的 `report/repro_assets/` 或外部 v2 RTL binary 重跑 A3 √5 v2 RTL 日志；
@@ -47,7 +47,7 @@ python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candid
 ## 仍未完成 / 如实披露
 
 - **A3.2**：冻结模型的 √5 开放问题回答“我无法获知实时天气”，答非所问，按 0/1 披露；v2 RTL 原始运行日志现随包提供（`logs/open_q_sqrt5_v2_rtl_console.log`、`measurements/a3_sqrt5_open_question_rtl.json`），answer tokens 仍为天气模板 `67,69,84,97,90,56,71,51,82,8,4`，A3.2 仍为 0/1。
-- **A4.1**：已提供一键复现脚本 `report/one_click_reproduce_cpu.sh` 与根 `Dockerfile`（安装最小 python3/gcc/libstdc++6 后一次跑完证据校验、C.1 host 实验、v2 RTL 1000 records+Nano 重放，`--with-sqrt5` 可复现 A3 √5 日志）；完整 bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX EDA 环境（`reproduce_candidate_nano_sw.sh rebuild-info` 列出入口）。
+- **A4.1**：已提供一键复现脚本 `report/one_click_reproduce_cpu.sh` 与根 `Dockerfile`（安装最小 python3/gcc/libc6-dev/libstdc++6 后一次跑完证据校验、C.1 host 实验、v2 RTL 1000 records+Nano 重放，`--with-sqrt5` 可复现 A3 √5 日志）；已实跑并保存日志 `report/logs/one_click_repro.log`（`ALL CHECKS PASSED`）；完整 bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX EDA 环境（`reproduce_candidate_nano_sw.sh rebuild-info` 列出入口）。
 - **B2.1**：原主改动历史事前预测记录缺失，不编造；已用两个真正的预注册实验补充（`baseline_flags_on` 与 v2 消融/功耗实验）。
 - **routed gate 周期口径**：raw cycles latency-changed、`performance_eligible=false`；不做 D.1 性能收益声明，只用 RTL 周期计算收益。
 

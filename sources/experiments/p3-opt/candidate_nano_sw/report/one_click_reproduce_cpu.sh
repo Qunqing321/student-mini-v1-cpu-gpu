@@ -25,9 +25,9 @@ install_deps() {
   if ! command -v apt-get >/dev/null 2>&1; then return 0; fi
   local sudo=""
   if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1; then sudo="sudo"; fi
-  echo "[setup] installing minimal host tools (python3, gcc, libstdc++6)"
+  echo "[setup] installing minimal host tools (python3, gcc, libc6-dev, libstdc++6)"
   $sudo apt-get update -y
-  $sudo apt-get install -y --no-install-recommends python3 gcc libstdc++6 ca-certificates
+  $sudo apt-get install -y --no-install-recommends python3 gcc libc6-dev libstdc++6 ca-certificates
 }
 
 PY="${PYTHON:-python3}"
