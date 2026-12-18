@@ -16,7 +16,7 @@
 | A3.3 不编造 | PASS（原始 RTL 日志 + host reference） | `measurements/a3_sqrt5_open_question_rtl.json`；`logs/open_q_sqrt5_v2_rtl_console.log`；`measurements/a3_nano_interpretation.md` | 回答原文为天气模板拒答，不构成编造具体天气/事实；RTL 输出与 host reference tokens 一致 |
 | A3.4 讲清原因 | PASS | `measurements/a3_nano_interpretation.md` | 用 11,344 参数、hidden=16、vocab=256、context=32 解释 |
 | A3.5 真实执行 | **PASS** | `nano12/result.json`；`fullsoc/nanosw10_uarthack_verilator_summary.json`；`fullsoc/nanosw10_uarthack_nano12_routed_summary.json` | RTL 12/12 + v2final routed 12/12 sessions、12,000 records、0 mismatch、tokens exact |
-| A4.1 环境与命令 | 部分有 | `reproduce_candidate_nano_sw.sh`；`verify_all.py`；`verify_candidate_numbers.py` | 校验入口 42/42 PASS；从零安装/重建仍受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境限制 |
+| A4.1 环境与命令 | 有（一键复现） | `report/one_click_reproduce_cpu.sh`；`report/ONE_CLICK_REPRO.md`；`Dockerfile`；`report/repro_assets/ASSETS.json`；`reproduce_candidate_nano_sw.sh`；`verify_all.py`；`verify_candidate_numbers.py` | 43/43 PASS；一键脚本从安装最小工具到校验证据 + 重编 C.1 host 实验 + 重放 v2 RTL q06 1000 records+Nano（与打包 console 逐字节一致）；`--with-sqrt5` 复现 A3 √5；完整 EDA 物理重建入口另列 |
 | A4.2 种子与输入 | 有 | `measurements/a4_input_seed_manifest.json`；`cpu_records_candidate.jsonl` | seeds 1..10，baseline/candidate input SHA 对齐 |
 | A4.3 原始证据 | 有（主要结论均可追溯） | `evidence_index.json`；`logs/`；`logs/open_q_sqrt5_v2_rtl_console.log`；`power_activity_results.json`；`physical/*.json` | 主要结论有原始记录/日志；√5 v2 RTL 原始日志与 `a3_sqrt5_open_question_rtl.json` 已补；个别仅为摘要/外部 build 路径 |
 | B1 模型与仿真对照 | **v2final 当前对象** | `measurements/b1_handcalc.md`；`b1_v2final_summary.json`；`b1_logic_effort_vs_sta_v2final.csv`；`b1_elmore_vs_spef_v2final.csv`；`b1_power_alpha_cv2f_data_v2final.csv`；`logs/nanosw_v2final_6_finish.rpt` | v2final 10ns：11 级逻辑努力 3.84 vs 4.73 ns（-18.8%）；Elmore 0.9213 vs 0.88 ns（+4.7%）；αCV²f 8.891 vs 42.84 mW（20.75%）；SPEF 59202 nets / 1117.7148 pF；动态 168.44 mW |
@@ -52,7 +52,7 @@
 
 ## CPU 评分总表
 
-- `CPU_SCORECARD.md`：逐检查点对照表，当前 CPU 口径自评 **83/85**（A 33/35、B 20/20、C 20/20、D-CPU 10/10）。
+- `CPU_SCORECARD.md`：逐检查点对照表，当前 CPU 口径自评 **84/85**（A 34/35、B 20/20、C 20/20、D-CPU 10/10）。
 
 ## 最终 release
 

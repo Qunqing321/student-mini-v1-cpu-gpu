@@ -1,0 +1,39 @@
+# CPU 候选一键复现（A4.1）
+
+本页给出一条从“安装最小工具”到“得到 CPU 结果”的可执行流程，适用于干净 Ubuntu 24.04 容器或已启用的 WSL/Linux。
+
+## 方式 A：Docker 一次构建并运行
+
+仓库根目录已提供 `Dockerfile`（`FROM ubuntu:24.04`，安装 `python3 gcc libstdc++6 ca-certificates`，然后自动运行一键脚本）：
+
+```bash
+docker build -t cpu-candidate-repro .
+docker run --rm cpu-candidate-repro
+```
+
+预期最后一行：`ALL CHECKS PASSED (one-click CPU reproduction).`
+
+## 方式 B：Linux / WSL 直接运行
+
+```bash
+bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh
+# 可选：再复现 A3 √5 开放问题 RTL 日志
+bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh --with-sqrt5
+```
+
+脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。
+
+## 一次运行完成的 5 步
+
+1. **校验打包证据**：根 `verify_release.py`（baseline 包完整性，`problem_count=0`）+ `verify_all.py` + `verify_candidate_numbers.py`（候选全部 43 项检查）。
+2. **重新编译并运行 C.1 host 实验**：`report/measurements/c1_experiments/run_c1_experiment.py` 用本地 gcc 从冻结 `vpath` 源码重新编译 baseline + 格式变体，重跑 1000 条输入；验证 BF16 截断 543/3248、BF16 half-up 196/592、5 条 tie 单元测试命中。
+3. **校验固定运行时资产**：`report/repro_assets/ASSETS.json` 绑定 `vcpu_boundary_replay`（SHA `3d2cba9f...`）、v2 `sim_rom.init`（SHA `937f6ca0...`）、q06 SDRAM init 包（gzip tar）与 sqrt5 bank3 覆盖文件。
+4. **重放 v2final CPU RTL q06 weather**：用固定 RTL 边界回放二进制 + v2 sim_rom + q06 内存输入，在临时目录重跑 1000 records + 11 weather tokens；输出与打包的 `nano12/q06-console.log` **逐字节一致**（SHA `0a328b14...`），即重现已发布 A2/D.1/D.4/Nano 的 RTL 结果。
+5. **可选重放 A3 √5**（`--with-sqrt5`）：用打包的 sqrt5 bank3 覆盖输入重跑开放问题 RTL，输出与 `report/logs/open_q_sqrt5_v2_rtl_console.log` **逐字节一致**（SHA `7a66fbbb...`，仍是天气模板 tokens，A3.2 仍 0/1）。
+
+脚本只在临时目录写运行产物，不修改仓库内任何打包证据；可通过 `ONECLICK_KEEP=1` 保留临时目录。
+
+## 边界说明
+
+- 一键流程覆盖 **CPU 候选的可评分结果**：打包证据校验、C.1 host 数值格式实验、v2 RTL 1000 records + Nano 会话、A3 √5 日志重放；`reproduce_candidate_nano_sw.sh rebuild-info` 另列出从源码重新跑 25 bank/top 物理与功耗所需的 ORFS/OpenRAM/LiteX 外部 EDA 环境入口。
+- 复现运行时使用 `report/repro_assets/` 中 SHA 固定的 v2 RTL 回放二进制与 `sim_rom`，因此不要求接收方各自安装 Verilator/LiteX/RISC-V GCC/OpenROAD 才能得到 CPU 结果；这些资产 SHA 已写入 `ASSETS.json` 与 `evidence_index.json`。

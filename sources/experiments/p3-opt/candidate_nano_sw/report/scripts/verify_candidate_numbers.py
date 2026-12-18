@@ -158,6 +158,13 @@ chk("C2 pre-registered fused-u2 RTL experiment verified",
     and c2n.get("tokens_match") is True and c2n.get("cycles") == 9538585
     and c2["console"]["sha256"] == sha(CAND / "report/logs/c2_fused_u2_console.log")
     and c2["rom"]["bios_sha256"] == sha(CAND / "report/logs/c2_fused_u2_bios.bin"))
+am = json.loads((CAND / "report/repro_assets/ASSETS.json").read_text(encoding="utf-8"))
+chk("one-click replay assets match ASSETS.json",
+    all(sha(CAND / "report/repro_assets" / name) == rec["sha256"]
+        and (CAND / "report/repro_assets" / name).stat().st_size == rec["bytes"]
+        for name, rec in am["assets"].items())
+    and am["expected_consoles"]["q06_weather_1000_sha256"] == sha(CAND / "nano12/q06-console.log")
+    and am["expected_consoles"]["sqrt5_open_question_sha256"] == sha(CAND / "report/logs/open_q_sqrt5_v2_rtl_console.log"))
 
 passed = sum(1 for _, ok, _ in checks if ok)
 print(f"summary: {passed}/{len(checks)} checks passed")

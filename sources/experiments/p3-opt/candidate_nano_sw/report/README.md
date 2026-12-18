@@ -27,7 +27,7 @@
 - D.5 周期披露：`measurements/routed_gate_cycle_comparison.json`（routed raw cycles 仅披露，不作性能评分口径）
 - C.1 格式/配置对照（host-only）：`measurements/c1_experiments/c1_experiment_summary.md`、`c1_experiment_results.json`、`c1_preregistration_round2.md`、`run_c1_experiment.py`、`c1_host_harness.c`
 - C.2 预注册 RTL 对照：`measurements/c2_experiments/c2_preregistration.md`、`c2_experiment_results.json`、`c2_experiment_summary.md`、`logs/c2_fused_u2_console.log`、`logs/c2_fused_u2_bios.bin`
-- CPU 评分对照表：`CPU_SCORECARD.md`（逐检查点 → 证据文件/数字，当前自评 83/85）
+- CPU 评分对照表：`CPU_SCORECARD.md`（逐检查点 → 证据文件/数字，当前自评 84/85）
 - 其它测量：`measurements/a1_cpu_case_coverage.json`、`a2_four_place_summary.json`、`a3_nano_interpretation.md`、`a3_sqrt5_open_question_rtl.json`、`a4_input_seed_manifest.json`、`d5_canonical_nanosw_top.json`、`firmware_version_binding.md`
 
 ## 校验入口
@@ -37,16 +37,17 @@ python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_all.py
 python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candidate_numbers.py
 ```
 
-当前 `verify_all.py` / `verify_candidate_numbers.py` 为 42/42 PASS；统一入口：
+当前 `verify_all.py` / `verify_candidate_numbers.py` 为 43/43 PASS；统一入口：
+- **一键复现（A4.1）**：`report/one_click_reproduce_cpu.sh`（或仓库根 `Dockerfile`；详见 `report/ONE_CLICK_REPRO.md`）——从安装最小工具到得到结果一次跑完，约 2~4 分钟；
 - `report/scripts/reproduce_candidate_nano_sw.sh verify`：校验候选 + 根 baseline 包；
 - `... host-c1`：重跑 C.1 host 格式/配置实验（需要 gcc）；
-- `... open-q-sqrt5`：重跑 A3 √5 v2 RTL 日志（需要外部 v2 RTL binary）；
+- `... open-q-sqrt5`：通过打包的 `report/repro_assets/` 或外部 v2 RTL binary 重跑 A3 √5 v2 RTL 日志；
 - `... all`：依次执行可用的全部校验；`... rebuild-info`：打印完整硬件重建入口。
 
 ## 仍未完成 / 如实披露
 
 - **A3.2**：冻结模型的 √5 开放问题回答“我无法获知实时天气”，答非所问，按 0/1 披露；v2 RTL 原始运行日志现随包提供（`logs/open_q_sqrt5_v2_rtl_console.log`、`measurements/a3_sqrt5_open_question_rtl.json`），answer tokens 仍为天气模板 `67,69,84,97,90,56,71,51,82,8,4`，A3.2 仍为 0/1。
-- **A4.1**：从零安装的一键全流程受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境与镜像限制；当前提供可校验入口与重建命令。
+- **A4.1**：已提供一键复现脚本 `report/one_click_reproduce_cpu.sh` 与根 `Dockerfile`（安装最小 python3/gcc/libstdc++6 后一次跑完证据校验、C.1 host 实验、v2 RTL 1000 records+Nano 重放，`--with-sqrt5` 可复现 A3 √5 日志）；完整 bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX EDA 环境（`reproduce_candidate_nano_sw.sh rebuild-info` 列出入口）。
 - **B2.1**：原主改动历史事前预测记录缺失，不编造；已用两个真正的预注册实验补充（`baseline_flags_on` 与 v2 消融/功耗实验）。
 - **routed gate 周期口径**：raw cycles latency-changed、`performance_eligible=false`；不做 D.1 性能收益声明，只用 RTL 周期计算收益。
 

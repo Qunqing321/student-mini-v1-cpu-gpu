@@ -8,23 +8,42 @@ REPO_ROOT="${REPO_ROOT:-$(cd "$HERE/../../../../../.." && pwd)}"
 PY="${PYTHON:-python3}"
 command -v "$PY" >/dev/null 2>&1 || PY=python
 BUILD_ROOT="${BUILD_ROOT:-/mnt/d/student-mini-v1-cpu-gpu-build}"
+ASSETS="$REPO_ROOT/sources/experiments/p3-opt/candidate_nano_sw/report/repro_assets"
 BIN="${VCPU_BOUNDARY_REPLAY:-/mnt/e/sram_uarthack/rtl_v2/obj/Vcpu_boundary_replay}"
 SIM_ROM="${V2_SIM_ROM:-/mnt/e/sram_uarthack/rtl_v2/sim_rom.init}"
 Q06_DIR="${Q06_DIR:-$BUILD_ROOT/nanosw-nano12/q06}"
 SQRT8_GATEWARE="${SQRT8_GATEWARE:-$BUILD_ROOT/sqrt8-bios/soc/gateware}"
 INPUTS="${SQRT5_RTL_INPUTS:-$BUILD_ROOT/sqrt5-rtl-inputs}"
-WORK="${SQRT5_RTL_WORK:-/mnt/e/sram_uarthack/rtl_v2/run_sqrt5_v2}"
+WORK="${SQRT5_RTL_WORK:-${TMPDIR:-/tmp}/sqrt5-rtl-run}"
+USE_PACKAGED=0
+if [ ! -x "$BIN" ] && [ -x "$ASSETS/vcpu_boundary_replay" ]; then BIN="$ASSETS/vcpu_boundary_replay"; USE_PACKAGED=1; fi
+if [ ! -e "$SIM_ROM" ] && [ -e "$ASSETS/sim_rom.init" ]; then SIM_ROM="$ASSETS/sim_rom.init"; USE_PACKAGED=1; fi
+if [ ! -e "$Q06_DIR/sim_mem_3.init" ] && [ -e "$ASSETS/q06_sim_mem.tar.gz" ]; then
+  INPUTS="${SQRT5_RTL_INPUTS:-${TMPDIR:-/tmp}/sqrt5-rtl-inputs}"
+  rm -rf "$INPUTS"; mkdir -p "$INPUTS"
+  "$PY" - "$ASSETS/q06_sim_mem.tar.gz" "$ASSETS/sqrt5_sim_mem_3.init.gz" "$INPUTS" <<'PY'
+import gzip, os, sys, tarfile
+with tarfile.open(sys.argv[1], 'r:gz') as tf:
+    tf.extractall(sys.argv[3], filter='data')
+open(os.path.join(sys.argv[3], 'sim_mem_3.init'), 'wb').write(gzip.open(sys.argv[2], 'rb').read())
+PY
+  USE_PACKAGED=1
+fi
 
-for p in "$BIN" "$SIM_ROM" "$Q06_DIR/sim_mem_3.init" "$SQRT8_GATEWARE/sim_mem_3.init"; do
+for p in "$BIN" "$SIM_ROM" "$INPUTS/sim_mem_3.init"; do
   if [ ! -e "$p" ]; then
     echo "missing required artifact: $p" >&2
-    echo "set VCPU_BOUNDARY_REPLAY/V2_SIM_ROM/BUILD_ROOT (external RTL build required)" >&2
+    echo "set VCPU_BOUNDARY_REPLAY/V2_SIM_ROM/BUILD_ROOT or use packaged report/repro_assets" >&2
     exit 2
   fi
 done
 
-echo "[1/3] prepare isolated sqrt5 SDRAM init"
-"$PY" "$HERE/prepare_sqrt5_rtl_inputs.py" --q06-dir "$Q06_DIR" --sqrt8-gateware "$SQRT8_GATEWARE" --output "$INPUTS"
+if [ "$USE_PACKAGED" = "1" ]; then
+  echo "[1/3] using packaged pinned sqrt5 replay assets"
+else
+  echo "[1/3] prepare isolated sqrt5 SDRAM init"
+  "$PY" "$HERE/prepare_sqrt5_rtl_inputs.py" --q06-dir "$Q06_DIR" --sqrt8-gateware "$SQRT8_GATEWARE" --output "$INPUTS"
+fi
 
 echo "[2/3] run v2 RTL boundary replay in isolated work dir"
 rm -rf "$WORK"

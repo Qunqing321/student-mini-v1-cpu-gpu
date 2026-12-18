@@ -5,6 +5,7 @@
 #   reproduce_candidate_nano_sw.sh host-c1       # C.1 host format/config experiment (needs gcc)
 #   reproduce_candidate_nano_sw.sh open-q-sqrt5  # re-run A3 sqrt5 v2 RTL console (external RTL binary)
 #   reproduce_candidate_nano_sw.sh all           # verify + host-c1 + open-q-sqrt5 when available
+#   reproduce_candidate_nano_sw.sh one-click     # full one-click verify + host-c1 + packaged q06 RTL replay
 #   reproduce_candidate_nano_sw.sh rebuild-info  # print full hardware rebuild entry points
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -67,11 +68,14 @@ case "$MODE" in
     fi
     print_rebuild
     ;;
+  one-click|--one-click)
+    bash "$HERE/../one_click_reproduce_cpu.sh" "${2:-}"
+    ;;
   rebuild-info|--rebuild-info)
     print_rebuild
     ;;
   *)
-    echo "usage: $0 [verify|host-c1|open-q-sqrt5|all|rebuild-info]" >&2
+    echo "usage: $0 [verify|host-c1|open-q-sqrt5|all|one-click|rebuild-info]" >&2
     exit 2
     ;;
 esac

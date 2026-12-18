@@ -63,7 +63,7 @@
 - **A1**：SPEC/数值合同/工具链/硬件/测试版本绑定见 `version_binding.json`、`VERSION_BINDING.md`；A1.2/A1.3 case 覆盖见 `measurements/a1_cpu_case_coverage.json`。
 - **A2**：四格 PASS（`measurements/a2_four_place_summary.json`），candidate routed 逐题来自 v2final routed weather console（`cpu_records_candidate_routed.jsonl`）。
 - **A3**：A3.1 12/12 tokens；A3.2 √5 开放问题答非所问（如实扣分 0/1）；v2 候选 RTL 原始日志现随包提供（`logs/open_q_sqrt5_v2_rtl_console.log`，1000 条 CPU records payload 0 mismatch；prompt_tokens=8，status=0 count=11，tokens `67,69,84,97,90,56,71,51,82,8,4`，与 `sources/experiments/p3-opt/nano_sqrt_results.json` host reference 一致；见 `measurements/a3_sqrt5_open_question_rtl.json`）；A3.3 不编造（答非所问非编造，依据原始回答）；A3.4 `a3_nano_interpretation.md`；A3.5 真实执行：v2 RTL 12/12 + v2final routed weather 1000 records + q00..q11 12/12 routed sessions PASS。该 √5 日志是 RTL 证据（非 routed gate）。
-- **A4**：`verify_candidate_numbers.py`、`verify_all.py` 全 PASS（42/42 checks）；`reproduce_candidate_nano_sw.sh` 提供校验与重建入口（完整从零安装仍受外部工具链镜像限制，A4.1 部分完成）；`evidence_index.json` 绑定全部文件 SHA；根目录 `verify_release.py` 的 MANIFEST 已同步修复。
+- **A4**：`verify_candidate_numbers.py`、`verify_all.py` 全 PASS（43/43 checks）；一键复现见 `report/one_click_reproduce_cpu.sh`、`report/ONE_CLICK_REPRO.md`（根 `Dockerfile`）：从安装最小工具（python3/gcc/libstdc++6）到证据校验、重编运行 C.1 host 实验、重放 v2 RTL q06 1000 records/Nano（与打包 console 逐字节一致）一次跑完，`--with-sqrt5` 可复现 A3 √5；`reproduce_candidate_nano_sw.sh` 提供分项入口与完整物理重建入口；`evidence_index.json` 绑定全部文件 SHA；根目录 `verify_release.py` 的 MANIFEST 已同步修复。
 
 ## 4. B 报告
 
@@ -93,5 +93,5 @@
 
 - B2.1 原主改动历史事前预测记录缺失，不编造；两预注册实验补证。
 - A3.2 √5 回答“我无法获知实时天气”，答非所问，按 0/1。
-- A4.1 从零安装一键全流程受外部 LiteX/VexRiscv/ORFS/OpenRAM 环境限制。
+- A4.1 一键复现已提供（`report/one_click_reproduce_cpu.sh` / 根 `Dockerfile`，最小工具自动安装后一次完成证据校验、C.1 host 实验与 v2 RTL q06 1000 records+Nano 重放，`--with-sqrt5` 复现 A3 √5）；完整 bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX EDA 环境（`reproduce_candidate_nano_sw.sh rebuild-info`）。
 - 旧 v1canonical top/bank 物理对象及旧 v1 日志/功耗仅保留在 git 历史，不再驱动当前 release。
