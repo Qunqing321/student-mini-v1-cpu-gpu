@@ -1,5 +1,7 @@
 # student-mini-v1-cpu-gpu：CPU + GPU 课程最小 baseline 工作包
 
+> **说明**：本文件、根目录 `release.json` / `report.html` 描述的是 **baseline 工作包**（`status=PARTIAL_NOT_RELEASED`）。CPU 优化候选（`sources/experiments/p3-opt/candidate_nano_sw`）的最终交付状态为 `PROMOTE`，以 `sources/experiments/p3-opt/candidate_nano_sw/release-entry.json`、`results.json` 和 `report/CPU_SCORECARD.md` 为准；根 `verify_release.py` 的 `problem_count=0` 只校验 baseline 包完整性。
+
 本包是 `student-mini-v1` 中 **CPU + GPU** 课程（`SPEC.json` 的 route B）的白名单交付：
 CPU（VexRiscv RV32IM）与 GPU（Vortex）× P1/P2/P3 共 **六个 baseline** 的全部输入、golden、实际执行结果、
 逐元素差值、事件、**两份物理实现**证据（CPU 顶层 + 25 个硬化 ROM bank；GPU 层次化实现 = 顶层 + 4 个硬化象限

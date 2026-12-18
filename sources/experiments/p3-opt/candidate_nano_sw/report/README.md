@@ -1,6 +1,8 @@
 # candidate_nano_sw 评分补充工作区
 
 > **当前最终状态（2026-12-18，v2final）**：`PROMOTE`。25 个 v2final registered ROM banks（300x300/met4/density 0.25）+ 重新布局布线的 top + GDS/STA/DRC/PSM/antenna、D.5 30-window v2final 功耗、routed-gate weather 1000/1000 records + q00..q11 12/12 sessions 全部 PASS。旧 v1canonical / 旧 1 MHz boundary-10 证据仅作历史对照，不再驱动当前 release。详见 `candidate_nano_sw_report.md`、`STATUS_ADDENDUM.md` 文末与 `../release-entry.json`。
+>
+> **状态口径说明**：仓库根目录 `release.json` / `report.html` 仍是 **baseline 工作包**（`status=PARTIAL_NOT_RELEASED`，`report.html` 为基线 6-baseline 页面），不代表本 CPU 优化候选；本候选的交付状态只以 `sources/experiments/p3-opt/candidate_nano_sw/release-entry.json`（`PROMOTE`）、`results.json`（CPU score 10/10）与 `promotion.json` 为准。根 `verify_release.py` 校验的是 baseline 包，其 `release_status` 仍显示 `PARTIAL_NOT_RELEASED`、`problem_count=0`，与候选 `PROMOTE` 不矛盾。
 
 基线版本：`sources/experiments/p3-opt/candidate_nano_sw`（release id `cpu-p3-nano-sw`）
 
@@ -24,7 +26,7 @@
 - D.3 消融：`measurements/d3_ablation.md`、`d3_ablation_results.json`、`d3_ablation_results.csv`（v2 五变体全部 1000/1000 records、11/11 tokens）
 - D.5 周期披露：`measurements/routed_gate_cycle_comparison.json`（routed raw cycles 仅披露，不作性能评分口径）
 - C.1 格式/配置对照（host-only）：`measurements/c1_experiments/c1_experiment_summary.md`、`c1_experiment_results.json`、`run_c1_experiment.py`、`c1_host_harness.c`
-- CPU 评分对照表：`CPU_SCORECARD.md`（逐检查点 → 证据文件/数字，当前自评 81/85）
+- CPU 评分对照表：`CPU_SCORECARD.md`（逐检查点 → 证据文件/数字，当前自评 82/85）
 - 其它测量：`measurements/a1_cpu_case_coverage.json`、`a2_four_place_summary.json`、`a3_nano_interpretation.md`、`a3_sqrt5_open_question_rtl.json`、`a4_input_seed_manifest.json`、`d5_canonical_nanosw_top.json`、`firmware_version_binding.md`
 
 ## 校验入口
@@ -34,7 +36,11 @@ python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_all.py
 python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candidate_numbers.py
 ```
 
-当前 `verify_all.py` / `verify_candidate_numbers.py` 为 41/41 PASS；`reproduce_candidate_nano_sw.sh` 提供校验与重建入口。
+当前 `verify_all.py` / `verify_candidate_numbers.py` 为 41/41 PASS；统一入口：
+- `report/scripts/reproduce_candidate_nano_sw.sh verify`：校验候选 + 根 baseline 包；
+- `... host-c1`：重跑 C.1 host 格式/配置实验（需要 gcc）；
+- `... open-q-sqrt5`：重跑 A3 √5 v2 RTL 日志（需要外部 v2 RTL binary）；
+- `... all`：依次执行可用的全部校验；`... rebuild-info`：打印完整硬件重建入口。
 
 ## 仍未完成 / 如实披露
 

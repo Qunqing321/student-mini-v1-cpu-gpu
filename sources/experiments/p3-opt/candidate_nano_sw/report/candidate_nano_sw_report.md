@@ -77,7 +77,8 @@
 ## 5. C 理解
 
 - 原理、瓶颈、实验设计、反思迁移详见 `report_sections_b3_c.md`；P3 贡献总周期降幅主因，P3 算子 −41.8% vs Nano 会话 −24.25% 与预测一致；失败根因（UART IRQ level、sram_wrap 两 bug、bank03 route 7 stubborn violations）均保留分析。
-- **C.1 格式/配置对照实验（host-only，2026-12-18）**：`measurements/c1_experiments/c1_experiment_summary.md` + `c1_experiment_results.json`（脚本 `run_c1_experiment.py`、`c1_host_harness.c`）。baseline host 对 golden output bits 1000/1000 一致；配置越界（P3 hidden/intermediate=32、rows=3、expert=2；P1/P2 topk=2、k=5、rows=3、n=9、split=3 等）实测返回 `BAD_DESCRIPTOR`/`BAD_LENGTH`/`NUMERIC_ERROR`；格式变体 BF16 RNE→截断改变 **543/1000 条记录、3248 个输出值**（P1/P2/P3 160/193/190），Q5.11/Q22 变体在交付 1000 条上 0 变化（scale 分布未落边界）。该实验不改 vpath/BIOS/ROM/A2/D 数据，不作为 RTL/目标执行证据。
+- **C.1 格式/配置对照实验（host-only，2026-12-18）**：`measurements/c1_experiments/c1_experiment_summary.md` + `c1_experiment_results.json`（脚本 `run_c1_experiment.py`、`c1_host_harness.c`）。baseline host 对 golden output bits 1000/1000 一致；配置越界（P3 hidden/intermediate=32、rows=3、expert=2；P1/P2 topk=2、k=5、rows=3、n=9、split=3 等）实测返回 `BAD_DESCRIPTOR`/`BAD_LENGTH`/`NUMERIC_ERROR`；格式变体 BF16 RNE→截断改变 **543/1000 条记录、3248 个输出值**（P1/P2/P3 160/193/190），Q5.11/Q22 变体在交付 1000 条上 0 变化（scale 分布未落边界）。
+- **C.1 预注册 round 2（先预测再验证，2026-12-18）**：预测原件 `measurements/c1_experiments/c1_preregistration_round2.md`（SHA `360f67bd...`，预测后、运行前提交 `28a53b0`）预测 BF16 RNE→half-up 在 12320 个输出值中差异期望约 0.094、大概率 0 个，并预测 5 条定向 tie 单元测试；实测 5 条单元测试全中，但交付 1000 条中 **196 条记录、592 个输出值**改变（P1/P2/P3 20/2/174），定量预测被证伪；原因是固定点/power-of-two scale 产生大量精确 tie，均匀尾数假设失效，给出了格式差异可见性的适用范围边界。详见 `c1_experiment_summary.md` §3、`c1_experiment_results.json`。该实验不改 vpath/BIOS/ROM/A2/D 数据，不作为 RTL/目标执行证据。
 
 ## 6. D 优化与开销
 

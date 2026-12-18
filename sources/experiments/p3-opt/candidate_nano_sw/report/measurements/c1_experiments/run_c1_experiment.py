@@ -31,6 +31,7 @@ HARNESS = HERE / "c1_host_harness.c"
 
 BF16_ORIG = "    if (lower > 0x8000u || (lower == 0x8000u && (upper & 1u))) ++upper;"
 BF16_TRUNC = "    (void)lower; /* C1 variant: BF16 truncation instead of RNE */"
+BF16_HALF_UP = "    if (lower >= 0x8000u) ++upper; /* C1 pre-registered variant: round-half-up */"
 Q511_ORIG = ("        uint64_t half = UINT64_C(1) << (k - 1);\n"
              "        scaled = (product + half - 1 + ((product >> k) & 1u)) >> k;")
 Q511_TRUNC = ("        /* C1 variant: truncate toward zero instead of RNE */\n"
@@ -141,12 +142,27 @@ def main() -> int:
                                        op_patch=(Q22_ORIG, Q22_HALF_UP)),
             "q511_q10_precision": compile_exe(args.cc, work, "q511_q10_precision",
                                                op_patch=(Q511_Q10_ORIG, Q511_Q10_PREC)),
+            "bf16_half_up": compile_exe(args.cc, work, "bf16_half_up",
+                                         op_patch=(BF16_ORIG, BF16_HALF_UP)),
         }
         results = {}
         for name, exe in variants.items():
             proc = subprocess.run([str(exe), "records", str(INPUTS)],
                                   check=True, capture_output=True, text=True)
             results[name] = parse_records(proc.stdout)
+        def run_bf16_tests(exe):
+            proc = subprocess.run([str(exe), "bf16-tests"], check=True,
+                                  capture_output=True, text=True)
+            out = {}
+            for line in proc.stdout.splitlines():
+                if line.strip():
+                    bits, result = line.split("\t")
+                    out[bits.lower()] = result.lower()
+            return out
+        bf16_tests = {
+            "baseline_exact": run_bf16_tests(variants["baseline_exact"]),
+            "bf16_half_up": run_bf16_tests(variants["bf16_half_up"]),
+        }
         config_proc = subprocess.run(
             [str(variants["baseline_exact"]), "config", str(INPUTS)],
             check=True, capture_output=True, text=True)
@@ -241,6 +257,28 @@ def main() -> int:
         },
         "format_variants": variant_summary,
         "config_tests": config_rows,
+        "bf16_tie_unit_tests": {
+            "preregistration": "report/measurements/c1_experiments/c1_preregistration_round2.md",
+            "preregistration_sha256": "360f67bdd91a977202734db3c2c905f62e11a7c4f8f939271cf582a6a21521a7",
+            "expected": {
+                "3f808000": {"baseline": "3f80", "bf16_half_up": "3f81"},
+                "3f818000": {"baseline": "3f82", "bf16_half_up": "3f82"},
+                "bf808000": {"baseline": "bf80", "bf16_half_up": "bf81"},
+                "3f807fff": {"baseline": "3f80", "bf16_half_up": "3f80"},
+                "3f808001": {"baseline": "3f81", "bf16_half_up": "3f81"},
+            },
+            "actual": bf16_tests,
+            "matches_prediction": all(
+                bf16_tests["baseline_exact"].get(k) == v["baseline"]
+                and bf16_tests["bf16_half_up"].get(k) == v["bf16_half_up"]
+                for k, v in {
+                    "3f808000": {"baseline": "3f80", "bf16_half_up": "3f81"},
+                    "3f818000": {"baseline": "3f82", "bf16_half_up": "3f82"},
+                    "bf808000": {"baseline": "bf80", "bf16_half_up": "bf81"},
+                    "3f807fff": {"baseline": "3f80", "bf16_half_up": "3f80"},
+                    "3f808001": {"baseline": "3f81", "bf16_half_up": "3f81"},
+                }.items()),
+        },
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")

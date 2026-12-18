@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "student_mini_scalar.h"
+#include "operator_scalar.h"
 
 #define REC_BYTES 1936u
 
@@ -115,9 +116,25 @@ static void run_config_tests(const uint8_t *records, size_t count) {
     free(copy);
 }
 
+static void run_bf16_tests(void) {
+    static const uint32_t tests[] = {
+        0x3f808000u, 0x3f818000u, 0xbf808000u, 0x3f807fffu, 0x3f808001u,
+    };
+    for (size_t i = 0; i < sizeof(tests) / sizeof(tests[0]); ++i) {
+        union { uint32_t u; float f; } v;
+        v.u = tests[i];
+        printf("%08x\t%04x\n", (unsigned)tests[i],
+               (unsigned)course_bf16_rne_bits(v.f));
+    }
+}
+
 int main(int argc, char **argv) {
+    if (argc == 2 && strcmp(argv[1], "bf16-tests") == 0) {
+        run_bf16_tests();
+        return 0;
+    }
     if (argc != 3) {
-        fprintf(stderr, "usage: %s records|config <inputs.bin>\n", argv[0]);
+        fprintf(stderr, "usage: %s records|config <inputs.bin> | bf16-tests\n", argv[0]);
         return 2;
     }
     size_t count = 0;

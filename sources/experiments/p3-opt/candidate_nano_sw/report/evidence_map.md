@@ -1,6 +1,7 @@
 # candidate_nano_sw 证据对应表（v2final 最终状态）
 
 > **最终状态（2026-12-18 v2final）**：release `PROMOTE`，全部 gates true；RTL/Nano12/boundary、routed-gate weather 1000 records + q00..q11 12/12 sessions、D.3 v2 五变体消融、D.5 30-window v2final 功耗、top/25 bank 物理签核与 GDS 全部 PASS。旧 v1canonical / 旧 1 MHz boundary-10 / 旧 HOLD 记录仅在 `CORRECTION.md`、`STATUS_ADDENDUM.md` 中作为历史过程保留，不得当作当前状态。
+> **状态口径说明**：根目录 `release.json` / `report.html` 是 baseline 工作包（`PARTIAL_NOT_RELEASED`），不是本候选；候选交付状态以 `candidate_nano_sw/release-entry.json` 的 `PROMOTE` 为准。根 `verify_release.py` 校验 baseline 包（`problem_count=0`），不校验候选 PROMOTE 状态。
 > 本报告不使用 Desktop `report.html` 的 C1 数据。
 
 | 清单项 | 最终状态 | 主要证据路径 | 备注 |
@@ -28,7 +29,7 @@
 | B4.1 一图一论点 | 有 | `report_sections_b3_c.md`；最终报告 | 每张/每表单一论点 |
 | B4.2 口径不混 | 有 | `report_sections_b3_c.md`；最终报告 | 硬件周期/墙钟、10ns/12ns、RTL/routed 分开；routed raw cycles 明确 latency-changed |
 | B4.3 来源与未完成 | 有 | `report_sections_b3_c.md`；最终报告 §7；`README.md` | 引用、改动、未完成项列出；旧状态仅历史 |
-| C.1 原理 | 有（含 host 格式/配置对照） | `report_sections_b3_c.md`；`SPEC.json`；`vpath/*.c`；`measurements/c1_experiments/c1_experiment_summary.md`；`measurements/c1_experiments/c1_experiment_results.json` | 三算子、定点格式、CPU/GPU 差异、16×16/ROM 容量边界；host-only 实测：配置越界返回对应 BAD_* 状态；BF16 RNE→截断改变 543/1000 条记录、3248 个输出值；Q5.11/Q22 变体在交付集 0 变化 |
+| C.1 原理 | 有（含预注册 host 格式/配置对照） | `report_sections_b3_c.md`；`SPEC.json`；`vpath/*.c`；`measurements/c1_experiments/c1_experiment_summary.md`；`c1_experiment_results.json`；`c1_preregistration_round2.md` | 三算子、定点格式、CPU/GPU 差异、16×16/ROM 容量边界；host-only 实测：配置越界返回对应 BAD_* 状态；BF16 RNE→截断改变 543/1000 条记录、3248 个输出值；Q5.11/Q22 变体 0 变化；预注册 BF16 half-up 5 条 tie 单元测试全中，但定量预测（期望 0.094 个值）被交付集 592 个输出/196 条记录证伪，原因与适用范围已写清 |
 | C.2 瓶颈 | 有 | `report_sections_b3_c.md`；`results.json`；`physical/top_physical_results.json` | P3 占总降幅约 82.9%、访存流量、关键路径与消融归因 |
 | C.3 实验设计 | 有 | `report_sections_b3_c.md`；`nano-gain/README.md`；`d3_ablation_results_v2.json`；`routed_gate_cycle_comparison.json` | 同输入/seed/时钟；五变体+2×2 消融；负结果；测量边界与周期口径披露 |
 | C.4 反思与迁移 | 有 | `report_sections_b3_c.md`；`measurements/b1_handcalc.md` | 手算失效点有数据；3 条可验证迁移预测 |
@@ -51,7 +52,7 @@
 
 ## CPU 评分总表
 
-- `CPU_SCORECARD.md`：逐检查点对照表，当前 CPU 口径自评 **81/85**（A 33/35、B 20/20、C 18/20、D-CPU 10/10）。
+- `CPU_SCORECARD.md`：逐检查点对照表，当前 CPU 口径自评 **82/85**（A 33/35、B 20/20、C 18/20、D-CPU 10/10）。
 
 ## 最终 release
 

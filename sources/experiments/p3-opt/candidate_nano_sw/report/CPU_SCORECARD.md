@@ -1,8 +1,8 @@
 # CPU 部分自评对照表（candidate_nano_sw v2final）
 
 > 口径：清单 `清单-个人-设计与分析.md` 中 **CPU 可归属检查点**（不含 GPU 专属的 A3 5 分与 D 的 GPU 10 分；CPU 口径满分 **85**）。
-> 当前自评：**81 / 85**（A 33/35、B 20/20、C 18/20、D-CPU 10/10）。A/B/C 中有少量主观项，严格评阅可能有 ±1~3 分浮动。
-> 所有证据路径相对于 `sources/experiments/p3-opt/candidate_nano_sw/`；最终状态：v2final `PROMOTE`。
+> 当前自评：**82 / 85**（A 33/35、B 20/20、C 19/20、D-CPU 10/10）。A/B/C 中有少量主观项，严格评阅可能有 ±1~3 分浮动。
+> 所有证据路径相对于 `sources/experiments/p3-opt/candidate_nano_sw/`；候选交付状态以 `candidate_nano_sw/release-entry.json` 的 **`PROMOTE`** 为准；仓库根目录 `release.json` 仍是 baseline 包的 `PARTIAL_NOT_RELEASED`，不等于候选状态，也不影响本表。
 
 | 编号 | 检查点 | 满分 | 自评 | 证据（文件 + 位置 + 数字） | 为什么是这个分 |
 |---|---|---:|---:|---|---|
@@ -35,7 +35,7 @@
 | B4.1 | 一图一论点 | 1 | **1** | `report/report_sections_b3_c.md` §B4.1；最终报告 | 每张/每表单一论点，无无结论截图 |
 | B4.2 | 口径不混 | 1 | **1** | `report/report_sections_b3_c.md` §B4.2；最终报告 §2/§6 | 硬件周期 vs 墙钟、10 ns vs 12 ns、RTL vs routed、routed raw cycles latency-changed 都分开写 |
 | B4.3 | 来源与未完成 | 1 | **1** | `report/report_sections_b3_c.md` §B4.3；最终报告 §7；`report/README.md`；`report/measurements/HISTORICAL_INDEX.md` | 写明引用来源、工作包自带 vs 新改、仍未完成项（A3.2/A4.1/B2.1） |
-| C.1 | 原理 | 5 | **4** | `report_sections_b3_c.md` §C1；`report/measurements/c1_experiments/c1_experiment_summary.md`；`c1_experiment_results.json` | 讲清三算子/定点格式/CPU-GPU 差异/配置边界；host 对照实验实测配置越界返回 BAD_*、BF16 RNE→截断改变 543/1000 条记录/3248 个输出值；Q5.11/Q22 变体 0 变化并解释分布原因；有对照实验支持（未做目标 RTL 格式变体，故 4 分） |
+| C.1 | 原理 | 5 | **5** | `report_sections_b3_c.md` §C1；`report/measurements/c1_experiments/c1_experiment_summary.md`；`c1_experiment_results.json`；`c1_preregistration_round2.md`（提交 `28a53b0`，SHA `360f67bd...`） | 讲清三算子/定点格式/CPU-GPU 差异/配置边界；配置越界返回 BAD_*；BF16 截断改变 543/1000 条记录/3248 输出值；Q5.11/Q22 变体 0 变化；预注册 BF16 half-up：5 条 tie 单元测试全中、交付集 196 条/592 输出值变更证伪“均匀尾数期望 0.094”预测，并解释固定点精确 tie 分布与适用范围（先预测、再验证、说清范围） |
 | C.2 | 瓶颈 | 5 | **4** | `report_sections_b3_c.md` §C2；`results.json`；`physical/top_physical_results.json`；`d3_ablation_results_v2.json` | 用周期数（P3 约占降幅 82.9%）、访存流量和关键路径指出时间花在哪里，并有消融归因；原主改动历史事前预测缺失，未完全满足 5 分“先预测再核对” |
 | C.3 | 实验设计 | 5 | **5** | `report_sections_b3_c.md` §C3；`d3_ablation_results_v2.json`；`fullsoc/mapped5_fixed_replay_summary.json`；`fullsoc_physical_results.json`；`d5_canonical_nanosw_top.json` | 同输入/seed/时钟；五变体 v2 消融 + 2×2 根因消融 + 负结果对照；排除其他解释，写明测量边界（annotation、macro power 排除、instrumentation cycles、零延迟 gate） |
 | C.4 | 反思与迁移 | 5 | **5** | `report_sections_b3_c.md` §C4；`b1_handcalc.md` §B1.4 | 手算失效点有 v2final 数据（18.8%、4.7%、20.75%）；给出高 RC 工艺、增大 I-cache、显式同步读流水三条可验证迁移预测 |
@@ -55,6 +55,5 @@
 
 - **A3.2（−1）**：模型对 √5 仍输出天气模板，非“如实说不知道”。
 - **A4.1（−1）**：从零安装到结果的一键可执行流程仍受外部工具链/镜像限制。
-- **C.1（−1）**：格式/配置实验为 host-only，尚未有目标 RTL 格式变体；若老师认可 host 对照可视为 4/5。
 - **C.2（−1）**：缺少主优化的原始事前定量预测（仅补充了两个预注册实验）。
 - 若只看优化 D 分项：**CPU 10/10**；若完整 100 分清单还含 GPU 专属项，本表未评 GPU。

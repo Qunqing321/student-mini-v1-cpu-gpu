@@ -111,10 +111,16 @@ chk("evidence_index binds routed disclosure and current d5",
     and evi_by_rel.get("measurements/d5_canonical_nanosw_top.json", {}).get("sha256") == sha(CAND / "report/measurements/d5_canonical_nanosw_top.json"))
 c1 = json.loads((CAND / "report/measurements/c1_experiments/c1_experiment_results.json").read_text(encoding="utf-8"))
 c1v = c1.get("format_variants", {}).get("bf16_trunc", {})
+c1h = c1.get("format_variants", {}).get("bf16_half_up", {})
+c1prereg = CAND / "report/measurements/c1_experiments/c1_preregistration_round2.md"
 chk("C1 host format/config experiment matches current sources",
     c1.get("status") == "PASS" and c1.get("target_execution") is False and c1.get("rtl_evidence") is False
     and c1["baseline_validation"]["records"] == 1000 and c1["baseline_validation"]["output_bits_mismatch_records"] == 0
     and c1v.get("records_differing_from_baseline") == 543 and c1v.get("differing_output_values_total") == 3248
+    and c1h.get("records_differing_from_baseline") == 196 and c1h.get("differing_output_values_total") == 592
+    and c1.get("bf16_tie_unit_tests", {}).get("matches_prediction") is True
+    and c1.get("bf16_tie_unit_tests", {}).get("preregistration_sha256") == sha(c1prereg)
+    and sha(c1prereg) == "360f67bdd91a977202734db3c2c905f62e11a7c4f8f939271cf582a6a21521a7"
     and c1["sources"]["vpath_operator_scalar_sha256"] == sha(CAND / "vpath/operator_scalar.c")
     and c1["sources"]["vpath_student_mini_scalar_sha256"] == sha(CAND / "vpath/student_mini_scalar.c")
     and c1["sources"]["inputs_sha256"] == sha(CAND / "rtl_inputs/inputs.bin"))

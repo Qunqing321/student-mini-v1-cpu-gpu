@@ -48,7 +48,8 @@
 - 数值流：输入 INT8 → INT32 点积 → score_delta(Q5.11)/exp(Q1.15)/FP32 scale → RNE→INT8 → BF16-RNE。候选不改数值合同：`SPEC.json` `numeric` + `results.json` 的 1000/1000 位精确检查。
 - CPU vs GPU：CPU 为 VexRiscv RV32IM 标量流水线、4 KiB I/D cache、程序在 25 个片上 ROM bank；GPU 为 Vortex 1c2w4t SIMT。当前候选只改 CPU 固件/ROM，不改 CPU core/ISA/cache；因此 P1/P2 也因共享 `operator_scalar.c` 的 Q5.11 shift 受益，P3/Nano 受益更大。
 - 配置边界推断：`student_mini_scalar.c` 的 16×16 特化要求 hidden/intermediate=16、rows≤2、expert<2，ROM 容量 12,800 words，candidate 12,428 words（余 372 words）；实测把这些字段改到边界外（P3 hidden/intermediate=32、rows=3、expert=2；P1/P2 topk=2、k=5、rows=3、n=9、split=3 等）会返回 `BAD_DESCRIPTOR`/`BAD_LENGTH`/`NUMERIC_ERROR`，见 `measurements/c1_experiments/c1_experiment_summary.md`、`c1_experiment_results.json`（host-only，不是 RTL 证据）。
-- 格式对照实验（host-only 实测验证）：把输出 BF16 从 RNE 改为截断后，1000 条 delivered 输入中有 **543 条记录、3248 个输出值**改变（P1/P2/P3 = 160/193/190），说明 BF16 RNE 在交付测试集上是敏感边界；相反 Q5.11/Q22 的截断或 half-up 变体在交付 1000 条上恰好 0 条改变（scale 分布未落在这些舍入边界），说明格式改动是否可观察取决于数值分布。详见 `measurements/c1_experiments/c1_experiment_summary.md`、`c1_experiment_results.json`（host-only，不进入 A2/D.1–D.5 目标执行指标）。
+- 格式对照实验（host-only 实测验证）：把输出 BF16 从 RNE 改为截断后，1000 条 delivered 输入中有 **543 条记录、3248 个输出值**改变（P1/P2/P3 = 160/193/190），说明 BF16 RNE 在交付测试集上是敏感边界；相反 Q5.11/Q22 的截断或 half-up 变体在交付 1000 条上恰好 0 条改变（scale 分布未落在这些舍入边界），说明格式改动是否可观察取决于数值分布。
+- 预注册验证 round 2（2026-12-18 12:22:42 先预测、提交 `28a53b0`，随后运行）：把 `course_bf16_rne_bits()` 从 RNE 改为固定 half-up（`lower >= 0x8000u` 就进位）。预注册用均匀尾数模型预测 12320 个输出值中差异期望仅 `12320/131072≈0.094`、大概率 0 个；同时预测 5 条定向 tie 单元测试结果。实测：5 条单元测试全部命中；但交付 1000 条中有 **196 条记录、592 个输出值**改变（P1/P2/P3 记录数 20/2/174），定量预测被证伪。偏差原因：固定点/INT8 加权平均与 power-of-two scale 生成大量精确 BF16 tie（低位恰好 0x8000），均匀尾数假设失效；这既验证了规则差异（单元测试），也说清了适用范围（格式差异是否可见由数值分布决定）。详见 `measurements/c1_experiments/c1_preregistration_round2.md`、`c1_experiment_summary.md` §3、`c1_experiment_results.json`（host-only，不进入 A2/D.1–D.5 目标执行指标）。
 
 ## C2 瓶颈
 
