@@ -15,8 +15,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/CORRECTION.md",
       "rel": "CORRECTION.md",
       "exists": true,
-      "bytes": 10541,
-      "sha256": "6cc4a826ff2d28913050f6995a05e917d3484774290abe378c0065dc4b3c6ce6"
+      "bytes": 11032,
+      "sha256": "1ce8b3f11fe69c531b72074683e55c55a0e9353392485c5d3f4d5697679f0458"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/release-entry.json",
@@ -372,15 +372,15 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_predictions.md",
       "rel": "report/measurements/b2_predictions.md",
       "exists": true,
-      "bytes": 2619,
-      "sha256": "51f44d4c6560e49c0b29d6cccab9722daeeeb4e421de2adb35a6b300922bbfbd"
+      "bytes": 3168,
+      "sha256": "172ca2d177597bae5fa40fc40635fdd5627da5e77e982f9919c3a9bfc07635a6"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_prediction_new_experiment.md",
       "rel": "report/measurements/b2_prediction_new_experiment.md",
       "exists": true,
-      "bytes": 4397,
-      "sha256": "ad760be6fefc5df53810944d7171229cfbe2b01212b5dee1ae643167a0021bfe"
+      "bytes": 5012,
+      "sha256": "b095ba634212a1453d5213f278e574b2e935bd9c1ba353ff7734430a23e6d633"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_v2_preregistration.md",
@@ -855,8 +855,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/STATUS_ADDENDUM.md",
       "rel": "report/STATUS_ADDENDUM.md",
       "exists": true,
-      "bytes": 26357,
-      "sha256": "766b44fa616480d22b4f3b5a9ece28f09684f7a16d465dd96699c68ce9ad84ed"
+      "bytes": 26765,
+      "sha256": "f5820983e2a603f247834418120ac231c3e23519014bb36d5a98ed21308e0dff"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/physical/bank_functional_sweep.json",
@@ -1118,8 +1118,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/STATUS_ADDENDUM.md",
       "rel": "STATUS_ADDENDUM.md",
       "exists": true,
-      "bytes": 26357,
-      "sha256": "766b44fa616480d22b4f3b5a9ece28f09684f7a16d465dd96699c68ce9ad84ed"
+      "bytes": 26765,
+      "sha256": "f5820983e2a603f247834418120ac231c3e23519014bb36d5a98ed21308e0dff"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/ablations/baseline_flags_on/bios/Makefile",
@@ -2161,15 +2161,15 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_prediction_new_experiment.md",
       "rel": "measurements/b2_prediction_new_experiment.md",
       "exists": true,
-      "bytes": 4397,
-      "sha256": "ad760be6fefc5df53810944d7171229cfbe2b01212b5dee1ae643167a0021bfe"
+      "bytes": 5012,
+      "sha256": "b095ba634212a1453d5213f278e574b2e935bd9c1ba353ff7734430a23e6d633"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_predictions.md",
       "rel": "measurements/b2_predictions.md",
       "exists": true,
-      "bytes": 2619,
-      "sha256": "51f44d4c6560e49c0b29d6cccab9722daeeeb4e421de2adb35a6b300922bbfbd"
+      "bytes": 3168,
+      "sha256": "172ca2d177597bae5fa40fc40635fdd5627da5e77e982f9919c3a9bfc07635a6"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_tradeoffs.md",
@@ -2931,8 +2931,8 @@
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
       "rel": "report_sections_b3_c.md",
       "exists": true,
-      "bytes": 21746,
-      "sha256": "ad34ac61a54b5069f9b78a2ef7ce13e4f05ac42080caa5b9662fd36427746d89"
+      "bytes": 22238,
+      "sha256": "06143bade20bf677345ccdf17d4d41ff610c28bffb710da6da51820276872ea9"
     },
     {
       "path": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/repro_assets/ASSETS.json",

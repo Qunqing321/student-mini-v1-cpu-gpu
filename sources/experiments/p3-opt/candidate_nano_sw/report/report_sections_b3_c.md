@@ -81,7 +81,9 @@
   2. 若把 I-cache 增大到显著大于当前 4 KiB，候选的 ibus 收益应缩小（因为当前 −47.17% ibus 很大程度来自取指路径/代码布局）；验证方法：同一 firmware 在不同 I-cache 配置的 RTL 复现，比较 ibus bytes 与 P1/P2/P3 cycles。
   3. 若把存储映射改为显式同步读流水且保持功能等价，cycles 会增加，当前 RTL 的 −41.8% P3/−24.25% Nano 不能直接沿用，必须重测；验证方法：同步化后同样 1000 records + 12 Nano sessions 重跑（当前尚未完成，标记为待验证）。
 
-## C2/C4/B3.2/D.5 新 10×10 routed flopmap top 补充（2026-12-15）
+## [HISTORICAL] C2/C4/B3.2/D.5 新 10×10 routed flopmap top 补充（2026-12-15）
+
+> **HISTORICAL（不参与当前 v2final 评分证据）**：以下数字只对应已废弃的 2026-12-15 历史对象 `boundary-10/6_final.v`（1 MHz，flopmap），包括 +344.74 ns setup、hold 0.00（VIOLATED）、antenna 36,768 pin violations、18.2 mW vectorless 等；不覆盖当前 v2final 10 ns CPU top / 25 v2final registered banks 的最终签核结果（setup +0.759638 ns / hold +0.254039 ns / DRC 0 / antenna 0 / power P1/P2/P3 184.662/186.218/177.363 mW）。
 
 以下数字只对应新路由对象 `boundary-10/6_final.v`（1 MHz，flopmap），
 不覆盖上面旧 10 ns CPU top / 旧 12 ns SRAM-macro fullsoc 的已交付结果。

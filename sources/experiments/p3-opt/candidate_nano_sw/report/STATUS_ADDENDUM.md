@@ -1,4 +1,6 @@
-# CPU candidate 状态补充 / 2026-12-15（历史过程记录）
+# [HISTORICAL] CPU candidate 状态补充 / 2026-12-15（历史过程记录）
+
+> **HISTORICAL（2026-12-15 至 2026-12-17 历史过程记录，不参与当前 v2final 评分证据）**：本文所有 HOLD / FAIL / 待完成 / in-progress / 旧 10×10 routed top / 旧 1 MHz flopmap / 旧 12 ns fullsoc 数字均只描述当时状态，不作为当前评分证据；当前最终状态以 `candidate_nano_sw_report.md`、`release-entry.json`、`VERSION_BINDING.md` 为准。
 
 > **重要：本文件是 2026-12-15 至 2026-12-17 的历史过程记录，其中出现的 HOLD / FAIL / 待完成 / in-progress 只为当时状态。当前最终状态以本文件末尾的 2026-12-18 v2final 闭环和 `candidate_nano_sw_report.md` 为准：status=PROMOTE，所有 gates true，v2final top/25 bank/ routed-gate weather+Nano12/ D.3 v2/ D.5 v2final 全部 PASS。**
 

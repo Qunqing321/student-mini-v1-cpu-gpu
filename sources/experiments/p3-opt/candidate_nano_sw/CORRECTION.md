@@ -1,4 +1,6 @@
-# Correction: routed-gate CPU evidence（历史纠正记录）
+# [HISTORICAL] Correction: routed-gate CPU evidence（历史纠正记录）
+
+> **HISTORICAL（2026-12-15 至 2026-12-17 历史过程记录，不参与当前 v2final 评分证据）**：本文中的 `HOLD` / `promote=false` / “No routed 1000-record UART log exists yet” / 旧 12 ns fullsoc GDS 数字（443,907,878 bytes 等）/ 旧 routed flopmap 结果均只描述当时状态，已被 2026-12-18 v2final 完整物理闭环取代。当前交付与评分证据以 `candidate_nano_sw_report.md`、`release-entry.json`、`VERSION_BINDING.md` 为准。
 
 > **最终状态提示（2026-12-18）**：以下为 2026-12-15 至 2026-12-17 的历史纠正过程，其中 `HOLD` / `promote=false` / “No routed 1000-record UART log exists yet” 等只描述当时状态。当前交付已由 **v2final 完整物理闭环**取代：`status=PROMOTE`，v2final top + 25 registered banks 签核 PASS，routed-gate weather 1000/1000 records（0 payload mismatch、11/11 tokens）与 q00..q11 12/12 sessions（12,000 records、0 mismatch、tokens exact）均 PASS。请看 `candidate_nano_sw_report.md` 与 `STATUS_ADDENDUM.md` 文末。
 

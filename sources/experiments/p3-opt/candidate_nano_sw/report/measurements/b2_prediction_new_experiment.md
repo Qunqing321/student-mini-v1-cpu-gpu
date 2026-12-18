@@ -1,4 +1,6 @@
-# B2.1/B2.2 新实验 1 预测与实测（先预测，再验证）
+# [HISTORICAL] B2.1/B2.2 新实验 1 预测与实测（v1-BIOS，先预测再验证）
+
+> **HISTORICAL（v1-BIOS，不参与当前 v2final 评分证据）**：本文是 2026-12-16 补充实验 1（v1-BIOS 下 `baseline_flags_on`）的历史记录；文中旧 v1 数值（`flags_off` 13,057,823、`baseline_flags_on` 10,911,211、P1/P3 等）已被 v2 BIOS 重绑结果取代。当前 v2 数值见 `d3_ablation_results_v2.json`、`d3_ablation.md` 与 `b2_v2_prediction_results.md`（`flags_off` 13,057,905、`baseline_flags_on` 10,911,729、P1 19,844.40 / P2 33,804.68 / P3 89,366.72）。原始预测方法仍作为“先预测后实测”的历史证据保留，不编造替换。
 
 > 说明（2026-12-17）：这是补充实验 1（v1-BIOS 下的 `baseline_flags_on`）。随后又新增并提交了实验 2（`b2_v2_preregistration.md` / `b2_v2_prediction_results.md`），用于 v2-BIOS 消融与功耗版本残余重跑；两个实验都保留了先预测后实测的证据，原主改动历史预测缺失仍未编造。
 
