@@ -42,41 +42,31 @@ inputs and were not modified.
 
 ### Gate-level replay 与功耗（官方 latency-2 final views）
 
-- 程序 `/mnt/e/planA_gate_lat2_full/program` 由 top 与 q0..q3 最终 `6_final.v` + 4 个 macro model 编译：
-  `nets=767157, elements=658708, flops=105416, macros=37, undriven_nets=0`。
-- 端口映射：物理顶层网表把集成 wrapper 中 6 个 `[0:1]` 上升方向的 2-bit memory 握手向量
-  （`mem_req_valid_o`、`mem_req_ready_i`、`mem_req_rw_o`、`mem_rsp_valid_i`、`mem_rsp_error_i`、
-  `mem_rsp_ready_o`）写成 `[1:0]`；重放对 trace 中这 6 个端口做一致的反向映射，并使用与映射后
-  端口索引一致的 `gpu_rule_lat2`。每个 `replay_record.json` 记录 original/adapted trace SHA 与
-  端口交换列表；所有端口均保留，未删除任何端口。
-- 重放结果**全部精确**：candidate **30/30**（ordinals `0..9, 330..339, 660..669`）+ baseline
-  **3/3**（ordinals `0, 330, 660`），`mismatched_cycles=0`、`races=0`，输出位与 golden 全部一致。
-  candidate checked cycles 范围 `91,416–105,254`；baseline checked cycles 分别
-  `99,110 / 106,333 / 197,814`。汇总：`work/optimization/official_latency2_evidence/gate/replay_summary.json`
-  （源 `/mnt/e/planA_gate_lat2_full/replays/summary_lat2_official.json`）。
-- 30-workload candidate block power（q0..q3，最终 ODB/SDC/SPEF，OpenROAD `report_power` +
-  从 exact gatesim replay 提取的 block SAIF；OpenRAM `internal_power` 剔除，保留 macro leakage 与
-  引脚电容）：平均 block power **1004.229098 mW**，总 block energy **30.611542 mJ**。
-  30 workloads × 4 blocks 共 `1,471,680` 个未注释 pin 全部是物理 only `ANTENNA_*` diode；
-  非天线未注释 pin 为 `0`（包含物理二极管的 pin annotation 为 `96.345%–97.713%`）。汇总：
-  `work/optimization/official_latency2_evidence/power/power30_cand_summary.json`。
-- 3 个 seed-01 workload 配对（ordinals `0/330/660`，同一 official latency-2 views，base vs cand）：
-  base 平均 block power `1003.922514 mW`、总 block energy `4.048615 mJ`；candidate
-  `1004.218141 mW`、`3.056772 mJ`。平均 block power `+0.029%`（range `-0.019% .. +0.126%`），
-  总 block energy `-24.498%`（equal-weight mean `-17.184%`，range `-48.189% .. -1.613%`）。汇总：
-  `work/optimization/official_latency2_evidence/power/power_paired3_summary.json`。
+- 重放引擎：在保持参考 `gatesim` 引擎零延迟事件语义、逐周期输出比较、race 计数、macro 模型与访问计数完全一致的前提下，编译了紧凑重放引擎 `gatesim_fast2`（完整 latency-2 replay 使用，SHA-256 `b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f`，源码副本 `work/optimization/official_latency2_evidence/gate/gatesim_fast2.cpp`）：
+  加载时把 `355,437 / 658,708` 个 unary identity/inverter 门折叠为每 net 的 source+parity alias，并把纯时钟树折叠为 `clk_i` 极性（每个时钟沿只触发预计算的低/高沿 flop 与 macro clock 事件）；原程序 `nets=767157, elements=658708, flops=105416, macros=37` 压缩为 `nets=411720, elements=303271, flops=105416, macros=37`，net value 位打包、fanout metadata 内联前两级 fanout/ffan，最后两级用 20/17-bit sentinel 与 overflow 列表；不产生 SAIF/toggle 计数。
+- Nano RTL 调度根因修正：Nano gate replay 首轮在 q00..q11 于 cycle 66117–67054 出现相同数据位段 mismatch（首错 q00 cycle 66435 bits 924..1243，均为同地址 cache line writeback 数据的低 320 bit）。根因是 OpenRAM behavioral model 的 Verilator 调度语义：同一 macro 同一时钟沿对同一地址同时发生 read/write 时，read 端口在 active 区域先捕获写前（old）memory 值，而最初的紧凑/参考引擎 `process_edge()` 先执行 write 再执行 read，读到了 new 值。仅在 `process_edge()` 中把 macro read 事件调整到 write 事件之前（`gatesim_fast3`，SHA-256 `fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167`，源码副本 `work/optimization/official_latency2_evidence/gate/gatesim_fast.cpp`），其余门级/宏模型/检查逻辑不变；q00 prefix 66k/200k 与全部 12 题完整 replay 均转 exact。
+- 引擎等价性交叉验证：对参考引擎已完成并保存 `gatesim.json` 的全部 `33/33` 个 canonical 官方 latency-2 样本重放（30 candidate + 3 baseline，合计 `3451768` cycles）分别用 `gatesim_fast2` 与 `gatesim_fast3` 重跑并逐字段比较：`cycles`、`checked_cycles`、`mismatched_cycles`（全 0）、`races`（全 0）、`macro_read_write_conflicts`、`windows`、`macro_reads`、`macro_writes` 全部一致，`failures=0`。汇总：`work/optimization/official_latency2_evidence/gate/replay_engine_validation.json` 与 `replay_engine_nano_validation.json`。
+- 完整 `1000×2` gate-level replay（官方 latency-2 final views，2026-12-19 实测完成，引擎 `gatesim_fast2`）：
+  - baseline **1000/1000** + candidate **1000/1000** 共 **2000/2000** 全部精确；`mismatched_cycles=0`、`races=0`；
+  - 累计 cycles `284412526`（baseline `167784943` + candidate `116627583`），累计 checked cycles `284396526`；candidate checked cycles 范围 `27976–306996`，baseline checked cycles 范围 `28134–365114`；
+  - 2000 条源 trace 的 `record.json` 全部 `complete=true, exit_code=0`，输出 bits 与 golden `1000×2` 逐条一致（`outputs_match_golden_count=2000/2000`）；六个 `[0:1]→[1:0]` memory 握手端口交换与“无端口删除”检查 `2000/2000`；源 trace SHA-256 校验 `2000/2000`（读取 `2110273917` byte）；
+  - 每个 trace 的 `replay_record.json` 记录 original/adapted trace SHA、端口交换列表、engine SHA、原始/压缩计数与窗口统计；汇总：`work/optimization/official_latency2_evidence/gate/replay_full_summary.json` 与 `replay_full_verified_summary.json`。
+- 完整 gate-level Nano `12/12` 题 replay（2026-12-19 实测完成，引擎 `gatesim_fast3`，修正 macro read-before-write 调度）：
+  - q00..q11 全部精确：`mismatched_cycles=0`、`races=0`，累计 cycles `95290216`，累计 checked cycles `95290120`；
+  - 12 条 candidate Nano RTL 端口 trace 逐周期全部输出 exact（含 host/memory 输出）；RTL 日志 `STUDENT_NATIVE_GPU_COMPLETE` 12/12；RTL 日志 token 与 `nano_rtl_summary.json` 期望 token 12/12 完全一致；
+  - token 序列：q00: [23, 52, 109, 4]; q01: [23, 52, 109, 4]; q02: [23, 52, 109, 4]; q03: [67, 73, 58, 30, 68, 8, 4]；q04: [67, 73, 58, 30, 68, 8, 4]; q05: [67, 73, 58, 30, 68, 8, 4]; q06: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]；q07: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]; q08: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]; q09: [92, 16, 15, 8, 4]；q10: [92, 16, 15, 8, 4]; q11: [92, 16, 15, 8, 4]；
+  - 汇总：`work/optimization/official_latency2_evidence/nano/nano_full_summary.json` 与 `nano_verified_summary.json`。
+- 功耗（官方 latency-2 final views，OpenROAD `report_power` + exact gatesim SAIF；不估测缺失活动）：
+  - q0..q3 block power（30 candidate workloads，block final ODB/SDC/SPEF + 从 exact replay 提取的 block SAIF；OpenRAM `internal_power` 剔除，保留 macro leakage 与引脚电容）：平均 block power **1004.229098 mW**，总 block energy **30.611542 mJ**；30×4 blocks 共 1,471,680 个未注释 pin 全部是物理 only `ANTENNA_*` diode，非天线未注释 pin 为 0（含二极管 pin annotation `96.345%`–97.713%）。汇总：`work/optimization/official_latency2_evidence/power/power30_cand_summary.json`。
+  - top-level/glue power（同一 30 candidate workloads 的 canonical `window.saif` 在 `vortex_physical_top` 全层次 scope；top final ODB/SDC/SPEF，top view 含 1139 个顶层 buffer/inverter、4 个 block macro instance 与 fill/tap/diode physical cells；4 个 block abstract liberty 均无 `internal_power`/`leakage_power` group，故不重复计入 block 内部功耗）：平均 **1.208588 mW**（总 top energy **0.036841 mJ**），占 full-chip 平均功耗 **0.1202%**；每个 workload 未注释 pin 为 `91` 个物理 `ANTENNA_*` diode，非天线未注释 pin 为 0（含二极管 pin annotation 最小 `99.5703%`）；跨 `33` 个 top 视图 workload 共 `3003` 个未注释 pin 全部为 `ANTENNA_*` diode（非天线 `0`）。汇总：`work/optimization/official_latency2_evidence/power/power_top_summary.json` 与 `power_top_records.json`。
+  - full-chip total（层次划分：q0..q3 block 内部功耗 + top-level/glue+顶层互连+block pin 电容功耗；block 内部不在 top ODB，block abstract liberty 无内部/漏电功耗 group 避免重复计数）：
+    - 30 candidate workloads 平均 **1005.437686 mW**，总 energy **30.648382 mJ**（其中 blocks `1004.229098 mW` / `30.611542 mJ`，top/glue `1.208588 mW` / `0.036841 mJ`）；
+    - 3 个 seed-01 workload 配对（ordinals `0/330/660`）：base full-chip 平均 **1005.130883 mW**、总 energy **4.053486 mJ**；candidate 平均 **1005.426726 mW**、总 energy **3.060451 mJ**；平均 power `+0.029%`（range `-0.019% .. +0.126%`），总 energy `-24.498%`（equal-weight mean `-17.184%`，range `-48.189% .. -1.613%`）；
+    - 汇总：`work/optimization/official_latency2_evidence/power/power_fullchip_summary.json`（含 `power_paired3_record` 已有的 block-level paired3 对照）。
+### 未完成 / HOLD（如实披露）
 
-### 仍未完成 / HOLD（如实披露）
-
-- 官方 latency-2 视图 full `1000×2` gate-level replay 未运行；已完成的精确样本为上述 30 candidate +
-  3 baseline。
-- gate-level Nano 完整 12 题重放未运行（仅 q00 前 `6000` cycle 前缀 exact：`checked=5992`,
-  `mismatched=0`, `races=0`）；RTL/SimX `12/12` exact 仅作支持证据。
-- top-level/glue 与 full-chip total power 未测量；30-workload 功耗只覆盖 q0..q3 blocks；
-  30-workload baseline 对照仅在同一新视图上完成 3 个 seed-01 配对。
-- 旧 Dec-15 latency-3 / 旧物理视图结果仅保留为历史诊断记录，已被本次官方 latency-2 结果取代。
-- 证据副本：`work/optimization/official_latency2_evidence/`；`work/optimization/evidence.json` 与
-  `work/optimization/gate_power_evidence.json` 已写入 `official_latency2_resignoff`。
+- 无未完成项：官方 latency-2 视图的 full `1000×2` gate-level replay、full `12/12` Nano gate-level replay、top-level/glue 与 full-chip total power 均已实测完成；先前 HOLD 全部关闭。
+- 披露：完整 `1000×2` latency-2 重放使用经 `33/33` 参考引擎样本逐字段验证的紧凑引擎 `gatesim_fast2`（SHA-256 `b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f`）；Nano 重放使用修正同沿 macro read/write 冲突顺序（read-before-write，与 Verilator OpenRAM 模型一致）的 `gatesim_fast3`（SHA-256 `fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167`，同样经 `33/33` 参考引擎样本逐字段验证）。两个引擎均省略 SAIF/toggle 计数；`gatesim_fast3` 的调度修正仅影响同 macro 同地址同沿冲突的 read 返回值，官方 latency-2 样本/完整输出不受影响，而 Nano 完整 trace 需要该修正。power 仅对 30 candidate workloads 与 3 个 seed-01 配对 workload 测量（block + top-level/glue 层次划分），不覆盖 1000 条 workload 的功耗；OpenRAM SRAM `internal_power` 因库模型无效被剔除，仅保留 macro leakage 与引脚电容。旧 Dec-15 latency-3 / 旧物理视图结果仅保留为历史诊断记录。所有证据副本位于 `work/optimization/official_latency2_evidence/`；`work/optimization/evidence.json` 与 `work/optimization/gate_power_evidence.json` 已写入更新后的 `official_latency2_resignoff`。
 
 ## Physical scope (historical, 2026-12-12)
 

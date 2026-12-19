@@ -1,0 +1,871 @@
+{
+  "schema": "gpu-official-latency2-fullchip-power-v1",
+  "method": "Hierarchical partition: q0..q3 block power measured on each routed block final ODB/SDC/SPEF with block-extracted gatesim SAIF (power30/power_paired3); top-level/glue power measured on the top final ODB/SDC/SPEF with full-scope gatesim SAIF; block abstract libs in top have no internal_power/leakage_power groups so block internals are not double counted; OpenRAM SRAM internal_power excluded from block measurements (macro leakage + pin capacitance retained).",
+  "top_level": {
+    "scope": "vortex_physical_top",
+    "top_cells": {
+      "total_std_cells": 1139,
+      "buffers_and_inverters": 1139,
+      "block_macro_instances": 4
+    },
+    "summary": {
+      "schema": "gpu-official-latency2-top-power-v1",
+      "scope": "vortex_physical_top",
+      "includes": "top-level/glue standard cells, block abstract macro pins, top-level interconnect; block-internal power excluded (measured separately on q0..q3)",
+      "base_workloads": 3,
+      "base_average_power_mw": 1.208369571765881,
+      "base_average_dynamic_mw": 1.2083605494505416,
+      "base_average_leakage_mw": 9.022315339279885e-06,
+      "base_min_annotation_percent": 99.57028852056476,
+      "base_max_unannotated_pins": 91,
+      "cand_workloads": 30,
+      "cand_average_power_mw": 1.2085884678596652,
+      "cand_average_dynamic_mw": 1.2085794461503003,
+      "cand_average_leakage_mw": 9.021709364750071e-06,
+      "cand_min_annotation_percent": 99.57028852056476,
+      "cand_max_unannotated_pins": 91
+    },
+    "records": "/mnt/e/planA_gate_lat2_full/power_top/records.json"
+  },
+  "candidate_30": {
+    "workloads": 30,
+    "blocks_average_mw": 1004.2290978507177,
+    "top_glue_average_mw": 1.2085884678596652,
+    "fullchip_average_mw": 1005.4376863185774,
+    "top_glue_share_percent": 0.12020520856791503,
+    "block_total_energy_mj": 30.61154170892088,
+    "top_glue_total_energy_mj": 0.036840665799741136,
+    "fullchip_total_energy_mj": 30.64838237472062,
+    "top_min_annotation_percent": 99.57028852056476,
+    "top_unannotated_pins_per_workload": 91,
+    "workloads_detail": [
+      {
+        "ordinal": 0,
+        "workload": "p1-seed01",
+        "blocks_mw": {
+          "q0": 309.27551707281964,
+          "q1": 273.02364362549264,
+          "q2": 223.53005396144,
+          "q3": 197.69872026517984
+        },
+        "block_total_mw": 1003.5279349249321,
+        "block_energy_mj": 0.9773659616614391,
+        "top_glue_mw": 1.2088039051381116,
+        "top_dynamic_mw": 1.208794885315001,
+        "top_leakage_mw": 9.019823110634206e-06,
+        "top_energy_mj": 0.001177290387331161,
+        "fullchip_mw": 1004.7367388300702,
+        "fullchip_energy_mj": 0.9785432520487702,
+        "duration_ps": 973930000,
+        "cycles": 93975,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 1,
+        "workload": "p1-seed02",
+        "blocks_mw": {
+          "q0": 309.25318742811214,
+          "q1": 272.9884052532725,
+          "q2": 223.63211879564918,
+          "q3": 197.76592720882036
+        },
+        "block_total_mw": 1003.6396386858542,
+        "block_energy_mj": 1.034943159016466,
+        "top_glue_mw": 1.2086526234220685,
+        "top_dynamic_mw": 1.208643603604287,
+        "top_leakage_mw": 9.019817781563688e-06,
+        "top_energy_mj": 0.0012463504987466028,
+        "fullchip_mw": 1004.8482913092762,
+        "fullchip_energy_mj": 1.0361895095152125,
+        "duration_ps": 1031190000,
+        "cycles": 99701,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 2,
+        "workload": "p1-seed03",
+        "blocks_mw": {
+          "q0": 309.2465344598168,
+          "q1": 272.98278145462973,
+          "q2": 223.60370973183305,
+          "q3": 197.7487128024223
+        },
+        "block_total_mw": 1003.5817384487019,
+        "block_energy_mj": 1.0348834528709168,
+        "top_glue_mw": 1.2086526233776596,
+        "top_dynamic_mw": 1.208643603604287,
+        "top_leakage_mw": 9.019773372642703e-06,
+        "top_energy_mj": 0.0012463504987008087,
+        "fullchip_mw": 1004.7903910720796,
+        "fullchip_energy_mj": 1.0361298033696176,
+        "duration_ps": 1031190000,
+        "cycles": 99701,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 3,
+        "workload": "p1-seed04",
+        "blocks_mw": {
+          "q0": 309.24666098144377,
+          "q1": 272.97745288524317,
+          "q2": 223.67643847246654,
+          "q3": 197.79145582288035
+        },
+        "block_total_mw": 1003.6920081620339,
+        "block_energy_mj": 1.0500625789391198,
+        "top_glue_mw": 1.2086147883829668,
+        "top_dynamic_mw": 1.2086057686246932,
+        "top_leakage_mw": 9.019758273609568e-06,
+        "top_energy_mj": 0.0012644527916062598,
+        "fullchip_mw": 1004.9006229504168,
+        "fullchip_energy_mj": 1.0513270317307262,
+        "duration_ps": 1046200000,
+        "cycles": 101202,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 4,
+        "workload": "p1-seed05",
+        "blocks_mw": {
+          "q0": 309.2673141800333,
+          "q1": 273.0180855796789,
+          "q2": 223.52946904720739,
+          "q3": 197.70892696396916
+        },
+        "block_total_mw": 1003.5237957708887,
+        "block_energy_mj": 0.9835436369970904,
+        "top_glue_mw": 1.2087862100971236,
+        "top_dynamic_mw": 1.2087771901860833,
+        "top_leakage_mw": 9.019911040297757e-06,
+        "top_energy_mj": 0.00118471927665409,
+        "fullchip_mw": 1004.7325819809859,
+        "fullchip_energy_mj": 0.9847283562737444,
+        "duration_ps": 980090000,
+        "cycles": 94591,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 5,
+        "workload": "p1-seed06",
+        "blocks_mw": {
+          "q0": 309.27772993891267,
+          "q1": 273.023550194921,
+          "q2": 223.5087825538358,
+          "q3": 197.69240928872026
+        },
+        "block_total_mw": 1003.5024719763896,
+        "block_energy_mj": 0.9776020731746791,
+        "top_glue_mw": 1.208802828307931,
+        "top_dynamic_mw": 1.2087938084732741,
+        "top_leakage_mw": 9.019834656953662e-06,
+        "top_energy_mj": 0.0011776036273093032,
+        "fullchip_mw": 1004.7112748046976,
+        "fullchip_energy_mj": 0.9787796768019884,
+        "duration_ps": 974190000,
+        "cycles": 94001,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 6,
+        "workload": "p1-seed07",
+        "blocks_mw": {
+          "q0": 309.24822589440737,
+          "q1": 272.98591741418926,
+          "q2": 223.58629405789543,
+          "q3": 197.73922183958342
+        },
+        "block_total_mw": 1003.5596592060755,
+        "block_energy_mj": 1.0289396829873971,
+        "top_glue_mw": 1.2086674372806527,
+        "top_dynamic_mw": 1.2086584174539894,
+        "top_leakage_mw": 9.019826663347885e-06,
+        "top_energy_mj": 0.0012392346367694805,
+        "fullchip_mw": 1004.7683266433561,
+        "fullchip_energy_mj": 1.0301789176241667,
+        "duration_ps": 1025290000,
+        "cycles": 99111,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 7,
+        "workload": "p1-seed08",
+        "blocks_mw": {
+          "q0": 309.2373702893383,
+          "q1": 272.9717619076837,
+          "q2": 223.64220312738325,
+          "q3": 197.76862728758718
+        },
+        "block_total_mw": 1003.6199626119924,
+        "block_energy_mj": 1.0497262636943874,
+        "top_glue_mw": 1.2086158652619972,
+        "top_dynamic_mw": 1.20860684546642,
+        "top_leakage_mw": 9.019795577103196e-06,
+        "top_energy_mj": 0.0012641396781121333,
+        "fullchip_mw": 1004.8285784772544,
+        "fullchip_energy_mj": 1.0509904033724995,
+        "duration_ps": 1045940000,
+        "cycles": 101176,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 8,
+        "workload": "p1-seed09",
+        "blocks_mw": {
+          "q0": 309.2539624340134,
+          "q1": 272.9827200091677,
+          "q2": 223.66712889925105,
+          "q3": 197.78366637183356
+        },
+        "block_total_mw": 1003.6874777142657,
+        "block_energy_mj": 1.0470969611254077,
+        "top_glue_mw": 1.2086220934053316,
+        "top_dynamic_mw": 1.2086130736861378,
+        "top_leakage_mw": 9.019719193759101e-06,
+        "top_energy_mj": 0.0012608949989451122,
+        "fullchip_mw": 1004.896099807671,
+        "fullchip_energy_mj": 1.048357856124353,
+        "duration_ps": 1043250000,
+        "cycles": 100907,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 9,
+        "workload": "p1-seed10",
+        "blocks_mw": {
+          "q0": 309.246117460134,
+          "q1": 272.9782769965823,
+          "q2": 223.62686239648608,
+          "q3": 197.76640075724572
+        },
+        "block_total_mw": 1003.6176576104481,
+        "block_energy_mj": 1.0438025086211704,
+        "top_glue_mw": 1.2086304462899378,
+        "top_dynamic_mw": 1.2086214264854789,
+        "top_leakage_mw": 9.019804458887393e-06,
+        "top_energy_mj": 0.001257024009359387,
+        "fullchip_mw": 1004.826288056738,
+        "fullchip_energy_mj": 1.0450595326305299,
+        "duration_ps": 1040040000,
+        "cycles": 100586,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 330,
+        "workload": "p2-seed01",
+        "blocks_mw": {
+          "q0": 309.24634041730314,
+          "q1": 272.9774079489288,
+          "q2": 223.69877903838648,
+          "q3": 197.78759260952944
+        },
+        "block_total_mw": 1003.7101200141478,
+        "block_energy_mj": 1.050262195380404,
+        "top_glue_mw": 1.208610306217217,
+        "top_dynamic_mw": 1.2086012866348028,
+        "top_leakage_mw": 9.019582414282468e-06,
+        "top_energy_mj": 0.0012646656522195716,
+        "fullchip_mw": 1004.9187303203651,
+        "fullchip_energy_mj": 1.0515268610326236,
+        "duration_ps": 1046380000,
+        "cycles": 101220,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 331,
+        "workload": "p2-seed02",
+        "blocks_mw": {
+          "q0": 309.2448802344734,
+          "q1": 272.98023533512605,
+          "q2": 223.6821978149237,
+          "q3": 197.77916677412574
+        },
+        "block_total_mw": 1003.6864801586489,
+        "block_energy_mj": 1.044315708875471,
+        "top_glue_mw": 1.2086248290374968,
+        "top_dynamic_mw": 1.2086158094462007,
+        "top_leakage_mw": 9.019591296066665e-06,
+        "top_energy_mj": 0.0012575499621169347,
+        "fullchip_mw": 1004.8951049876864,
+        "fullchip_energy_mj": 1.0455732588375881,
+        "duration_ps": 1040480000,
+        "cycles": 100630,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 332,
+        "workload": "p2-seed03",
+        "blocks_mw": {
+          "q0": 309.2701755813323,
+          "q1": 273.0231517343782,
+          "q2": 223.52533775847405,
+          "q3": 197.68432200362437
+        },
+        "block_total_mw": 1003.5029870778089,
+        "block_energy_mj": 0.9718625378952456,
+        "top_glue_mw": 1.208814702533978,
+        "top_dynamic_mw": 1.2088056828361005,
+        "top_leakage_mw": 9.019697877477029e-06,
+        "top_energy_mj": 0.0011707007749630815,
+        "fullchip_mw": 1004.711801780343,
+        "fullchip_energy_mj": 0.9730332386702086,
+        "duration_ps": 968470000,
+        "cycles": 93429,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 333,
+        "workload": "p2-seed04",
+        "blocks_mw": {
+          "q0": 309.26974297472043,
+          "q1": 273.0181892620749,
+          "q2": 223.57521555386484,
+          "q3": 197.71189906168726
+        },
+        "block_total_mw": 1003.5750468523474,
+        "block_energy_mj": 0.9810748943019179,
+        "top_glue_mw": 1.2087884508327207,
+        "top_dynamic_mw": 1.2087794311810285,
+        "top_leakage_mw": 9.019651692199204e-06,
+        "top_energy_mj": 0.0011816874137650511,
+        "fullchip_mw": 1004.7838353031801,
+        "fullchip_energy_mj": 0.9822565817156829,
+        "duration_ps": 977580000,
+        "cycles": 94340,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 334,
+        "workload": "p2-seed05",
+        "blocks_mw": {
+          "q0": 309.26940799690783,
+          "q1": 273.02324506308656,
+          "q2": 223.50695345085109,
+          "q3": 197.67470017541197
+        },
+        "block_total_mw": 1003.4743066862575,
+        "block_energy_mj": 0.9691354159114537,
+        "top_glue_mw": 1.2088219202146533,
+        "top_dynamic_mw": 1.2088129005860537,
+        "top_leakage_mw": 9.019628599560292e-06,
+        "top_energy_mj": 0.0011674560341049078,
+        "fullchip_mw": 1004.6831286064721,
+        "fullchip_energy_mj": 0.9703028719455586,
+        "duration_ps": 965780000,
+        "cycles": 93160,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 335,
+        "workload": "p2-seed06",
+        "blocks_mw": {
+          "q0": 309.245677664876,
+          "q1": 272.98102943314007,
+          "q2": 223.6501640145434,
+          "q3": 197.76201991771813
+        },
+        "block_total_mw": 1003.6388910302776,
+        "block_energy_mj": 1.0386056699937725,
+        "top_glue_mw": 1.208638333156209,
+        "top_dynamic_mw": 1.2086293136235327,
+        "top_leakage_mw": 9.019532676290964e-06,
+        "top_energy_mj": 0.0012507472926833712,
+        "fullchip_mw": 1004.8475293634338,
+        "fullchip_energy_mj": 1.0398564172864557,
+        "duration_ps": 1034840000,
+        "cycles": 100066,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 336,
+        "workload": "p2-seed07",
+        "blocks_mw": {
+          "q0": 309.23643936694134,
+          "q1": 272.9753675885149,
+          "q2": 223.65185909438884,
+          "q3": 197.76003774313725
+        },
+        "block_total_mw": 1003.6237037929824,
+        "block_energy_mj": 1.041289701396333,
+        "top_glue_mw": 1.2086320467545875,
+        "top_dynamic_mw": 1.208623027196154,
+        "top_leakage_mw": 9.019558433465136e-06,
+        "top_energy_mj": 0.0012539920074692871,
+        "fullchip_mw": 1004.832335839737,
+        "fullchip_energy_mj": 1.0425436934038022,
+        "duration_ps": 1037530000,
+        "cycles": 100335,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 337,
+        "workload": "p2-seed08",
+        "blocks_mw": {
+          "q0": 309.2413937920355,
+          "q1": 272.9762985909474,
+          "q2": 223.67058237432505,
+          "q3": 197.76943691249474
+        },
+        "block_total_mw": 1003.6577116698027,
+        "block_energy_mj": 1.0442857758381963,
+        "top_glue_mw": 1.2086248290374968,
+        "top_dynamic_mw": 1.2086158094462007,
+        "top_leakage_mw": 9.019591296066665e-06,
+        "top_energy_mj": 0.0012575499621169347,
+        "fullchip_mw": 1004.8663364988402,
+        "fullchip_energy_mj": 1.0455433258003133,
+        "duration_ps": 1040480000,
+        "cycles": 100630,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 338,
+        "workload": "p2-seed09",
+        "blocks_mw": {
+          "q0": 309.2384802366723,
+          "q1": 272.9699132323731,
+          "q2": 223.69172330945733,
+          "q3": 197.78319387114604
+        },
+        "block_total_mw": 1003.6833106496488,
+        "block_energy_mj": 1.0564168317911813,
+        "top_glue_mw": 1.2085949976023969,
+        "top_dynamic_mw": 1.2085859780199826,
+        "top_leakage_mw": 9.019582414282468e-06,
+        "top_energy_mj": 0.0012720945787764268,
+        "fullchip_mw": 1004.8919056472512,
+        "fullchip_energy_mj": 1.0576889263699578,
+        "duration_ps": 1052540000,
+        "cycles": 101836,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 339,
+        "workload": "p2-seed10",
+        "blocks_mw": {
+          "q0": 309.2934428859735,
+          "q1": 273.0599726346554,
+          "q2": 223.41852684621696,
+          "q3": 197.62360652384814
+        },
+        "block_total_mw": 1003.395548890694,
+        "block_energy_mj": 0.9172640749739168,
+        "top_glue_mw": 1.2089770728991311,
+        "top_dynamic_mw": 1.2089680531062186,
+        "top_leakage_mw": 9.019792912567937e-06,
+        "top_energy_mj": 0.0011051984809614696,
+        "fullchip_mw": 1004.6045259635932,
+        "fullchip_energy_mj": 0.9183692734548783,
+        "duration_ps": 914160000,
+        "cycles": 87998,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 660,
+        "workload": "p3-seed01",
+        "blocks_mw": {
+          "q0": 310.1615695049986,
+          "q1": 274.12507739063585,
+          "q2": 223.3811508776853,
+          "q3": 197.748571401462
+        },
+        "block_total_mw": 1005.4163691747817,
+        "block_energy_mj": 1.0291441954873064,
+        "top_glue_mw": 1.2083402247391462,
+        "top_dynamic_mw": 1.2083312030881643,
+        "top_leakage_mw": 9.02165098182195e-06,
+        "top_energy_mj": 0.00123685705404299,
+        "fullchip_mw": 1006.6247093995208,
+        "fullchip_energy_mj": 1.0303810525413495,
+        "duration_ps": 1023600000,
+        "cycles": 99007,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 661,
+        "workload": "p3-seed02",
+        "blocks_mw": {
+          "q0": 310.1708806862007,
+          "q1": 274.1180809898651,
+          "q2": 223.43014943180606,
+          "q3": 197.81015779881272
+        },
+        "block_total_mw": 1005.5292689066846,
+        "block_energy_mj": 1.028596110335404,
+        "top_glue_mw": 1.2083476502384727,
+        "top_dynamic_mw": 1.2083386245649308,
+        "top_leakage_mw": 9.025673541884771e-06,
+        "top_energy_mj": 0.0012360671453349433,
+        "fullchip_mw": 1006.7376165569231,
+        "fullchip_energy_mj": 1.0298321774807389,
+        "duration_ps": 1022940000,
+        "cycles": 98941,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 662,
+        "workload": "p3-seed03",
+        "blocks_mw": {
+          "q0": 310.19357442710316,
+          "q1": 274.12165052373894,
+          "q2": 223.3945582411252,
+          "q3": 197.77227920712903
+        },
+        "block_total_mw": 1005.4820623990963,
+        "block_energy_mj": 1.025833019342054,
+        "top_glue_mw": 1.208398234679109,
+        "top_dynamic_mw": 1.2083892070222646,
+        "top_leakage_mw": 9.027656844295961e-06,
+        "top_energy_mj": 0.001232856214949014,
+        "fullchip_mw": 1006.6904606337754,
+        "fullchip_energy_mj": 1.027065875557003,
+        "duration_ps": 1020240000,
+        "cycles": 98671,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 663,
+        "workload": "p3-seed04",
+        "blocks_mw": {
+          "q0": 310.23280779481865,
+          "q1": 274.1303011353011,
+          "q2": 223.41426847560797,
+          "q3": 197.799838570063
+        },
+        "block_total_mw": 1005.5772159757908,
+        "block_energy_mj": 1.02637255280217,
+        "top_glue_mw": 1.2083688975703666,
+        "top_dynamic_mw": 1.2083598703611642,
+        "top_leakage_mw": 9.027209202372433e-06,
+        "top_energy_mj": 0.001233357966372122,
+        "fullchip_mw": 1006.7855848733611,
+        "fullchip_energy_mj": 1.0276059107685422,
+        "duration_ps": 1020680000,
+        "cycles": 98715,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 664,
+        "workload": "p3-seed05",
+        "blocks_mw": {
+          "q0": 310.22129557823064,
+          "q1": 274.1279475085321,
+          "q2": 223.39659208955706,
+          "q3": 197.77528913982675
+        },
+        "block_total_mw": 1005.5211243161466,
+        "block_energy_mj": 1.02579243018236,
+        "top_glue_mw": 1.2083709064105719,
+        "top_dynamic_mw": 1.2083618785254657,
+        "top_leakage_mw": 9.027885106149824e-06,
+        "top_energy_mj": 0.001232731663883809,
+        "fullchip_mw": 1006.7294952225571,
+        "fullchip_energy_mj": 1.0270251618462438,
+        "duration_ps": 1020160000,
+        "cycles": 98663,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 665,
+        "workload": "p3-seed06",
+        "blocks_mw": {
+          "q0": 310.15888576803263,
+          "q1": 274.1305621093489,
+          "q2": 223.380696377717,
+          "q3": 197.7843678323552
+        },
+        "block_total_mw": 1005.4545120874537,
+        "block_energy_mj": 1.027473965902169,
+        "top_glue_mw": 1.2083670617224485,
+        "top_dynamic_mw": 1.2083580368198454,
+        "top_leakage_mw": 9.024902603016471e-06,
+        "top_energy_mj": 0.0012348303003741701,
+        "fullchip_mw": 1006.6628791491762,
+        "fullchip_energy_mj": 1.0287087962025432,
+        "duration_ps": 1021900000,
+        "cycles": 98837,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 666,
+        "workload": "p3-seed07",
+        "blocks_mw": {
+          "q0": 310.1751189606148,
+          "q1": 274.1440162208164,
+          "q2": 223.37736970803232,
+          "q3": 197.75730356923304
+        },
+        "block_total_mw": 1005.4538084586966,
+        "block_energy_mj": 1.0262465932176223,
+        "top_glue_mw": 1.2083708179648767,
+        "top_dynamic_mw": 1.2083617912139744,
+        "top_leakage_mw": 9.026750902307867e-06,
+        "top_energy_mj": 0.0012333599264803903,
+        "fullchip_mw": 1006.6621792766615,
+        "fullchip_energy_mj": 1.0274799531441028,
+        "duration_ps": 1020680000,
+        "cycles": 98715,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 667,
+        "workload": "p3-seed08",
+        "blocks_mw": {
+          "q0": 310.1807819039095,
+          "q1": 274.14133447018685,
+          "q2": 223.42205447785088,
+          "q3": 197.78735164436512
+        },
+        "block_total_mw": 1005.5315224963124,
+        "block_energy_mj": 1.0256220423157887,
+        "top_glue_mw": 1.2083781797915805,
+        "top_dynamic_mw": 1.20836915448308,
+        "top_leakage_mw": 9.025308500554274e-06,
+        "top_energy_mj": 0.0012325215758238162,
+        "fullchip_mw": 1006.739900676104,
+        "fullchip_energy_mj": 1.0268545638916124,
+        "duration_ps": 1019980000,
+        "cycles": 98645,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 668,
+        "workload": "p3-seed09",
+        "blocks_mw": {
+          "q0": 310.2068219523062,
+          "q1": 274.12920363713056,
+          "q2": 223.43246293894484,
+          "q3": 197.80504285881764
+        },
+        "block_total_mw": 1005.5735313871992,
+        "block_energy_mj": 1.0263687920162865,
+        "top_glue_mw": 1.2083727360430174,
+        "top_dynamic_mw": 1.2083637120667845,
+        "top_leakage_mw": 9.023976232924724e-06,
+        "top_energy_mj": 0.001233361884224387,
+        "fullchip_mw": 1006.7819041232422,
+        "fullchip_energy_mj": 1.027602153900511,
+        "duration_ps": 1020680000,
+        "cycles": 98715,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      },
+      {
+        "ordinal": 669,
+        "workload": "p3-seed10",
+        "blocks_mw": {
+          "q0": 310.2014322867035,
+          "q1": 274.104361407808,
+          "q2": 223.3801114925882,
+          "q3": 197.74716319807342
+        },
+        "block_total_mw": 1005.4330683851731,
+        "block_energy_mj": 1.02761292187375,
+        "top_glue_mw": 1.208363017380698,
+        "top_dynamic_mw": 1.208353991387412,
+        "top_leakage_mw": 9.025993286115863e-06,
+        "top_energy_mj": 0.0012350195055441163,
+        "fullchip_mw": 1006.6414314025538,
+        "fullchip_energy_mj": 1.0288479413792941,
+        "duration_ps": 1022060000,
+        "cycles": 98853,
+        "top_annotation_percent": 99.57028852056476,
+        "top_unannotated_pins": 91
+      }
+    ]
+  },
+  "paired3": {
+    "workloads": 3,
+    "base_average_fullchip_mw": 1005.1308834834412,
+    "cand_average_fullchip_mw": 1005.4267261833187,
+    "base_total_fullchip_energy_mj": 4.0534864083171485,
+    "cand_total_fullchip_energy_mj": 3.0604511656227436,
+    "average_power_delta_percent": 0.029433251404253902,
+    "total_energy_delta_percent": -24.498299554103475,
+    "mean_workload_energy_delta_percent": -17.184214372731812,
+    "min_workload_energy_delta_percent": -48.18938983373874,
+    "max_workload_energy_delta_percent": -1.6126556256906621,
+    "min_workload_power_delta_percent": -0.01890814662519613,
+    "max_workload_power_delta_percent": 0.12567447663935916,
+    "block_base_average_mw": 1003.9225139116752,
+    "block_cand_average_mw": 1004.2181413712873,
+    "workloads_detail": [
+      {
+        "ordinal": 0,
+        "workload": "p1-seed01",
+        "base": {
+          "blocks_mw": {
+            "q0": 309.276432642946,
+            "q1": 273.00557411217596,
+            "q2": 223.74341300746892,
+            "q3": 197.6882443996147
+          },
+          "block_total_mw": 1003.7136641622055,
+          "block_energy_mj": 0.9947806125511618,
+          "top_glue_mw": 1.2089815870810483,
+          "top_energy_mj": 0.0011982216509560271,
+          "fullchip_mw": 1004.9226457492866,
+          "fullchip_energy_mj": 0.9959788342021179,
+          "duration_ps": 991100000,
+          "cycles": 95699
+        },
+        "cand": {
+          "blocks_mw": {
+            "q0": 309.27551707281964,
+            "q1": 273.02364362549264,
+            "q2": 223.53005396144,
+            "q3": 197.69872026517984
+          },
+          "block_total_mw": 1003.5279349249321,
+          "block_energy_mj": 0.9773659616614391,
+          "top_glue_mw": 1.2088039051381116,
+          "top_energy_mj": 0.001177290387331161,
+          "fullchip_mw": 1004.7367388300702,
+          "fullchip_energy_mj": 0.9785432520487702,
+          "duration_ps": 973930000,
+          "cycles": 93975
+        },
+        "delta_power_percent": -0.018499624822154725,
+        "delta_energy_percent": -1.75059765876604
+      },
+      {
+        "ordinal": 330,
+        "workload": "p2-seed01",
+        "base": {
+          "blocks_mw": {
+            "q0": 309.25348438904626,
+            "q1": 272.9638435048401,
+            "q2": 223.90465770149606,
+            "q3": 197.77801445161458
+          },
+          "block_total_mw": 1003.900000046997,
+          "block_energy_mj": 1.0674769870499732,
+          "top_glue_mw": 1.2087777148099832,
+          "top_energy_mj": 0.0012853296074888994,
+          "fullchip_mw": 1005.108777761807,
+          "fullchip_energy_mj": 1.068762316657462,
+          "duration_ps": 1063330000,
+          "cycles": 102922
+        },
+        "cand": {
+          "blocks_mw": {
+            "q0": 309.24634041730314,
+            "q1": 272.9774079489288,
+            "q2": 223.69877903838648,
+            "q3": 197.78759260952944
+          },
+          "block_total_mw": 1003.7101200141478,
+          "block_energy_mj": 1.050262195380404,
+          "top_glue_mw": 1.208610306217217,
+          "top_energy_mj": 0.0012646656522195716,
+          "fullchip_mw": 1004.9187303203651,
+          "fullchip_energy_mj": 1.0515268610326236,
+          "duration_ps": 1046380000,
+          "cycles": 101220
+        },
+        "delta_power_percent": -0.01890814662519613,
+        "delta_energy_percent": -1.6126556256906621
+      },
+      {
+        "ordinal": 660,
+        "workload": "p3-seed01",
+        "base": {
+          "blocks_mw": {
+            "q0": 309.42853163287515,
+            "q1": 273.2059087429662,
+            "q2": 223.86222695058677,
+            "q3": 197.65721019939517
+          },
+          "block_total_mw": 1004.1538775258233,
+          "block_energy_mj": 1.986356951288932,
+          "top_glue_mw": 1.207349413406611,
+          "top_energy_mj": 0.002388306168636153,
+          "fullchip_mw": 1005.3612269392299,
+          "fullchip_energy_mj": 1.9887452574575681,
+          "duration_ps": 1978140000,
+          "cycles": 194453
+        },
+        "cand": {
+          "blocks_mw": {
+            "q0": 310.1615695049986,
+            "q1": 274.12507739063585,
+            "q2": 223.3811508776853,
+            "q3": 197.748571401462
+          },
+          "block_total_mw": 1005.4163691747817,
+          "block_energy_mj": 1.0291441954873064,
+          "top_glue_mw": 1.2083402247391462,
+          "top_energy_mj": 0.00123685705404299,
+          "fullchip_mw": 1006.6247093995208,
+          "fullchip_energy_mj": 1.0303810525413495,
+          "duration_ps": 1023600000,
+          "cycles": 99007
+        },
+        "delta_power_percent": 0.12567447663935916,
+        "delta_energy_percent": -48.18938983373874
+      }
+    ]
+  },
+  "unannotated_pin_audit": {
+    "workloads": 33,
+    "total_unannotated_pins": 3003,
+    "unannotated_antenna_diodes": 3003,
+    "unannotated_non_antenna": 0,
+    "unannotated_non_antenna_examples": [],
+    "annotation_percent_min": 99.57028852056476,
+    "annotation_percent_max": 99.57028852056476,
+    "note": "All unannotated top-view pins are physical-only ANTENNA_* diodes; 0 logical/non-antenna unannotated pins."
+  },
+  "block_abstract_libs": [
+    {
+      "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6/vortex_physical_top_q0_typ.lib",
+      "internal_power_groups": 0,
+      "leakage_power_groups": 0
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a/vortex_physical_top_q1_typ.lib",
+      "internal_power_groups": 0,
+      "leakage_power_groups": 0
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/vortex_physical_top_q2_typ.lib",
+      "internal_power_groups": 0,
+      "leakage_power_groups": 0
+    },
+    {
+      "path": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a/vortex_physical_top_q3_typ.lib",
+      "internal_power_groups": 0,
+      "leakage_power_groups": 0
+    }
+  ],
+  "errors": [],
+  "error_count": 0,
+  "all_exact": true
+}

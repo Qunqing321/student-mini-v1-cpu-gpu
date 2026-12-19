@@ -3724,19 +3724,16 @@
     "rtl_baseline_1000": "PASS",
     "rtl_candidate_1000": "PASS",
     "host_functional_1000": "PASS (not a substitute for RTL)",
-    "post_route_netlist_sample": "PASS exact gate replays official latency-2 final views: 30/30 candidate workloads (ordinals 0-9,330-339,660-669) and 3/3 baseline seed-01 workloads (0,330,660); 0 mismatched cycles, 0 races, outputs match golden; top+blocks final netlists (nets=767157 elements=658708 flops=105416 macros=37 undriven_nets=0); six ascending SV [0:1] memory handshake vectors adapted to descending [1:0] physical netlist port order",
-    "post_route_netlist_1000": "HOLD (sample exact on official latency-2 views: 30 candidate + 3 baseline workloads; full 1000x2 not run)",
-    "gate_level_nano": "HOLD (full 12 gate-level Nano traces not run; q00 first 6000-cycle prefix exact checked=5992 mismatched=0 races=0; RTL/SimX 12/12 exact remain supporting evidence)",
-    "candidate_power_saif": "PASS measured candidate q0..q3 block power on 30 workloads on official latency-2 final views with exact gatesim SAIF: mean block power 1004.229098 mW, total block energy 30.611542 mJ; unannotated pins are only physical ANTENNA_* diodes (0 non-antenna); Paired base/cand on seed-01 ordinals 0/330/660 (new official latency-2 views): mean block power 1003.922514 -> 1004.218141 mW (0.029%), total block energy 4.048615 -> 3.056772 mJ (-24.498%). top-level excluded",
+    "post_route_netlist_sample": "PASS reference gatesim exact sample on official latency-2 final views: 30/30 candidate workloads (ordinals 0-9,330-339,660-669) and 3/3 baseline seed-01 workloads (0,330,660); 0 mismatched cycles, 0 races, outputs match golden; canonical sample records kept in replays/ as cross-validation reference",
+    "post_route_netlist_1000": "PASS exact full 1000x2 gate-level replay on official latency-2 final views: base 1000/1000, candidate 1000/1000, total 284412526 cycles, checked 284396526, mismatched_cycles=0, races=0, all 2000/2000 source traces complete and output bits match golden; compact replay engine gatesim_fast2 validated exact on 33/33 reference-engine sample replays (engine_sha256=b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f)",
+    "gate_level_nano": "PASS exact full 12/12 gate-level Nano replays on official latency-2 final views: total 95290216 cycles, checked 95290120, mismatched_cycles=0, races=0; candidate RTL tokens match RTL summary 12/12; all 12 RTL sessions complete; replayed with gatesim_fast3 read-before-write macro-conflict scheduling fix (engine_sha256=fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167, also validated exact 33/33 against reference engine samples)",
+    "candidate_power_saif": "PASS measured official latency-2 power: q0..q3 block power on 30 candidate workloads (1004.229098 mW avg, 30.611542 mJ) + top-level/glue power on the same 30 workloads (1.208588 mW avg, 0.036841 mJ) => full-chip 1005.437686 mW avg, 30.648382 mJ; paired seed-01 base->cand full-chip 1005.130883->1005.426726 mW (+0.029%), energy 4.053486->3.060451 mJ (-24.498%, mean -17.184%); all top-level unannotated pins are physical ANTENNA_* diodes (0 non-antenna); block abstract libs carry no internal/leakage power; OpenRAM SRAM internal_power excluded (macro leakage + pin capacitance retained)",
     "nano_simx_12": "PASS exact 12/12; geo cycles 1.394814x (+39.48%)",
     "nano_rtl_12": "PASS exact 12/12; geo cycles 1.396825x (+39.68%)",
     "nano_rtl_q00": "PASS exact q00; full-session +40.31%, first-token +50.68%, per-token +30.90%",
     "physical_hardware_change": "NONE for the software-only candidate; final physical views are the official latency-2 re-implementation (top wide 0bd83ac5 + q0/q1/q2/q3) closed by official full-chip STA PASS setup +0.020 ns / hold +0.055 ns at 10 ns"
   },
   "holds": [
-    "Full 1000-record x2 post-route gate replay on official latency-2 final views is HOLD; exact sample replays cover 30 candidate power workloads and 3 baseline seed-01 workloads (0 mismatches, 0 races).",
-    "Top-level/glue and full-chip total power are not measured; measured 30-workload and paired3 power cover q0..q3 blocks only.",
-    "Gate-level Nano full 12-question replay is HOLD (only q00 first 6000-cycle prefix exact); RTL and SimX 12/12 exact are supporting only.",
     "Old latency-3 reconstruction, top-netlist-defect and old-ECO-view results in this file are historical diagnostic records, superseded by the official latency-2 re-signoff results."
   ],
   "official_latency2_resignoff": {
@@ -3967,6 +3964,7 @@
     },
     "gate_replays": {
       "summary": "/mnt/e/planA_gate_lat2_full/replays/summary_lat2_official.json",
+      "reference_engine": "/mnt/e/planA_gate_lat2_full/gatesim",
       "counts": {
         "total": 33,
         "baseline": 3,
@@ -4035,7 +4033,8 @@
       }
     },
     "power30_candidate": {
-      "summary": "/mnt/e/planA_gate_lat2_full/power30/summary.json",
+      "summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power30_cand_summary.json",
+      "source": "/mnt/e/planA_gate_lat2_full/power30/summary.json",
       "schema": "gpu-official-latency2-power-30-v1",
       "workloads": 30,
       "blocks": [
@@ -4088,6 +4087,134 @@
     "q1_route_fix": {
       "run": "1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa",
       "description": "Post-DRT antenna-clean route on the pass8 route: inserted buffer_r[35] clock skew cell kept; macro_rdata[62] and net62318 given a direct GCell-aligned met1-met4 guide corridor and re-detailed; DRC 0, antenna 0; final 6_final.v hash matches pass8 logical netlist a7e0e25f...; fast fullchip proxy 0 max / 0 min failing paths before finish."
+    },
+    "gate_replay_engine_validation": {
+      "summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_engine_validation.json",
+      "source": "/mnt/e/planA_gate_lat2_full/validate_fast2_summary.json",
+      "validated_traces": 33,
+      "total_cycles": 3451768,
+      "failures": {},
+      "all_exact": true,
+      "engine_sha256": "b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f",
+      "source_copy": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/gatesim_fast2.cpp",
+      "note": "Compact fast replay engine (gatesim_fast2) matches the reference gatesim engine on all 33 canonical official latency-2 sample replays for cycles/checked/mismatched/races/conflicts/macro_reads/macro_writes/windows; only SAIF/toggle counters are omitted. Used for the full 1000x2 official latency-2 replay."
+    },
+    "gate_replay_engine_nano_validation": {
+      "summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_engine_nano_validation.json",
+      "source": "/mnt/e/planA_gate_lat2_full/validate_fast3_summary.json",
+      "validated_traces": 33,
+      "total_cycles": 3451768,
+      "failures": {},
+      "all_exact": true,
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "source_copy": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/gatesim_fast.cpp",
+      "note": "Compact replay engine gatesim_fast3 is gatesim_fast2 with macro conflict scheduling corrected to match the Verilator OpenRAM behavioral model (same-edge read captures pre-write memory value, i.e. read-before-write). It matches the reference gatesim engine on all 33 canonical official latency-2 sample replays for cycles/checked/mismatched/races/conflicts/macro_reads/macro_writes/windows; used for the full 12-question Nano replay because the latency-2 workloads do not expose the conflicting-read data dependence but Nano does."
+    },
+    "gate_replays_full_1000x2": {
+      "summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_full_summary.json",
+      "verified_summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_full_verified_summary.json",
+      "source": "/mnt/e/planA_gate_lat2_full/replays_full/summary_lat2_full.json",
+      "engine": "/mnt/e/planA_gate_lat2_full/gatesim_fast2",
+      "engine_sha256": "b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f",
+      "expected_traces": 2000,
+      "exact_traces": 2000,
+      "base_exact": 1000,
+      "cand_exact": 1000,
+      "total_cycles": 284412526,
+      "base_cycles": 167784943,
+      "cand_cycles": 116627583,
+      "total_checked_cycles": 284396526,
+      "total_mismatched_cycles": 0,
+      "total_races": 0,
+      "source_trace_records_complete": 2000,
+      "outputs_match_golden_count": 2000,
+      "port_swaps_six_and_no_stripped_ports": 2000,
+      "source_trace_sha256_verified": 2000,
+      "source_trace_bytes_hashed": 2110273917,
+      "all_exact": true,
+      "error_count": 0
+    },
+    "gate_level_nano_full_12": {
+      "summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/nano/nano_full_summary.json",
+      "verified_summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/nano/nano_verified_summary.json",
+      "source": "/mnt/e/planA_gate_lat2_full/nano_full/summary_nano_full.json",
+      "engine": "/mnt/e/planA_gate_lat2_full/gatesim_fast3",
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "expected_questions": 12,
+      "exact_questions": 12,
+      "total_cycles": 95290216,
+      "total_checked_cycles": 95290120,
+      "total_mismatched_cycles": 0,
+      "total_races": 0,
+      "all_tokens_match_rtl_summary": true,
+      "all_rtl_complete": true,
+      "all_exact": true,
+      "error_count": 0,
+      "token_verification_note": "Each gate replay is cycle-exact against the candidate RTL port trace (all qualified outputs), and the candidate RTL session tokens equal the RTL summary tokens for all 12 questions."
+    },
+    "power_top_glue": {
+      "summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_summary.json",
+      "records": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_records.json",
+      "source": "/mnt/e/planA_gate_lat2_full/power_top/summary.json",
+      "schema": "gpu-official-latency2-top-power-v1",
+      "scope": "vortex_physical_top",
+      "includes": "top-level/glue standard cells, block abstract macro pins, top-level interconnect; block-internal power excluded (measured separately on q0..q3)",
+      "base_workloads": 3,
+      "base_average_power_mw": 1.208369571765881,
+      "base_average_dynamic_mw": 1.2083605494505416,
+      "base_average_leakage_mw": 9.022315339279885e-06,
+      "base_min_annotation_percent": 99.57028852056476,
+      "base_max_unannotated_pins": 91,
+      "cand_workloads": 30,
+      "cand_average_power_mw": 1.2085884678596652,
+      "cand_average_dynamic_mw": 1.2085794461503003,
+      "cand_average_leakage_mw": 9.021709364750071e-06,
+      "cand_min_annotation_percent": 99.57028852056476,
+      "cand_max_unannotated_pins": 91,
+      "unannotated_note": "All 91 unannotated pins per top-view workload are physical-only ANTENNA_* diodes; 0 non-antenna unannotated pins; annotation 99.57% includes these physical diode pins.",
+      "scope_note": "Top final view contains top-level/glue standard cells (1139 buffers/inverters), 4 block macro instances and physical fill/tap/diode cells; block internal cells are not in the top ODB. Block abstract liberty files carry no internal_power or leakage_power groups, so top power excludes block internal power (measured separately)."
+    },
+    "power_fullchip": {
+      "summary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_fullchip_summary.json",
+      "source": "/mnt/e/planA_gate_lat2_full/power_top/fullchip_power_summary.json",
+      "method": "Hierarchical partition: q0..q3 block power measured on each routed block final ODB/SDC/SPEF with block-extracted gatesim SAIF (power30/power_paired3); top-level/glue power measured on the top final ODB/SDC/SPEF with full-scope gatesim SAIF; block abstract libs in top have no internal_power/leakage_power groups so block internals are not double counted; OpenRAM SRAM internal_power excluded from block measurements (macro leakage + pin capacitance retained).",
+      "candidate_30": {
+        "workloads": 30,
+        "blocks_average_mw": 1004.2290978507177,
+        "top_glue_average_mw": 1.2085884678596652,
+        "fullchip_average_mw": 1005.4376863185774,
+        "top_glue_share_percent": 0.12020520856791503,
+        "block_total_energy_mj": 30.61154170892088,
+        "top_glue_total_energy_mj": 0.036840665799741136,
+        "fullchip_total_energy_mj": 30.64838237472062,
+        "top_min_annotation_percent": 99.57028852056476
+      },
+      "paired3": {
+        "workloads": 3,
+        "base_average_fullchip_mw": 1005.1308834834412,
+        "cand_average_fullchip_mw": 1005.4267261833187,
+        "base_total_fullchip_energy_mj": 4.0534864083171485,
+        "cand_total_fullchip_energy_mj": 3.0604511656227436,
+        "average_power_delta_percent": 0.029433251404253902,
+        "total_energy_delta_percent": -24.498299554103475,
+        "mean_workload_energy_delta_percent": -17.184214372731812,
+        "min_workload_energy_delta_percent": -48.18938983373874,
+        "max_workload_energy_delta_percent": -1.6126556256906621,
+        "min_workload_power_delta_percent": -0.01890814662519613,
+        "max_workload_power_delta_percent": 0.12567447663935916
+      },
+      "unannotated_pin_audit": {
+        "workloads": 33,
+        "total_unannotated_pins": 3003,
+        "unannotated_antenna_diodes": 3003,
+        "unannotated_non_antenna": 0,
+        "unannotated_non_antenna_examples": [],
+        "annotation_percent_min": 99.57028852056476,
+        "annotation_percent_max": 99.57028852056476,
+        "note": "All unannotated top-view pins are physical-only ANTENNA_* diodes; 0 logical/non-antenna unannotated pins."
+      },
+      "all_exact": true,
+      "error_count": 0
     }
   }
 }
