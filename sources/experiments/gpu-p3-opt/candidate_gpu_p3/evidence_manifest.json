@@ -22,8 +22,8 @@
     },
     "README.md": {
       "source": "staged:README.md",
-      "sha256": "dc97f77fca74e10e73fe7b946569f52eb6b0fdcedce79915e6796e03efbcdd73",
-      "bytes": 8313
+      "sha256": "e0b06f4551cf900a77c354c04eedcb7aa43ad7b290f625cc3235530a10802cb6",
+      "bytes": 8644
     },
     "evidence/ablation_full_summary/ablation.csv": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_full_summary/ablation.csv",
@@ -104,6 +104,11 @@
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/cleanroom_check.log",
       "sha256": "7cd963bc84e8ee63d05ab2243e27901255e8249d7953f92cd19587d08febaabb",
       "bytes": 2161
+    },
+    "evidence/logs/cleanroom_check_20261219.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/evidence/logs/cleanroom_check_20261219.log",
+      "sha256": "96a3dd993fd22b4fa0efffffcb04bd4c63cb4e527ff1cda271a3ab648c807d19",
+      "bytes": 2603
     },
     "evidence/logs/official_reproduce_20261219.log": {
       "source": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/logs/official_reproduce_20261219.log",
@@ -51242,8 +51247,8 @@
     },
     "one_click_reproduce_gpu.sh": {
       "source": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh",
-      "sha256": "3875fd3b0043c0540ae2b915784883177f5e83691306db9a06ec264764b2627d",
-      "bytes": 4106
+      "sha256": "3d7daf41d81ce7bff1b5c4e553f3fa99950359a9607a0d0ddf59a7d56871b2d4",
+      "bytes": 5278
     },
     "release-entry.json": {
       "source": "generated: latest latency-2 GPU promotion record",
@@ -51252,8 +51257,8 @@
     },
     "report/GPU_REPORT.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/report/GPU_REPORT.md",
-      "sha256": "b11f37256aabe4adc64a95845ef01c8169383523e65d61dff646bac520f8c79a",
-      "bytes": 113354
+      "sha256": "8cd28e4277e3437e0fb215675b18dc44ed3ba88879cc18e3d5ba7dd1daf01826",
+      "bytes": 113996
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",

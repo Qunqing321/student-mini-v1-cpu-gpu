@@ -14,6 +14,14 @@ if ! command -v "$PY" >/dev/null 2>&1; then
   echo "[setup] python3 is required for GPU evidence verification" >&2
   exit 2
 fi
+FULL_MODE="${GPU_FULL_CHAIN:-0}"
+for arg in "$@"; do
+  case "$arg" in
+    --full) FULL_MODE=1 ;;
+    --full-check) FULL_MODE=check ;;
+    *) echo "unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
 echo "[GPU 1/5] verify staged manifest, promotion gates, version binding and key numbers"
 "$PY" "$HERE/verify_staging.py"
 echo "[GPU 2/5] run staged-layout 83-check deliverable verifier"
@@ -60,13 +68,31 @@ ab = [json.loads(l) for l in (root / 'evidence/ablation_full_summary/ablation.js
 assert len(ab) == 4000 and all('seed' in r and 'input_sha256' in r for r in ab)
 print(f'PASS raw evidence: board={board_count} nano={nano_count} gate_traces=2000 nano_gate=12 ablation_rows={len(ab)}; seed/input_sha256 bound')
 PY
-echo "[GPU 5/5] check optional full workspace / full official chain"
-if [ -n "${GPU_WORKSPACE:-}" ] && [ -f "$GPU_WORKSPACE/scripts/reproduce_gpu_optimization.sh" ]; then
-  echo "[GPU full] GPU_WORKSPACE set: running full official latency-2 chain"
-  bash "$GPU_WORKSPACE/scripts/reproduce_gpu_optimization.sh" official
-elif [ -f "$HERE/work/optimization/inputs.bin" ] && [ -f "$HERE/candidate/gpu-p3/student_mini.cu" ]; then
-  echo "[GPU full] full workspace detected under $HERE; use scripts/reproduce_gpu_optimization.sh verify|official"
+echo "[GPU 5/5] check optional full workspace / full official chain (mode=$FULL_MODE)"
+FULL_WS="${GPU_WORKSPACE:-/mnt/d/student-mini-v1-gpu-resign}"
+if [ "$FULL_MODE" != "0" ]; then
+  if [ ! -f "$FULL_WS/scripts/cleanroom_bootstrap.sh" ] || [ ! -f "$FULL_WS/work/optimization/inputs.bin" ]; then
+    echo "[GPU full][ERROR] full workspace not found at $FULL_WS" >&2
+    echo "[GPU full][ERROR] set GPU_WORKSPACE=<path to student-mini-v1-gpu-resign with work/final views> and retry" >&2
+    exit 3
+  fi
+  echo "[GPU full] using full workspace: $FULL_WS"
+  if [ "$FULL_MODE" = "check" ]; then
+    bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check
+    echo "[GPU full-check] cleanroom tools/inputs/final views check PASS"
+  else
+    if [ "${GPU_BOOTSTRAP:-0}" = "1" ]; then
+      bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" bootstrap --install-system
+    else
+      bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check
+    fi
+    echo "[GPU full] running full official latency-2 chain (STA/final-view gate compile/1000x2 replay/Nano 12/12/power)"
+    bash "$FULL_WS/scripts/reproduce_gpu_optimization.sh" official
+    echo "[GPU full] full official latency-2 chain complete"
+  fi
+elif [ -f "$FULL_WS/work/optimization/inputs.bin" ] && [ -f "$FULL_WS/scripts/reproduce_gpu_optimization.sh" ]; then
+  echo "[GPU full] full workspace detected at $FULL_WS; use --full (or --full-check) to run cleanroom bootstrap/check + official chain"
 else
-  echo "[GPU full] heavy workspace/final views not present in staged package (expected); staged checks are complete"
+  echo "[GPU full] heavy workspace/final views not present (expected for a clean staged checkout); staged checks are complete; set GPU_WORKSPACE=<path> and use --full for the heavy official chain"
 fi
 echo "ALL GPU STAGED CHECKS PASSED (one-click GPU reproduction)."

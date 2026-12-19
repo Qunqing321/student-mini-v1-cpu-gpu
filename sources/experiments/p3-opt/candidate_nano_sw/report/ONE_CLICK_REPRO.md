@@ -11,7 +11,7 @@ docker build -t cpu-candidate-repro .
 docker run --rm cpu-candidate-repro
 ```
 
-预期最后一行：`ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`（CPU 阶段末行另有 `ALL CHECKS PASSED (one-click CPU reproduction).`）。GPU 完整 EDA official 链（需原始 workspace/final views 与 ORFS/OpenROAD/Vortex）仍为显式手工步骤：`GPU_WORKSPACE=<path> bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh`，见 `GPU_REPORT.md` §1.3。
+预期最后一行：`ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`（CPU 阶段末行另有 `ALL CHECKS PASSED (one-click CPU reproduction).`）。需要完整 EDA 链时使用 `--full-check`（快速环境/工具/视图检查）或 `--full`（执行完整 official 链）。GPU 完整 EDA official 链（需原始 workspace/final views 与 ORFS/OpenROAD/Vortex）现为显式一键模式：在具备 full workspace 的机器上运行 `bash reproduce_latest.sh --full-check`（跑 CPU+GPU staged 校验 + cleanroom 工具/输入/final views 环境检查）或 `bash reproduce_latest.sh --full`（再自动执行 cleanroom check/bootstrap 与 `reproduce_gpu_optimization.sh official` 全链路）；或 `GPU_WORKSPACE=<path> bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh --full`，见 `GPU_REPORT.md` §1.3。
 
 ## 方式 B：Linux / WSL 直接运行
 

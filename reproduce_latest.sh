@@ -2,22 +2,42 @@
 # One-click reproduction entry for the latest CPU (candidate_nano_sw v2final)
 # + GPU (candidate_gpu_p3 official latency-2) project results.
 #
-# Scope: CPU one-click runs evidence verification, rebuilds/runs the C.1 host
-# format/config experiment and replays the v2 RTL q06 1000-record + Nano console
-# from SHA-pinned packaged assets; GPU staged one-click verifies the manifest,
-# seed/input bindings, raw per-record gate evidence, 83-check deliverable
-# verifier and official run log.  The full GPU EDA official chain (STA / final
-# view gate compile / 1000x2 gate replay / 30+3 power) requires the original
-# workspace/final views and OpenROAD/ORFS/Vortex; opt in with
-# GPU_WORKSPACE=<workspace> bash reproduce_latest.sh.
+# Default scope: CPU one-click runs evidence verification, rebuilds/runs the C.1
+# host format/config experiment and replays the v2 RTL q06 1000-record + Nano
+# console from SHA-pinned packaged assets; GPU staged one-click verifies the
+# manifest, seed/input bindings, raw per-record gate evidence, 83-check
+# deliverable verifier and official run log.
 #
-# Usage:
-#   bash reproduce_latest.sh                 # CPU one-click + GPU staged one-click
-#   bash reproduce_latest.sh --with-sqrt5    # also replay CPU A3 sqrt5 RTL console
+# Full heavy EDA chain (optional, explicit):
+#   bash reproduce_latest.sh --full
+#       Auto-detects the full GPU workspace (GPU_WORKSPACE or canonical
+#       /mnt/d/student-mini-v1-gpu-resign), runs cleanroom_bootstrap.sh check
+#       (or bootstrap --install-system when GPU_BOOTSTRAP=1), then runs
+#       scripts/reproduce_gpu_optimization.sh official (full-chip STA, final-view
+#       gate compile, 1000x2 gate replay, Nano 12/12, power) in one pass.
+#   bash reproduce_latest.sh --full-check
+#       Runs CPU + GPU staged checks plus the full workspace cleanroom/tool/views
+#       environment check (fast; does not run the multi-hour official chain).
+#   bash reproduce_latest.sh --with-sqrt5
+#       Default scope plus CPU A3 sqrt5 RTL console replay.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export GPU_FULL_CHAIN="${GPU_FULL_CHAIN:-0}"
+CPU_ARGS=()
+for arg in "$@"; do
+  case "$arg" in
+    --full) GPU_FULL_CHAIN=1 ;;
+    --full-check) GPU_FULL_CHAIN=check ;;
+    *) CPU_ARGS+=("$arg") ;;
+  esac
+done
+export GPU_FULL_CHAIN
 echo "[latest 1/2] CPU candidate_nano_sw one-click reproduction"
-bash "$ROOT/sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh" "$@"
-echo "[latest 2/2] GPU candidate_gpu_p3 staged one-click verification (raw per-record + seed/input checks)"
+if [ ${#CPU_ARGS[@]} -gt 0 ]; then
+  bash "$ROOT/sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh" "${CPU_ARGS[@]}"
+else
+  bash "$ROOT/sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh"
+fi
+echo "[latest 2/2] GPU candidate_gpu_p3 one-click checks (staged raw/seed/input + optional full EDA mode=$GPU_FULL_CHAIN)"
 bash "$ROOT/sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh"
 echo "ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh)."

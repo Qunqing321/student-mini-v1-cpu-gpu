@@ -204,6 +204,8 @@ the CPU RTL/host results and verifies the GPU evidence in one pass. Full GPU off
 workspace/final views and OpenROAD/ORFS/Vortex toolchain; opt in explicitly with
 `GPU_WORKSPACE=<workspace> bash one_click_reproduce_gpu.sh` or `scripts/reproduce_gpu_optimization.sh official`. The staged one-click run log is packaged at `evidence/logs/one_click_reproduce_gpu_20261219.log` (`ALL GPU STAGED CHECKS PASSED`, 83/83 checks, raw board=2000/nano=48/gate_traces=2000/nano_gate=12/ablation_rows=4000).
 
+The same entry auto-detects the canonical full workspace (`/mnt/d/student-mini-v1-gpu-resign`) or `GPU_WORKSPACE=<path>`: `bash reproduce_latest.sh --full` runs `cleanroom_bootstrap.sh check` (or `bootstrap --install-system` when `GPU_BOOTSTRAP=1`) followed by `reproduce_gpu_optimization.sh official` (full-chip 10 ns STA, final-view gate compile, 1000x2 gate replay, Nano 12/12, 30+3 power) in one pass; `bash reproduce_latest.sh --full-check` runs the CPU/GPU staged checks plus the fast cleanroom tools/inputs/final-view check. The cleanroom check was re-run on 2026-12-19 with EXIT=0 (log `evidence/logs/cleanroom_check_20261219.log`).
+
 **One-command entry and pinned clean-room bootstrap.**  `scripts/cleanroom_bootstrap.sh`
 (`check|bootstrap|all`, options `--install-system`, `--rebuild-physical`) validates or installs the pinned
 dependencies (ORFS `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`, OpenROAD `26Q2-1164-g08f67ee5ec`,

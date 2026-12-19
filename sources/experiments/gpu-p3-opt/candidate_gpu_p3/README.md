@@ -98,7 +98,10 @@ Verify with:
 ```bash
 python verify_staging.py
 python scripts/verify_gpu_deliverables_staged.py
-bash one_click_reproduce_gpu.sh
+bash one_click_reproduce_gpu.sh              # staged manifest/raw/seed/83-check verification
+bash one_click_reproduce_gpu.sh --full-check # + cleanroom tools/inputs/final-view check
+bash one_click_reproduce_gpu.sh --full       # + full official EDA chain from GPU_WORKSPACE/canonical workspace
+# or from repo root: bash reproduce_latest.sh --full-check / --full
 ```
 
 ## Added 2026-12-19 closure evidence
