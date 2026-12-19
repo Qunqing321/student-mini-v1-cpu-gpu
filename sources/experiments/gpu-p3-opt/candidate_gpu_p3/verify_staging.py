@@ -104,17 +104,37 @@ try:
 except Exception as e:
     errs.append('open question summary invalid: %s' % e)
 
+# chronological disclosures and actual run logs
+try:
+    for rel, needles in [
+        ('B2_PREDICTION_CHRONOLOGY.md', ['97,452.6', '98,238', 'no standalone timestamped pre-file']),
+        ('D4_PRIMARY_METRIC.md', ['P3 full-session time', '6,671,159', '4,754,659', 'first-token', 'inter-token']),
+        ('evidence/logs/cleanroom_check.log', ['[cleanroom] environment check PASS']),
+        ('evidence/logs/reproduce_verify.log', ['"checks": 83', '"ok": true', 'GPU optimization evidence verification complete.']),
+    ]:
+        p = ROOT / rel
+        if not p.is_file():
+            errs.append('missing scheduled evidence file: ' + rel)
+            continue
+        txt = p.read_text(encoding='utf-8', errors='replace')
+        for needle in needles:
+            if needle not in txt:
+                errs.append('%s missing %r' % (rel, needle))
+except Exception as e:
+    errs.append('chronology/log evidence check failed: %s' % e)
+
 # report current numbers / no stale typo
 try:
     report = (ROOT / 'report/GPU_REPORT.md').read_text(encoding='utf-8')
-    for needle in ['+0.020', '+0.055', '2000/2000', '1005.437686', '11,344-parameter']:
+    for needle in ['+0.020', '+0.055', '2000/2000', '1005.437686', '11,344-parameter',
+                   'version_binding.json', 'B2_PREDICTION_CHRONOLOGY.md',
+                   'D4_PRIMARY_METRIC.md', 'evidence/logs/cleanroom_check.log',
+                   'evidence/logs/reproduce_verify.log']:
         if needle not in report:
-            errs.append('report missing current number: ' + needle)
+            errs.append('report missing current reference/number: ' + needle)
     import re
     if re.search(r'(?<!1)1,344-parameter', report):
         errs.append('report still has stale 1,344-parameter typo')
-    if 'version_binding.json' not in report:
-        errs.append('report does not reference version_binding.json')
 except Exception as e:
     errs.append('report read failed: %s' % e)
 

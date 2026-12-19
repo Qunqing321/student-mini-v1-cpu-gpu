@@ -1,0 +1,693 @@
+PASS fullchip STA status: GPU_FULLCHIP_SIGNOFF_PASS
+PASS fullchip STA setup WNS: setup 0.02 TNS 0.0
+PASS fullchip STA hold WNS: hold 0.055 TNS 0.0
+PASS fullchip STA binding count: 24 bindings
+PASS STA report worst setup slack +0.020
+PASS STA report worst hold slack +0.055
+PASS STA report setup critical endpoint
+PASS STA report hold critical path
+PASS official gate program undriven nets 0: 0
+PASS official gate program inventory
+PASS gatesim_fast2 canonical 33/33 validation: validated=33 failures={}
+PASS gatesim_fast2 canonical 33/33 validation engine SHA-256
+PASS gatesim_fast3 canonical 33/33 validation: validated=33 failures={}
+PASS gatesim_fast3 canonical 33/33 validation engine SHA-256
+PASS full replay all_exact: errors=0
+PASS full replay 2000/2000 exact: exact=2000/2000
+PASS full replay zero mismatches/races
+PASS full replay cycles/checked
+PASS full replay source trace checks
+PASS full replay engine SHA-256
+PASS Nano gate all_exact
+PASS Nano gate 12/12 exact
+PASS Nano gate cycles/checked
+PASS Nano gate tokens match RTL 12/12
+PASS Nano gate engine SHA-256
+PASS power30 candidate average block power
+PASS power30 candidate total block energy
+PASS fullchip power all_exact
+PASS fullchip candidate 30 avg power: 1005.4376863185774
+PASS fullchip candidate 30 total energy
+PASS fullchip blocks/top split
+PASS paired3 fullchip power/energy deltas
+PASS top unannotated pins all antenna diodes
+PASS power handcalc official clock cap total
+PASS power handcalc hand wire switching
+PASS power handcalc OpenROAD clock breakdown
+PASS power handcalc ratio/effective cap
+PASS power handcalc labels official view
+PASS cost tradeoff has 5 options: ['final_candidate', 'q22_only', 'route_only', 'runtime_inline', 'scale_only']
+PASS cost tradeoff 52-record subset
+PASS cost tradeoff final geomean speedup
+PASS cost tradeoff area 0 for all
+PASS cleanroom bootstrap pinned commits/versions
+PASS cleanroom manifests present
+PASS q2 logical-effort handcalc stages/totals: stages=24 sta=4.755 est=4.1833892360164615
+PASS q2 logical-effort table complete cells
+PASS q2 Elmore net43212 vs OpenSTA +0.30%: hand=73.82019625160217 sta=73.599999999999 err%=0.2991796896782306
+PASS format/config scale-exponent prediction verified
+PASS format/config route-zero and split predictions verified
+PASS q22-only ablation P3 positive / P1 P2 near noise
+PASS new-format RTL experiment complete and bit-exact
+PASS new-format q22 non-power-of-two prediction verified
+PASS new-format non-pow2 gate scale and P1/P2 scale predictions verified
+PASS C2 bottleneck closure totals/predictions
+PASS q2 OpenSTA endpoint fields report present
+PASS evidence.json official section present
+PASS evidence.json all official all_exact
+PASS evidence.json status post-route 1000 PASS
+PASS evidence.json status Nano gate PASS
+PASS evidence.json holds only historical note
+PASS evidence.json open-question gate replay all_exact
+PASS gate_power_evidence official section and historical holds
+PASS open question root5 complete: complete=True output_complete=True rc=-11
+PASS open question root5 tokens: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+PASS open question root5 non-empty decoded text: 我无法获知实时天气。
+PASS open question root5 teardown disclosed if signal
+PASS open question root5 log/image hashes
+PASS open question tomorrow_weather complete: complete=True output_complete=True rc=-11
+PASS open question tomorrow_weather tokens: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+PASS open question tomorrow_weather non-empty decoded text: 我无法获知实时天气。
+PASS open question tomorrow_weather teardown disclosed if signal
+PASS open question tomorrow_weather log/image hashes
+PASS open-question post-route gate replay all exact: {'root5': (True, 10548674, 10548666), 'tomorrow_weather': (True, 13361364, 13361356)}
+PASS open-question gate replay record root5
+PASS open-question gate replay record tomorrow_weather
+PASS GPU_REPORT.md contains current official numbers: missing=[]
+PASS GPU_REPORT.md no stale 1,344-parameter typo
+PASS SIGNOFF.md contains current official numbers: missing=[]
+PASS SIGNOFF.md no stale 1,344-parameter typo
+PASS SIGNOFF.md no current HOLD section
+PASS STATUS.md contains current official numbers: missing=[]
+PASS STATUS.md no stale 1,344-parameter typo
+PASS STATUS.md no current HOLD section
+{"checks": 83, "errors": [], "ok": true}
+/mnt/d/student-mini-v1-gpu-resign/work/optimization/host_verify.cpp:34:67: warning: ‘optnone’ attribute directive ignored [-Wattributes]
+   34 |  __attribute__((used, noinline, optnone)) long popcount(long value) {
+      |                                                                   ^
+records 1000 failures 0
+{
+  "baseline_records": 1000,
+  "candidate_records": 1000,
+  "joined": 1000,
+  "verify": {
+    "baseline_pass": 1000,
+    "candidate_pass": 1000,
+    "baseline_fail": [],
+    "candidate_fail": []
+  },
+  "per_operator": {
+    "p1": {
+      "n": 330,
+      "geomean_ratio": 1.0251303875321387,
+      "gain_percent": 2.51303875321387,
+      "geomean_ratio_ok": 1.0302853723132621,
+      "gain_percent_ok": 3.0285372313262116,
+      "geomean_instr_ratio": 1.0249261099235036,
+      "geomean_instr_gain_percent": 2.4926109923503637,
+      "total_baseline_cycles": 33787103,
+      "total_candidate_cycles": 32806772,
+      "total_cycle_ratio": 1.0298819707101936,
+      "max_slowdown_percent": 0.20896898821729515,
+      "min_speedup": 0.9979146678153943,
+      "max_speedup": 1.059520681375436,
+      "regressions_over_5_percent": 0
+    },
+    "p2": {
+      "n": 340,
+      "geomean_ratio": 1.0469399283317395,
+      "gain_percent": 4.693992833173954,
+      "geomean_ratio_ok": 1.0600651694498342,
+      "gain_percent_ok": 6.00651694498342,
+      "geomean_instr_ratio": 1.047667117258074,
+      "geomean_instr_gain_percent": 4.766711725807404,
+      "total_baseline_cycles": 40234833,
+      "total_candidate_cycles": 37999018,
+      "total_cycle_ratio": 1.0588387573594664,
+      "max_slowdown_percent": 0.6609062843760061,
+      "min_speedup": 0.9934343300813439,
+      "max_speedup": 1.1043822154755722,
+      "regressions_over_5_percent": 0
+    },
+    "p3": {
+      "n": 330,
+      "geomean_ratio": 1.8626902170667043,
+      "gain_percent": 86.26902170667043,
+      "geomean_ratio_ok": 2.2680099880133495,
+      "gain_percent_ok": 126.80099880133496,
+      "geomean_instr_ratio": 1.938089154097178,
+      "geomean_instr_gain_percent": 93.80891540971781,
+      "total_baseline_cycles": 90352037,
+      "total_candidate_cycles": 42409320,
+      "total_cycle_ratio": 2.1304759661319728,
+      "max_slowdown_percent": -0.6328860404566372,
+      "min_speedup": 1.006369169992341,
+      "max_speedup": 12.057577268195415,
+      "regressions_over_5_percent": 0
+    },
+    "all": {
+      "n": 1000,
+      "geomean_ratio": 1.2574100119615692,
+      "gain_percent": 25.741001196156923,
+      "geomean_ratio_ok": 1.3439969034503392,
+      "gain_percent_ok": 34.39969034503392,
+      "geomean_instr_ratio": 1.2742006083941,
+      "geomean_instr_gain_percent": 27.42006083941,
+      "total_baseline_cycles": 164373973,
+      "total_candidate_cycles": 113215110,
+      "total_cycle_ratio": 1.451873102450724,
+      "max_slowdown_percent": 0.6609062843760061,
+      "min_speedup": 0.9934343300813439,
+      "max_speedup": 12.057577268195415,
+      "regressions_over_5_percent": 0
+    }
+  },
+  "per_category": {
+    "basic_01_12": {
+      "n": 360,
+      "geomean_ratio": 1.3237733445923237,
+      "gain_percent": 32.377334459232365,
+      "baseline_pass": 360,
+      "candidate_pass": 360
+    },
+    "numeric_13_24": {
+      "n": 360,
+      "geomean_ratio": 1.3234006744074183,
+      "gain_percent": 32.34006744074183,
+      "baseline_pass": 360,
+      "candidate_pass": 360
+    },
+    "layout_illegal_25_30": {
+      "n": 180,
+      "geomean_ratio": 1.0060876647015493,
+      "gain_percent": 0.6087664701549311,
+      "baseline_pass": 180,
+      "candidate_pass": 180
+    },
+    "protocol_31_plus": {
+      "n": 100,
+      "geomean_ratio": 1.298394645812403,
+      "gain_percent": 29.839464581240293,
+      "baseline_pass": 100,
+      "candidate_pass": 100
+    }
+  },
+  "regressions_over_5_percent": [],
+  "mean_speedup": 1.4032589035100003,
+  "max_slowdown_percent": 0.6609062843760061,
+  "min_speedup": 0.9934343300813439,
+  "max_speedup": 12.057577268195415
+}
+{
+  "scale_only": {
+    "n": 52,
+    "exact_pass": 52,
+    "exact_fail": [],
+    "p1_gain_pct": 2.829083675427957,
+    "p2_gain_pct": 4.811656712447032,
+    "p3_gain_pct": 37.79191649481686,
+    "all_gain_pct": 17.730393446661274,
+    "p1_ratio": 1.0282908367542796,
+    "p2_ratio": 1.0481165671244703,
+    "p3_ratio": 1.3779191649481686,
+    "all_ratio": 1.1773039344666127
+  },
+  "q22_only": {
+    "n": 52,
+    "exact_pass": 52,
+    "exact_fail": [],
+    "p1_gain_pct": 0.2356796959680052,
+    "p2_gain_pct": 0.046867837684727576,
+    "p3_gain_pct": 22.211272995254028,
+    "all_gain_pct": 9.357401750550821,
+    "p1_ratio": 1.00235679695968,
+    "p2_ratio": 1.0004686783768473,
+    "p3_ratio": 1.2221127299525403,
+    "all_ratio": 1.0935740175055082
+  },
+  "route_only": {
+    "n": 52,
+    "exact_pass": 52,
+    "exact_fail": [],
+    "p1_gain_pct": -0.01454390320427823,
+    "p2_gain_pct": -0.007561031911185179,
+    "p3_gain_pct": 11.07497182712931,
+    "all_gain_pct": 4.749149452383827,
+    "p1_ratio": 0.9998545609679572,
+    "p2_ratio": 0.9999243896808881,
+    "p3_ratio": 1.110749718271293,
+    "all_ratio": 1.0474914945238383
+  },
+  "runtime_inline": {
+    "n": 52,
+    "exact_pass": 52,
+    "exact_fail": [],
+    "p1_gain_pct": 0.030276385003769057,
+    "p2_gain_pct": 0.06027572203788356,
+    "p3_gain_pct": 0.2861367470825771,
+    "all_gain_pct": 0.15260482318799617,
+    "p1_ratio": 1.0003027638500377,
+    "p2_ratio": 1.0006027572203788,
+    "p3_ratio": 1.0028613674708258,
+    "all_ratio": 1.00152604823188
+  },
+  "final_candidate_on_subset": {
+    "n": 52,
+    "p1_gain_pct": 2.4705735243533367,
+    "p2_gain_pct": 4.395598432079795,
+    "p3_gain_pct": 100.21547452856367,
+    "all_gain_pct": 38.59669784563893,
+    "p1_ratio": 1.0247057352435334,
+    "p2_ratio": 1.043955984320798,
+    "p3_ratio": 2.0021547452856367,
+    "all_ratio": 1.3859669784563893
+  }
+}
+/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_summary/cost_tradeoff.json
+{
+  "n": 12,
+  "exact_pass": 12,
+  "geomean_cycle_speedup": 1.3948139864645546,
+  "geomean_cycle_gain_percent": 39.48139864645546,
+  "geomean_instr_speedup": 1.4029509319139046,
+  "geomean_instr_gain_percent": 40.295093191390464,
+  "total_cycles_baseline": 132711306,
+  "total_cycles_candidate": 95351037,
+  "total_cycle_ratio": 1.3918181718359288,
+  "total_instr_baseline": 13302241,
+  "total_instr_candidate": 9499984
+}
+{
+  "baseline_log": "work/optimization/nano_timing/baseline_q00_rtl.log",
+  "candidate_log": "work/optimization/nano_timing/candidate_q00_rtl.log",
+  "exact_tokens": true,
+  "exact_token_state": true,
+  "exact_complete": true,
+  "baseline": {
+    "token_lines": 4,
+    "token_line_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+    "tokens": [
+      [
+        0,
+        23
+      ],
+      [
+        1,
+        52
+      ],
+      [
+        2,
+        109
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18",
+    "complete_ok": true,
+    "timing_line": "STUDENT_NATIVE_TIMING start=105789 end=6670782 steps=3758064,4705425,5676940,6670282",
+    "instructions": 670027,
+    "cycles": 6671159,
+    "ipc": 0.1,
+    "kernel_start_cycle": 105789,
+    "kernel_end_cycle": 6670782,
+    "kernel_cycles": 6564993,
+    "step_cycles": [
+      3758064,
+      4705425,
+      5676940,
+      6670282
+    ],
+    "first_token_latency_cycles": 3652275,
+    "inter_token_cycles": [
+      947361,
+      971515,
+      993342
+    ],
+    "mean_inter_token_cycles": 970739.3333333334,
+    "last_step_to_end": 500
+  },
+  "candidate": {
+    "token_lines": 4,
+    "token_line_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+    "tokens": [
+      [
+        0,
+        23
+      ],
+      [
+        1,
+        52
+      ],
+      [
+        2,
+        109
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18",
+    "complete_ok": true,
+    "timing_line": "STUDENT_NATIVE_TIMING start=105365 end=4754425 steps=2529244,3251704,3993788,4754085",
+    "instructions": 475703,
+    "cycles": 4754659,
+    "ipc": 0.1,
+    "kernel_start_cycle": 105365,
+    "kernel_end_cycle": 4754425,
+    "kernel_cycles": 4649060,
+    "step_cycles": [
+      2529244,
+      3251704,
+      3993788,
+      4754085
+    ],
+    "first_token_latency_cycles": 2423879,
+    "inter_token_cycles": [
+      722460,
+      742084,
+      760297
+    ],
+    "mean_inter_token_cycles": 741613.6666666666,
+    "last_step_to_end": 340
+  },
+  "ratios": {
+    "full_session_cycles": 1.4030783280146903,
+    "kernel_cycles": 1.4121119107948703,
+    "first_token_latency": 1.5067893240545422,
+    "mean_inter_token": 1.308955561318764,
+    "instructions": 1.4084985799963423
+  },
+  "gains_percent": {
+    "full_session_cycles": 40.30783280146903,
+    "kernel_cycles": 41.21119107948703,
+    "first_token_latency": 50.678932405454226,
+    "mean_inter_token": 30.8955561318764,
+    "instructions": 40.84985799963423
+  }
+}
+stages 21 sta sum 4.596 est sum 4.581
+ 0 wire39627          buf_2      sta=0.302 cin=0.001727 cout=0.119993 h=69.48060220034742 est=1.2151702374059061 sinks=1 missing=0
+ 1 wire39626          buf_6      sta=0.307 cin=0.00462 cout=0.0297745 h=6.444696969696969 est=0.1435598484848485 sinks=1 missing=0
+ 2 wire39625          buf_6      sta=0.126 cin=0.00462 cout=0.0173833 h=3.7626190476190478 est=0.0979645238095238 sinks=1 missing=0
+ 3 wire39624          buf_6      sta=0.105 cin=0.00462 cout=0.005400964 h=1.169039826839827 est=0.05387367705627706 sinks=1 missing=0
+ 4 wire39623          buf_6      sta=0.116 cin=0.00462 cout=0.020623 h=4.463852813852814 est=0.10988549783549784 sinks=1 missing=0
+ 5 wire38233          buf_6      sta=0.114 cin=0.00462 cout=0.013270340000000002 h=2.8723679653679657 est=0.08283025541125542 sinks=1 missing=0
+ 6 wire38232          buf_12     sta=0.137 cin=0.009187 cout=0.108832 h=11.846304560792422 est=0.2353871775334712 sinks=1 missing=0
+ 7 wire38231          buf_16     sta=0.237 cin=0.013639 cout=0.1018148 h=7.464975438081971 est=0.16090458244739353 sinks=1 missing=0
+ 8 wire38230          buf_16     sta=0.213 cin=0.013639 cout=0.0343998 h=2.5221643815529 est=0.0768767944863993 sinks=1 missing=0
+ 9 wire38229          buf_16     sta=0.136 cin=0.013639 cout=0.0402922 h=2.95419018989662 est=0.08422123322824254 sinks=1 missing=0
+10 place35224         buf_16     sta=0.154 cin=0.013639 cout=0.21712499999999998 h=15.919422245032626 est=0.3046301781655547 sinks=1 missing=0
+11 _375271_           mux2i_4    sta=0.430 cin=0.008266 cout=0.00896441 h=1.0844918945076216 est=0.08787272441325915 sinks=1 missing=0
+12 _375272_           nor2_4     sta=0.090 cin=0.008687 cout=0.032952 h=3.7932542880165765 est=0.14147553816046968 sinks=2 missing=0
+13 _375273_           and2_4     sta=0.202 cin=0.002424 cout=0.01112513 h=4.589575082508251 est=0.1550303685368537 sinks=1 missing=0
+14 place32205         buf_12     sta=0.142 cin=0.009187 cout=0.191559 h=20.85109393708501 est=0.3884685969304452 sinks=2 missing=0
+15 _271374_           mux4_2     sta=0.701 cin=0.001789 cout=0.01219736 h=6.817976523197317 est=0.43271680268306323 sinks=1 missing=0
+16 place31820         buf_12     sta=0.186 cin=0.009187 cout=0.09329649999999999 h=10.155273756394903 est=0.20663965385871338 sinks=1 missing=0
+17 _271377_           a211oi_4   sta=0.308 cin=0.009125 cout=0.014028950000000002 h=1.537419178082192 est=0.10327225205479454 sinks=1 missing=0
+18 place31396         buf_12     sta=0.239 cin=0.009187 cout=0.142873 h=15.551649069337106 est=0.2983780341787308 sinks=1 missing=0
+19 _271378_           a21oi_4    sta=0.081 cin=0.008596 cout=0.01393654 h=1.6212819916240113 est=0.07993632309601366 sinks=2 missing=0
+20 _277820_           mux2_4     sta=0.270 cin=0.00228 cout=0.00475024 h=2.083438596491228 est=0.12183691228070176 sinks=1 missing=0
+{
+  "hand_elmore_ps": 25.84616966652053,
+  "opensta_extracted_net_delay_ps": 26.76100000000048,
+  "error_ps": -0.9148303334799479,
+  "error_percent": -3.4185207334551437,
+  "total_cap_pf": 0.0829164
+}
+{
+  "total_clock_wire_cap_pf": 323.27591755299994,
+  "hand_wire_switching_mw": 104.74139728717196,
+  "openroad_clock_switching_mw": 226.27556923544034,
+  "openroad_clock_internal_mw": 288.16139785340056,
+  "openroad_clock_total_mw": 514.4371759379283,
+  "openroad_total_mw": 1004.9226490082218,
+  "effective_clock_load_cap_pf": 698.3813865291369,
+  "ratio_measured_switching_to_wire_only": 2.1603260515520457,
+  "missing_effective_pin_and_internal_cap_pf": 375.10546897613693
+}
+{
+  "n_stages": 24,
+  "sta_data_path_ns": 4.755,
+  "sta_endpoint_wire_ns": 0.074,
+  "sta_total_incl_endpoint_wire_ns": 4.829,
+  "est_data_path_ns": 4.1833892360164615
+}
+0 _566554_ sky130_fd_sc_hd__nand2_1 sta 0.086 est 0.12207826792885829 h 3.8858059380378656
+1 _566565_ sky130_fd_sc_hd__xor2_2 sta 0.195 est 0.15897175750153092 h 1.3378199632578076
+2 _566576_ sky130_fd_sc_hd__nand2_2 sta 0.076 est 0.0688675332881968 h 1.5382735274204469
+3 _566687_ sky130_fd_sc_hd__nor4_2 sta 0.302 est 0.17399341860465115 h 2.078302325581395
+4 place31303 sky130_fd_sc_hd__buf_6 sta 0.159 est 0.08253959956709958 h 2.855270562770563
+{
+  "net": "net43212",
+  "total_cap_pf": 0.113662,
+  "path_nodes": [
+    "*333180:X",
+    "*111957:6",
+    "*111957:8",
+    "*111957:10",
+    "*111957:12",
+    "*111957:14",
+    "*111957:16",
+    "*194504:addr1[6]"
+  ],
+  "hand_elmore_ps": 73.82019625160217,
+  "opensta_extracted_net_delay_ps": 73.599999999999,
+  "error_ps": 0.2201962516031699,
+  "error_percent": 0.2991796896782306
+}
+/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_config_transfer.json
+[
+  {
+    "prediction": "fast-RNE scale path applies only when scale exponent < 12 (shift<0); scale=2^16 (exp=16, shift>=0) should show ~no gain/noise only",
+    "measured_p1_scale_exp_16": {
+      "n": 10,
+      "geomean_cycle_speedup": 0.998,
+      "total_cycles_baseline": 1087236,
+      "total_cycles_candidate": 1089366,
+      "total_cycle_ratio": 0.998
+    },
+    "measured_p1_scale_exp_neg6": {
+      "n": 240,
+      "geomean_cycle_speedup": 1.0308,
+      "total_cycles_baseline": 29787908,
+      "total_cycles_candidate": 28869617,
+      "total_cycle_ratio": 1.0318
+    },
+    "measured_p2_scale_exp_16": {
+      "n": 10,
+      "geomean_cycle_speedup": 0.9942,
+      "total_cycles_baseline": 1273198,
+      "total_cycles_candidate": 1280654,
+      "total_cycle_ratio": 0.9942
+    },
+    "measured_p2_scale_exp_neg6": {
+      "n": 240,
+      "geomean_cycle_speedup": 1.0613,
+      "total_cycles_baseline": 35469158,
+      "total_cycles_candidate": 33367537,
+      "total_cycle_ratio": 1.063
+    }
+  },
+  {
+    "prediction": "route-zero early exit only changes P3 rows with route==0; route_zero_rows=0 should not get route-zero speedup while route_zero_rows=2 gets large speedup",
+    "measured_p3_route_zero_0": {
+      "n": 10,
+      "geomean_cycle_speedup": 1.9667,
+      "total_cycles_baseline": 1942636,
+      "total_cycles_candidate": 987762,
+      "total_cycle_ratio": 1.9667
+    },
+    "measured_p3_route_zero_2": {
+      "n": 10,
+      "geomean_cycle_speedup": 12.0496,
+      "total_cycles_baseline": 3384003,
+      "total_cycles_candidate": 280840,
+      "total_cycle_ratio": 12.0496
+    }
+  },
+  {
+    "prediction": "P2 split configuration 1/2/4 changes merge overhead but keeps RNE scale calls; all split configs should improve with positive but different gains",
+    "measured_p2_splits": {
+      "splits=1": {
+        "n": 20,
+        "geomean_cycle_speedup": 1.0361,
+        "total_cycles_baseline": 2254609,
+        "total_cycles_candidate": 2171630,
+        "total_cycle_ratio": 1.0382
+      },
+      "splits=2": {
+        "n": 210,
+        "geomean_cycle_speedup": 1.0594,
+        "total_cycles_baseline": 29129686,
+        "total_cycles_candidate": 27504430,
+        "total_cycle_ratio": 1.0591
+      },
+      "splits=4": {
+        "n": 30,
+        "geomean_cycle_speedup": 1.0812,
+        "total_cycles_baseline": 6798708,
+        "total_cycles_candidate": 6282128,
+        "total_cycle_ratio": 1.0822
+      }
+    }
+  },
+  {
+    "prediction": "q22-only fast path should benefit P3 (q22 scale significand=0x800000 for all valid P3 records) and leave P1/P2 near zero except noise",
+    "measured_ablation_q22_only_by_operator": {
+      "p1": {
+        "n": 13,
+        "geomean_cycle_speedup": 1.0024,
+        "total_cycles_baseline": 1239821,
+        "total_cycles_candidate": 1239798,
+        "total_cycle_ratio": 1.0
+      },
+      "p2": {
+        "n": 16,
+        "geomean_cycle_speedup": 1.0005,
+        "total_cycles_baseline": 1862696,
+        "total_cycles_candidate": 1868578,
+        "total_cycle_ratio": 0.9969
+      },
+      "p3": {
+        "n": 23,
+        "geomean_cycle_speedup": 1.2221,
+        "total_cycles_baseline": 6770456,
+        "total_cycles_candidate": 5344484,
+        "total_cycle_ratio": 1.2668
+      }
+    }
+  },
+  {
+    "prediction": "scale-only fast path should benefit all operators when scale exponent<12, with gain absent when exponent>=12",
+    "measured_ablation_scale_only_by_operator": {
+      "p1": {
+        "n": 13,
+        "geomean_cycle_speedup": 1.0283,
+        "total_cycles_baseline": 1239821,
+        "total_cycles_candidate": 1203466,
+        "total_cycle_ratio": 1.0302
+      },
+      "p2": {
+        "n": 16,
+        "geomean_cycle_speedup": 1.0481,
+        "total_cycles_baseline": 1862696,
+        "total_cycles_candidate": 1758239,
+        "total_cycle_ratio": 1.0594
+      },
+      "p3": {
+        "n": 23,
+        "geomean_cycle_speedup": 1.3779,
+        "total_cycles_baseline": 6770456,
+        "total_cycles_candidate
+/mnt/d/student-mini-v1-gpu-resign/work/optimization/c2_bottleneck_closure.json
+{
+  "p1": {
+    "n": 330,
+    "geomean_cycle_speedup": 1.0251303875321387,
+    "total_cycles_baseline": 33787103,
+    "total_cycles_candidate": 32806772,
+    "total_cycles_saved": 980331,
+    "total_cycle_ratio": 1.0298819707101936,
+    "total_instructions_baseline": 3148963,
+    "total_instructions_candidate": 3053523,
+    "total_instructions_saved": 95440,
+    "cycles_saved_per_removed_instruction": 10.27169949706622
+  },
+  "p2": {
+    "n": 340,
+    "geomean_cycle_speedup": 1.0469399283317395,
+    "total_cycles_baseline": 40234833,
+    "total_cycles_candidate": 37999018,
+    "total_cycles_saved": 2235815,
+    "total_cycle_ratio": 1.0588387573594664,
+    "total_instructions_baseline": 3811966,
+    "total_instructions_candidate": 3589536,
+    "total_instructions_saved": 222430,
+    "cycles_saved_per_removed_instruction": 10.051769095895338
+  },
+  "p3": {
+    "n": 330,
+    "geomean_cycle_speedup": 1.8626902170667043,
+    "total_cycles_baseline": 90352037,
+    "total_cycles_candidate": 42409320,
+    "total_cycles_saved": 47942717,
+    "total_cycle_ratio": 2.1304759661319728,
+    "total_instructions_baseline": 8910929,
+    "total_instructions_candidate": 3978204,
+    "total_instructions_saved": 4932725,
+    "cycles_saved_per_removed_instruction": 9.719316807646889
+  }
+}
+{
+  "error_records": 230,
+  "baseline_error_cycles_min": 24802,
+  "baseline_error_cycles_median": 25696.0,
+  "baseline_error_cycles_max": 27032,
+  "candidate_error_cycles_median": 25563.0,
+  "ok_records": 770,
+  "baseline_ok_cycles_min": 62701,
+  "baseline_ok_cycles_median": 141982.5,
+  "baseline_ok_cycles_max": 361753,
+  "candidate_ok_cycles_median": 133436.0
+}
+{
+  "scale_only": {
+    "cycles_saved": 2133722,
+    "pct_of_p3_baseline_cycles": 31.515188932621378,
+    "instructions_saved": 217240,
+    "geomean_cycle_speedup": 1.3779191649481686
+  },
+  "q22_only": {
+    "cycles_saved": 1425972,
+    "pct_of_p3_baseline_cycles": 21.06168328986999,
+    "instructions_saved": 144572,
+    "geomean_cycle_speedup": 1.2221127299525403
+  },
+  "route_only": {
+    "cycles_saved": 286130,
+    "pct_of_p3_baseline_cycles": 4.226155520396262,
+    "instructions_saved": 29847,
+    "geomean_cycle_speedup": 1.110749718271293
+  },
+  "runtime_inline": {
+    "cycles_saved": 15946,
+    "pct_of_p3_baseline_cycles": 0.2355232793773418,
+    "instructions_saved": 2898,
+    "geomean_cycle_speedup": 1.0028613674708258
+  },
+  "final_candidate": {
+    "cycles_saved": 3647689,
+    "pct_of_p3_baseline_cycles": 53.876563114803496,
+    "instructions_saved": 375180,
+    "geomean_cycle_speedup": 2.0021547452856367
+  }
+}
+{
+  "fast_rne": {
+    "baseline_cycles": 194453,
+    "baseline_instructions": 18856,
+    "unrolled_shift_loop_instructions_removed": 9898,
+    "cycles_per_instruction_slope": 9.8,
+    "predicted_cycles": 97452.59999999999,
+    "measured_fast_rne_cycles": 98238,
+    "error_cycles": 785.4000000000087,
+    "error_percent": 0.8059302676378222,
+    "explanation": "small +0.8% miss from changed instruction mix/cache behavior and fixed command startup term"
+  },
+  "route_zero": {
+    "baseline_cycles": 338625,
+    "candidate_cycles": 28084,
+    "candidate_instructions": 1990,
+    "predicted_near_startup_floor": 25000,
+    "measured_cycles": 28084,
+    "extra_over_floor_cycles": 3084,
+    "extra_over_floor_percent": 12.335999999999991,
+    "explanation": "row still performs descriptor/validation, 16-word output writes and primitive handling"
+  }
+}
+/mnt/d/student-mini-v1-gpu-resign/work/optimization/evidence.json
+/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_summary/cost_tradeoff.json
+GPU optimization evidence verification complete.

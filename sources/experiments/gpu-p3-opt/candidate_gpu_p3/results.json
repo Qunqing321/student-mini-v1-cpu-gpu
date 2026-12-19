@@ -156,7 +156,13 @@
       "summary": "evidence/nano_open_questions/open_question_gate_summary.json"
     },
     "version_binding": "version_binding.json",
-    "release_entry": "release-entry.json"
+    "release_entry": "release-entry.json",
+    "b2_prediction_chronology": "B2_PREDICTION_CHRONOLOGY.md",
+    "d4_primary_metric": "D4_PRIMARY_METRIC.md",
+    "logs": {
+      "cleanroom": "evidence/logs/cleanroom_check.log",
+      "verify": "evidence/logs/reproduce_verify.log"
+    }
   },
   "gates": {
     "candidate_rtl_records_1000": true,

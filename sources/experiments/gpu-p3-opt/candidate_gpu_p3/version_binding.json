@@ -355,6 +355,26 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\c2_bottleneck_closure.json",
       "bytes": 14872,
       "sha256": "c50ea4633f4420c6cba01a08e80e3803cea022751854a39b2ef651fad8b2bda5"
+    },
+    "b2_prediction_chronology": {
+      "path": "B2_PREDICTION_CHRONOLOGY.md",
+      "bytes": 3051,
+      "sha256": "80ef59df328e530130172872ea2902fae88acf798bc47c7c52a2964163cae134"
+    },
+    "d4_primary_metric": {
+      "path": "D4_PRIMARY_METRIC.md",
+      "bytes": 1930,
+      "sha256": "1d07ba5b9e3ceec1af88e087a640560660085bf9cff977439ee44ec27be5f510"
+    },
+    "log_cleanroom_check": {
+      "path": "evidence/logs/cleanroom_check.log",
+      "bytes": 2161,
+      "sha256": "7cd963bc84e8ee63d05ab2243e27901255e8249d7953f92cd19587d08febaabb"
+    },
+    "log_reproduce_verify": {
+      "path": "evidence/logs/reproduce_verify.log",
+      "bytes": 25698,
+      "sha256": "4ba9c38bdd62bfaced90b1b8543bdc872e33e6ba3ac3401d992d9aa532148fa8"
     }
   }
 }

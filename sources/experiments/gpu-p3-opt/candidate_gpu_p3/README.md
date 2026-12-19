@@ -23,10 +23,17 @@ are intentionally left untouched.
 - `version_binding.json` — hardware/final-view/fatbin hashes, model/model-card and PTQ
   checkpoint hashes, test-vector hashes, toolchain/engine versions.
 - `release-entry.json` — candidate promotion record (`PROMOTE`) with all gates true.
+- `B2_PREDICTION_CHRONOLOGY.md` — B2.1 prediction formula/measurements, preserved artifact
+  timestamps and explicit no-timestamped-prereg disclosure.
+- `D4_PRIMARY_METRIC.md` — D4 primary metric selection (P3 full-session) and all three
+  required Nano times, with explicit disclosure of no separate timestamped pre-file.
+- `evidence/logs/cleanroom_check.log`, `evidence/logs/reproduce_verify.log` — actual
+  `cleanroom_bootstrap.sh check` (PASS) and `reproduce_gpu_optimization.sh verify`
+  (83/83 checks + host 1000/1000 + rebuild) run logs.
 - `results.json` — staged summary, gates, latest-update metrics and disclosures.
 - `evidence_manifest.json` — source paths, bytes and SHA-256 for every staged file.
-- `verify_staging.py` — verifies manifest, promotion status/gates, version binding and
-  key evidence numbers.
+- `verify_staging.py` — verifies manifest, promotion status/gates, version binding,
+  run logs and key evidence numbers.
 
 ## Measured highlights
 

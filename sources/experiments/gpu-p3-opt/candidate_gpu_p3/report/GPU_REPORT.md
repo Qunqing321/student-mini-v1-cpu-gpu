@@ -187,7 +187,12 @@ OpenSTA 3.1.0, Yosys `0.71+185` git `0511be530`, OpenRAM `b2b069ce119d1488cbe688
 sky130A CIEL `120b0bd69c745825a0b8b76f364043a1cd08bb6a`, Vortex v3.0.1 split parts verified by
 `scripts/verify_parts.sh`/`assemble_toolchain.sh`, frozen source/golden and official final views) and
 `all` then calls `scripts/reproduce_gpu_optimization.sh official`; `check` was run successfully in this
-workspace.  Missing Yosys is auto-downloaded from the pinned oss-cad-suite `20261202` release URL;
+workspace (logs: `work/optimization/cleanroom_check.log` -> `[cleanroom] environment check PASS`;
+staged copy `evidence/logs/cleanroom_check.log`).  `scripts/reproduce_gpu_optimization.sh verify`
+was also run end-to-end and logged to `work/optimization/reproduce_verify.log`
+(83/83 deliverable checks PASS, host functional 1000/1000, summary/ablation rebuild, final
+`GPU optimization evidence verification complete.`; staged copy `evidence/logs/reproduce_verify.log`).
+Missing Yosys is auto-downloaded from the pinned oss-cad-suite `20261202` release URL;
 missing Vortex source/toolchain split parts are downloaded from the pinned Vortex v3.0 commit
 `7fe19369587c087f902c3e2bc2add612aa910a95` and prebuilt toolchain commit
 `203a9ec5a05930e126338e4d411913844d861b35` and SHA-1-verified against the mirrored manifests in
@@ -790,6 +795,9 @@ vs measured 28,084 cycles because the row still performs descriptor/validation,
 (`work/optimization/ablation_summary/summary.json` and
 `work/optimization/ablation_summary/cost_tradeoff.json`).
 
+See `B2_PREDICTION_CHRONOLOGY.md` for the full chronology, available filesystem timestamps
+of the preserved 2026-12-15 builds/logs, and the explicit no-timestamped-prereg disclosure.
+
 **B2.3 scheme trade-off table (52-record matched subset; all 52/52 exact,
 `work/optimization/ablation_summary/cost_tradeoff.json`).**  Speed is the
 geometric-mean cycle speedup on the same 52 records; area is 0 for every option
@@ -913,6 +921,7 @@ complete; **gate-level Nano 12/12 is PASS exact** on official latency-2 final
 views (`gatesim_fast3`, read-before-write macro-conflict scheduling fix
 validated 33/33 against reference; total cycles 95,290,216, checked 95,290,120,
 0 mismatches/races; `official_latency2_evidence/nano/nano_verified_summary.json`),
+with primary-metric selection/all-three-times consolidated in `D4_PRIMARY_METRIC.md`,
 and SimX is not used as a substitute for RTL cycles.
 
 ### 4.6 Costs and side effects (D5, B4)
@@ -1119,14 +1128,14 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | A3.3 no fabrication | PASS | section 2.2; trained 256-token model outputs stored in logs; open question root5 record |
 | A3.4 explain why | PASS in this report | section 2.2 architecture/training explanation and open-question fallback explanation |
 | A3.5 real execution RTL + post-route netlist | PASS | RTL 12/12 exact + gate-level Nano 12/12 exact on official latency-2 final views (`gatesim_fast3`); open questions `root5`/`tomorrow_weather` also RTL + post-route gate replay exact; §2.2/§3.5; `official_latency2_evidence/nano/`, `nano_open_questions/open_question_gate_summary.json` |
-| A4.1 environment/commands | PASS | section 1.3; `scripts/cleanroom_bootstrap.sh` (`check|bootstrap|all` pinned ORFS/OpenROAD/OpenSTA/Yosys/OpenRAM/PDK/Vortex), `scripts/reproduce_gpu_optimization.sh` (`verify`/`full`/`official`/`env`), `scripts/verify_gpu_deliverables.py`; `SIGNOFF.md`/`STATUS.md` |
+| A4.1 environment/commands | PASS | section 1.3; `scripts/cleanroom_bootstrap.sh` (`check|bootstrap|all` pinned ORFS/OpenROAD/OpenSTA/Yosys/OpenRAM/PDK/Vortex), `scripts/reproduce_gpu_optimization.sh` (`verify`/`full`/`official`/`env`), `scripts/verify_gpu_deliverables.py`; actual run logs `evidence/logs/cleanroom_check.log` (environment check PASS) and `evidence/logs/reproduce_verify.log` (83 checks PASS + host 1000/1000 + rebuild); `SIGNOFF.md`/`STATUS.md` |
 | A4.2 seeds/input hashes | PASS | golden `gpu.jsonl` seeds/input_sha256; every board record JSON; Nano session hashes; open question image/log hashes |
 | A4.3 raw evidence | PASS | raw logs + record JSON + SHA-256 in `board_*/`, `nano_*`, `nano_open_questions/root5/`, `official_latency2_evidence/`, `evidence.json` |
 | B1.1 logical effort vs STA | PASS | section 3.1 q2 current official 24-stage table + q1 historical method check; `scripts/gpu_handcalc_q2.py`, `handcalc_q2.json`, `fullchip.rpt`; §3.4 current q2 STA equations |
 | B1.2 Elmore vs extracted | PASS | section 3.2 current q2 `net43212` +0.30% and q1 `macro_rdata[27]` -3.42% two-net validation; `scripts/gpu_elmore_q2.py`, `elmore_q2_net43212.json`, `q2_net_endpoint_fields.rpt` |
 | B1.3 alphaCV2f power | PASS with deviation explained; official latency-2 SAIF full-chip power measured | sections 3.3/3.5; `power_handcalc.json` (official views), `official_latency2_evidence/power/` |
 | B1.4 explain deviations | PASS | sections 3.1-3.5; handcalc deviations and limits explained |
-| B2.1 predict first | PASS (analytical model documented; no timestamped pre-file, chronology disclosed) | section 4.2 |
+| B2.1 predict first | PASS (analytical model documented; no timestamped pre-file, chronology disclosed) | section 4.2; `B2_PREDICTION_CHRONOLOGY.md` (formula, measurements, preserved artifact timestamps) |
 | B2.2 verify prediction | PASS | section 4.2 and board/ablation tables |
 | B2.3 compare alternatives/tradeoffs | PASS | section 4.2 full trade-off table (speed/area/power-energy/traffic/cost) + §4.4; `cost_tradeoff.json` |
 | B3.1 timing equations | PASS | section 3.4 latest official q2 setup/hold equations (+0.020/+0.055 ns); `official_latency2_evidence/fullchip_sta/fullchip.rpt` |
@@ -1142,7 +1151,7 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | D1 operator speedup (GPU) | PASS | section 4.3 final matched 1000-record RTL table; `summary_full/summary.json` |
 | D2 effective promotion (RTL + post-route) | PASS | sections 2.1/3.5; full post-route 1000×2 gate replay 2000/2000 exact + Nano gate 12/12 exact |
 | D3 attribution/ablation | PASS | section 4.4; `ablation_summary/summary.json`, `cost_tradeoff.json` |
-| D4 Nano improvement | PASS | section 4.5; full 12 RTL exact +39.68% geo; gate 12/12 exact; q00 instrumented full-session +40.31% (1.4031x; uninstrumented SimX 1.4067x), first token +50.68%, per-token +30.90%; SimX +39.48% |
+| D4 Nano improvement | PASS | section 4.5 and `D4_PRIMARY_METRIC.md` (primary P3 full-session selected per checklist, disclosure of no separate timestamped pre-file, all three times); full 12 RTL exact +39.68% geo; gate 12/12 exact; q00 instrumented full-session +40.31% (1.4031x; uninstrumented SimX 1.4067x), first token +50.68%, per-token +30.90%; SimX +39.48% |
 | D5 costs reported fully | PASS with measurement boundaries disclosed | section 4.6; area 0, full-chip measured power/energy on 30 candidate + 3 paired workloads, traffic/cycles, regressions, disclosures |
 
 ### 5.1 Main deviation numbers (B1.4 summary)

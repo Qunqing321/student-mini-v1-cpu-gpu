@@ -68,7 +68,8 @@
       "q00_full_session_speedup": 1.4031,
       "q00_first_token_speedup": 1.5068,
       "q00_per_token_speedup": 1.309,
-      "summary": "evidence/official_latency2_evidence/nano/nano_verified_summary.json"
+      "summary": "evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+      "primary_metric_selection_document": "D4_PRIMARY_METRIC.md"
     },
     "power": {
       "scope": "full-chip hierarchical (q0..q3 blocks + top/glue); OpenRAM SRAM internal_power excluded",
@@ -108,7 +109,11 @@
     "handcalc_q2": "evidence/handcalc_q2.json",
     "elmore_q2": "evidence/elmore_q2_net43212.json",
     "format_config_transfer": "evidence/format_config_transfer.json",
-    "c2_bottleneck_closure": "evidence/c2_bottleneck_closure.json"
+    "c2_bottleneck_closure": "evidence/c2_bottleneck_closure.json",
+    "b2_prediction_chronology": "B2_PREDICTION_CHRONOLOGY.md",
+    "d4_primary_metric": "D4_PRIMARY_METRIC.md",
+    "logs_cleanroom": "evidence/logs/cleanroom_check.log",
+    "logs_verify": "evidence/logs/reproduce_verify.log"
   },
   "disclosures": [
     "power measured on 30 candidate workloads + 3 paired seed-01 baseline/candidate workloads, not all 1000",
