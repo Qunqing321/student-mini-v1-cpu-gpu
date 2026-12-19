@@ -1,0 +1,6 @@
+PROBE driver=rebuffer43535/X load=core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro/addr1[6] net=net43212
+ARRIVAL_PIN rebuffer43535/X
+ARRIVAL_PIN core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro/addr1[6]
+--- report_net ---
+--- report_checks to load with fields ---
+endpoint: 

@@ -200,6 +200,66 @@ def main() -> int:
               close(rows['final_candidate'].get('geomean_cycle_ratio'), 0.7215179117136995))
         check('cost tradeoff area 0 for all', all(close(r.get('area_delta_percent'), 0.0) for r in rows.values()))
 
+    # 7b. Clean-room bootstrap, q2 hand calculations, C1/C2/C4 validation tables
+    boot = R / 'scripts/cleanroom_bootstrap.sh'
+    if boot.is_file():
+        bt = boot.read_text(errors='replace')
+        check('cleanroom bootstrap pinned commits/versions',
+              all(x in bt for x in ['aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5',
+                                    'b2b069ce119d1488cbe6883b2240bceb5c7ce29a',
+                                    '120b0bd69c745825a0b8b76f364043a1cd08bb6a',
+                                    '26Q2-1164-g08f67ee5ec', 'scripts/reproduce_gpu_optimization.sh']))
+    else:
+        errors.append('missing scripts/cleanroom_bootstrap.sh')
+    hq2 = load(OPT / 'handcalc_q2.json')
+    if hq2:
+        check('q2 logical-effort handcalc stages/totals',
+              hq2.get('n_stages') == 24 and close(hq2.get('sta_data_path_ns'), 4.755, 1e-6)
+              and close(hq2.get('sta_endpoint_wire_ns'), 0.074, 1e-6)
+              and close(hq2.get('est_data_path_ns'), 4.1833892360164615, 1e-6),
+              f"stages={hq2.get('n_stages')} sta={hq2.get('sta_data_path_ns')} est={hq2.get('est_data_path_ns')}")
+        check('q2 logical-effort table complete cells',
+              len(hq2.get('stages', [])) == 24 and all(r.get('c_in_pf') and r.get('h') and r.get('est_delay_ns') for r in hq2.get('stages', [])))
+    eq2 = load(OPT / 'elmore_q2_net43212.json')
+    if eq2:
+        check('q2 Elmore net43212 vs OpenSTA +0.30%',
+              eq2.get('net') == 'net43212' and close(eq2.get('total_cap_pf'), 0.113662, 1e-6)
+              and close(eq2.get('hand_elmore_ps'), 73.82019625160217, 1e-4)
+              and close(eq2.get('opensta_extracted_net_delay_ps'), 73.6, 1e-3)
+              and close(eq2.get('error_percent'), 0.2991796896782306, 1e-3),
+              f"hand={eq2.get('hand_elmore_ps')} sta={eq2.get('opensta_extracted_net_delay_ps')} err%={eq2.get('error_percent')}")
+    fmt = load(OPT / 'format_config_transfer.json')
+    if fmt:
+        p1 = fmt.get('full_board_by_operator_scale_format', {}).get('p1', {})
+        p2 = fmt.get('full_board_by_operator_scale_format', {}).get('p2', {})
+        p3 = fmt.get('full_board_p3_by_route_zero_rows', {})
+        sp = fmt.get('full_board_p2_by_splits', {})
+        q22 = fmt.get('ablation_52_by_variant_and_condition', {}).get('q22_only', {}).get('by_operator', {})
+        check('format/config scale-exponent prediction verified',
+              close(p1.get('scale=65536,exponent=16,fast_shift_loop=no', {}).get('geomean_cycle_speedup'), 0.9980432142929717, 1e-5)
+              and close(p1.get('scale=0.015625,exponent=-6,fast_shift_loop=yes', {}).get('geomean_cycle_speedup'), 1.0308396658686005, 1e-5)
+              and close(p2.get('scale=65536,exponent=16,fast_shift_loop=no', {}).get('geomean_cycle_speedup'), 0.9941667613394448, 1e-5)
+              and close(p2.get('scale=0.015625,exponent=-6,fast_shift_loop=yes', {}).get('geomean_cycle_speedup'), 1.0612760700788368, 1e-5))
+        check('format/config route-zero and split predictions verified',
+              close(p3.get('route_zero_rows=2/2,q22_pow2=True', {}).get('geomean_cycle_speedup'), 12.049575366711855, 1e-4)
+              and close(p3.get('route_zero_rows=0/2,q22_pow2=True', {}).get('geomean_cycle_speedup'), 2.122269659836556, 1e-4)
+              and set(sp) == {'splits=1', 'splits=2', 'splits=4'}
+              and close(sp['splits=4'].get('geomean_cycle_speedup'), 1.0812, 2e-3))
+        check('q22-only ablation P3 positive / P1 P2 near noise',
+              close(q22.get('p3', {}).get('geomean_cycle_speedup'), 1.2221127299525403, 1e-5)
+              and abs(q22.get('p1', {}).get('geomean_cycle_speedup', 0) - 1.0) < 0.01
+              and abs(q22.get('p2', {}).get('geomean_cycle_speedup', 0) - 1.0) < 0.01)
+    c2 = load(OPT / 'c2_bottleneck_closure.json')
+    if c2:
+        check('C2 bottleneck closure totals/predictions',
+              c2.get('full_board_by_operator', {}).get('p3', {}).get('total_cycles_saved') == 47942717
+              and close(c2.get('predictions', {}).get('fast_rne', {}).get('error_percent'), 0.8059302676378222, 1e-4)
+              and c2.get('predictions', {}).get('route_zero', {}).get('measured_cycles') == 28084
+              and close(c2.get('error_floor', {}).get('baseline_error_cycles_median'), 25696.0, 1e-6)
+              and close(c2.get('p3_52_overlap', {}).get('overlap_percent'), 5.1508, 5e-2))
+    q2probe = OPT / 'q2_net_endpoint_fields.rpt'
+    check('q2 OpenSTA endpoint fields report present', q2probe.is_file() and 'rebuffer43535/X' in q2probe.read_text(errors='replace'))
+
     # 8. Total evidence index
     ev = load(OPT / 'evidence.json')
     if ev:
@@ -266,7 +326,8 @@ def main() -> int:
     for rel, needles in [
         ('GPU_REPORT.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000',
                            '12/12', '11,344', 'GPU_FULLCHIP_SIGNOFF_PASS', '323.275917553',
-                           '104.741397', '514.437176']),
+                           '104.741397', '514.437176', '73.820 ps', '4.183 ns',
+                           '1.2221x', 'cleanroom_bootstrap.sh']),
         ('SIGNOFF.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000', '12/12']),
         ('STATUS.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000', '12/12']),
     ]:

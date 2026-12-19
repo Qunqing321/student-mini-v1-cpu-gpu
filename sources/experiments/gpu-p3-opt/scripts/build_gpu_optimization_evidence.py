@@ -71,6 +71,14 @@ def main():
         R / 'scripts/run_nano_activity_traces.py', R / 'scripts/finalize_official_evidence.py',
         R / 'scripts/verify_full_results.py', R / 'scripts/compile_planA_gate_sim.py',
         R / 'scripts/run_student_mini_gpu_fullchip_sta.py',
+        R / 'scripts/cleanroom_bootstrap.sh', R / 'scripts/gpu_handcalc_q2.py',
+        R / 'scripts/gpu_elmore_q2.py', R / 'scripts/q2_delay_probe.tcl',
+        R / 'scripts/run_q2_delay_probe.sh',
+        R / 'scripts/analyze_format_config_transfer.py', R / 'scripts/analyze_c2_bottleneck.py',
+        R / 'scripts/replay_open_question_gate.py',
+        OPT / 'handcalc_q2.json', OPT / 'elmore_q2_net43212.json',
+        OPT / 'format_config_transfer.json', OPT / 'c2_bottleneck_closure.json',
+        OPT / 'q2_delay_probe.log', OPT / 'q2_net_endpoint_fields.rpt',
         OPT / 'nano_open_questions/root5/manifest.json',
         OPT / 'nano_open_questions/root5/record.json',
         OPT / 'nano_open_questions/root5/run.log',
@@ -83,6 +91,15 @@ def main():
         if p.is_file():
             files[str(p)] = dict(sha256=sha(p), bytes=p.stat().st_size)
     for p in sorted((OPT / 'official_latency2_evidence').rglob('*')):
+        if p.is_file():
+            files[str(p)] = dict(sha256=sha(p), bytes=p.stat().st_size)
+    for p in [
+        OPT / 'nano_open_questions/open_question_gate_summary.json',
+        OPT / 'nano_open_questions/root5/gate_replay/replay_record.json',
+        OPT / 'nano_open_questions/root5/gate_replay/gatesim.json',
+        OPT / 'nano_open_questions/tomorrow_weather/gate_replay/replay_record.json',
+        OPT / 'nano_open_questions/tomorrow_weather/gate_replay/gatesim.json',
+    ]:
         if p.is_file():
             files[str(p)] = dict(sha256=sha(p), bytes=p.stat().st_size)
     prev = load_json(OPT / 'evidence.json', {}) or {}

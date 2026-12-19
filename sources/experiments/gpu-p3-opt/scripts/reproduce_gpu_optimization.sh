@@ -6,7 +6,8 @@
 #   scripts/reproduce_gpu_optimization.sh verify    # self-contained evidence/doc checks; full checks when inputs exist
 #   scripts/reproduce_gpu_optimization.sh full      # rebuild device variants + RTL boards + 52-record ablation (slow)
 #   scripts/reproduce_gpu_optimization.sh official  # rerun the official latency-2 chain: STA, activity traces,
-#                                                   # gate replay 1000x2 + Nano 12/12, SAIF power, evidence copies
+#                                                   # gate replay 1000x2 + Nano 12/12, SAIF power, hand calcs, evidence copies
+# Clean-room prerequisite/install entry: scripts/cleanroom_bootstrap.sh {check|bootstrap|all}
 #
 # Clean-room notes (see GPU_REPORT.md section 1.3):
 #   * Canonical workspace path expected by the frozen helper scripts:
@@ -134,6 +135,11 @@ if [ "$MODE" = "official" ]; then
   python3 scripts/verify_full_results.py
   python3 scripts/finalize_official_evidence.py
   python3 scripts/gpu_power_handcalc.py
+  python3 scripts/gpu_handcalc_q2.py
+  scripts/run_q2_delay_probe.sh
+  python3 scripts/gpu_elmore_q2.py
+  python3 scripts/analyze_format_config_transfer.py
+  python3 scripts/analyze_c2_bottleneck.py
   python3 scripts/build_gpu_cost_tradeoff.py
   python3 scripts/build_gpu_optimization_evidence.py
 
@@ -201,6 +207,16 @@ if [ -f work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0b
   python3 scripts/gpu_handcalc.py
   python3 scripts/spef_elmore_macro_rdata27.py
   python3 scripts/gpu_power_handcalc.py
+fi
+if [ -f work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.spef ]; then
+  python3 scripts/gpu_handcalc_q2.py
+  if [ -f work/optimization/q2_net_endpoint_fields.rpt ]; then
+    python3 scripts/gpu_elmore_q2.py
+  fi
+fi
+if [ -f work/optimization/inputs.bin ] && [ -f work/optimization/summary_full/records.json ]; then
+  python3 scripts/analyze_format_config_transfer.py
+  python3 scripts/analyze_c2_bottleneck.py
 fi
 if [ -f work/optimization/board_baseline/records/0000-c0.json ] && [ -f work/optimization/summary_full/records.json ]; then
   python3 scripts/build_gpu_optimization_evidence.py

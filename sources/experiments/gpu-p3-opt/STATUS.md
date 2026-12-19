@@ -80,8 +80,10 @@ writes to the source repository `D:\student-mini-v1-cpu-gpu` or to
   `work/optimization/nano_open_questions/{root5,tomorrow_weather}/{record.json,manifest.json,run.log,image.bin}`；
   模型输出按训练模式 fallback（如实拒绝/不编造，原因见报告 §2.2），进程在输出完整
   `STUDENT_NATIVE_GPU_COMPLETE`/`status=0`/PERF 后于 CHIP uninitialize teardown 以 signal 11 退出，已披露。
-- 复现入口：`scripts/reproduce_gpu_optimization.sh verify|full|official`；报告 `GPU_REPORT.md`；
-  签核 `SIGNOFF.md`。
+- 复现入口：`scripts/cleanroom_bootstrap.sh check|bootstrap|all`（固定工具/PDK 版本与输入校验）+
+  `scripts/reproduce_gpu_optimization.sh verify|full|official`；自包含校验 `scripts/verify_gpu_deliverables.py`
+  当前 74 项 PASS；最新 q2 手算/迁移验证证据在 `work/optimization/{handcalc_q2,elmore_q2_net43212,format_config_transfer,c2_bottleneck_closure}.json`。
+  报告 `GPU_REPORT.md`；签核 `SIGNOFF.md`。
 
 ## 工具链与环境
 

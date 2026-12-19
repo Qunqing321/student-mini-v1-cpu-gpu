@@ -96,7 +96,14 @@ inputs and were not modified.
   `/mnt/d/open-soc-ai-labs-vortex-tools` 与 `third_party/`（Verilator 5.046、riscv32-unknown-elf-gcc 12.2.0、
   LLVM/clang 20.1.8、chipStar、POCL、Mesa、sv2v v0.0.13、libc32/libcrt32）；
   预构建分包由 `scripts/verify_parts.sh` / `scripts/assemble_toolchain.sh` 校验重组。
-- 复现模式与 clean-room 前置条件见 `GPU_REPORT.md` §1.3 与 `scripts/reproduce_gpu_optimization.sh`。
+- 复现与 clean-room 入口：`scripts/cleanroom_bootstrap.sh`（`check|bootstrap|all`，固定 ORFS
+  `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`、OpenROAD `26Q2-1164-g08f67ee5ec`、OpenSTA 3.1.0、
+  Yosys `0.71+185`、OpenRAM `b2b069ce119d1488cbe6883b2240bceb5c7ce29a`、sky130A CIEL
+  `120b0bd69c745825a0b8b76f364043a1cd08bb6a`、Vortex v3.0.1 分包校验）与
+  `scripts/reproduce_gpu_optimization.sh`（`verify|full|official|env`）；详见 `GPU_REPORT.md` §1.3。
+- 当前官方 q2 视图手算与迁移验证：`scripts/gpu_handcalc_q2.py`（24 级逻辑努力）、
+  `scripts/gpu_elmore_q2.py`（`net43212`，+0.30%）、`scripts/analyze_format_config_transfer.py`、
+  `scripts/analyze_c2_bottleneck.py`；证据和表格见 `GPU_REPORT.md` §3.1/§3.2/§4.8。
 
 ## 历史记录（已被官方 latency-2 结果取代）
 

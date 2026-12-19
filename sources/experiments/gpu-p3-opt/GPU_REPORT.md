@@ -178,7 +178,14 @@ latency-2 raw-boundary + GPU fault wrapper.  Heavy scratch artifacts are written
 workspace under `/mnt/e/planA_gate_lat2_full` (override `GPU_LAT2_BASE`) and
 `/mnt/e/planA_nano_traces`.
 
-**One-command entry.**  `scripts/reproduce_gpu_optimization.sh` supports:
+**One-command entry and pinned clean-room bootstrap.**  `scripts/cleanroom_bootstrap.sh`
+(`check|bootstrap|all`, options `--install-system`, `--rebuild-physical`) validates or installs the pinned
+dependencies (ORFS `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`, OpenROAD `26Q2-1164-g08f67ee5ec`,
+OpenSTA 3.1.0, Yosys `0.71+185` git `0511be530`, OpenRAM `b2b069ce119d1488cbe6883b2240bceb5c7ce29a`,
+sky130A CIEL `120b0bd69c745825a0b8b76f364043a1cd08bb6a`, Vortex v3.0.1 split parts verified by
+`scripts/verify_parts.sh`/`assemble_toolchain.sh`, frozen source/golden and official final views) and
+`all` then calls `scripts/reproduce_gpu_optimization.sh official`; `check` was run successfully in this
+workspace.  `scripts/reproduce_gpu_optimization.sh` supports:
 - `env` — checks/prints tool and input availability;
 - `verify` — runs the self-contained `scripts/verify_gpu_deliverables.py` (works offline in a
   clean checkout of this deliverable snapshot: recomputes/cross-checks every official evidence
@@ -194,8 +201,10 @@ workspace under `/mnt/e/planA_gate_lat2_full` (override `GPU_LAT2_BASE`) and
   evidence copies → hand calc/trade-off table → self-contained verifier.
 
 ```bash
-# Clean checkout: verify committed official evidence, docs and open-question record
+# Clean checkout: validate/install pinned environment, then verify evidence
+scripts/cleanroom_bootstrap.sh check      # validate tools/inputs/final views (bootstrap installs missing pieces)
 scripts/reproduce_gpu_optimization.sh verify
+# Full chain after bootstrap: scripts/cleanroom_bootstrap.sh all
 
 # Optional full RTL/ablation rebuild (device software variants)
 scripts/reproduce_gpu_optimization.sh full
@@ -243,6 +252,11 @@ python3 scripts/run_lat2_top_power.py --out /mnt/e/planA_gate_lat2_full/power_to
 python3 scripts/verify_full_results.py
 python3 scripts/finalize_official_evidence.py
 python3 scripts/gpu_power_handcalc.py
+python3 scripts/gpu_handcalc_q2.py
+scripts/run_q2_delay_probe.sh
+python3 scripts/gpu_elmore_q2.py
+python3 scripts/analyze_format_config_transfer.py
+python3 scripts/analyze_c2_bottleneck.py
 python3 scripts/build_gpu_cost_tradeoff.py
 python3 scripts/build_gpu_optimization_evidence.py
 python3 scripts/verify_gpu_deliverables.py
@@ -492,6 +506,52 @@ are `work/optimization/handcalc.json` and `scripts/gpu_handcalc.py`; the
 detailed q1 field report is `work/optimization/q1_endpoint_fields.rpt` (whose
 per-stage cap values agree with the hand table to ~0.1%).
 
+
+**Current official latency-2 q2 setup-path logical-effort check (B1.1).**  The same
+stage-by-stage logical-effort procedure was repeated on the current official
+latency-2 worst setup path from `official_latency2_evidence/fullchip_sta/fullchip.rpt`
+(24 standard-cell stages after q2 icache tag_store macro `dout1[77]` to q2 icache
+data_slice[5] macro `addr1[6]`), using the q2 final netlist/SPEF and sky130HD Liberty
+(`scripts/gpu_handcalc_q2.py` → `work/optimization/handcalc_q2.json`; macro output pin
+`addr1[6]` capacitance 0.00689 pF included in the last stage).
+
+| stage | cell | C_out (pF) | C_in (pF) | h | g / p | STA delay (ns) | hand t_est (ns) |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 | `_566554_` nand2_1 | 0.00903 | 0.00232 | 3.89 | 1.33 / 2.00 | 0.086 | 0.122 |
+| 1 | `_566565_` xor2_2 | 0.01092 | 0.00817 | 1.34 | 4.00 / 4.00 | 0.195 | 0.159 |
+| 2 | `_566576_` nand2_2 | 0.00682 | 0.00443 | 1.54 | 1.33 / 2.00 | 0.076 | 0.069 |
+| 3 | `_566687_` nor4_2 | 0.00894 | 0.00430 | 2.08 | 3.00 / 4.00 | 0.302 | 0.174 |
+| 4 | `place31303` buf_6 | 0.01319 | 0.00462 | 2.86 | 1.00 / 2.00 | 0.159 | 0.083 |
+| 5 | `_566809_` nand3_4 | 0.00948 | 0.00878 | 1.08 | 1.67 / 3.00 | 0.075 | 0.082 |
+| 6 | `_566821_` o22ai_4 | 0.00791 | 0.00832 | 0.95 | 2.00 / 3.00 | 0.127 | 0.083 |
+| 7 | `place29747` buf_6 | 0.03338 | 0.00462 | 7.23 | 1.00 / 2.00 | 0.161 | 0.157 |
+| 8 | `_543513_` a22oi_2 | 0.01073 | 0.00426 | 2.52 | 2.00 / 2.00 | 0.096 | 0.120 |
+| 9 | `_543514_` o22ai_4 | 0.02502 | 0.00832 | 3.01 | 2.00 / 3.00 | 0.223 | 0.153 |
+| 10 | `place29325` buf_12 | 0.18443 | 0.00919 | 20.07 | 1.00 / 2.00 | 0.212 | 0.375 |
+| 11 | `place29316` buf_12 | 0.01444 | 0.00919 | 1.57 | 1.00 / 2.00 | 0.256 | 0.061 |
+| 12 | `wire42926` buf_16 | 0.17379 | 0.01364 | 12.74 | 1.00 / 2.00 | 0.129 | 0.251 |
+| 13 | `place29308` buf_12 | 0.02822 | 0.00919 | 3.07 | 1.00 / 2.00 | 0.336 | 0.086 |
+| 14 | `wire42924` buf_16 | 0.03490 | 0.01364 | 2.56 | 1.00 / 2.00 | 0.117 | 0.078 |
+| 15 | `rebuffer43530` buf_16 | 0.26579 | 0.01364 | 19.49 | 1.00 / 2.00 | 0.250 | 0.365 |
+| 16 | `wire39315` buf_16 | 0.19619 | 0.01364 | 14.38 | 1.00 / 2.00 | 0.319 | 0.279 |
+| 17 | `place29307` buf_16 | 0.25371 | 0.01364 | 18.60 | 1.00 / 2.00 | 0.270 | 0.350 |
+| 18 | `wire39310` buf_16 | 0.02465 | 0.01364 | 1.81 | 1.00 / 2.00 | 0.306 | 0.065 |
+| 19 | `wire42915` buf_16 | 0.18827 | 0.01364 | 13.80 | 1.00 / 2.00 | 0.145 | 0.269 |
+| 20 | `rebuffer43532` buf_16 | 0.11756 | 0.01364 | 8.62 | 1.00 / 2.00 | 0.369 | 0.181 |
+| 21 | `place29303` buf_6 | 0.01426 | 0.00462 | 3.09 | 1.00 / 2.00 | 0.175 | 0.086 |
+| 22 | `wire39302` buf_16 | 0.14204 | 0.01364 | 10.41 | 1.00 / 2.00 | 0.170 | 0.211 |
+| 23 | `rebuffer43535` buf_8 | 0.12055 | 0.00701 | 17.20 | 1.00 / 2.00 | 0.201 | 0.326 |
+
+Total STA stage sum **4.755 ns** + endpoint wire **0.074 ns**
+= **4.829 ns** (report `15.487−10.660 = 4.827 ns`,
+2 ps rounding), versus hand logical-effort sum **4.183 ns**
+(difference **-0.646 ns,
+-13.4%**).  Largest
+per-stage misses (stage 13 place29308 (buf_12) hand 0.086 vs STA 0.336 ns (-0.250); stage 18 wire39310 (buf_16) hand 0.065 vs STA 0.306 ns (-0.241); stage 11 place29316 (buf_12) hand 0.061 vs STA 0.256 ns (-0.195); stage 20 rebuffer43532 (buf_16) hand 0.181 vs STA 0.369 ns (-0.188)): static logical effort uses lumped C_out/C_in and textbook
+g/p without slew, fanout-tree RC shielding, or compound-cell intrinsic terms, which
+is exactly why the per-stage table (not the total alone) is reported.  The earlier
+q1 table above remains as a second (historical-view) method check.
+
 ### 3.2 Long-wire Elmore check (B1.2)
 
 **B1.2 method-validation check on the earlier q1 ECO view** (supplementary to
@@ -512,6 +572,21 @@ falling arrival 8.202682 ns at `u_macro/dout1[27]` and 8.229443 ns at
 first-moment estimate and the SPEF network has distributed coupling and
 multiple non-path branches; the exact path terms are in
 `work/optimization/elmore_macro_rdata27.json`.
+
+
+**Current official latency-2 q2 output-net Elmore check (B1.2).**  On the same q2
+setup path, the final single-sink net `net43212` (driver `rebuffer43535/X` → macro
+`addr1[6]`; SPEF total cap **0.113662 pF**, 7 path resistors
+summing **805.2 ohm**, 8 path nodes) gives hand Elmore
+`T_E = Σ R_i·C_downstream(i) = 73.820 ps` (`scripts/gpu_elmore_q2.py` →
+`work/optimization/elmore_q2_net43212.json`).  OpenSTA on the q2 final view
+(`scripts/q2_delay_probe.tcl` → `work/optimization/q2_net_endpoint_fields.rpt`) gives
+driver arrival 12.8900 ns → load arrival 12.9636 ns =
+**73.600 ps** (full-chip report endpoint wire 0.074 ns), difference
+**+0.220 ps (+0.30%)**.  Contrast with q1 `macro_rdata[27]`
+(-3.42%): the q2 net is a simple single-sink chain where first-moment Elmore matches
+extracted delay to 0.3%; the q1 net's distributed branches/coupling caused the larger
+underestimate.  Both raw calculations are kept for B1.2 and C.4.
 
 ### 3.3 Power hand calculation and SAIF toggle rate (B1.3, B1.4)
 
@@ -888,6 +963,107 @@ CPU 与 GPU 共用同一数值契约和 golden vectors：CPU 侧承担参考/训
 
 **C4 — 手算模型失效边界与迁移预测（可验证）。**  逻辑努力在长线负载（阶段 0 `buf_2` 驱动 0.116 pF 线，h≈69，手算 1.215 ns vs STA 0.302 ns）和 slew/select 主导路径（阶段 11 mux2i_4 0.088 vs 0.430 ns、阶段 15 mux4_2 0.433 vs 0.701 ns）上失效：前者因固定驱动强度/斜率与 lumped h 假设不符，后者因静态逻辑努力忽略 intrinsic/select 与慢输入 slew。Elmore 比 OpenSTA 抽取延时低估 3.42%，因为一阶矩忽略分布式耦合与多分支。αCV²f 用 SPEF 线电容只得到 104.741397 mW，而 OpenROAD Clock switching 为 226.275569 mW（2.1603x，缺 375.105469 pF 引脚/内部等效电容），另有 288.161398 mW Clock internal 短路/单元内部功耗；这说明手算只能用于量级/相对趋势，不能替代带寄生、引脚电容和单元功耗模型的签核报告。**迁移到其他设计/工艺的预测**：(a) 若换工艺或时钟频率，SPEF 线电容、时钟树和引脚电容改变，αCV²f 与报告比值会变，但“wire-only 低估、Clock internal 不可忽略”的方向仍成立，可用同样 `--match clk` + SAIF TC 流程在目标视图验证；(b) fast-RNE 的收益正比于 power-of-two shift-loop 指令占比，在 RNE 循环已常量折叠或算术单元更宽的平台上预测收益下降，且对 P1/P2-heavy 负载预测总增益收缩到约 +2.5%/+4.7%（与实测 P1/P2/P3 分类吻合），对 route-zero 密集 P3 负载预测 10x 级单题加速（P3-MINI-06 实测 12.06x）；(c) 硬件/功耗迁移：软件-only 改动不增加面积，在平均功耗近似不变时能量节省 = 周期缩短比例；本次配对3 实测平均功耗仅 +0.029%、总能量 −24.498%，支持该预测（若目标平台动态功耗随数据活动显著变化，需重新测 SAIF 功耗）。以上预测均可由现有 `summary_full/records.json`、`ablation_summary/`、`power_fullchip_summary.json` 按 workload/分支复核。
 
+
+### 4.8 Measured format/config transfer and bottleneck closure (C.1, C.2, C.4)
+
+**C.1/C.4 format/config prediction → measurement validation.**  The frozen
+descriptor fields (32 u32 words per 1936-byte record, parsed at p16..p23) predict
+which branches can benefit: fast scale RNE is active only when float
+`exponent < 12` (`shift = exponent+127−139 < 0`, otherwise baseline and candidate
+both take `product << shift`); q22 fast RNE is active only when the scale
+significand is `0x800000` (exact power-of-two); route-zero exits only P3 rows with
+`route == 0.0f`; P1/P2 never call q22.  Measured RTL boards and 52-record
+ablations (`work/optimization/format_config_transfer.json`) confirm each
+out-of-sample prediction:
+
+| group/format | n | geomean speedup | total cycle ratio | predicted effect |
+|---|---:|---:|---:|---|
+| P1 scale=0.015625,exponent=-6,fast_shift_loop=yes | 240 | 1.0308x (+3.08%) | 1.0318x | fast path active (shift=-18<0), predicted positive |
+| P1 scale=1.52588e-05,exponent=-16,fast_shift_loop=yes | 10 | 1.0499x (+4.99%) | 1.0498x | fast path active, longer loop (shift=-28<0), predicted larger gain |
+| P1 scale=65536,exponent=16,fast_shift_loop=no | 10 | 0.9980x (-0.20%) | 0.9980x | shift>=0 path identical in baseline/candidate, predicted ~no gain (noise only) |
+| P2 scale=0.015625,exponent=-6,fast_shift_loop=yes | 240 | 1.0613x (+6.13%) | 1.0630x | fast path active (shift=-18<0), predicted positive |
+| P2 scale=1.52588e-05,exponent=-16,fast_shift_loop=yes | 10 | 1.0998x (+9.98%) | 1.0997x | fast path active, longer loop (shift=-28<0), predicted larger gain |
+| P2 scale=65536,exponent=16,fast_shift_loop=no | 10 | 0.9942x (-0.58%) | 0.9942x | shift>=0 path identical in baseline/candidate, predicted ~no gain (noise only) |
+| P3 normal route=non-zero rows (0/2) | 230 | 2.1223x | 2.1223x | fast-RNE only |
+| route_zero_rows=0/1,q22_pow2=True | 10 | 1.9667x (+96.67%) | 1.9667x | route-zero early exit applies only to route==0 rows |
+| route_zero_rows=0/2,q22_pow2=True | 230 | 2.1223x (+112.23%) | 2.1223x | route-zero early exit applies only to route==0 rows |
+| route_zero_rows=2/2,q22_pow2=True | 10 | 12.0496x (+1104.96%) | 12.0496x | route-zero early exit applies only to route==0 rows |
+| P2 splits config | n | geomean speedup | total cycle ratio | prediction |
+|---|---:|---:|---:|---|
+| splits=1 | 20 | 1.0361x (+3.61%) | 1.0382x | P2 split configuration |
+| splits=2 | 210 | 1.0594x (+5.94%) | 1.0591x | P2 split configuration |
+| splits=4 | 30 | 1.0812x (+8.12%) | 1.0822x | P2 split configuration |
+
+52-record ablation by operator (geomean cycle speedup, baseline vs single-define variant):
+
+| variant | P1 (n) | P2 (n) | P3 (n) |
+|---|---|---|---|
+| `scale_only` | 1.0283x (n=13) | 1.0481x (n=16) | 1.3779x (n=23) |
+| `q22_only` | 1.0024x (n=13) | 1.0005x (n=16) | 1.2221x (n=23) |
+| `route_only` | 0.9999x (n=13) | 0.9999x (n=16) | 1.1107x (n=23) |
+| `runtime_inline` | 1.0003x (n=13) | 1.0006x (n=16) | 1.0029x (n=23) |
+
+The measured scale-exponent boundary is sharp: P1/P2 records with `scale=2^16`
+(exp +16, `shift>=0`) get 0.9980x/0.9942x (no loop to remove, only layout/compile
+noise), while `scale=2^-6` gets 1.0308x/1.0613x and `scale=2^-16` gets
+1.0499x/1.0998x (longer runtime shift loop removed); route-zero rows jump from
+2.1223x (P3 normal) to 12.0496x (2/2 zero-route rows); P2 split configs 1/2/4 all
+improve (1.0361x/1.0594x/1.0812x).  `q22_only` speeds up P3 **1.2221x** while
+P1/P2 stay at 1.0024x/1.0005x (noise); `route_only` affects P3 (1.1107x) and
+leaves P1/P2 at 1.0000x; `scale_only` affects P1/P2/P3 (1.0283x/1.0481x/1.3779x).
+All valid P3 records have q22 scale `2^-6` (significand `0x800000`); if a new
+format supplies a non-power-of-two q22 significand the fast branch is skipped and
+the q22-only gain is predicted to vanish (boundary prediction, not present in the
+frozen 1000 records and disclosed as such).
+
+**C.2 bottleneck → prediction → measured closure.**  Measured full-board totals
+(`work/optimization/c2_bottleneck_closure.json`) show the serial single-thread
+kernel bottleneck is instruction execution (≈9.7–10.3 cycles per removed
+instruction), with P3 dominating cycle savings:
+
+| operator | baseline cycles | candidate cycles | cycles saved | cycle ratio | baseline instr | candidate instr | instr saved | cycles/removed instr |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P1 | 33,787,103 | 32,806,772 | 980,331 | 1.0299x | 3,148,963 | 3,053,523 | 95,440 | 10.27 |
+| P2 | 40,234,833 | 37,999,018 | 2,235,815 | 1.0588x | 3,811,966 | 3,589,536 | 222,430 | 10.05 |
+| P3 | 90,352,037 | 42,409,320 | 47,942,717 | 2.1305x | 8,910,929 | 3,978,204 | 4,932,725 | 9.72 |
+
+The empirical command/error floor from the 230 non-OK records is **24,802–27,032 cycles** (median **25,696** baseline / 25,563 candidate),
+confirming the ~25k-cycle fixed startup term used in the prediction.  On the
+52-record P3 stratified subset, single-mechanism ablations attribute baseline P3
+cycles as:
+
+| P3 expression | cycles saved | % of P3 baseline cycles | instructions saved | geomean speedup |
+|---|---:|---:|---:|---:|
+| `scale_only` | 2,133,722 | 31.52% | 217,240 | 1.3779x |
+| `q22_only` | 1,425,972 | 21.06% | 144,572 | 1.2221x |
+| `route_only` | 286,130 | 4.23% | 29,847 | 1.1107x |
+| `runtime_inline` | 15,946 | 0.24% | 2,898 | 1.0029x |
+| `final_candidate` | 3,647,689 | 53.88% | 375,180 | 2.0022x |
+
+Individual savings sum to 3,845,824 cycles vs final candidate 3,647,689
+(overlap/non-additivity 5.15%), explained by shared
+startup/output/descriptor work and interactions between removed loops.  Explicit
+prediction checks: fast-RNE predicted `194,453 − 9,898×9.8 = 97,452.6` cycles vs
+measured **98,238** (+0.81%, +785.4 cycles from mix/cache/startup);
+route-zero predicted ~25,000-cycle startup floor + descriptor/output work vs
+measured **28,084** cycles / 1,990 instructions
+(+3,084 cycles, +12.3%).
+
+**C.4 transfer/failure-boundary validation.**  Two independent Elmore nets now
+bracket the hand model: q1 `macro_rdata[27]` (multi-branch distributed coupling
+net) gives 25.846 ps hand vs 26.761 ps OpenSTA (-3.42%), while q2 `net43212`
+(single-sink chain, 0.113662 pF) gives 73.820 ps hand vs 73.600 ps OpenSTA
+(+0.30%).  Two logical-effort paths likewise bracket it: q1 historical path
+4.581 vs 4.596 ns (-0.3% total, with large cancelling stage errors) and current
+official q2 path 4.183 vs 4.829 ns (-13.4% total; slew/fanout/compound-cell terms
+missing).  The model predicts when it should fail: first-moment Elmore is reliable
+only for chain-like low-branch nets; lumped logical effort is unreliable for
+high-fanout buffers and slow-slew compound cells; wire-only αCV²f misses 2.16x
+clock switching plus clock-internal power.  Transfer predictions from the frozen
+workload distribution are directly verified in the tables above (scale exponent,
+q22 significand, route-zero rows, P2 splits, P1/P2/P3 operator mix), and the
+design/process transfer predictions are stated with testable checks in §4.7.
+
 ## 5. Checklist evidence map (GPU items)
 
 | item | status | evidence in this workspace |
@@ -905,11 +1081,11 @@ CPU 与 GPU 共用同一数值契约和 golden vectors：CPU 侧承担参考/训
 | A3.3 no fabrication | PASS | section 2.2; trained 256-token model outputs stored in logs; open question root5 record |
 | A3.4 explain why | PASS in this report | section 2.2 architecture/training explanation and open-question fallback explanation |
 | A3.5 real execution RTL + post-route netlist | PASS | RTL 12/12 exact + gate-level Nano 12/12 exact on official latency-2 final views (`gatesim_fast3`); §2.2/§3.5; `official_latency2_evidence/nano/` |
-| A4.1 environment/commands | PASS | section 1.3; `scripts/reproduce_gpu_optimization.sh` (`verify`/`full`/`official`/`env`), `scripts/verify_gpu_deliverables.py`; `SIGNOFF.md`/`STATUS.md` |
+| A4.1 environment/commands | PASS | section 1.3; `scripts/cleanroom_bootstrap.sh` (`check|bootstrap|all` pinned ORFS/OpenROAD/OpenSTA/Yosys/OpenRAM/PDK/Vortex), `scripts/reproduce_gpu_optimization.sh` (`verify`/`full`/`official`/`env`), `scripts/verify_gpu_deliverables.py`; `SIGNOFF.md`/`STATUS.md` |
 | A4.2 seeds/input hashes | PASS | golden `gpu.jsonl` seeds/input_sha256; every board record JSON; Nano session hashes; open question image/log hashes |
 | A4.3 raw evidence | PASS | raw logs + record JSON + SHA-256 in `board_*/`, `nano_*`, `nano_open_questions/root5/`, `official_latency2_evidence/`, `evidence.json` |
-| B1.1 logical effort vs STA | PASS | section 3.1 (method check on earlier q1 view) + section 3.4 current official q2 STA equations; `handcalc.json`, `q1_endpoint_fields.rpt` |
-| B1.2 Elmore vs extracted | PASS | section 3.2 (method check on earlier q1 view); `elmore_macro_rdata27.json`, `q1_delay_probe.log` |
+| B1.1 logical effort vs STA | PASS | section 3.1 q2 current official 24-stage table + q1 historical method check; `scripts/gpu_handcalc_q2.py`, `handcalc_q2.json`, `fullchip.rpt`; §3.4 current q2 STA equations |
+| B1.2 Elmore vs extracted | PASS | section 3.2 current q2 `net43212` +0.30% and q1 `macro_rdata[27]` -3.42% two-net validation; `scripts/gpu_elmore_q2.py`, `elmore_q2_net43212.json`, `q2_net_endpoint_fields.rpt` |
 | B1.3 alphaCV2f power | PASS with deviation explained; official latency-2 SAIF full-chip power measured | sections 3.3/3.5; `power_handcalc.json` (official views), `official_latency2_evidence/power/` |
 | B1.4 explain deviations | PASS | sections 3.1-3.5; handcalc deviations and limits explained |
 | B2.1 predict first | PASS (analytical model documented; no timestamped pre-file, chronology disclosed) | section 4.2 |
@@ -921,10 +1097,10 @@ CPU 与 GPU 共用同一数值契约和 golden vectors：CPU 侧承担参考/训
 | B4.1 one table one point | PASS | report organized by single-purpose tables |
 | B4.2 units not mixed | PASS | cycles vs wall seconds explicitly separated; RTL PERF cycles used; gate replay cycles reported separately as replay totals |
 | B4.3 sources/unfinished | PASS | sections 0/3.5/4.6/5 distinguish official latency-2 evidence, historical archive, and disclosures |
-| C.1 principle/formats/CPU-GPU | PASS | sections 4.1/4.7 (three operators, numeric contract/formats, CPU-GPU split, format/config transfer predictions) |
-| C.2 bottleneck + measured change | PASS | sections 4.1/4.2/4.3/4.4/4.7; instruction/cycle counts, prediction→measurement reconciliation, bottleneck attribution |
+| C.1 principle/formats/CPU-GPU | PASS | sections 4.1/4.7/4.8 (three operators, formats, CPU-GPU split, scale-exponent/q22/route-zero/split format-config prediction verification; `format_config_transfer.json`) |
+| C.2 bottleneck + measured change | PASS | sections 4.1/4.2/4.3/4.4/4.7/4.8; operator cycle/instr totals, 52-record P3 cycle attribution, startup floor and prediction-vs-measured checks; `c2_bottleneck_closure.json` |
 | C.3 experimental controls | PASS | matched local RTL builds, same inputs/seeds, one-define toggles, host verifier, reference-engine validation |
-| C.4 reflection/transfer | PASS | sections 3.1-3.5, 4.6, 4.7; hand-model failure boundaries, data-supported deviation, transfer predictions |
+| C.4 reflection/transfer | PASS | sections 3.1-3.5, 4.6, 4.7, 4.8; two-net/two-path hand-model failure boundary validation and verified design/workload transfer predictions |
 | D1 operator speedup (GPU) | PASS | section 4.3 final matched 1000-record RTL table; `summary_full/summary.json` |
 | D2 effective promotion (RTL + post-route) | PASS | sections 2.1/3.5; full post-route 1000×2 gate replay 2000/2000 exact + Nano gate 12/12 exact |
 | D3 attribution/ablation | PASS | section 4.4; `ablation_summary/summary.json`, `cost_tradeoff.json` |

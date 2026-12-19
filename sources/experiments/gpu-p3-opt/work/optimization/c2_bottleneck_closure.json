@@ -1,0 +1,417 @@
+{
+  "schema": "gpu-c2-bottleneck-closure-v1",
+  "full_board_by_operator": {
+    "p1": {
+      "n": 330,
+      "geomean_cycle_speedup": 1.0251303875321387,
+      "total_cycles_baseline": 33787103,
+      "total_cycles_candidate": 32806772,
+      "total_cycles_saved": 980331,
+      "total_cycle_ratio": 1.0298819707101936,
+      "total_instructions_baseline": 3148963,
+      "total_instructions_candidate": 3053523,
+      "total_instructions_saved": 95440,
+      "cycles_saved_per_removed_instruction": 10.27169949706622
+    },
+    "p2": {
+      "n": 340,
+      "geomean_cycle_speedup": 1.0469399283317395,
+      "total_cycles_baseline": 40234833,
+      "total_cycles_candidate": 37999018,
+      "total_cycles_saved": 2235815,
+      "total_cycle_ratio": 1.0588387573594664,
+      "total_instructions_baseline": 3811966,
+      "total_instructions_candidate": 3589536,
+      "total_instructions_saved": 222430,
+      "cycles_saved_per_removed_instruction": 10.051769095895338
+    },
+    "p3": {
+      "n": 330,
+      "geomean_cycle_speedup": 1.8626902170667043,
+      "total_cycles_baseline": 90352037,
+      "total_cycles_candidate": 42409320,
+      "total_cycles_saved": 47942717,
+      "total_cycle_ratio": 2.1304759661319728,
+      "total_instructions_baseline": 8910929,
+      "total_instructions_candidate": 3978204,
+      "total_instructions_saved": 4932725,
+      "cycles_saved_per_removed_instruction": 9.719316807646889
+    }
+  },
+  "error_floor": {
+    "error_records": 230,
+    "baseline_error_cycles_min": 24802,
+    "baseline_error_cycles_median": 25696.0,
+    "baseline_error_cycles_max": 27032,
+    "candidate_error_cycles_median": 25563.0,
+    "ok_records": 770,
+    "baseline_ok_cycles_min": 62701,
+    "baseline_ok_cycles_median": 141982.5,
+    "baseline_ok_cycles_max": 361753,
+    "candidate_ok_cycles_median": 133436.0
+  },
+  "ablation_52_attribution": {
+    "scale_only": {
+      "n": 52,
+      "p1": {
+        "n": 13,
+        "baseline_cycles": 1239821,
+        "variant_cycles": 1203466,
+        "cycles_saved": 36355,
+        "cycles_saved_percent": 2.932278127245788,
+        "baseline_instructions": 114641,
+        "variant_instructions": 111472,
+        "instructions_saved": 3169,
+        "instructions_saved_percent": 2.7642815397632607,
+        "cycles_saved_per_removed_instruction": 11.472073209214264,
+        "geomean_cycle_speedup": 1.0282908367542796
+      },
+      "p2": {
+        "n": 16,
+        "baseline_cycles": 1862696,
+        "variant_cycles": 1758239,
+        "cycles_saved": 104457,
+        "cycles_saved_percent": 5.6078393897877055,
+        "baseline_instructions": 176307,
+        "variant_instructions": 166428,
+        "instructions_saved": 9879,
+        "instructions_saved_percent": 5.603294253773248,
+        "cycles_saved_per_removed_instruction": 10.573641056787125,
+        "geomean_cycle_speedup": 1.0481165671244703
+      },
+      "p3": {
+        "n": 23,
+        "baseline_cycles": 6770456,
+        "variant_cycles": 4636734,
+        "cycles_saved": 2133722,
+        "cycles_saved_percent": 31.515188932621378,
+        "baseline_instructions": 668953,
+        "variant_instructions": 451713,
+        "instructions_saved": 217240,
+        "instructions_saved_percent": 32.47462826237419,
+        "cycles_saved_per_removed_instruction": 9.821957282268459,
+        "geomean_cycle_speedup": 1.3779191649481686
+      },
+      "all": {
+        "n": 52,
+        "baseline_cycles": 9872973,
+        "variant_cycles": 7598439,
+        "cycles_saved": 2274534,
+        "cycles_saved_percent": 23.037984607068207,
+        "baseline_instructions": 959901,
+        "variant_instructions": 729613,
+        "instructions_saved": 230288,
+        "instructions_saved_percent": 23.990807385344947,
+        "cycles_saved_per_removed_instruction": 9.876910651010908,
+        "geomean_cycle_speedup": 1.1773039344666127
+      }
+    },
+    "q22_only": {
+      "n": 52,
+      "p1": {
+        "n": 13,
+        "baseline_cycles": 1239821,
+        "variant_cycles": 1239798,
+        "cycles_saved": 23,
+        "cycles_saved_percent": 0.0018551065032774892,
+        "baseline_instructions": 114641,
+        "variant_instructions": 115052,
+        "instructions_saved": -411,
+        "instructions_saved_percent": -0.35851048054361007,
+        "cycles_saved_per_removed_instruction": -0.05596107055961071,
+        "geomean_cycle_speedup": 1.00235679695968
+      },
+      "p2": {
+        "n": 16,
+        "baseline_cycles": 1862696,
+        "variant_cycles": 1868578,
+        "cycles_saved": -5882,
+        "cycles_saved_percent": -0.31577884958146685,
+        "baseline_instructions": 176307,
+        "variant_instructions": 177473,
+        "instructions_saved": -1166,
+        "instructions_saved_percent": -0.6613464014474751,
+        "cycles_saved_per_removed_instruction": 5.044596912521441,
+        "geomean_cycle_speedup": 1.0004686783768473
+      },
+      "p3": {
+        "n": 23,
+        "baseline_cycles": 6770456,
+        "variant_cycles": 5344484,
+        "cycles_saved": 1425972,
+        "cycles_saved_percent": 21.06168328986999,
+        "baseline_instructions": 668953,
+        "variant_instructions": 524381,
+        "instructions_saved": 144572,
+        "instructions_saved_percent": 21.61168273406353,
+        "cycles_saved_per_removed_instruction": 9.863403701961653,
+        "geomean_cycle_speedup": 1.2221127299525403
+      },
+      "all": {
+        "n": 52,
+        "baseline_cycles": 9872973,
+        "variant_cycles": 8452860,
+        "cycles_saved": 1420113,
+        "cycles_saved_percent": 14.383843650742284,
+        "baseline_instructions": 959901,
+        "variant_instructions": 816906,
+        "instructions_saved": 142995,
+        "instructions_saved_percent": 14.896848737526057,
+        "cycles_saved_per_removed_instruction": 9.931207384873597,
+        "geomean_cycle_speedup": 1.0935740175055082
+      }
+    },
+    "route_only": {
+      "n": 52,
+      "p1": {
+        "n": 13,
+        "baseline_cycles": 1239821,
+        "variant_cycles": 1240010,
+        "cycles_saved": -189,
+        "cycles_saved_percent": -0.015244136048671543,
+        "baseline_instructions": 114641,
+        "variant_instructions": 114652,
+        "instructions_saved": -11,
+        "instructions_saved_percent": -0.009595171012116084,
+        "cycles_saved_per_removed_instruction": 17.181818181818183,
+        "geomean_cycle_speedup": 0.9998545609679572
+      },
+      "p2": {
+        "n": 16,
+        "baseline_cycles": 1862696,
+        "variant_cycles": 1862819,
+        "cycles_saved": -123,
+        "cycles_saved_percent": -0.006603331944665152,
+        "baseline_instructions": 176307,
+        "variant_instructions": 176297,
+        "instructions_saved": 10,
+        "instructions_saved_percent": 0.0056719245407159105,
+        "cycles_saved_per_removed_instruction": -12.3,
+        "geomean_cycle_speedup": 0.9999243896808881
+      },
+      "p3": {
+        "n": 23,
+        "baseline_cycles": 6770456,
+        "variant_cycles": 6484326,
+        "cycles_saved": 286130,
+        "cycles_saved_percent": 4.226155520396262,
+        "baseline_instructions": 668953,
+        "variant_instructions": 639106,
+        "instructions_saved": 29847,
+        "instructions_saved_percent": 4.461748433746466,
+        "cycles_saved_per_removed_instruction": 9.586558113043187,
+        "geomean_cycle_speedup": 1.110749718271293
+      },
+      "all": {
+        "n": 52,
+        "baseline_cycles": 9872973,
+        "variant_cycles": 9587155,
+        "cycles_saved": 285818,
+        "cycles_saved_percent": 2.894953728729938,
+        "baseline_instructions": 959901,
+        "variant_instructions": 930055,
+        "instructions_saved": 29846,
+        "instructions_saved_percent": 3.1092789777279117,
+        "cycles_saved_per_removed_instruction": 9.576425651678617,
+        "geomean_cycle_speedup": 1.0474914945238383
+      }
+    },
+    "runtime_inline": {
+      "n": 52,
+      "p1": {
+        "n": 13,
+        "baseline_cycles": 1239821,
+        "variant_cycles": 1240806,
+        "cycles_saved": -985,
+        "cycles_saved_percent": -0.07944695242297073,
+        "baseline_instructions": 114641,
+        "variant_instructions": 114922,
+        "instructions_saved": -281,
+        "instructions_saved_percent": -0.2451130049458745,
+        "cycles_saved_per_removed_instruction": 3.505338078291815,
+        "geomean_cycle_speedup": 1.0003027638500377
+      },
+      "p2": {
+        "n": 16,
+        "baseline_cycles": 1862696,
+        "variant_cycles": 1863936,
+        "cycles_saved": -1240,
+        "cycles_saved_percent": -0.06657017570231535,
+        "baseline_instructions": 176307,
+        "variant_instructions": 176630,
+        "instructions_saved": -323,
+        "instructions_saved_percent": -0.1832031626651239,
+        "cycles_saved_per_removed_instruction": 3.8390092879256965,
+        "geomean_cycle_speedup": 1.0006027572203788
+      },
+      "p3": {
+        "n": 23,
+        "baseline_cycles": 6770456,
+        "variant_cycles": 6754510,
+        "cycles_saved": 15946,
+        "cycles_saved_percent": 0.2355232793773418,
+        "baseline_instructions": 668953,
+        "variant_instructions": 666055,
+        "instructions_saved": 2898,
+        "instructions_saved_percent": 0.43321429158700236,
+        "cycles_saved_per_removed_instruction": 5.502415458937198,
+        "geomean_cycle_speedup": 1.0028613674708258
+      },
+      "all": {
+        "n": 52,
+        "baseline_cycles": 9872973,
+        "variant_cycles": 9859252,
+        "cycles_saved": 13721,
+        "cycles_saved_percent": 0.13897536233513452,
+        "baseline_instructions": 959901,
+        "variant_instructions": 957607,
+        "instructions_saved": 2294,
+        "instructions_saved_percent": 0.2389829784529863,
+        "cycles_saved_per_removed_instruction": 5.981255448997384,
+        "geomean_cycle_speedup": 1.00152604823188
+      }
+    },
+    "final_candidate": {
+      "n": 52,
+      "p1": {
+        "n": 13,
+        "baseline_cycles": 1239821,
+        "variant_cycles": 1205805,
+        "cycles_saved": 34016,
+        "cycles_saved_percent": 2.743621861542916,
+        "baseline_instructions": 114641,
+        "variant_instructions": 111349,
+        "instructions_saved": 3292,
+        "instructions_saved_percent": 2.8715729974441953,
+        "cycles_saved_per_removed_instruction": 10.332928311057108,
+        "geomean_cycle_speedup": 1.0247057352435334
+      },
+      "p2": {
+        "n": 16,
+        "baseline_cycles": 1862696,
+        "variant_cycles": 1761946,
+        "cycles_saved": 100750,
+        "cycles_saved_percent": 5.4088267758131225,
+        "baseline_instructions": 176307,
+        "variant_instructions": 166290,
+        "instructions_saved": 10017,
+        "instructions_saved_percent": 5.681566812435127,
+        "cycles_saved_per_removed_instruction": 10.057901567335529,
+        "geomean_cycle_speedup": 1.043955984320798
+      },
+      "p3": {
+        "n": 23,
+        "baseline_cycles": 6770456,
+        "variant_cycles": 3122767,
+        "cycles_saved": 3647689,
+        "cycles_saved_percent": 53.876563114803496,
+        "baseline_instructions": 668953,
+        "variant_instructions": 293773,
+        "instructions_saved": 375180,
+        "instructions_saved_percent": 56.08465766653263,
+        "cycles_saved_per_removed_instruction": 9.722503864811557,
+        "geomean_cycle_speedup": 2.0021547452856367
+      },
+      "all": {
+        "n": 52,
+        "baseline_cycles": 9872973,
+        "variant_cycles": 6090518,
+        "cycles_saved": 3782455,
+        "cycles_saved_percent": 38.31120575332273,
+        "baseline_instructions": 959901,
+        "variant_instructions": 571412,
+        "instructions_saved": 388489,
+        "instructions_saved_percent": 40.47177781875423,
+        "cycles_saved_per_removed_instruction": 9.736324580618756,
+        "geomean_cycle_speedup": 1.3859669784563893
+      }
+    }
+  },
+  "p3_52_cycle_attribution": {
+    "scale_only": {
+      "cycles_saved": 2133722,
+      "pct_of_p3_baseline_cycles": 31.515188932621378,
+      "instructions_saved": 217240,
+      "geomean_cycle_speedup": 1.3779191649481686
+    },
+    "q22_only": {
+      "cycles_saved": 1425972,
+      "pct_of_p3_baseline_cycles": 21.06168328986999,
+      "instructions_saved": 144572,
+      "geomean_cycle_speedup": 1.2221127299525403
+    },
+    "route_only": {
+      "cycles_saved": 286130,
+      "pct_of_p3_baseline_cycles": 4.226155520396262,
+      "instructions_saved": 29847,
+      "geomean_cycle_speedup": 1.110749718271293
+    },
+    "runtime_inline": {
+      "cycles_saved": 15946,
+      "pct_of_p3_baseline_cycles": 0.2355232793773418,
+      "instructions_saved": 2898,
+      "geomean_cycle_speedup": 1.0028613674708258
+    },
+    "final_candidate": {
+      "cycles_saved": 3647689,
+      "pct_of_p3_baseline_cycles": 53.876563114803496,
+      "instructions_saved": 375180,
+      "geomean_cycle_speedup": 2.0021547452856367
+    }
+  },
+  "p3_52_overlap": {
+    "sum_individual_cycles_saved": 3845824,
+    "final_candidate_cycles_saved": 3647689,
+    "overlap_percent": 5.15195183138906,
+    "note": "individual ablations each toggle one mechanism; combined final candidate is non-additive due to shared common startup/output path and interacting loop counts"
+  },
+  "prediction_cases": {
+    "P3-MINI-01": {
+      "ordinal": 660,
+      "case_id": "P3-MINI-01",
+      "seed": 1,
+      "baseline_cycles": 194453,
+      "candidate_cycles": 99007,
+      "baseline_instructions": 18856,
+      "candidate_instructions": 9040,
+      "speedup": 1.9640328461623926,
+      "instruction_speedup": 2.0858407079646017,
+      "n_seeds": 10
+    },
+    "P3-MINI-06": {
+      "ordinal": 710,
+      "case_id": "P3-MINI-06",
+      "seed": 1,
+      "baseline_cycles": 338625,
+      "candidate_cycles": 28084,
+      "baseline_instructions": 33448,
+      "candidate_instructions": 1990,
+      "speedup": 12.057577268195415,
+      "instruction_speedup": 16.808040201005024,
+      "n_seeds": 10
+    }
+  },
+  "predictions": {
+    "fast_rne": {
+      "baseline_cycles": 194453,
+      "baseline_instructions": 18856,
+      "unrolled_shift_loop_instructions_removed": 9898,
+      "cycles_per_instruction_slope": 9.8,
+      "predicted_cycles": 97452.59999999999,
+      "measured_fast_rne_cycles": 98238,
+      "error_cycles": 785.4000000000087,
+      "error_percent": 0.8059302676378222,
+      "explanation": "small +0.8% miss from changed instruction mix/cache behavior and fixed command startup term"
+    },
+    "route_zero": {
+      "baseline_cycles": 338625,
+      "candidate_cycles": 28084,
+      "candidate_instructions": 1990,
+      "predicted_near_startup_floor": 25000,
+      "measured_cycles": 28084,
+      "extra_over_floor_cycles": 3084,
+      "extra_over_floor_percent": 12.335999999999991,
+      "explanation": "row still performs descriptor/validation, 16-word output writes and primitive handling"
+    }
+  }
+}
