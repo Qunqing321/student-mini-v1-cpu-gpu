@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "HOLD",
+  "status": "PROMOTE",
   "kind": "gpu-p3-software-candidate-results",
   "platform": "gpu",
   "operator": "p3",
@@ -84,16 +84,25 @@
     "nano_rtl_geomean_cycle_speedup": 1.3968249843113167,
     "gate_power_candidate_30_exact": true,
     "candidate_block_energy_delta_percent": -24.811291823899918,
-    "candidate_block_average_power_delta_percent": -0.005773170881917533
+    "candidate_block_average_power_delta_percent": -0.005773170881917533,
+    "gate_full_replay_exact": 2000,
+    "gate_full_replay_mismatched_cycles": 0,
+    "gate_full_replay_races": 0,
+    "nano_gate_exact_pass": 12,
+    "candidate_fullchip_power_30_avg_mw": 1005.4376863185774,
+    "candidate_fullchip_energy_30_total_mj": 30.64838237472062,
+    "paired3_fullchip_power_delta_percent": 0.029433251404253902,
+    "paired3_fullchip_total_energy_delta_percent": -24.498299554103475,
+    "paired3_fullchip_mean_energy_delta_percent": -17.184214372731812
   },
   "latest_update": {
     "date": "2026-12-19",
-    "kind": "official-latency-2-re-signoff",
+    "kind": "official-latency-2-full-resignoff-and-replay-closure",
     "report": "report/GPU_REPORT.md (section 2026-12-19)",
     "evidence_dir": "evidence/official_latency2_evidence/",
     "physical_signoff": {
       "status": "GPU_FULLCHIP_SIGNOFF_PASS",
-      "setup_wns_ns": 0.020,
+      "setup_wns_ns": 0.02,
       "hold_wns_ns": 0.055,
       "setup_tns_ns": 0.0,
       "hold_tns_ns": 0.0,
@@ -104,40 +113,77 @@
       "completion": "evidence/official_latency2_evidence/completions/fullchip_sta.json"
     },
     "gate_replay_official_latency2": {
-      "candidate_exact": 30,
-      "baseline_exact": 3,
+      "baseline_exact": 1000,
+      "candidate_exact": 1000,
+      "total_exact": 2000,
       "mismatched_cycles": 0,
       "races": 0,
       "all_outputs_match_golden": true,
-      "summary": "evidence/official_latency2_evidence/gate/replay_summary.json"
+      "total_cycles": 284412526,
+      "total_checked_cycles": 284396526,
+      "summary": "evidence/official_latency2_evidence/gate/replay_full_verified_summary.json",
+      "engine_validation": "evidence/official_latency2_evidence/gate/replay_engine_validation.json",
+      "samples_summary": "evidence/official_latency2_evidence/gate/replay_summary.json"
     },
-    "block_power_official_latency2": {
-      "candidate_30_workloads_avg_block_power_mw": 1004.229098,
-      "candidate_30_workloads_total_block_energy_mj": 30.611542,
-      "paired3_energy_delta_percent": -24.498,
-      "paired3_power_delta_percent": 0.029,
-      "scope": "q0..q3 blocks only; top-level/full-chip total power not measured"
-    }
+    "nano_gate_replay_official_latency2": {
+      "expected_questions": 12,
+      "exact_questions": 12,
+      "total_cycles": 95290216,
+      "total_checked_cycles": 95290120,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "all_tokens_match_rtl_summary": true,
+      "summary": "evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+      "engine_validation": "evidence/official_latency2_evidence/gate/replay_engine_nano_validation.json"
+    },
+    "power_official_latency2": {
+      "candidate_30_workloads_avg_block_power_mw": 1004.2290978507177,
+      "candidate_30_workloads_avg_top_glue_mw": 1.2085884678596652,
+      "candidate_30_workloads_avg_fullchip_power_mw": 1005.4376863185774,
+      "candidate_30_workloads_total_fullchip_energy_mj": 30.64838237472062,
+      "paired3_power_delta_percent": 0.029433251404253902,
+      "paired3_total_energy_delta_percent": -24.498299554103475,
+      "paired3_mean_energy_delta_percent": -17.184214372731812,
+      "scope": "full-chip hierarchical q0..q3 blocks + top/glue; OpenRAM SRAM internal_power excluded",
+      "summary": "evidence/official_latency2_evidence/power/power_fullchip_summary.json"
+    },
+    "open_questions_gate_replay": {
+      "all_exact": true,
+      "questions": [
+        "root5",
+        "tomorrow_weather"
+      ],
+      "summary": "evidence/nano_open_questions/open_question_gate_summary.json"
+    },
+    "version_binding": "version_binding.json",
+    "release_entry": "release-entry.json"
   },
   "gates": {
     "candidate_rtl_records_1000": true,
     "candidate_nano_12_sessions_rtl": true,
     "candidate_gate_level_samples_exact": true,
+    "candidate_full_postroute_replay_1000": true,
+    "candidate_gate_level_nano": true,
     "candidate_block_power_30": true,
+    "candidate_top_level_power": true,
     "candidate_official_latency2_resignoff": true,
-    "candidate_full_postroute_replay_1000": false,
-    "candidate_gate_level_nano": false,
-    "candidate_top_level_power": false,
-    "promote": false
+    "candidate_open_question_gate_replay": true,
+    "promote": true
   },
-  "holds": [
-    "official latency-2 final views full 1000x2 gate-level replay not run; exact samples are 30 candidate + 3 baseline",
-    "gate-level Nano full 12-session replay not run; only q00 first 6000-cycle prefix exact (checked=5992, mismatched=0, races=0)",
-    "top-level/glue and full-chip total power not measured; block-only q0..q3 power is reported",
-    "old Dec-15 latency-3 / old physical-view results are historical diagnostics superseded by the official latency-2 re-signoff",
-    "candidate release/promotion remains HOLD; central release.json/data/candidates.json not modified"
-  ],
+  "holds": [],
   "evidence_manifest": "evidence_manifest.json",
   "report": "report/GPU_REPORT.md",
-  "note": "Staging package copied read-only from D:/student-mini-v1-gpu-resign for future integration; updated 2026-12-19 with official latency-2 re-signoff evidence; all residual HOLDS remain explicit."
+  "note": "Staged latest 2026-12-19 official latency-2 GPU candidate evidence and closure; candidate status PROMOTE; central baseline release.json/data/candidates.json remain untouched baseline package.",
+  "updated": "2026-12-19",
+  "historical_note": "Old Dec-15 latency-3 / old physical-view results are historical diagnostics superseded by the official latency-2 re-signoff.",
+  "disclosures": [
+    "power measured on 30 candidate workloads + 3 paired seed-01 baseline/candidate workloads, not all 1000",
+    "OpenRAM SRAM internal_power excluded (macro leakage and pin capacitance retained)",
+    "compact replay engines gatesim_fast2/gatesim_fast3 validated 33/33 against reference engine; omit SAIF/toggle counters",
+    "gatesim_fast3 read-before-write macro scheduling applies only to same-macro same-address same-edge conflicts needed by Nano traces",
+    "full memory-request counters for candidate board not measured (output word count unchanged; instruction fetch reduced)",
+    "old Dec-15 latency-3 / old-ECO-view results archived as historical diagnostics only"
+  ],
+  "release_entry": "release-entry.json",
+  "version_binding": "version_binding.json"
 }

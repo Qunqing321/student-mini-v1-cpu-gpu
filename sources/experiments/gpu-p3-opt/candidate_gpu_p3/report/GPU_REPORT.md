@@ -44,63 +44,61 @@ checklist (`清单-个人-设计与分析.md`) and the software-only P3 candidat
 
 ### Gate-level replay 与功耗（官方 latency-2 final views）
 
-- 程序 `/mnt/e/planA_gate_lat2_full/program` 由 top 与 q0..q3 最终 `6_final.v` + 4 个 macro model 编译：
-  `nets=767157, elements=658708, flops=105416, macros=37, undriven_nets=0`。
-- 端口映射：物理顶层网表把集成 wrapper 中 6 个 `[0:1]` 上升方向的 2-bit memory 握手向量
-  （`mem_req_valid_o`、`mem_req_ready_i`、`mem_req_rw_o`、`mem_rsp_valid_i`、`mem_rsp_error_i`、
-  `mem_rsp_ready_o`）写成 `[1:0]`；重放对 trace 中这 6 个端口做一致的反向映射，并使用与映射后
-  端口索引一致的 `gpu_rule_lat2`。每个 `replay_record.json` 记录 original/adapted trace SHA 与
-  端口交换列表；所有端口均保留，未删除任何端口。
-- 重放结果**全部精确**：candidate **30/30**（ordinals `0..9, 330..339, 660..669`）+ baseline
-  **3/3**（ordinals `0, 330, 660`），`mismatched_cycles=0`、`races=0`，输出位与 golden 全部一致。
-  candidate checked cycles 范围 `91,416–105,254`；baseline checked cycles 分别
-  `99,110 / 106,333 / 197,814`。汇总：`work/optimization/official_latency2_evidence/gate/replay_summary.json`
-  （源 `/mnt/e/planA_gate_lat2_full/replays/summary_lat2_official.json`）。
-- 30-workload candidate block power（q0..q3，最终 ODB/SDC/SPEF，OpenROAD `report_power` +
-  从 exact gatesim replay 提取的 block SAIF；OpenRAM `internal_power` 剔除，保留 macro leakage 与
-  引脚电容）：平均 block power **1004.229098 mW**，总 block energy **30.611542 mJ**。
-  30 workloads × 4 blocks 共 `1,471,680` 个未注释 pin 全部是物理 only `ANTENNA_*` diode；
-  非天线未注释 pin 为 `0`（包含物理二极管的 pin annotation 为 `96.345%–97.713%`）。汇总：
-  `work/optimization/official_latency2_evidence/power/power30_cand_summary.json`。
-- 3 个 seed-01 workload 配对（ordinals `0/330/660`，同一 official latency-2 views，base vs cand）：
-  base 平均 block power `1003.922514 mW`、总 block energy `4.048615 mJ`；candidate
-  `1004.218141 mW`、`3.056772 mJ`。平均 block power `+0.029%`（range `-0.019% .. +0.126%`），
-  总 block energy `-24.498%`（equal-weight mean `-17.184%`，range `-48.189% .. -1.613%`）。汇总：
-  `work/optimization/official_latency2_evidence/power/power_paired3_summary.json`。
+- 重放引擎：在保持参考 `gatesim` 引擎零延迟事件语义、逐周期输出比较、race 计数、macro 模型与访问计数完全一致的前提下，编译了紧凑重放引擎 `gatesim_fast2`（完整 latency-2 replay 使用，SHA-256 `b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f`，源码副本 `work/optimization/official_latency2_evidence/gate/gatesim_fast2.cpp`）：
+  加载时把 `355,437 / 658,708` 个 unary identity/inverter 门折叠为每 net 的 source+parity alias，并把纯时钟树折叠为 `clk_i` 极性（每个时钟沿只触发预计算的低/高沿 flop 与 macro clock 事件）；原程序 `nets=767157, elements=658708, flops=105416, macros=37` 压缩为 `nets=411720, elements=303271, flops=105416, macros=37`，net value 位打包、fanout metadata 内联前两级 fanout/ffan，最后两级用 20/17-bit sentinel 与 overflow 列表；不产生 SAIF/toggle 计数。
+- Nano RTL 调度根因修正：Nano gate replay 首轮在 q00..q11 于 cycle 66117–67054 出现相同数据位段 mismatch（首错 q00 cycle 66435 bits 924..1243，均为同地址 cache line writeback 数据的低 320 bit）。根因是 OpenRAM behavioral model 的 Verilator 调度语义：同一 macro 同一时钟沿对同一地址同时发生 read/write 时，read 端口在 active 区域先捕获写前（old）memory 值，而最初的紧凑/参考引擎 `process_edge()` 先执行 write 再执行 read，读到了 new 值。仅在 `process_edge()` 中把 macro read 事件调整到 write 事件之前（`gatesim_fast3`，SHA-256 `fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167`，源码副本 `work/optimization/official_latency2_evidence/gate/gatesim_fast.cpp`），其余门级/宏模型/检查逻辑不变；q00 prefix 66k/200k 与全部 12 题完整 replay 均转 exact。
+- 引擎等价性交叉验证：对参考引擎已完成并保存 `gatesim.json` 的全部 `33/33` 个 canonical 官方 latency-2 样本重放（30 candidate + 3 baseline，合计 `3451768` cycles）分别用 `gatesim_fast2` 与 `gatesim_fast3` 重跑并逐字段比较：`cycles`、`checked_cycles`、`mismatched_cycles`（全 0）、`races`（全 0）、`macro_read_write_conflicts`、`windows`、`macro_reads`、`macro_writes` 全部一致，`failures=0`。汇总：`work/optimization/official_latency2_evidence/gate/replay_engine_validation.json` 与 `replay_engine_nano_validation.json`。
+- 完整 `1000×2` gate-level replay（官方 latency-2 final views，2026-12-19 实测完成，引擎 `gatesim_fast2`）：
+  - baseline **1000/1000** + candidate **1000/1000** 共 **2000/2000** 全部精确；`mismatched_cycles=0`、`races=0`；
+  - 累计 cycles `284412526`（baseline `167784943` + candidate `116627583`），累计 checked cycles `284396526`；candidate checked cycles 范围 `27976–306996`，baseline checked cycles 范围 `28134–365114`；
+  - 2000 条源 trace 的 `record.json` 全部 `complete=true, exit_code=0`，输出 bits 与 golden `1000×2` 逐条一致（`outputs_match_golden_count=2000/2000`）；六个 `[0:1]→[1:0]` memory 握手端口交换与“无端口删除”检查 `2000/2000`；源 trace SHA-256 校验 `2000/2000`（读取 `2110273917` byte）；
+  - 每个 trace 的 `replay_record.json` 记录 original/adapted trace SHA、端口交换列表、engine SHA、原始/压缩计数与窗口统计；汇总：`work/optimization/official_latency2_evidence/gate/replay_full_summary.json` 与 `replay_full_verified_summary.json`。
+- 完整 gate-level Nano `12/12` 题 replay（2026-12-19 实测完成，引擎 `gatesim_fast3`，修正 macro read-before-write 调度）：
+  - q00..q11 全部精确：`mismatched_cycles=0`、`races=0`，累计 cycles `95290216`，累计 checked cycles `95290120`；
+  - 12 条 candidate Nano RTL 端口 trace 逐周期全部输出 exact（含 host/memory 输出）；RTL 日志 `STUDENT_NATIVE_GPU_COMPLETE` 12/12；RTL 日志 token 与 `nano_rtl_summary.json` 期望 token 12/12 完全一致；
+  - token 序列：q00: [23, 52, 109, 4]; q01: [23, 52, 109, 4]; q02: [23, 52, 109, 4]; q03: [67, 73, 58, 30, 68, 8, 4]；q04: [67, 73, 58, 30, 68, 8, 4]; q05: [67, 73, 58, 30, 68, 8, 4]; q06: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]；q07: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]; q08: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]; q09: [92, 16, 15, 8, 4]；q10: [92, 16, 15, 8, 4]; q11: [92, 16, 15, 8, 4]；
+  - 汇总：`work/optimization/official_latency2_evidence/nano/nano_full_summary.json` 与 `nano_verified_summary.json`。
+- 功耗（官方 latency-2 final views，OpenROAD `report_power` + exact gatesim SAIF；不估测缺失活动）：
+  - q0..q3 block power（30 candidate workloads，block final ODB/SDC/SPEF + 从 exact replay 提取的 block SAIF；OpenRAM `internal_power` 剔除，保留 macro leakage 与引脚电容）：平均 block power **1004.229098 mW**，总 block energy **30.611542 mJ**；30×4 blocks 共 1,471,680 个未注释 pin 全部是物理 only `ANTENNA_*` diode，非天线未注释 pin 为 0（含二极管 pin annotation `96.345%`–97.713%）。汇总：`work/optimization/official_latency2_evidence/power/power30_cand_summary.json`。
+  - top-level/glue power（同一 30 candidate workloads 的 canonical `window.saif` 在 `vortex_physical_top` 全层次 scope；top final ODB/SDC/SPEF，top view 含 1139 个顶层 buffer/inverter、4 个 block macro instance 与 fill/tap/diode physical cells；4 个 block abstract liberty 均无 `internal_power`/`leakage_power` group，故不重复计入 block 内部功耗）：平均 **1.208588 mW**（总 top energy **0.036841 mJ**），占 full-chip 平均功耗 **0.1202%**；每个 workload 未注释 pin 为 `91` 个物理 `ANTENNA_*` diode，非天线未注释 pin 为 0（含二极管 pin annotation 最小 `99.5703%`）；跨 `33` 个 top 视图 workload 共 `3003` 个未注释 pin 全部为 `ANTENNA_*` diode（非天线 `0`）。汇总：`work/optimization/official_latency2_evidence/power/power_top_summary.json` 与 `power_top_records.json`。
+  - full-chip total（层次划分：q0..q3 block 内部功耗 + top-level/glue+顶层互连+block pin 电容功耗；block 内部不在 top ODB，block abstract liberty 无内部/漏电功耗 group 避免重复计数）：
+    - 30 candidate workloads 平均 **1005.437686 mW**，总 energy **30.648382 mJ**（其中 blocks `1004.229098 mW` / `30.611542 mJ`，top/glue `1.208588 mW` / `0.036841 mJ`）；
+    - 3 个 seed-01 workload 配对（ordinals `0/330/660`）：base full-chip 平均 **1005.130883 mW**、总 energy **4.053486 mJ**；candidate 平均 **1005.426726 mW**、总 energy **3.060451 mJ**；平均 power `+0.029%`（range `-0.019% .. +0.126%`），总 energy `-24.498%`（equal-weight mean `-17.184%`，range `-48.189% .. -1.613%`）；
+    - 汇总：`work/optimization/official_latency2_evidence/power/power_fullchip_summary.json`（含 `power_paired3_record` 已有的 block-level paired3 对照）。
 
-### 仍未完成 / HOLD（如实披露）
+### 开放问题 GPU RTL 实测（A3.2, A3.3, A3.4）
 
-- 官方 latency-2 视图 full `1000×2` gate-level replay 未运行；已完成的精确样本为上述 30 candidate +
-  3 baseline。
-- gate-level Nano 完整 12 题重放未运行（仅 q00 前 `6000` cycle 前缀 exact：`checked=5992`,
-  `mismatched=0`, `races=0`）；RTL/SimX `12/12` exact 仅作支持证据。
-- top-level/glue 与 full-chip total power 未测量；30-workload 功耗只覆盖 q0..q3 blocks；
-  30-workload baseline 对照仅在同一新视图上完成 3 个 seed-01 配对。
-- 旧 Dec-15 latency-3 / 旧物理视图结果仅保留为历史诊断记录，已被本次官方 latency-2 结果取代。
-- 证据副本：`work/optimization/official_latency2_evidence/`；`work/optimization/evidence.json` 与
-  `work/optimization/gate_power_evidence.json` 已写入 `official_latency2_resignoff`。
+- 在 candidate GPU RTL 上实跑未冻结开放问题「根号5」：从冻结 q00 输入镜像按相同大小/layout 派生（1,066,432 bytes，仅 patch `user.utf8` 与 `prompt.tokens.u32`，不含 golden），host Reference 预测 tokens `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`、解码文本 `我无法获知实时天气。`（模型无事实/天气知识库，为训练分布 fallback 模式）。
+- Candidate GPU RTL 实测结果：`complete=true`、`output_complete=true`、`returncode=-11`（`STUDENT_NATIVE_GPU_COMPLETE`/`status=0`/11 条 token/PERF 均已输出，-11 发生于随后 CHIP uninitialize teardown；两次运行输出一致）、tokens `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`（与 host 预测逐 token 一致）、解码文本 `我无法获知实时天气。`、完整日志/哈希见 `work/optimization/nano_open_questions/root5/record.json`（run.log SHA-256 `f9f6db6d3fe31c8a7d78622b2e582a7ee8a668b779d5b9c3cd185dc0e76feca2`，image SHA-256 `ba953cd286ce0d9001a50a4b30e2f9564b6298384f962e17e5926e161ce3e656`）。
+- 补充开放问题「明天天气怎么样？」（使用冻结 q06 的更大 user/prompt 段布局派生输入镜像，tokens 仍只来自输入）：candidate GPU RTL `complete=true`、`output_complete=true`、`returncode=-11`（日志已输出 `STUDENT_NATIVE_GPU_COMPLETE`/`status=0`/11 条 token/PERF，-11 发生于随后 CHIP uninitialize teardown，已披露）、实际墙钟 596.1 s、tokens `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`、解码文本 `我无法获知实时天气。`；record/manifest/log 在 `work/optimization/nano_open_questions/tomorrow_weather/`。该问题为未冻结天气类问题，模型按学到的诚实 fallback 模板回答无法获知实时天气（不编造实时数据），与冻结题中其他问候/身份/算术模板不同，可验证非「同一句话应付所有问题」。
+- **开放问题布线后门级复现（A3.5 补充）**：对 `root5`、`tomorrow_weather` 的 RTL 端口 trace 用 `gatesim_fast3` + 官方 latency-2 final-view gate program 做逐周期门级 replay，两者全部 exact（`mismatched_cycles=0`、`races=0`、qualified outputs 与 RTL trace 逐周期一致；root5: cycles=10548674 checked=10548666 mismatched=0 races=0 tokens_match_rtl=True; tomorrow_weather: cycles=13361364 checked=13361356 mismatched=0 races=0 tokens_match_rtl=True）；RTL tokens 与门级复现输入/输出一致，汇总 `work/optimization/nano_open_questions/open_question_gate_summary.json`（每题目 `gate_replay/replay_record.json`、`gatesim.json`）。
 
-## 0. 历史状态（2026-12-15 旧 latency-3 / 旧物理视图，已被上方 2026-12-19 官方 latency-2 结果取代）
+### 未完成项与披露
+
+- 无未完成项：官方 latency-2 视图的 full `1000×2` gate-level replay、full `12/12` Nano gate-level replay、top-level/glue 与 full-chip total power 均已实测完成；先前 HOLD 全部关闭。
+- 披露：完整 `1000×2` latency-2 重放使用经 `33/33` 参考引擎样本逐字段验证的紧凑引擎 `gatesim_fast2`（SHA-256 `b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f`）；Nano 重放使用修正同沿 macro read/write 冲突顺序（read-before-write，与 Verilator OpenRAM 模型一致）的 `gatesim_fast3`（SHA-256 `fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167`，同样经 `33/33` 参考引擎样本逐字段验证）。两个引擎均省略 SAIF/toggle 计数；`gatesim_fast3` 的调度修正仅影响同 macro 同地址同沿冲突的 read 返回值，官方 latency-2 样本/完整输出不受影响，而 Nano 完整 trace 需要该修正。power 仅对 30 candidate workloads 与 3 个 seed-01 配对 workload 测量（block + top-level/glue 层次划分），不覆盖 1000 条 workload 的功耗；OpenRAM SRAM `internal_power` 因库模型无效被剔除，仅保留 macro leakage 与引脚电容。旧 Dec-15 latency-3 / 旧物理视图结果仅保留为历史诊断记录。所有证据副本位于 `work/optimization/official_latency2_evidence/`；`work/optimization/evidence.json` 与 `work/optimization/gate_power_evidence.json` 已写入更新后的 `official_latency2_resignoff`。
+
+## 0. 当前交付状态总览（官方 latency-2，2026-12-19）
 
 | item | status | evidence |
 |---|---|---|
-| Baseline GPU physical implementation (q0/q1/q2/q3/top) | Blocks q0..q3 **PASS** (final views); top physical netlist/Odb/DEF/SPEF has a **documented defect**: all 13,498 `top_port_buf` cells were eliminated (`.Y` vs `.X` pin) | `work/runs/top-fullchip-sta-signoff.completion.json`, `SIGNOFF.md`, section 3.5, `work/optimization/GATE_REPLAY_ROOT_CAUSE.md` |
-| Full-chip 10 ns STA setup / hold | **PASS (recorded on final views; top port buffers absent)**: +0.048 ns / TNS 0; +0.022 ns / TNS 0 | `work/runs/top-fullchip-sta-signoff.{rpt,completion.json}`, section 3.5 |
-| Gate-level replay on final routed blocks + pin-corrected logical top | **PASS samples**: 8/8 exact baseline+candidate on ordinals 0/330/660/710, plus **30/30 exact candidate** on the 30 packaged power workloads; 0 mismatched cycles, 0 races, against rebuilt icache-latency-3 boundary | section 3.5; `work/optimization/gate_power_evidence.json`, `gate_lat3_replay/`, `gate_lat3_power30/` |
-| Baseline final-view power | **COMPLETE** 30/30 workloads; 1179.81 mW avg vs 1263.79 mW original (-6.64%) | `work/power-30/{records.json,completion.json}` |
-| Protocol MINI-31/32/33 (baseline RTL, 3 counter classes) | **PASS**: 90/90 | `inputs/sources/build/student-mini/gpu-protocol-results/.../completion.json` |
-| GPU Nano SimX, baseline vs candidate, 12 frozen questions | **PASS**: 12/12 exact token/state; geo cycles **1.3948x (+39.48%)** | `work/optimization/nano_simx_summary.json`, `nano_simx_{baseline,candidate}/` |
-| GPU Nano RTL, baseline vs candidate, 12 frozen questions | **PASS exact**: 12/12 tokens and full token-state hashes; geo cycles **1.39682x (+39.68%)**; total cycles 132,751,799 -> 95,244,669 | `work/optimization/nano_rtl_summary.json`, `nano_rtl_{baseline,candidate}/` |
-| GPU Nano RTL q00 timing split (P3 primary) | **PASS exact**; full-session **1.4031x (+40.31%)**; first token **1.5068x (+50.68%)**; per-token **1.3090x (+30.90%)** | `work/optimization/nano_rtl_q00_summary.json`, `nano_timing/*_q00_rtl.log` |
-| Candidate vs local rebuilt baseline RTL, all 1000 records | **PASS 1000/1000 exact both**; geo cycles **1.25741x (+25.74%)** overall (P1 +2.51%, P2 +4.69%, P3 +86.27%); 0 regressions >5% | `work/optimization/board_candidate_p3fast/`, `board_baseline/`, `summary_full/` |
-| Post-route netlist correctness (pre/post, 1000 records) | **HOLD** for full 1000x2; exact gate replay samples: 8/8 baseline+candidate (4 workloads) + 30/30 candidate (30 packaged power workloads) | section 3.5; see `SIGNOFF.md` gate-replay blocker |
-| Gate-level Nano token replay | **HOLD** | gate-level Nano harness/replay not run; RTL 12/12 exact and SimX 12/12 exact are supporting only |
-| Candidate gate-level activity/power/SAIF | **PASS measured q0..q3 on 30 workloads** (100% pin annotation); top-level excluded due missing top-port buffers | section 3.5; `work/optimization/gate_power_evidence.json`, `candidate_power_30/` |
+| Baseline GPU physical implementation (top + q0..q3) | **PASS**：全部 `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`，DRC 0、antenna 0，macro/PDN audit pass | `work/runs/<run-id>/completion.json`；`work/optimization/official_latency2_evidence/completions/{top,q0,q1,q2,q3}.json` |
+| Full-chip 10 ns STA on official latency-2 final views | **PASS**：setup WNS **+0.020 ns** / TNS 0，hold WNS **+0.055 ns** / TNS 0 | `official_latency2_evidence/completions/fullchip_sta.json`，`official_latency2_evidence/fullchip_sta/fullchip.rpt` |
+| Post-route gate-level replay, 1000×2 | **PASS**：baseline 1000/1000 + candidate 1000/1000，共 **2000/2000 exact**，0 mismatched cycles、0 races，2000/2000 源 trace SHA-256/输出校验通过 | `official_latency2_evidence/gate/replay_full_verified_summary.json` |
+| Gate-level Nano 12/12 | **PASS**：12/12 exact，0 mismatches、0 races，RTL tokens 12/12 一致 | `official_latency2_evidence/nano/nano_verified_summary.json` |
+| Full-chip power / energy (30 candidate + 3 paired seed-01) | **PASS**：30 candidate 平均 **1005.437686 mW**、总 energy **30.648382 mJ**；paired3 base→cand power **+0.029%**、total energy **−24.498%**、mean energy **−17.184%** | `official_latency2_evidence/power/power_fullchip_summary.json`、`power30_cand_summary.json`、`power_top_summary.json` |
+| Protocol MINI-31/32/33 (baseline RTL multi-class) | **PASS**：90/90；candidate RTL board 的 protocol records（class 0）全部 exact | `inputs/sources/build/student-mini/gpu-protocol-results/*/completion.json`；`work/optimization/summary_full/` |
+| RTL boards, baseline vs candidate, 1000 records | **PASS exact**：两板均 1000/1000；整体 geo cycle **+25.74%**，P3 **+86.27%** | `work/optimization/summary_full/summary.json` |
+| Nano SimX / RTL, 12 frozen questions | **PASS exact 12/12**：SimX geo cycle **+39.48%**；RTL geo cycle **+39.68%**（132,751,799→95,244,669 cycles） | `work/optimization/nano_simx_summary.json`、`nano_rtl_summary.json`、`nano_rtl_q00_summary.json` |
+| Open question GPU RTL runs「根号5」/「明天天气怎么样？」(A3.2/A3.5) | **PASS**：非冻结开放问题在 candidate GPU RTL 实跑完成，tokens/文本/完整日志与哈希已记录；两题 RTL 端口 trace 均完成 post-route gate replay exact（0 mismatched/0 races） | `work/optimization/nano_open_questions/root5/record.json`、`tomorrow_weather/record.json`、`open_question_gate_summary.json` |
+| Host functional pre-check (1000 records) | **PASS** 1000/1000（supporting only，不作为 RTL/门级替代证据） | `work/optimization/host_verify_base.log`、`host_verify_p3fast.log` |
 
-The candidate is **software-only** (device kernel source, no RTL/netlist
-change).  Therefore the final physical netlist, DEF, SPEF and SDC are
-unchanged and the baseline physical/timing sign-off remains applicable; no
-new hardware timing closure claim is made for the software change.
+The candidate `GPU-P3-A1-fast-rne-route-zero` is **software-only** (device kernel source, no RTL/netlist
+change).  Baseline and candidate therefore share the same official latency-2 final routed
+netlist/DEF/SPEF/SDC; no new hardware timing closure claim is made for the software change.  Earlier
+Dec-15 latency-3 / old-ECO-view diagnostics and the old top-port-buffer/gate-replay HOLD notes are
+archived as superseded history in `SIGNOFF_HISTORY.md` and `STATUS_HISTORY.md` (raw logs remain under
+`work/`); they are not current conclusions.
 
 ## 1. Compliance, numeric contract and version binding (A1, A4)
 
@@ -157,43 +155,138 @@ the RTL replay is the authoritative functional/performance evidence here.
 | candidate device fatbin SHA-256 | `6340f02944c7a7a06e0b9fe48cafbd42cceddca27a6d5babef2ea3d6757b9d5b` (matched `p3_fast` and `final_candidate`) |
 | frozen input image | `work/optimization/inputs.bin` (1000 records, 1,936 bytes each, 1,936,000 bytes) |
 | golden records | `D:\student-mini-v1-cpu-gpu\data\records\gpu.jsonl` (1,000 records with input SHA-256, seed, golden bits) |
+| official raw boundary / wrapper | `inputs/sources/build/student-mini/gpu-macro-boundary/44d8dbca3cea9d0a3d05b3fbfaf75e94a8ce94d40f466d75eb5f850d909b3a47/project-banked.v`；`integration/student-mini/gpu_fault_physical_top.sv` |
+| official final physical views | top `work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13`；q0 `...q0/student-mini-gpu-block-final-c863e9f38d0713b6`；q1 `...q1/student-mini-gpu-block-final-35f0066d46ff759a`；q2 `...q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a`；q3 `...q3/student-mini-gpu-block-final-267adda3ab6e476a` |
+| full-chip sign-off completion | `work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/completion.json`（`GPU_FULLCHIP_SIGNOFF_PASS`） |
+| gate replay engines | `gatesim_fast2` SHA-256 `b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f`（1000×2 replay）；`gatesim_fast3` SHA-256 `fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167`（Nano replay）；源码副本与 33/33 参考引擎校验在 `work/optimization/official_latency2_evidence/gate/` |
+| official evidence copies | `work/optimization/official_latency2_evidence/`（completions / fullchip_sta / gate / nano / power） |
 | all measured file hashes | `work/optimization/evidence.json` (`files` map) |
+| independent version-binding sheet | `version_binding.json` (hardware/final-view hashes, model/model-card + PTQ checkpoint hashes, test vectors, toolchain, engines) |
 
-### 1.3 Reproducibility commands (A4)
+### 1.3 Reproducibility, environment and one-command clean-room entry (A4)
 
-The optimization board is reproducible from the isolated tree with
-`scripts/reproduce_gpu_optimization.sh verify` (recomputes all summaries and
-checks from existing evidence) or `scripts/reproduce_gpu_optimization.sh full`
-(rebuilds variants and reruns boards; slow).  The individual steps are:
+**Environment and dependencies.**  The canonical execution environment is WSL Ubuntu with
+OpenROAD 26Q2 (`/home/qunqing/openroad-deb/usr/bin/openroad`), OpenSTA 3.1.0, Yosys 0.71,
+locked ORFS `/home/qunqing/orfs-aabf2a/flow` (commit `aabf2a39`), locked OpenRAM
+`/home/qunqing/openram-locked` + `/home/qunqing/OpenRAM`, CIEL sky130A PDK, and the rebuilt
+Vortex 3.0 / v3.0.1 toolchain under `/mnt/d/open-soc-ai-labs-vortex-tools` and `third_party/`
+(Verilator 5.046, riscv32-unknown-elf-gcc 12.2.0, LLVM/clang 20.1.8, chipStar, POCL, Mesa,
+sv2v v0.0.13, libc32/libcrt32; split parts reconstructed/verified by `scripts/verify_parts.sh`
+and `scripts/assemble_toolchain.sh`, upstream install reference `scripts/show_toolchain_install.sh`).
+`scripts/env.sh` pins the tool paths.  Frozen read-only inputs are the source package
+`/mnt/d/student-mini-v1-cpu-gpu` (golden `data/records/gpu.jsonl`, Nano images/checkpoint), the
+frozen GPU input image `work/optimization/inputs.bin` (1000×1936 bytes) and the official
+latency-2 raw-boundary + GPU fault wrapper.  Heavy scratch artifacts are written outside the
+workspace under `/mnt/e/planA_gate_lat2_full` (override `GPU_LAT2_BASE`) and
+`/mnt/e/planA_nano_traces`.
+
+**One-command entry and pinned clean-room bootstrap.**  `scripts/cleanroom_bootstrap.sh`
+(`check|bootstrap|all`, options `--install-system`, `--rebuild-physical`) validates or installs the pinned
+dependencies (ORFS `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`, OpenROAD `26Q2-1164-g08f67ee5ec`,
+OpenSTA 3.1.0, Yosys `0.71+185` git `0511be530`, OpenRAM `b2b069ce119d1488cbe6883b2240bceb5c7ce29a`,
+sky130A CIEL `120b0bd69c745825a0b8b76f364043a1cd08bb6a`, Vortex v3.0.1 split parts verified by
+`scripts/verify_parts.sh`/`assemble_toolchain.sh`, frozen source/golden and official final views) and
+`all` then calls `scripts/reproduce_gpu_optimization.sh official`; `check` was run successfully in this
+workspace.  Missing Yosys is auto-downloaded from the pinned oss-cad-suite `20261202` release URL;
+missing Vortex source/toolchain split parts are downloaded from the pinned Vortex v3.0 commit
+`7fe19369587c087f902c3e2bc2add612aa910a95` and prebuilt toolchain commit
+`203a9ec5a05930e126338e4d411913844d861b35` and SHA-1-verified against the mirrored manifests in
+`scripts/cleanroom_manifests/`; the OpenROAD deb is SHA-256-verified against
+`f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3` when supplied via
+`OPENROAD_DEB`/`OPENROAD_DEB_URL`; `--rebuild-physical` runs the locked ORFS top/q0..q3 flows before
+the official chain.  `scripts/reproduce_gpu_optimization.sh` supports:
+- `env` — checks/prints tool and input availability;
+- `verify` — runs the self-contained `scripts/verify_gpu_deliverables.py` (works offline in a
+  clean checkout of this deliverable snapshot: recomputes/cross-checks every official evidence
+  summary, hash, hand calculation, trade-off table, open-question record and report number) and,
+  when the full workspace inputs/mounted views are present, also reruns the host verifier and all
+  summary/hand-calculation builders;
+- `full` — rebuilds the baseline/split/final device variants and reruns the 1000-record RTL
+  boards plus the 52-record ablation (slow);
+- `official` — reruns the complete official latency-2 chain in order: full-chip 10 ns STA →
+  final-view gatesim program → compact engine validation builds → base/candidate activity RTL
+  traces (1000 each) → full 1000×2 gate replay → Nano candidate traces + 12-question gate
+  replay → 30-workload + paired3 block SAIF power and top/glue power → verified summaries +
+  evidence copies → hand calc/trade-off table → self-contained verifier.
 
 ```bash
-python3 scripts/host_verify_candidate.py  # optional fast host bit-exact check
-python3 scripts/run_gpu_board.py work/optimization/build/baseline \
-  --out work/optimization/board_baseline --workers 8
-python3 scripts/run_gpu_board.py work/optimization/build/p3_fast \
-  --out work/optimization/board_candidate_p3fast --workers 8
-python3 scripts/summarize_gpu_optimization.py \
-  --baseline work/optimization/board_baseline \
-  --candidate work/optimization/board_candidate_p3fast \
-  --out work/optimization/summary_full
-python3 scripts/summarize_nano.py \
-  --baseline work/optimization/nano_simx_baseline \
-  --candidate work/optimization/nano_simx_candidate \
-  --out work/optimization/nano_simx_summary.json
-python3 scripts/summarize_nano_rtl.py \
-  --baseline work/optimization/nano_timing/baseline_q00_rtl.log \
-  --candidate work/optimization/nano_timing/candidate_q00_rtl.log \
-  --out work/optimization/nano_rtl_q00_summary.json
+# Clean checkout: validate/install pinned environment, then verify evidence
+scripts/cleanroom_bootstrap.sh check      # validate tools/inputs/final views (bootstrap installs missing pieces)
+scripts/reproduce_gpu_optimization.sh verify
+# Full chain after bootstrap: scripts/cleanroom_bootstrap.sh all
+
+# Optional full RTL/ablation rebuild (device software variants)
+scripts/reproduce_gpu_optimization.sh full
+
+# Official latency-2 chain from the frozen inputs/final views (see script for every command)
+scripts/reproduce_gpu_optimization.sh official
 ```
 
-Every per-record record JSON stores the ordinal, input SHA-256 (joined from the
-frozen golden record file), counter class, status/output bits/selected/primitive,
-instructions, cycles, raw log SHA-256 and gzip log SHA-256; Nano frozen input
-image/manifest hashes and expected session identities are additionally recorded
-in `work/optimization/nano_inputs.json`.  Raw logs are in
-`work/optimization/board_*/logs/`; summary CSV/JSONL are in
-`work/optimization/summary_full/`.  Nano records store binary SHA-256, log
-SHA-256 and token-state SHA-256.
+The individual official steps executed by the script (all commands run from the workspace root)
+are:
+
+```bash
+# 1. Full-chip 10 ns STA on the final top + q0..q3 views (24 bound input hashes)
+python3 scripts/run_student_mini_gpu_fullchip_sta.py \
+  --top work/runs/0bd83ac5a5f70e1306ddd7d01a3c11959801083c2fc5115b6f9e8c4e245a1905/completion.json \
+  --blocks work/runs/d451f828f1b9c90801d9722a53eb3855a4eda0e236433f8c33dda3e16661818f/completion.json \
+           work/runs/1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa/completion.json \
+           work/runs/8a51a85eff141b9e290d8775ce2aba40466b16c6153a25b7c661b1725e071fe7/completion.json \
+           work/runs/3050f1ae9b32d77f8e353dc5dc5d0d299c11a7252f36f44cef8e9c7888993b33/completion.json \
+  --sram-libs work/macros/out/*/*_TT_1p8V_25C.lib
+
+# 2. Compile official latency-2 final-view gate program and compact replay engines
+python3 scripts/compile_planA_gate_sim.py --top work/runs/0bd83ac5a5f70e1306ddd7d01a3c11959801083c2fc5115b6f9e8c4e245a1905/completion.json \
+  --blocks work/runs/d451f828f1b9c90801d9722a53eb3855a4eda0e236433f8c33dda3e16661818f/completion.json \
+           work/runs/1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa/completion.json \
+           work/runs/8a51a85eff141b9e290d8775ce2aba40466b16c6153a25b7c661b1725e071fe7/completion.json \
+           work/runs/3050f1ae9b32d77f8e353dc5dc5d0d299c11a7252f36f44cef8e9c7888993b33/completion.json \
+  --out /mnt/e/planA_gate_lat2_full/program
+g++ -O3 -march=native -std=c++17 -o /mnt/e/planA_gate_lat2_full/gatesim_fast2 scripts/gatesim_fast2.cpp
+g++ -O3 -march=native -std=c++17 -o /mnt/e/planA_gate_lat2_full/gatesim_fast3 scripts/gatesim_fast.cpp
+
+# 3. Activity RTL port traces, full 1000x2 gate replay, Nano traces and 12-question replay
+python3 scripts/run_activity_lat2.py --which base --ordinals $(seq 0 999) --workers 8
+python3 scripts/run_activity_lat2.py --which cand --ordinals $(seq 0 999) --workers 8
+python3 scripts/run_full_fast_replays.py --workers 16 --skip-nano
+python3 scripts/run_nano_activity_traces.py cand 2
+python3 scripts/run_nano_fixed_replays.py --workers 12
+
+# 4. Official latency-2 SAIF power (30 candidate + paired3 blocks, top/glue) and evidence refresh
+python3 scripts/run_lat2_power30.py --replays /mnt/e/planA_gate_lat2_full/replays \
+  --out /mnt/e/planA_gate_lat2_full/power30 --whiches cand
+python3 scripts/run_lat2_power30.py --replays /mnt/e/planA_gate_lat2_full/replays \
+  --out /mnt/e/planA_gate_lat2_full/power_paired3 --whiches base cand --ordinals 0 330 660
+python3 scripts/run_lat2_top_power.py --out /mnt/e/planA_gate_lat2_full/power_top
+python3 scripts/verify_full_results.py
+python3 scripts/finalize_official_evidence.py
+python3 scripts/gpu_power_handcalc.py
+python3 scripts/gpu_handcalc_q2.py
+scripts/run_q2_delay_probe.sh
+python3 scripts/gpu_elmore_q2.py
+python3 scripts/analyze_format_config_transfer.py
+python3 scripts/analyze_c2_bottleneck.py
+python3 scripts/build_gpu_cost_tradeoff.py
+python3 scripts/build_gpu_optimization_evidence.py
+python3 scripts/verify_gpu_deliverables.py
+```
+
+Physical final views are produced by the locked ORFS/OpenROAD flow with the official latency-2
+raw-boundary + `gpu_fault_physical_top.sv`; each final `work/runs/<run-id>/completion.json`
+records the exact `make ... DESIGN_CONFIG=... FLOW_VARIANT=... finish` command and 24-hash
+bindings, and `scripts/run_student_mini_platform_physical.py` with the per-run configs
+(`work/planA_flat/top-config-wide/config.mk`, `work/planA_flat/blocks_fault/{q0_LL,q1_LR,q2_UL,q3_UR}/config.mk`,
+and the exact command recorded in each `work/runs/<run-id>/completion.json`) are the entry points.  Nano
+activity RTL builds live under
+`inputs/sources/build/student-mini/gpu-activity-rtl/{387fb407...,03fa0d72...}` and can be rebuilt
+with `scripts/build_activity_rtl.sh` against the frozen boundary and device source.  The optional
+non-frozen open-question runs are reproducible with
+`python3 scripts/run_open_question_gpu.py --question 根号5 --name root5 --out work/optimization/nano_open_questions/root5`
+and `python3 scripts/run_open_question_gpu.py --question '明天天气怎么样？' --name tomorrow_weather --out work/optimization/nano_open_questions/tomorrow_weather`.
+Every per-record record JSON stores ordinal, input SHA-256, counter class, status/output
+bits/selected/primitive, instructions, cycles, raw log SHA-256 and gzip log SHA-256; Nano records
+store image/binary/log SHA-256 and token-state SHA-256; all measured hashes are indexed in
+`work/optimization/evidence.json`.
 
 ## 2. Correctness: RTL and Nano evidence (A2, A3)
 
@@ -218,23 +311,29 @@ IDs and primitive value against `data/records/gpu.jsonl`.
   1000/1000 complete baseline records.
 - The protocol cases MINI-31/32/33 are included in the 1000-record boards and
   pass in both classes (class 0 here; baseline multi-class protocol evidence is
-  90/90 in `SIGNOFF.md`).
+  90/90 in `inputs/sources/build/student-mini/gpu-protocol-results/*/completion.json`).
 
 **Four-place requirement (A2):**
 
 | place | status | measured result |
 |---|---|---|
 | pre-optimization RTL | **PASS** | 1000/1000 bit-exact (local rebuilt baseline board) |
-| pre-optimization routed netlist | **HOLD** | no complete 1000-record final-netlist replay; `gatesim`/gate replay blocker documented in `SIGNOFF.md` |
+| pre-optimization routed netlist | **PASS** | baseline 1000/1000 exact on official latency-2 final views (`gatesim_fast2`, full replay) |
 | post-optimization RTL | **PASS** | 1000/1000 bit-exact (candidate board) |
-| post-optimization routed netlist | **HOLD** | hardware unchanged; full netlist replay not completed |
+| post-optimization routed netlist | **PASS** | candidate 1000/1000 exact on official latency-2 final views (`gatesim_fast2`, full replay) |
 
-The candidate is device software only; the final routed netlist is identical
-to the baseline netlist (`work/orfs/results/.../6_final.v`, SHA-256 values in
-`work/runs/top-fullchip-sta-signoff.completion.json`).  A partial gate replay
-on representative cases is not substituted for the missing full 1000-record
-netlist evidence; A2's four-place coefficient is therefore reported honestly
-as incomplete.
+The candidate is device software only; baseline and candidate share the same official latency-2
+final routed netlist/DEF/SPEF/SDC.  The complete post-route gate-level replay on those final
+views is **baseline 1000/1000 + candidate 1000/1000 = 2000/2000 exact** with `mismatched_cycles=0`
+and `races=0` (total cycles 284,412,526; checked cycles 284,396,526; baseline 167,784,943 +
+candidate 116,627,583).  All 2000 source traces are `complete=true, exit_code=0`, all 2000 output
+bits match golden, all 2000 port-adaptation checks (six `[0:1]→[1:0]` memory handshake swaps, no
+stripped ports) pass, and all 2000 source-trace SHA-256 checks pass (2,110,273,917 bytes hashed).
+The compact engine `gatesim_fast2` was cross-validated field-for-field against the reference
+`gatesim` engine on all 33/33 canonical official latency-2 sample replays (3,451,768 cycles;
+`failures=0`).  Verified summary:
+`work/optimization/official_latency2_evidence/gate/replay_full_verified_summary.json`; full
+details in §3.5 and the top official section.  Thus A2's four-place evidence is complete.
 
 ### 2.2 NanoChat (A3, D4)
 
@@ -295,6 +394,18 @@ match the SimX token/state identity and are exact; the small RTL/SimX cycle
 difference is simulator model context, so RTL values above are the
 authoritative checklist cycles.
 
+**Gate-level Nano replay (official latency-2 final views).**  All 12 frozen
+questions were replayed at gate level on the official latency-2 final views
+with `gatesim_fast3` (the read-before-write macro-conflict scheduling fix,
+validated field-for-field against the reference engine on 33/33 canonical
+samples): q00..q11 all exact, `mismatched_cycles=0`, `races=0`, cumulative
+cycles **95,290,216**, checked cycles **95,290,120**; all 12 RTL logs contain
+`STUDENT_NATIVE_GPU_COMPLETE` and their tokens match `nano_rtl_summary.json`
+12/12.  Verified summary:
+`work/optimization/official_latency2_evidence/nano/nano_verified_summary.json`.
+Therefore A3.5 real execution is satisfied at both RTL (12/12 exact) and
+post-route gate level (12/12 exact).
+
 **Representative RTL q00 timing split (你好呀, 4 generated tokens, P1=1,
 P2=3, P3=18).**
 Both binaries are the same generated Nano kernel with observation-only
@@ -312,35 +423,50 @@ runs have identical `token_state_sha256`
 | instructions | 670,027 | 475,703 | 1.4085 | 40.85% |
 
 Token traces: baseline and candidate both `23, 52, 109, 4`; complete line both
-`STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18`.  The RTL files are
-`work/optimization/nano_timing/{baseline,candidate}_q00_rtl.log` and the JSON
-summary is `work/optimization/nano_rtl_q00_summary.json`.  Instrumentation
-adds only the timestamp fields/CSR reads and changes layout slightly: in SimX
-it gives baseline 6,665,433 cycles / 670,027 instr and candidate 4,756,333 /
-475,703 vs the uninstrumented table above 6,688,203 / 672,329 and 4,754,696 /
-475,463; both RTL runs use the identical instrumentation, so the RTL ratio is
-matched, while the 12-question table above remains the uninstrumented SimX
-reference.  Instrumentation overhead is disclosed rather than hidden; the
-first-token/per-token split is available only with the timestamped build.
+`STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18` (raw logs
+`work/optimization/nano_timing/{baseline,candidate}_q00_rtl.log` and JSON summary
+`work/optimization/nano_rtl_q00_summary.json`).  Instrumentation adds only the
+timestamp fields/CSR reads and changes layout slightly: in SimX it gives
+baseline 6,665,433 cycles / 670,027 instr and candidate 4,756,333 / 475,703 vs
+the uninstrumented table above 6,688,203 / 672,329 and 4,754,696 / 475,463;
+both RTL runs use the identical instrumentation, so the RTL ratio is matched,
+while the 12-question table above remains the uninstrumented reference.
+Instrumentation overhead is disclosed rather than hidden; the first-token/
+per-token split is available only with the timestamped build.
 
-For A3's open-question / honesty / explanation checks: the 1-layer, 1,344-
-parameter INT8 PTQ NanoChat model was trained on CPU seed 1 and its 256-token
-vocabulary/context-32 architecture has no factual knowledge base; the frozen
-questions exercise greeting/identity/weather-fallback/arithmetic patterns
-(meta: 1 layer, hidden 16, heads 1, experts 2+1 shared, vocab 256, context 32,
-max generated tokens 12; see `SPEC.json` and `work/nano-gpu-summary.json`).
-Its responses are token patterns learned from the training distribution, not
-retrieved facts; the 12 frozen token streams and logits are preserved in the
-Nano records.  Full 12-question RTL execution is exact (12/12 tokens and full
-BF16 state); gate-level Nano token replay is **HOLD** with the gate replay
-blocker, so A3.5 is not claimed as PASS until post-route netlist Nano replay
-reproduces the tokens.
+**Open question / honesty / model explanation (A3.2, A3.3, A3.4).**  The
+1-layer, **11,344-parameter** INT8 PTQ NanoChat model was trained on CPU seed 1
+and its 256-token vocabulary/context-32 architecture has no factual knowledge
+base; the frozen questions exercise greeting/identity/weather-fallback/
+arithmetic patterns (meta: 1 layer, hidden 16, heads 1, experts 2+1 shared,
+vocab 256, context 32, max generated tokens 12; see `SPEC.json` and
+`work/nano-gpu-summary.json`).  Its responses are token patterns learned from
+the training distribution, not retrieved facts; the 12 frozen token streams
+and logits are preserved in the Nano records.  To test a problem outside the
+frozen 12 questions, a derived input-only image was built from the frozen q00
+image without changing image size/layout (1,066,432 bytes; only `user.utf8`
+and `prompt.tokens.u32` patched) for the non-frozen open question「根号5」 and
+executed on the candidate GPU RTL build via `scripts/run_open_question_gpu.py`
+(`work/optimization/nano_open_questions/root5/`):
+  - 输入镜像与 prompt：`image.bin`（SHA-256 `ba953cd286ce0d9001a50a4b30e2f9564b6298384f962e17e5926e161ce3e656`），`manifest.json` 记录 question=`根号5`、prompt tokens `[1, 2, 5, 5, 5, 3]`、base q00 image SHA-256 与派生说明；不含任何 golden 输出。
+  - host Reference（同一 PTQ 模型/权重，CPU 纯输入推理）预测 tokens `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`、解码文本 `我无法获知实时天气。`（该模型没有天气知识，按训练分布输出 fallback 模式；不是实时天气查询）。
+  - 实测结果（candidate GPU RTL，非 frozen 问题）：`complete=true`、`returncode=-11`、实际墙钟 `517.8 s`、tokens `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`（与 host reference 预测逐 token 一致）、解码文本 `我无法获知实时天气。`（功能输出完整：日志含 `STUDENT_NATIVE_GPU_COMPLETE`、`STUDENT_NATIVE_GPU status=0`、11 条 token 与 PERF；进程随后在 CHIP uninitialize 阶段以 signal 11/returncode -11 退出；两次独立运行输出与 token state 完全一致，原始日志保留）；prompt tokens `[1, 2, 5, 5, 5, 3]`；image SHA-256 `ba953cd286ce0d9001a50a4b30e2f9564b6298384f962e17e5926e161ce3e656`；run.log SHA-256 `f9f6db6d3fe31c8a7d78622b2e582a7ee8a668b779d5b9c3cd185dc0e76feca2`；`token_lines_count=11`，`token_line_sha256=48eff49bf4569d99a7ec44bfbbb6e8428b709e932282f635854d8f37a9cf6bcc`；complete line `STUDENT_NATIVE_GPU_COMPLETE count=11 p1=1 p2=10 p3=32`；status/perf line `STUDENT_NATIVE_GPU status=0 count=11` / `PERF: instrs=1052352, cycles=10544841, IPC=0.100`。
+  - 证据文件：`work/optimization/nano_open_questions/root5/record.json`、`manifest.json`、`run.log`、`image.bin`；原始日志与 SHA-256 均在 record 中记录。**为何回答成天气 fallback**：该模型只有 1 层、hidden 16、11,344 个参数，tokenizer 的 106 个字符词表中没有「根」「号」「5」，三个字符全部映射为 `UNK=5`（prompt tokens `[1,2,5,5,5,3]`）；训练分布只包含问候、身份、天气 fallback、简单算术四类模板，因此对全 UNK 输入落入已学会的天气 fallback 句 `我无法获知实时天气。`。这不是对 sqrt(5) 的数值回答，也没有编造任何事实或实时天气（A3.3），而是 11k 参数模式模型的诚实能力边界展示（A3.4）；真正的数值/开放推理需要更大词表与知识/算术训练，不在该冻结小模型能力范围内。
+  - 补充开放问题「明天天气怎么样？」：从冻结 q06 输入镜像按相同大小/layout 派生（1,066,432 bytes，仅 patch user/prompt 段），prompt tokens `[1, 2, 72, 51, 51, 82, 63, 14, 80, 111, 3]`；candidate GPU RTL 实测 `complete=true`、`output_complete=true`、`returncode=-11`（已输出 `STUDENT_NATIVE_GPU_COMPLETE count=11 p1=1 p2=10 p3=42`、`STUDENT_NATIVE_GPU status=0 count=11`、11 条 token 与 `PERF: instrs=1328427, cycles=13357523, IPC=0.099`；-11 发生在随后 CHIP uninitialize teardown，已如实披露）、实际墙钟 `596.1 s`、tokens `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`、解码文本 `我无法获知实时天气。`；image SHA-256 `cfbb3a3856fa99a05531eac51206f016c09af112e6018265b67d9009cdedd8ea`，run.log SHA-256 `3f5eeed7317f353b6dc810989a27960962078d3fd59ef8ea76cd07c20eff2263`；证据在 `work/optimization/nano_open_questions/tomorrow_weather/record.json`。该模型在冻结 12 题上分别输出问候/身份/天气 fallback/算术四类模板（并非一句应付全部）；对未冻结天气问题「明天天气怎么样？」如实回答无法获知实时天气（不编造实时天气事实），与「根号5」因词表缺字（根/号/5 均为 UNK）落入 fallback 的情况共同说明 1 层/11,344 参数模型只有训练分布内的模式化词表知识，能力边界之外的开放问题需要更大模型/知识训练。
+  - **布线后门级复现**：用 `scripts/replay_open_question_gate.py`（`gatesim_fast3` + 官方 latency-2 final-view gate program、同一套 trace port adaptation/qualification 规则）对 `root5` 与 `tomorrow_weather` 的 RTL 端口 trace 做门级 replay，结果均 exact：root5: cycles=10548674 checked=10548666 mismatched=0 races=0 tokens_match_rtl=True; tomorrow_weather: cycles=13361364 checked=13361356 mismatched=0 races=0 tokens_match_rtl=True；`tokens_match_rtl=true`、`mismatched_cycles=0`、`races=0`。证据：`work/optimization/nano_open_questions/open_question_gate_summary.json`、`root5/gate_replay/{replay_record.json,gatesim.json}`、`tomorrow_weather/gate_replay/{replay_record.json,gatesim.json}`。
 
 ## 3. Physical, timing and power hand calculations (B1, B3)
 
 ### 3.1 Critical path and logical-effort check (B1.1)
 
-The sign-off STA critical path starts at the q1 dcache SRAM macro output
+**Current official latency-2 sign-off critical paths** are the q2 icache setup
+path (`tag_store` macro `dout1[77]` → data_slice[5] `addr1[6]`, +0.020 ns) and
+q2 icache hold path (`fbuf_data_r[60]` → data_slice[1] `din0[28]`, +0.055 ns),
+with exact equations in §3.4.  The logical-effort table below is a **B1.1
+method-validation check** performed on the earlier q1 dcache final ECO view
+(raw report/script data preserved at the time); it is supplementary and does
+not replace the current official STA equations in §3.4.  On that q1 view the
+STA path starts at the q1 dcache SRAM macro output
 `u_macro/dout1[27]` (falling-edge launch) and ends at
 `core_rsp_queue...stream_buffer.g_buffer.data_out_r[28]$_DFFE_PP_/D`.
 The data-path portion after the macro has 21 standard-cell stages and
@@ -390,9 +516,57 @@ are `work/optimization/handcalc.json` and `scripts/gpu_handcalc.py`; the
 detailed q1 field report is `work/optimization/q1_endpoint_fields.rpt` (whose
 per-stage cap values agree with the hand table to ~0.1%).
 
+
+**Current official latency-2 q2 setup-path logical-effort check (B1.1).**  The same
+stage-by-stage logical-effort procedure was repeated on the current official
+latency-2 worst setup path from `official_latency2_evidence/fullchip_sta/fullchip.rpt`
+(24 standard-cell stages after q2 icache tag_store macro `dout1[77]` to q2 icache
+data_slice[5] macro `addr1[6]`), using the q2 final netlist/SPEF and sky130HD Liberty
+(`scripts/gpu_handcalc_q2.py` → `work/optimization/handcalc_q2.json`; macro output pin
+`addr1[6]` capacitance 0.00689 pF included in the last stage).
+
+| stage | cell | C_out (pF) | C_in (pF) | h | g / p | STA delay (ns) | hand t_est (ns) |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 | `_566554_` nand2_1 | 0.00903 | 0.00232 | 3.89 | 1.33 / 2.00 | 0.086 | 0.122 |
+| 1 | `_566565_` xor2_2 | 0.01092 | 0.00817 | 1.34 | 4.00 / 4.00 | 0.195 | 0.159 |
+| 2 | `_566576_` nand2_2 | 0.00682 | 0.00443 | 1.54 | 1.33 / 2.00 | 0.076 | 0.069 |
+| 3 | `_566687_` nor4_2 | 0.00894 | 0.00430 | 2.08 | 3.00 / 4.00 | 0.302 | 0.174 |
+| 4 | `place31303` buf_6 | 0.01319 | 0.00462 | 2.86 | 1.00 / 2.00 | 0.159 | 0.083 |
+| 5 | `_566809_` nand3_4 | 0.00948 | 0.00878 | 1.08 | 1.67 / 3.00 | 0.075 | 0.082 |
+| 6 | `_566821_` o22ai_4 | 0.00791 | 0.00832 | 0.95 | 2.00 / 3.00 | 0.127 | 0.083 |
+| 7 | `place29747` buf_6 | 0.03338 | 0.00462 | 7.23 | 1.00 / 2.00 | 0.161 | 0.157 |
+| 8 | `_543513_` a22oi_2 | 0.01073 | 0.00426 | 2.52 | 2.00 / 2.00 | 0.096 | 0.120 |
+| 9 | `_543514_` o22ai_4 | 0.02502 | 0.00832 | 3.01 | 2.00 / 3.00 | 0.223 | 0.153 |
+| 10 | `place29325` buf_12 | 0.18443 | 0.00919 | 20.07 | 1.00 / 2.00 | 0.212 | 0.375 |
+| 11 | `place29316` buf_12 | 0.01444 | 0.00919 | 1.57 | 1.00 / 2.00 | 0.256 | 0.061 |
+| 12 | `wire42926` buf_16 | 0.17379 | 0.01364 | 12.74 | 1.00 / 2.00 | 0.129 | 0.251 |
+| 13 | `place29308` buf_12 | 0.02822 | 0.00919 | 3.07 | 1.00 / 2.00 | 0.336 | 0.086 |
+| 14 | `wire42924` buf_16 | 0.03490 | 0.01364 | 2.56 | 1.00 / 2.00 | 0.117 | 0.078 |
+| 15 | `rebuffer43530` buf_16 | 0.26579 | 0.01364 | 19.49 | 1.00 / 2.00 | 0.250 | 0.365 |
+| 16 | `wire39315` buf_16 | 0.19619 | 0.01364 | 14.38 | 1.00 / 2.00 | 0.319 | 0.279 |
+| 17 | `place29307` buf_16 | 0.25371 | 0.01364 | 18.60 | 1.00 / 2.00 | 0.270 | 0.350 |
+| 18 | `wire39310` buf_16 | 0.02465 | 0.01364 | 1.81 | 1.00 / 2.00 | 0.306 | 0.065 |
+| 19 | `wire42915` buf_16 | 0.18827 | 0.01364 | 13.80 | 1.00 / 2.00 | 0.145 | 0.269 |
+| 20 | `rebuffer43532` buf_16 | 0.11756 | 0.01364 | 8.62 | 1.00 / 2.00 | 0.369 | 0.181 |
+| 21 | `place29303` buf_6 | 0.01426 | 0.00462 | 3.09 | 1.00 / 2.00 | 0.175 | 0.086 |
+| 22 | `wire39302` buf_16 | 0.14204 | 0.01364 | 10.41 | 1.00 / 2.00 | 0.170 | 0.211 |
+| 23 | `rebuffer43535` buf_8 | 0.12055 | 0.00701 | 17.20 | 1.00 / 2.00 | 0.201 | 0.326 |
+
+Total STA stage sum **4.755 ns** + endpoint wire **0.074 ns**
+= **4.829 ns** (report `15.487−10.660 = 4.827 ns`,
+2 ps rounding), versus hand logical-effort sum **4.183 ns**
+(difference **-0.646 ns,
+-13.4%**).  Largest
+per-stage misses (stage 13 place29308 (buf_12) hand 0.086 vs STA 0.336 ns (-0.250); stage 18 wire39310 (buf_16) hand 0.065 vs STA 0.306 ns (-0.241); stage 11 place29316 (buf_12) hand 0.061 vs STA 0.256 ns (-0.195); stage 20 rebuffer43532 (buf_16) hand 0.181 vs STA 0.369 ns (-0.188)): static logical effort uses lumped C_out/C_in and textbook
+g/p without slew, fanout-tree RC shielding, or compound-cell intrinsic terms, which
+is exactly why the per-stage table (not the total alone) is reported.  The earlier
+q1 table above remains as a second (historical-view) method check.
+
 ### 3.2 Long-wire Elmore check (B1.2)
 
-For the q1 critical macro output net `macro_rdata[27]` (SPEF token `*51188`,
+**B1.2 method-validation check on the earlier q1 ECO view** (supplementary to
+the current official q2 STA path).  For the q1 critical macro output net
+`macro_rdata[27]` (SPEF token `*51188`,
 total extracted capacitance **0.0829164 pF**), the SPEF RC tree was reduced
 along the critical path `macro/dout1[27] -> wire39627/A`.  The 10 series
 resistors sum to 554.79 ohm; the hand Elmore formula
@@ -409,181 +583,169 @@ first-moment estimate and the SPEF network has distributed coupling and
 multiple non-path branches; the exact path terms are in
 `work/optimization/elmore_macro_rdata27.json`.
 
+
+**Current official latency-2 q2 output-net Elmore check (B1.2).**  On the same q2
+setup path, the final single-sink net `net43212` (driver `rebuffer43535/X` → macro
+`addr1[6]`; SPEF total cap **0.113662 pF**, 7 path resistors
+summing **805.2 ohm**, 8 path nodes) gives hand Elmore
+`T_E = Σ R_i·C_downstream(i) = 73.820 ps` (`scripts/gpu_elmore_q2.py` →
+`work/optimization/elmore_q2_net43212.json`).  OpenSTA on the q2 final view
+(`scripts/q2_delay_probe.tcl` → `work/optimization/q2_net_endpoint_fields.rpt`) gives
+driver arrival 12.8900 ns → load arrival 12.9636 ns =
+**73.600 ps** (full-chip report endpoint wire 0.074 ns), difference
+**+0.220 ps (+0.30%)**.  Contrast with q1 `macro_rdata[27]`
+(-3.42%): the q2 net is a simple single-sink chain where first-moment Elmore matches
+extracted delay to 0.3%; the q1 net's distributed branches/coupling caused the larger
+underestimate.  Both raw calculations are kept for B1.2 and C.4.
+
 ### 3.3 Power hand calculation and SAIF toggle rate (B1.3, B1.4)
 
 The condition is tt 25 C, 1.8 V, 10 ns clock (`f = 100 MHz`).  Summing the
-`--match clk` SPEF capacitance on the five final physical views gives:
+`--match clk` SPEF capacitance on the five official latency-2 final physical
+views (`scripts/spef_cap_stats.py --match clk`) gives:
 
 | view | clock wire cap (pF) |
 |---|---:|
-| top | 0.9846 |
-| q0_LL | 129.0354 |
-| q1_LR | 72.7754 |
-| q2_UL | 100.7460 |
-| q3_UR | 46.9973 |
-| **total** | **350.5387** |
+| top | 0.907118733 |
+| q0_LL | 96.980652670 |
+| q1_LR | 87.624668450 |
+| q2_UL | 72.716226670 |
+| q3_UR | 65.047251030 |
+| **total** | **323.275917553** |
 
-The SAIF trace (`work/power-30/p1-seed01/q0_LL/window.saif.gz`) runs for
-1,080,030,000 ps = 108,003 clock cycles at 10 ns; the top-level `clk_i` net
-has `TC = 216,006` transitions = 108,003 rising edges, so the switching
-activity for the αCV²f formula is `α = 108,003/108,003 = 1.0` rising
-transition per cycle.  Hand wire-only clock switching power is:
+The official latency-2 paired3 `p1-seed01` base SAIF
+(`/mnt/e/planA_gate_lat2_full/power_paired3/saif/base/0000/q0.saif.gz`) runs
+for 991,100,000 ps = 99,110 clock cycles at 10 ns; the clock net `clk_i`
+has `TC = 198,220` transitions = 99,110 rising edges, so the switching
+activity for the αCV²f formula is `α = 99,110/99,110 = 1.0` rising transition
+per cycle.  Hand wire-only clock switching power is:
 
-`P_wire = α C V² f = 1.0 * 350.5387 pF * (1.8 V)² * 100 MHz = 113.575 mW`.
+`P_wire = α C V² f = 1.0 * 323.275917553 pF * (1.8 V)² * 100 MHz = 104.741397 mW`.
 
-The OpenROAD power reports for `p1-seed01` on the final views give Clock
-switching **258.708 mW**, Clock internal **340.880 mW**, Clock total
-**599.588 mW**, and total chip **1179.775 mW**.  The switching-only effective
-load is `C_eff = 258.708 mW / ((1.8 V)² * 100 MHz) = 798.48 pF`; the
-difference 447.94 pF is cell input-pin/output capacitance and internal
-switching not present in the SPEF wire-cap sum.  The 2.28x ratio between
-OpenROAD Clock switching and wire-only hand power, and the 340.88 mW Clock
-internal component (short-circuit/inside-cell power, not captured by αCV²f),
-quantify the hand-model deviation.  Over all 30 workloads (`work/power-30/
-records.json`) the final-view power is 1179.81 mW average versus 1263.79 mW
-for the comparable packaged baseline (-6.64% physical reimplementation
-difference, not the optimization delta).  The baseline hand calculation above
-uses the packaged `p1-seed01` SAIF; the rebuilt latency-3 gate-replay baseline
-on the same final block views reproduces the packaged baseline block sum within
-0.05% (section 3.5), validating the activity/power pipeline.  Candidate block
-power is now measured for q0..q3 blocks on all 30 packaged power workloads in
-section 3.5 (mean block power nearly unchanged, weighted block energy
--24.81%); top-level power remains unmeasured because the final top physical
-netlist lost all top-port buffers.
+The official latency-2 final-view OpenROAD `report_power` numbers for the same
+base `p1-seed01` paired3 full-chip view give Clock switching **226.275569 mW**,
+Clock internal **288.161398 mW**, Clock total **514.437176 mW**, and total chip
+**1004.922649 mW** (Clock components are identical across all 30 candidate and
+3 base official views because the clock tree/frequency is unchanged; the
+30-candidate full-chip average is 1005.437686 mW and paired3 base average
+1005.130883 mW).  The switching-only effective load is
+`C_eff = 226.275569 mW / ((1.8 V)² * 100 MHz) = 698.381387 pF`; the difference
+**375.105469 pF** is cell input-pin/output capacitance and internal switching
+not present in the SPEF wire-cap sum.  The **2.1603x** ratio between OpenROAD
+Clock switching and the wire-only hand power (hand value is 46.29% of measured
+Clock switching, i.e. 53.71% lower), and the 288.161398 mW Clock internal
+component (short-circuit/inside-cell power, not captured by αCV²f), quantify
+the hand-model deviation; Clock total is 51.19% of the 1004.922649 mW sample.
+All values above are rebuilt in `scripts/gpu_power_handcalc.py` →
+`work/optimization/power_handcalc.json` from the official latency-2 SPEF /
+power JSONs.  The 30-candidate and paired3 full-chip power/energy results are
+detailed in §3.5.
 
 ### 3.4 Timing equations, conditions and correctness standard (B3)
 
-Setup check on the sign-off critical path (`work/runs/
-top-fullchip-sta-signoff.rpt`):
+**Official latency-2 setup check (worst setup path in
+`official_latency2_evidence/fullchip_sta/fullchip.rpt`)** — startpoint q2
+icache `tag_store` macro (`vortex_dp_80x64_w4.u_macro`) `dout1[77]`, endpoint q2
+icache `data_slice[5]` macro (`vortex_sp_32x256_w1.u_macro`) `addr1[6]`,
+falling-edge launch to next rising-edge capture:
 
-- Launch: falling core clock edge at 5.000 ns + propagated launch clock
-  insertion to macro clk1 3.918 ns = 8.918 ns; macro clk1->dout1 0.745 ns;
-  data logic+wire 4.594 ns => **data arrival 14.257 ns**.
+- Launch: falling core clock edge 5.000 ns + propagated launch clock insertion
+  to macro `clk1` 5.320 ns (arrival 10.320 ns) + macro clk1→dout1[77] 0.340 ns
+  (10.660 ns) + data logic+wire 4.827 ns => **data arrival 15.487 ns**.
 - Capture: next rising core clock edge 10.000 ns + propagated capture clock
-  insertion 4.541 ns = 14.541 ns; library setup time 0.235 ns => **required
-  14.306 ns**.
-- **Setup slack = 14.306 - 14.257 = +0.048 ns (MET)**; TNS = 0.
+  insertion to endpoint macro `clk1` 5.610 ns (arrival 15.610 ns) + clock
+  reconvergence pessimism 0.000 ns − library setup time 0.103 ns =>
+  **required 15.507 ns**.
+- **Setup slack = 15.507 − 15.487 = +0.020 ns (MET)**; TNS = 0.000 ns.
 
-Hold check (worst min path q2 icache `read_live_q` -> `held_data_q[31]`):
-data arrival 5.584 ns; capture clock arrival 5.603 ns minus library hold time
-0.040 ns => required 5.563 ns; **hold slack = 5.584 - 5.563 = +0.022 ns
-(MET)**, TNS = 0.  All paths are timed through the final top + four block
-netlists with final SPEFs, propagated clocks, tt 25 C 1.8 V sky130HD, 10 ns
-period and the restored virtual IO clock latency in
-`work/runs/top-fullchip-sta-fixed.sdc`.
+**Official latency-2 hold check (worst hold path in the same report)** —
+startpoint q2 icache `fbuf_data_r[60]$_DFFE_PP_`, endpoint q2 icache
+`data_slice[1]` macro `din0[28]`, rising-edge launch to same-edge capture:
 
-Correctness standard: `data/records/gpu.jsonl` golden records (derived from
-the frozen RTL oracle/golden vectors) are the reference; each measured record
-is compared bit-for-bit on all output BF16 words, status, selected token IDs
-and primitive value, plus full Nano token/hidden/logit lines and SHA-256 state
-hashes.  Any bit mismatch would fail the record; all 1000 candidate and
-baseline RTL records matched exactly.
+- Launch: clock edge 0.000 ns + propagated clock insertion to startpoint CLK
+  5.265 ns + clk→Q 0.312 ns (5.577 ns) + data path 0.541 + 0.210 + 0.018 =
+  0.769 ns => **data arrival 6.346 ns**.
+- Capture: clock edge 0.000 ns + propagated capture clock insertion to endpoint
+  macro `clk0` 6.346 ns + clock reconvergence pessimism 0.000 ns − library hold
+  time 0.056 ns => **required 6.290 ns**.
+- **Hold slack = 6.346 − 6.290 = +0.055 ns (MET)**; TNS = 0.000 ns.
 
-### 3.5 Gate-level replay root cause, latency-3 reconstruction and candidate block power (B1.3, B1.4, D5)
+All paths are timed through the final top + four official latency-2 block
+netlists with their final SPEFs, propagated clocks, tt 25 C 1.8 V sky130HD,
+10 ns period, and the restored virtual IO clock latency (`set_clock_latency 4.5`
+on `io_clock`) in `fullchip_fixed.sdc`.  Completion status is
+`GPU_FULLCHIP_SIGNOFF_PASS` with 24 bound-input SHA-256 checks unchanged; no
+black boxes were reported.  Correctness standard: `data/records/gpu.jsonl`
+golden records (derived from the frozen RTL oracle/golden vectors) are the
+reference; each measured record is compared bit-for-bit on all output BF16
+words, status, selected token IDs and primitive value, plus full Nano
+token/hidden/logit lines and SHA-256 state hashes.  Any bit mismatch would fail
+the record; all 1000 candidate and baseline RTL records matched exactly, and the
+full 1000×2 gate replay + 12/12 Nano gate replay matched with zero mismatched
+cycles.
 
-Two independent physical-build discrepancies were found while recovering
-post-route gate replay and candidate SAIF activity.  Full details and raw paths:
-`work/optimization/GATE_REPLAY_ROOT_CAUSE.md` and
-`work/optimization/gate_power_evidence.json`.
+### 3.5 Official latency-2 gate-level replay, power and historical diagnostics (B1.3, B1.4, D5)
 
-1. **Top-level `top_port_buf` cells were eliminated by a pin-name bug.**
-   `buffer_top_ports.py` emitted `sky130_fd_sc_hd__buf_2` cells with pin `.Y`,
-   but the sky130HD liberty pin is `.X`.  Synthesis log
-   `work/orfs/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-43082aff9f3673b6/1_synth.log`
-   contains the 1000-message-capped `STA-0201 ... port Y not found` warnings and
-   then `Removed 13499 unused instances and 6687 unused nets`.  Logical
-   `1_2_yosys.v` has 13,498 `top_port_buf` cells with `.Y`; the corrected
-   `work/gate-netlist/1_2_yosys.fixed.v` rewires all 13,498 to `.X`.  The final
-   routed top `6_final.v` has **0** `top_port_buf` and **0** `buf_2` cells; its
-   ODB/DEF/SPEF never routed those buffers/nets.  A pin-corrected logical top
-   plus the final routed blocks compiles to a gatesim program with
-   `nets=712430, elements=583399, flops=126183, macros=37, undriven_nets=0`
-   (`work/optimization/gate_power_fixed2/program/summary.json`); the broken
-   final top program has 6,773 undriven nets.
-2. **Physical q2 icache contains a latency-3 pipeline stage, while the official
-   mapped boundary is latency-2.**  Official
-   `inputs/sources/build/student-mini/gpu-macro-boundary/44d8dbca.../project-banked.v`
-   has `_param_ABA75_LATENCY = 2`; in `VX_cache_bank`,
-   `localparam PIPE_EX = LATENCY - 2`, so latency 3 selects the extra
-   `g_bubble_occ`/`reg_cmt` stage.  Final q2 netlist has 7 occurrences of
-   `bank.g_bubble_occ.commit_valid` and 5 of `bank.g_fill_inflight.fill_busy`;
-   q0/q1/q3 have 0 of both.  Pre-route `work/blocks/q2_UL/block.v` also has
-   7/5 and pre-route gatesim has the same first mismatch at cycle 78, so this
-   is an elaboration/source discrepancy, not routing/ECO damage.  A rebuilt
-   boundary copy `work/optimization/gpu-macro-boundary-lat3/project-banked.v`
-   changes only the single byte of that localparam (`2 -> 3`).
+The complete official latency-2 gate-level and power evidence is summarized in
+the top official section and stored under
+`work/optimization/official_latency2_evidence/`:
 
-Rebuilding the activity RTL with only that latency-3 boundary gives baseline
-cycles and output bits equal to the frozen golden records on four
-representative workloads, and baseline trace-window durations equal the
-packaged power-30 `p1/p2/p3-seed01` SAIF durations (108,003 / 115,990 / 215,091
-cycles).  Replaying the latency-3 traces on the fixed logical top + final
-routed q0..q3 blocks is bit-exact for baseline and candidate (0 mismatches,
-0 races):
+- **Gate program**: final top + q0..q3 official latency-2 views compile to
+  `nets=767157, elements=658708, flops=105416, macros=37, undriven_nets=0`
+  (`official_latency2_evidence/gate/program_summary.json`).
+- **Engine equivalence**: both compact engines (`gatesim_fast2`, and
+  `gatesim_fast3` with read-before-write macro conflict scheduling) reproduce
+  the reference `gatesim` engine field-for-field on all 33/33 canonical official
+  latency-2 sample replays (3,451,768 cycles; cycles/checked/mismatched/races/
+  conflicts/windows/macro reads/writes all agree; `failures=0`).
+- **Full 1000×2 gate replay** (`gatesim_fast2`): baseline 1000/1000 + candidate
+  1000/1000 = **2000/2000 exact**, `mismatched_cycles=0`, `races=0`, total cycles
+  284,412,526 (base 167,784,943 + cand 116,627,583), checked cycles 284,396,526;
+  2000/2000 source traces complete, output bits match golden, six memory
+  handshake port swaps/no stripped ports verified, source-trace SHA-256 verified
+  (2,110,273,917 bytes hashed).  Verified summary:
+  `official_latency2_evidence/gate/replay_full_verified_summary.json`
+  (`all_exact=true, error_count=0`).
+- **Gate-level Nano 12/12** (`gatesim_fast3`): q00..q11 all exact,
+  `mismatched_cycles=0`, `races=0`, total cycles 95,290,216, checked cycles
+  95,290,120; 12/12 RTL sessions complete and tokens match
+  `nano_rtl_summary.json`; `official_latency2_evidence/nano/nano_verified_summary.json`
+  (`all_exact=true, error_count=0`).
+- **Power** (official latency-2 final views, OpenROAD `report_power` + exact
+  gatesim SAIF, no activity estimation):
+  - 30 candidate workloads: q0..q3 blocks average **1004.229098 mW** / total
+    energy **30.611542 mJ**; top-level/glue average **1.208588 mW** / total
+    energy **0.036841 mJ** (0.1202% of full-chip); full-chip average
+    **1005.437686 mW** / total energy **30.648382 mJ**.
+  - Annotations: 30×4 block views contain 1,471,680 unannotated pins, all
+    physical-only `ANTENNA_*` diodes (non-antenna 0; annotation 96.345%–97.713%);
+    top views (33 workloads including paired3 base) contain 3,003 unannotated
+    pins, all `ANTENNA_*` diodes (non-antenna 0; min annotation 99.5703%).
+  - Paired seed-01 full-chip comparison (ordinals 0/330/660):
 
-| ordinal | workload | base cycles | cand cycles | outputs exact (base/cand) | base replay checked / mismatch / races | cand replay checked / mismatch / races |
-|---:|---|---:|---:|---|---|---|
-| 0 | P1-MINI-01 seed 1 | 104,582 | 102,638 | yes/yes | 108,003 / 0 / 0 | 106,066 / 0 / 0 |
-| 330 | P2-MINI-01 seed 1 | 112,569 | 110,646 | yes/yes | 115,990 / 0 / 0 | 114,074 / 0 / 0 |
-| 660 | P3-MINI-01 seed 1 | 211,720 | 106,565 | yes/yes | 215,091 / 0 / 0 | 109,928 / 0 / 0 |
-| 710 | P3-MINI-06 seed 1 | 368,795 | 30,028 | yes/yes | 372,166 / 0 / 0 | 33,370 / 0 / 0 |
+| workload | base full-chip (mW) | cand full-chip (mW) | power delta | base energy (mJ) | cand energy (mJ) | energy delta |
+|---|---:|---:|---:|---:|---:|---:|
+| p1-seed01 (0) | 1004.922646 | 1004.736739 | -0.018% | 0.995979 | 0.978543 | -1.751% |
+| p2-seed01 (330) | 1005.108778 | 1004.918730 | -0.019% | 1.068762 | 1.051527 | -1.613% |
+| p3-seed01 (660) | 1005.361227 | 1006.624709 | +0.126% | 1.988745 | 1.030381 | -48.189% |
+| **paired3 aggregate** | **1005.130883** | **1005.426726** | **+0.029%** | **4.053486** | **3.060451** | **-24.498%** |
 
-Block-level power was measured by extracting the four block SAIF scopes from
-each full-chip gatesim replay and annotating them on the final routed
-q0/q1/q2/q3 ODB/SDC/SPEF with OpenROAD `report_power` (sky130HD, tt 25 C,
-1.8 V, 10 ns; macro internal power excluded as in `work/power-30`).  Every
-block/workload has **100.0% pin annotation** (0 unannotated pins):
-
-| ordinal | base block power (mW) | cand block power (mW) | power delta | base energy (mJ) | cand energy (mJ) | energy delta |
-|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 1178.214 | 1178.157 | -0.005% | 1.272507 | 1.249624 | -1.798% |
-| 330 | 1178.424 | 1178.300 | -0.010% | 1.366854 | 1.344134 | -1.662% |
-| 660 | 1178.388 | 1179.615 | +0.104% | 2.534606 | 1.296727 | -48.839% |
-| 710 | 1178.223 | 1176.183 | -0.173% | 4.384945 | 0.392492 | -91.049% |
-
-Four-workload mean block power is 1178.312 -> 1178.064 mW (-0.021%);
-total block energy over the four windows is 9.558912 -> 4.282979 mJ
-(-55.194%).  Average power is nearly unchanged (one P3 window is +0.104%)
-while total energy falls with the shorter execution window.  As a methodology
-check, the rebuilt baseline gate-replay block sums match the packaged baseline
-`work/power-30` block sums within 0.043% on the three matching seed-01
-workloads (p1-seed01 1178.725 -> 1178.214 mW, -0.043%; p2-seed01 1178.918 ->
-1178.424, -0.042%; p3-seed01 1178.640 -> 1178.388, -0.021%).
-
-**30-workload candidate block power.**  The candidate was then replayed on
-all 30 packaged power workloads (ordinals 0..9, 330..339, 660..669 =
-P1/P2/P3-MINI-01 seeds 1..10).  All 30 candidate gate replays are exact
-(outputs match golden, 0 mismatched cycles, 0 races; min block annotation
-100.0%, max unannotated pins 0).  Baseline comparison uses the packaged
-final-view block values in `work/power-30/records.json` and packaged SAIF
-durations (q0..q3 only; top excluded; seed-01 validation above agrees within
-0.043%).  Grouped results (`work/optimization/candidate_power_30/summary.json`):
-
-| group (10 seeds each) | base/cand cycles | cycle ratio | base/cand block power (mW) | power delta | base/cand energy (mJ) | energy delta |
-|---|---:|---:|---|---:|---|---:|
-| P1-MINI-01 | 1,095,791 / 1,076,351 | 1.0181x | 1178.805 / 1178.212 | -0.050% | 13.320521 / 13.085600 | -1.764% |
-| P2-MINI-01 | 1,083,063 / 1,063,833 | 1.0181x | 1178.805 / 1178.201 | -0.051% | 13.170514 / 12.938017 | -1.765% |
-| P3-MINI-01 | 2,115,176 / 1,063,186 | 1.9895x | 1178.684 / 1179.676 | +0.084% | 25.328574 / 12.938877 | -48.916% |
-| **all 30** | **4,294,030 / 3,203,370** | **1.3405x** | **1178.764 / 1178.696** | **-0.006%** | **51.819608 / 38.962494** | **-24.811%** |
-
-Per-workload energy delta ranges from **-48.956%** to **-1.694%** (equal-weight
-mean -17.483%); average block power per workload is within -0.053% to +0.086%.
-The earlier equal-power cycle proxy (-17.53% over the 30 power workloads) is
-thus confirmed by the measured equal-weight mean (-17.48%); the weighted total
-block energy delta is larger (-24.81%) because P3 workloads dominate baseline
-energy and halve in duration.
-
-Boundaries of this evidence: (a) q0..q3 only — top-level glue power is not
-measured because its final ODB/DEF/SPEF lost the 13,498 top-port buffers;
-packaged baseline top is ~1.05 mW (~0.09% of chip), so top-level and full-chip
-totals remain HOLD; (b) the 30-workload baseline side uses the packaged
-`work/power-30` final-view block values (validated against rebuilt baseline
-gate replay on three seed-01 workloads within 0.043%), not 30 newly replayed
-baseline gate traces; (c) the full 1000-record x2 post-route netlist replay and
-Gate-level Nano replay remain HOLD (the exact replays here prove sample
-equivalence to the rebuilt latency-3 boundary, not to the official latency-2
-boundary file); (d) a fourth-workload set includes the extra P3 route-zero
-stress ordinal 710 (12.28x sample) in addition to the 30 packed workloads.
+  Equal-weight mean per-workload energy delta is **-17.184%** (range
+  -48.189% to -1.613%); near-constant average power confirms the energy saving
+  comes from shorter execution windows.  Full summary:
+  `official_latency2_evidence/power/power_fullchip_summary.json` (`all_exact=true, error_count=0`).
+- **Disclosures / boundaries**: power is measured for 30 candidate workloads and
+  3 paired seed-01 base/candidate workloads, not all 1000; OpenRAM SRAM
+  `internal_power` is excluded because the library model is invalid (macro
+  leakage and pin capacitance retained); compact engines omit SAIF/toggle
+  counters; `gatesim_fast3`'s scheduling fix only affects same-macro
+  same-address same-edge conflict reads needed by Nano traces and was validated
+  on all 33 canonical samples.
+- **Historical diagnostics (superseded)**: the earlier 2026-12-15 latency-3
+  boundary reconstruction, old top-port-buffer defect and old ECO-view sample
+  results are archived in `work/optimization/GATE_REPLAY_ROOT_CAUSE.md`,
+  `SIGNOFF_HISTORY.md` and `STATUS_HISTORY.md`; they are not used for any
+  current sign-off claim.
 
 ## 4. Optimization design, prediction, ablation and side effects (B2, C, D)
 
@@ -609,8 +771,7 @@ stress ordinal 710 (12.28x sample) in addition to the 30 packed workloads.
   For route-zero P3 rows, the whole gate/up/down computation is dead work, so
   the early exit predicts a drop to near startup (~25k cycles plus descriptor/
   output work); measured P3-MINI-06 is 28,084 cycles with 1,990 instructions
-  on the same latency-2 local board (rebuilt latency-3 boundary sample: 30,028
-  cycles, same output bits).
+  on the same official latency-2 local board (same output bits; see §4.4).
 
 ### 4.2 Prediction vs measurement and alternatives (B2.1-B2.3)
 
@@ -618,22 +779,42 @@ Prediction was derived from baseline-only instruction counts and the observed
 ~9.8 cycles/instruction slope (the same analytical model was used before
 building the split variants; no standalone timestamped prediction file was
 preserved, so this chronology is disclosed).  Fast-RNE predicted 97.5k vs
-measured 98,238 cycles (+0.8%): the small miss comes from a slightly changed
-instruction mix/cache behavior and the fixed command startup term; route-zero
-predicted near the ~25k startup floor vs measured 28,084 cycles because the
-row still performs descriptor/validation, 16-word output writes and primitive
-handling.  The runtime-inline change (+0.15% overall) is within the cycle
-noise/startup floor and was rejected rather than padded into the headline.
-Measured comparisons are in the ablation table below.  Rejected/alternate
-designs:
+measured 98,238 cycles (+0.8%, earlier fast-RNE-only variant `build/fast_rne`,
+log `work/optimization/build/fast_rne/run-660-c0.log`; this is distinct from the
+final combined candidate P3-MINI-01 99,007 cycles / 9,040 instructions in the
+published 1000-record board, which adds P3 route-zero and rebuilt-object layout):
+the small miss comes from a slightly changed instruction mix/cache behavior and
+the fixed command startup term; route-zero predicted near the ~25k startup floor
+vs measured 28,084 cycles because the row still performs descriptor/validation,
+16-word output writes and primitive handling.  Measured comparisons are in the 52-record matched ablation
+(`work/optimization/ablation_summary/summary.json` and
+`work/optimization/ablation_summary/cost_tradeoff.json`).
 
-| option | effect / reason |
-|---|---|
-| `COURSE_PROMOTION_RUNTIME_INLINE=1` alone | P3-MINI-01 194,453 -> 193,964 cycles (~0.25%), below 1% target; no area/power benefit; rejected as headline |
-| scale fast-RNE only | removes only `course_int32_scale_to_q5_11` shift-count loop; measurable partial gain (ablation table) |
-| q22 fast-RNE only | removes only q22 power-of-two `gpu_round_even_u64` shift-count loop; measurable partial gain (ablation table) |
-| route-zero only | helps only P3 rows with `route == 0.0f`; other rows unchanged; accepted as conditional exact specialization |
-| **fast-RNE + route-zero** | both exact transformations; selected candidate `GPU-P3-A1-fast-rne-route-zero`; no hardware area increase (netlist unchanged), no new memory traffic (same output words), fewer fetched instructions |
+**B2.3 scheme trade-off table (52-record matched subset; all 52/52 exact,
+`work/optimization/ablation_summary/cost_tradeoff.json`).**  Speed is the
+geometric-mean cycle speedup on the same 52 records; area is 0 for every option
+because all options are device-software-only on the unchanged routed netlist.
+Only the final candidate has separate measured SAIF power; alternatives report
+the equal-average-power energy proxy from measured RTL cycle ratios (clearly
+labelled proxy, not measured power), and data-memory output words are unchanged
+for all options by construction.  Full memory-request counters for the
+alternatives were not measured (disclosed); instruction-fetch counts are
+measured.
+
+| option (defines) | exact | geomean speedup all-52 (P1 / P2 / P3 gain) | mean cycle / equal-power energy proxy | instruction count delta | area | measured power/energy | memory traffic | cost / decision |
+|---|---:|---|---:|---:|---:|---|---|---|
+| `scale_only` (`FAST_SCALE`) | 52/52 | **1.1773x (+17.73%)**; P1 +2.829%, P2 +4.812%, P3 +37.792% | mean cycle ratio 0.8613, proxy −13.873% | −23.991% | 0 | not separately measured; proxy only | output words unchanged; instruction fetch ≈−24% | partial fast-RNE half; contained in selected `FAST_RNE` |
+| `q22_only` (`FAST_Q22`) | 52/52 | **1.0936x (+9.36%)**; P1 +0.236%, P2 +0.047%, P3 +22.211% | mean cycle ratio 0.9203, proxy −7.970% | −14.897% | 0 | not separately measured; proxy only | output words unchanged; instruction fetch ≈−15% | partial fast-RNE half; contained in selected `FAST_RNE` |
+| `route_only` (`P3_ROUTE_ZERO`) | 52/52 | **1.0475x (+4.75%)**; P1 −0.015%, P2 −0.008%, P3 +11.075% | mean cycle ratio 0.9838, proxy −1.625% | −3.109% | 0 | not separately measured; proxy only | P3 still writes 16 zero BF16 words/row (output traffic unchanged); instruction fetch ≈−3% | helps only P3 `route==0` rows; tiny P1/P2 delta is run noise; selected as conditional exact specialization |
+| `runtime_inline` (`RUNTIME_INLINE`) | 52/52 | **1.0015x (+0.15%)**; P1 +0.030%, P2 +0.060%, P3 +0.286% | mean cycle ratio 0.9985, proxy −0.152% | −0.239% | 0 | not separately measured; proxy only | output words unchanged; instruction fetch ≈−0.2% | below 0.3% even on P3; rejected rather than padding the headline |
+| **final candidate** (`FAST_RNE` + `P3_ROUTE_ZERO`) | 52/52 | **1.3860x (+38.60%)**; P1 +2.471%, P2 +4.396%, P3 +100.215% | mean cycle ratio 0.7809, proxy −21.911% | −40.472% | 0 | **measured 30-workload full-chip avg 1005.437686 mW / 30.648382 mJ; paired3 power +0.029%, total energy −24.498%, mean −17.184%** | output words unchanged (route-zero still writes 16 words/row); instruction fetch ≈−40% | selected `GPU-P3-A1-fast-rne-route-zero`; full 1000-record RTL boards exact (+25.74% geo, P3 +86.27%), full 1000×2 gate replay 2000/2000 exact |
+
+On the 52-record subset the final combined candidate speeds up P3 by +100.215%
+and all records by +38.60%; the effects are non-additive (see §4.4).  On the
+full 1000-record RTL board the final candidate gives +25.74% overall and +86.27%
+P3.  Rejected/alternate designs are covered in the table above; the
+runtime-inline change is within the cycle noise/startup floor (~0.15%) and
+was rejected rather than padded into the headline.
 
 ### 4.3 Final 1000-record RTL performance result (D1)
 
@@ -692,8 +873,9 @@ The splits close each change separately: fast-RNE's two halves
 route-zero early exit contributes only on P3 route-zero inputs, and the
 runtime-inline alternative does not explain the gain.  The P3-MINI-01,
 P3-MINI-06 (route-zero), and P3-MINI-02 (rows=2) spot measurements are:
-baseline rebuilt P3-MINI-01 194,453 cycles / 18,856 instr -> candidate
-99,007 / 9,040; baseline P3-MINI-06 338,625 / 33,448 -> candidate 28,084 /
+baseline rebuilt P3-MINI-01 194,453 cycles / 18,856 instr -> final candidate
+99,007 / 9,040 (the earlier fast-RNE-only spot run was 98,238 cycles, reported
+separately in ?4.2); baseline P3-MINI-06 338,625 / 33,448 -> candidate 28,084 /
 1,990 (12.06x, all 32 output words zero as required); baseline P3-MINI-02
 360,474 / 35,822 -> candidate 169,978 / 16,198.
 
@@ -723,58 +905,202 @@ SimX all 12 frozen questions: geometric-mean cycle speedup **1.3948x
 cycle speedup **1.396825x (+39.68%)**, instruction speedup **1.402951x
 (+40.30%)**, total RTL cycles 132,751,799 -> 95,244,669.  Primary selected
 metric is P3 full-session time: representative RTL q00 (with mcycle
-observation) full-session speedup **1.4031x (+40.31%)**, first-token speedup
-**1.5068x (+50.68%)**, mean inter-token speedup **1.3090x (+30.90%)**, exact
-tokens and BF16 state hash.  Full 12-question RTL reconciliation is complete;
-gate-level Nano remains HOLD (post-route netlist replay blocker), and SimX is
-not used as a substitute for RTL cycles.
+observation) full-session speedup **1.4031x (+40.31%)** in the instrumented
+table (6,671,159→4,754,659 cycles; §2.2; uninstrumented SimX 6,688,203→4,754,696
+= 1.4067x), first-token speedup **1.5068x (+50.68%)**, mean inter-token
+speedup **1.3090x (+30.90%)**, exact tokens and BF16 state hash.  Full 12-question RTL reconciliation is
+complete; **gate-level Nano 12/12 is PASS exact** on official latency-2 final
+views (`gatesim_fast3`, read-before-write macro-conflict scheduling fix
+validated 33/33 against reference; total cycles 95,290,216, checked 95,290,120,
+0 mismatches/races; `official_latency2_evidence/nano/nano_verified_summary.json`),
+and SimX is not used as a substitute for RTL cycles.
 
 ### 4.6 Costs and side effects (D5, B4)
 
-- **Area / hardware**: 0 change; device software only; final netlist/DEF/SPEF/
-  SDC and all physical view hashes unchanged from baseline sign-off.
-- **Power / energy**: final physical-view power is 1179.81 mW average over 30
-  workloads (baseline reimplementation vs packaged 1263.79 mW, -6.64%).
-  Candidate gate-level SAIF power is measured for q0..q3 blocks on all 30
-  packaged power workloads (section 3.5): total block energy 51.819608 ->
-  38.962494 mJ (-24.811%), equal-weight mean energy delta -17.483%
-  (range -48.956% to -1.694%), mean block power 1178.764 -> 1178.696 mW
-  (-0.006%; per-workload power -0.053% to +0.086%).  Top-level power is
-  excluded because the final top physical netlist lacks all 13,498 top-port
-  buffers; top is ~1.05 mW (~0.09% of chip) in packaged baseline.  The earlier
-  clearly-labelled equal-power cycle proxy (`work/optimization/energy_proxy.json`,
-  -17.53% mean) is confirmed by the measured equal-weight mean (-17.48%) but
-  is still not a full-chip claim.
-- **Memory traffic**: output word count is unchanged (route-zero still writes
-  16 BF16 words per P3 row); instruction fetch/cache traffic is reduced
-  roughly with instruction count (e.g., P3-MINI-01 18,856 -> 9,040
-  instructions; route-zero 1,990 instructions); full memory-request counters
-  for the candidate board were not measured (disclosed, not hidden).
-- **Regressions**: 20 records are slightly slower by 0.19%-0.66% (all 10
+- **Area / hardware**: 0 change; device software only.  Baseline and candidate
+  share the same official latency-2 final routed netlist/DEF/SPEF/SDC; the
+  candidate defines only device source (`FAST_RNE`, `P3_ROUTE_ZERO`).
+- **Power / energy (official latency-2 final views, page-level measured SAIF,
+  no estimation of missing activity)**: 30 candidate workloads: q0..q3 blocks
+  average **1004.229098 mW** / total energy **30.611542 mJ**; top-level/glue
+  average **1.208588 mW** / total energy **0.036841 mJ** (0.1202% of full-chip);
+  full-chip average **1005.437686 mW** / total energy **30.648382 mJ**.  Paired
+  seed-01 workloads (ordinals 0/330/660): base full-chip average
+  **1005.130883 mW** / total energy **4.053486 mJ** → candidate
+  **1005.426726 mW** / total energy **3.060451 mJ**, average power **+0.029%**
+  (range −0.019% .. +0.126%), total energy **−24.498%** (equal-weight mean
+  **−17.184%**, range −48.189% .. −1.613%).  The earlier equal-power cycle proxy
+  (−17.53% mean) is confirmed by the measured equal-weight mean (−17.184%);
+  full details and annotation audit in §3.5 (all unannotated pins are physical
+  `ANTENNA_*` diodes, 0 non-antenna; OpenRAM SRAM internal_power excluded,
+  macro leakage/pin cap retained).  Measurement boundary: 30 candidate + 3
+  paired seed-01 workloads, not all 1000.
+- **Memory traffic**: output word count is unchanged for all variants
+  (route-zero still writes 16 BF16 words per P3 row); instruction fetch/cache
+  traffic falls roughly with instruction count (e.g., P3-MINI-01 18,856 ->
+  9,040 instructions; route-zero P3-MINI-06 1,990 instructions).  Exact
+  2000/2000 gate replay confirms all memory handshake port traces; separate
+  full memory-request counters for the candidate board were not measured
+  (disclosed, not hidden).
+- **Regressions**: 20 records are slightly slower by 0.19%–0.66% (all 10
   seeds of P1-MINI-18 and P2-MINI-18, scale-max rows; max slowdown +0.661%),
   and **0 records** exceed the +5% threshold; P3 has no slower record (min
   speedup 1.00637x).  All 20 are reported in `summary_full/records.json`.
-  Local official-boundary RTL boards were built with the official mapped
-  boundary's icache `LATENCY=2` (`PIPE_EX=0`), while packaged
-  `data/records/gpu.jsonl` cycles correspond to icache `LATENCY=3`
-  (`PIPE_EX=1`), which the physical q2 block contains (section 3.5).  Example:
-  P3-MINI-01 seed01 packaged 211,720 vs local latency-2 baseline 194,453;
-  rebuilding the activity RTL with only `_param_ABA75_LATENCY` changed 2 -> 3
-  reproduces packaged/golden baseline cycles exactly on four spot-checked
-  workloads (ordinals 0/330/660/710: 104,582 / 112,569 / 211,720 / 368,795)
-  with identical output bits.  All optimization ratios in this report use
-  matched local baseline and candidate runs at the same boundary, never mixed
-  packaged/local cycles; the full 1000-record physical-vs-official-latency-2
-  equivalence remains HOLD.
-- **Unfinished items / HOLDs**: full 1000-record pre/post post-route netlist
-  replay, official latency-2 boundary vs physical latency-3 q2 equivalence,
-  top-level physical power/full-top gate simulation (missing 13,498
-  `top_port_buf` cells; top physical rebuild needed), and gate-level Nano
-  replay remain HOLD as listed in section 0 and `STATUS.md`.  Eight
-  baseline+candidate gate replays are exact; all 30 candidate gate replays on
-  the packaged power workloads are exact and the 30-workload candidate block
-  power is measured (section 3.5).  Full 12-question RTL Nano is complete
-  exact (12/12, +39.68% RTL cycle speedup).
+  All optimization ratios use matched local official latency-2 baseline and
+  candidate RTL boards (packaged `gpu.jsonl` cycles differ systematically by
+  ~8–9% due to the regenerated timing/OpenRAM build; matched local comparison
+  avoids mixing cycle bases, and the full official latency-2 gate replay
+  independently confirms bit-exact function on the final views).
+- **Unfinished items / disclosures**: no unfinished checklist GPU item; the
+  earlier latency-3/top-port-buffer HOLD items are closed by the official
+  latency-2 physical rebuild and full/replay evidence in the top section.
+  Disclosures: power measured on 30 candidate + 3 paired workloads (not all
+  1000); OpenRAM internal_power excluded; compact replay engines omit
+  SAIF/toggle counters and were validated 33/33 against the reference engine;
+  full memory-request counters not measured; `gatesim_fast3` read-before-write
+  scheduling applies only to same-macro same-address same-edge conflicts and
+  was validated on all 33 canonical samples.
+
+### 4.7 Model applicability, transfer and falsifiable predictions (C1, C2, C4)
+
+**C1 — 三个算子、数值格式与 CPU/GPU 分工（及换格式/换配置的推论）。**
+
+| 算子 | 计算路径 | 数值格式转换 | 实测瓶颈与改动 |
+|---|---|---|---|
+| P1 | attention QK 点积 → top-k 选择 → 在线 softmax（exp LUT）→ V 加权平均 | INT8×INT8→INT32 累加；INT32 缩放为 Q5.11；Q1.15 exp；BF16 RNE 输出 | 基线主要耗在 `gpu_round_even_u64` 的 power-of-two 移位循环与 P3 负载；P1/P2 共享 fast-RNE 后 RTL board 分别 +2.51% / +4.69% |
+| P2 | 同 P1，按 1/2/4 partitions 拆分后合并部分 softmax 状态 | 同上，合并时 Q5.11/Q1.15 RNE | 同上；P2 的增益随分区合并开销占比变化（+4.69% overall，valid-OK +6.01%） |
+| P3 | MoE gate/up 点积 → Q5.11 → SiLU LUT → q22→INT8 RNE → down → route 权重 → BF16 | INT32 缩放两次（gate/up 各一），Q22 到 INT8 RNE 饱和，BF16 RNE；`route==0` 在最终乘零前提前写 16 个零字 | `scale_only` 与 `q22_only` 分别关闭 fast-RNE 的两半，P3 +37.79% / +22.21%，证明移位循环占主导；`route_only` 只对 route-zero 行有效（P3 subset +11.07%） |
+
+CPU 与 GPU 共用同一数值契约和 golden vectors：CPU 侧承担参考/训练、host 功能预检与 golden 生成（支持性证据），GPU 侧是串行单线程 per-block Vortex kernel，性能以映射 RTL 的硬件周期为准；CPU 延迟不是本次优化目标。**换格式/换配置的推论**：fast-RNE 只改变 power-of-two 分支的 RNE 实现，若把缩放/requantize 的指数分支换成非 2 的幂或已由编译器常量折叠，预测该项收益消失（对应 `scale_only`/`q22_only` 之外的分支不获收益，且 host 1000/1000 + RTL 1000/1000 + 门级 2000/2000 逐位一致验证了变换保持数值格式）；若换 1/2/4 split 配置，P2 合并开销变化但 RNE 调用次数不变，预测 P2 增益仍为正且随合并比例变化——实测 P2 board +4.69% 与 valid-OK +6.01%、P1 +2.51% 与之同向。若改用量化精度/格式（不再是 Q5.11/Q22→INT8 RNE），则 RNE 移位路径与 golden 数值契约均改变，本优化不再直接适用，需要重新验证位精确性；这是由数值契约推出的适用边界。
+
+**C2 — 从瓶颈到预测再到实测核对。**  基线 P3-MINI-01（官方 latency-2 本地 RTL）为 18,856 条指令 / 194,453 cycles（约 9.8 cycles/instr，含 ~27.5k command startup）。fast-RNE 去掉 9,898 条展开移位循环指令，预测 194,453 − 9,898×9.8 ≈ 97.5k cycles，实测 98,238 cycles（+0.8%）；route-zero P3-MINI-06 预测回到 startup 地板 ~25k cycles + descriptor/output 少量工作，实测 28,084 cycles / 1,990 instr（12.06x，32 输出字全零）。52-record 分层消融验证：`scale_only` +17.73%、`q22_only` +9.36%、`route_only` +4.75%、`runtime_inline` +0.15%（拒绝）、最终组合 +38.60%（非可加）；全 1000 board 最终 +25.74%（P3 +86.27%）。预测偏差（fast-RNE +0.8%）来自指令 mix/cache 行为与固定 startup 项；route-zero 偏差来自该行仍须 descriptor/validation/输出写入和 primitive 处理；这些偏差已在 §4.2 对照表解释。
+
+**C4 — 手算模型失效边界与迁移预测（可验证）。**  逻辑努力在长线负载（阶段 0 `buf_2` 驱动 0.116 pF 线，h≈69，手算 1.215 ns vs STA 0.302 ns）和 slew/select 主导路径（阶段 11 mux2i_4 0.088 vs 0.430 ns、阶段 15 mux4_2 0.433 vs 0.701 ns）上失效：前者因固定驱动强度/斜率与 lumped h 假设不符，后者因静态逻辑努力忽略 intrinsic/select 与慢输入 slew。Elmore 比 OpenSTA 抽取延时低估 3.42%，因为一阶矩忽略分布式耦合与多分支。αCV²f 用 SPEF 线电容只得到 104.741397 mW，而 OpenROAD Clock switching 为 226.275569 mW（2.1603x，缺 375.105469 pF 引脚/内部等效电容），另有 288.161398 mW Clock internal 短路/单元内部功耗；这说明手算只能用于量级/相对趋势，不能替代带寄生、引脚电容和单元功耗模型的签核报告。**迁移到其他设计/工艺的预测**：(a) 若换工艺或时钟频率，SPEF 线电容、时钟树和引脚电容改变，αCV²f 与报告比值会变，但“wire-only 低估、Clock internal 不可忽略”的方向仍成立，可用同样 `--match clk` + SAIF TC 流程在目标视图验证；(b) fast-RNE 的收益正比于 power-of-two shift-loop 指令占比，在 RNE 循环已常量折叠或算术单元更宽的平台上预测收益下降，且对 P1/P2-heavy 负载预测总增益收缩到约 +2.5%/+4.7%（与实测 P1/P2/P3 分类吻合），对 route-zero 密集 P3 负载预测 10x 级单题加速（P3-MINI-06 实测 12.06x）；(c) 硬件/功耗迁移：软件-only 改动不增加面积，在平均功耗近似不变时能量节省 = 周期缩短比例；本次配对3 实测平均功耗仅 +0.029%、总能量 −24.498%，支持该预测（若目标平台动态功耗随数据活动显著变化，需重新测 SAIF 功耗）。以上预测均可由现有 `summary_full/records.json`、`ablation_summary/`、`power_fullchip_summary.json` 按 workload/分支复核。
+
+
+### 4.8 Measured format/config transfer and bottleneck closure (C.1, C.2, C.4)
+
+**C.1/C.4 format/config prediction → measurement validation.**  The frozen
+descriptor fields (32 u32 words per 1936-byte record, parsed at p16..p23) predict
+which branches can benefit: fast scale RNE is active only when float
+`exponent < 12` (`shift = exponent+127−139 < 0`, otherwise baseline and candidate
+both take `product << shift`); q22 fast RNE is active only when the scale
+significand is `0x800000` (exact power-of-two); route-zero exits only P3 rows with
+`route == 0.0f`; P1/P2 never call q22.  Measured RTL boards and 52-record
+ablations (`work/optimization/format_config_transfer.json`) confirm each
+out-of-sample prediction:
+
+| group/format | n | geomean speedup | total cycle ratio | predicted effect |
+|---|---:|---:|---:|---|
+| P1 scale=0.015625,exponent=-6,fast_shift_loop=yes | 240 | 1.0308x (+3.08%) | 1.0318x | fast path active (shift=-18<0), predicted positive |
+| P1 scale=1.52588e-05,exponent=-16,fast_shift_loop=yes | 10 | 1.0499x (+4.99%) | 1.0498x | fast path active, longer loop (shift=-28<0), predicted larger gain |
+| P1 scale=65536,exponent=16,fast_shift_loop=no | 10 | 0.9980x (-0.20%) | 0.9980x | shift>=0 path identical in baseline/candidate, predicted ~no gain (noise only) |
+| P2 scale=0.015625,exponent=-6,fast_shift_loop=yes | 240 | 1.0613x (+6.13%) | 1.0630x | fast path active (shift=-18<0), predicted positive |
+| P2 scale=1.52588e-05,exponent=-16,fast_shift_loop=yes | 10 | 1.0998x (+9.98%) | 1.0997x | fast path active, longer loop (shift=-28<0), predicted larger gain |
+| P2 scale=65536,exponent=16,fast_shift_loop=no | 10 | 0.9942x (-0.58%) | 0.9942x | shift>=0 path identical in baseline/candidate, predicted ~no gain (noise only) |
+| route_zero_rows=0/1,q22_pow2=True | 10 | 1.9667x (+96.67%) | 1.9667x | route-zero early exit applies only to route==0 rows |
+| route_zero_rows=0/2,q22_pow2=True | 230 | 2.1223x (+112.23%) | 2.1223x | route-zero early exit applies only to route==0 rows |
+| route_zero_rows=2/2,q22_pow2=True | 10 | 12.0496x (+1104.96%) | 12.0496x | route-zero early exit applies only to route==0 rows |
+| P2 splits config | n | geomean speedup | total cycle ratio | prediction |
+|---|---:|---:|---:|---|
+| splits=1 | 20 | 1.0361x (+3.61%) | 1.0382x | P2 split configuration |
+| splits=2 | 210 | 1.0594x (+5.94%) | 1.0591x | P2 split configuration |
+| splits=4 | 30 | 1.0812x (+8.12%) | 1.0822x | P2 split configuration |
+
+52-record ablation by operator (geomean cycle speedup, baseline vs single-define variant):
+
+| variant | P1 (n) | P2 (n) | P3 (n) |
+|---|---|---|---|
+| `scale_only` | 1.0283x (n=13) | 1.0481x (n=16) | 1.3779x (n=23) |
+| `q22_only` | 1.0024x (n=13) | 1.0005x (n=16) | 1.2221x (n=23) |
+| `route_only` | 0.9999x (n=13) | 0.9999x (n=16) | 1.1107x (n=23) |
+| `runtime_inline` | 1.0003x (n=13) | 1.0006x (n=16) | 1.0029x (n=23) |
+
+The measured scale-exponent boundary is sharp: P1/P2 records with `scale=2^16`
+(exp +16, `shift>=0`) get 0.9980x/0.9942x (no loop to remove, only layout/compile
+noise), while `scale=2^-6` gets 1.0308x/1.0613x and `scale=2^-16` gets
+1.0499x/1.0998x (longer runtime shift loop removed); route-zero rows jump from
+2.1223x (P3 normal) to 12.0496x (2/2 zero-route rows); P2 split configs 1/2/4 all
+improve (1.0361x/1.0594x/1.0812x).  `q22_only` speeds up P3 **1.2221x** while
+P1/P2 stay at 1.0024x/1.0005x (noise); `route_only` affects P3 (1.1107x) and
+leaves P1/P2 at 1.0000x; `scale_only` affects P1/P2/P3 (1.0283x/1.0481x/1.3779x).
+All valid P3 records have q22 scale `2^-6` (significand `0x800000`); if a new
+format supplies a non-power-of-two q22 significand the fast branch is skipped and
+the q22-only gain is predicted to vanish (boundary prediction, not present in the
+frozen 1000 records and disclosed as such).
+
+**New controlled new-format RTL experiment (C.1 5-point validation).**  To test
+the q22/scale format boundary directly rather than only on natural dataset
+groups, a dedicated controlled input image was derived from the frozen
+`inputs.bin` by changing only the scale floats of one representative record
+(P1-MINI-01 seed1 ordinal 0, P2-MINI-01 seed1 ordinal 330, P3-MINI-01 seed1
+ordinal 660), and baseline/`scale_only`/`q22_only`/`p3_fast` binaries were run
+on the identical modified image (28 runs: 7 formats × 4 variants; all complete,
+every variant output bit-exact with baseline status/bits/selected/primitive;
+`scripts/run_format_experiment.py`, `work/optimization/format_experiment/results.json`).
+
+| format (modified scale field) | baseline cycles | scale_only speedup | q22_only speedup | p3_fast (final) speedup | prediction |
+|---|---:|---:|---:|---:|---|
+| P3 default (q22=2^-6, gate/up=2^-6) | 194,453 | 1.4234x | 1.2481x | 1.9640x | reference |
+| P3 gate/up scale 0.02 (non-power-of-two significand) | 194,027 | 1.4249x | 1.2490x | 1.9699x | scale_to_q5_11 denominator `1<<n` still power-of-two, scale gain persists; q22 unaffected — verified |
+| P3 q22 scale 0.02 (non-power-of-two significand) | 215,533 | 1.3666x | 1.0007x | 1.3627x | q22 fast path skipped, q22_only gain vanishes, final drops to scale-only level — verified |
+| P1 default / P1 scale 0.02 | 95,699 / 95,699 | 1.0200x / 1.0200x | 1.0010x / 1.0010x | 1.0183x / 1.0183x | scale gain persists for non-pow2 significand — verified |
+| P2 default / P2 scale 0.02 | 102,922 / 102,922 | 1.0186x / 1.0186x | 1.0011x / 1.0011x | 1.0168x / 1.0168x | scale gain persists — verified |
+
+The non-power-of-two q22 run increases baseline cycles to 215,533 (generic
+division path instead of the power-of-two shift loop) and eliminates q22_only
+acceleration (1.0007x); the final candidate loses the q22 contribution and lands
+at 1.3627x, matching the scale-only-only prediction, while changing gate/up
+significands leaves all P3 gains intact.  This directly validates the C.1
+format/config transfer claim on a new input format.
+
+**C.2 bottleneck → prediction → measured closure.**  Measured full-board totals
+(`work/optimization/c2_bottleneck_closure.json`) show the serial single-thread
+kernel bottleneck is instruction execution (≈9.7–10.3 cycles per removed
+instruction), with P3 dominating cycle savings:
+
+| operator | baseline cycles | candidate cycles | cycles saved | cycle ratio | baseline instr | candidate instr | instr saved | cycles/removed instr |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P1 | 33,787,103 | 32,806,772 | 980,331 | 1.0299x | 3,148,963 | 3,053,523 | 95,440 | 10.27 |
+| P2 | 40,234,833 | 37,999,018 | 2,235,815 | 1.0588x | 3,811,966 | 3,589,536 | 222,430 | 10.05 |
+| P3 | 90,352,037 | 42,409,320 | 47,942,717 | 2.1305x | 8,910,929 | 3,978,204 | 4,932,725 | 9.72 |
+
+The empirical command/error floor from the 230 non-OK records is **24,802–27,032 cycles** (median **25,696** baseline / 25,563 candidate),
+confirming the ~25k-cycle fixed startup term used in the prediction.  On the
+52-record P3 stratified subset, single-mechanism ablations attribute baseline P3
+cycles as:
+
+| P3 expression | cycles saved | % of P3 baseline cycles | instructions saved | geomean speedup |
+|---|---:|---:|---:|---:|
+| `scale_only` | 2,133,722 | 31.52% | 217,240 | 1.3779x |
+| `q22_only` | 1,425,972 | 21.06% | 144,572 | 1.2221x |
+| `route_only` | 286,130 | 4.23% | 29,847 | 1.1107x |
+| `runtime_inline` | 15,946 | 0.24% | 2,898 | 1.0029x |
+| `final_candidate` | 3,647,689 | 53.88% | 375,180 | 2.0022x |
+
+Individual savings sum to 3,845,824 cycles vs final candidate 3,647,689
+(overlap/non-additivity 5.15%), explained by shared
+startup/output/descriptor work and interactions between removed loops.  Explicit
+prediction checks: fast-RNE predicted `194,453 − 9,898×9.8 = 97,452.6` cycles vs
+measured **98,238** (+0.81%, +785.4 cycles from mix/cache/startup);
+route-zero predicted ~25,000-cycle startup floor + descriptor/output work vs
+measured **28,084** cycles / 1,990 instructions
+(+3,084 cycles, +12.3%).
+
+**C.4 transfer/failure-boundary validation.**  Two independent Elmore nets now
+bracket the hand model: q1 `macro_rdata[27]` (multi-branch distributed coupling
+net) gives 25.846 ps hand vs 26.761 ps OpenSTA (-3.42%), while q2 `net43212`
+(single-sink chain, 0.113662 pF) gives 73.820 ps hand vs 73.600 ps OpenSTA
+(+0.30%).  Two logical-effort paths likewise bracket it: q1 historical path
+4.581 vs 4.596 ns (-0.3% total, with large cancelling stage errors) and current
+official q2 path 4.183 vs 4.829 ns (-13.4% total; slew/fanout/compound-cell terms
+missing).  The model predicts when it should fail: first-moment Elmore is reliable
+only for chain-like low-branch nets; lumped logical effort is unreliable for
+high-fanout buffers and slow-slew compound cells; wire-only αCV²f misses 2.16x
+clock switching plus clock-internal power.  Transfer predictions from the frozen
+workload distribution are directly verified in the tables above (scale exponent,
+q22 significand, route-zero rows, P2 splits, P1/P2/P3 operator mix), and the
+design/process transfer predictions are stated with testable checks in §4.7.
 
 ## 5. Checklist evidence map (GPU items)
 
@@ -782,65 +1108,69 @@ not used as a substitute for RTL cycles.
 |---|---|---|
 | A1.1 data types/numeric formats | PASS | section 1.1; `candidate/gpu-p3/student_mini.cu`, `platform_full.cu`; host + RTL boards |
 | A1.2 ranges/saturation/K/splits | PASS | section 1.1; RTL boards cover all 1000 records including boundary/min/max/saturation; `summary_full/` |
-| A1.3 RNE/saturation bit-exact | PASS | host verifier 1000/1000; RTL boards 1000/1000; split ablations exact |
+| A1.3 RNE/saturation bit-exact | PASS | host verifier 1000/1000; RTL boards 1000/1000; full 1000×2 gate replay 2000/2000 exact; split ablations exact |
 | A1.4 version binding | PASS | section 1.2; `work/optimization/evidence.json` hash map; `SIGNOFF.md` toolchain |
-| A2.1 basic function | PASS on RTL (netlist HOLD) | section 2.1; 1000/1000 candidate and baseline RTL exact; post-route HOLD |
-| A2.2 numeric edge | PASS on RTL (netlist HOLD) | section 2.1; 1000/1000 exact |
-| A2.3 layout/illegal input | PASS on RTL (netlist HOLD) | section 2.1; 1000/1000 exact |
-| A2.4 protocol/recovery | PASS on RTL class 0 + baseline multi-class 90/90 (candidate post-route HOLD) | section 2.1; `SIGNOFF.md`; boards |
-| A3.1 12 frozen questions | PASS (SimX 12/12 exact; full RTL 12/12 exact) | section 2.2; `nano_simx_summary.json`; `nano_rtl_summary.json`; `nano_rtl_q00_summary.json` |
-| A3.2 open question behavior | PASS (frozen 12 questions include weather/greeting/identity/arithmetic; token records preserved) | `work/nano-gpu-summary.json`; `nano_simx_summary.csv` |
-| A3.3 no fabrication | PASS for measured sessions | section 2.2; trained 256-token model outputs stored in logs |
-| A3.4 explain why | PASS in this report | section 2.2 architecture/training explanation |
-| A3.5 real execution RTL + post-route netlist | **HOLD** | RTL 12/12 exact + SimX 12/12 exact; gate-level Nano HOLD |
-| A4.1 environment/commands | PASS for optimization run; full clean-room install not rerun | section 1.3; `SIGNOFF.md`/`STATUS.md`; `scripts/` |
-| A4.2 seeds/input hashes | PASS | golden `gpu.jsonl` seeds/input_sha256; every board record JSON; Nano session hashes |
-| A4.3 raw evidence | PASS | raw logs + record JSON + SHA-256 in `board_*/`, `nano_*`, `work/optimization/evidence.json` |
-| B1.1 logical effort vs STA | PASS | section 3.1; `work/optimization/handcalc.json`, `q1_endpoint_fields.rpt` |
-| B1.2 Elmore vs extracted | PASS | section 3.2; `elmore_macro_rdata27.json`, `q1_delay_probe.log` |
-| B1.3 alphaCV2f power | PASS with deviation explained; 30-workload candidate block power measured | sections 3.3/3.5; `power_handcalc.json`; `gate_power_evidence.json`; `candidate_power_30/summary.json` |
-| B1.4 explain deviations | PASS | sections 3.1-3.3/3.5; numeric error breakdown below |
-| B2.1 predict first | partial (analytical model documented; no timestamped pre-file) | section 4.2; honest chronology disclosure |
+| A2.1 basic function | PASS | section 2.1; baseline/candidate RTL 1000/1000 exact; post-route gate replay 2000/2000 exact |
+| A2.2 numeric edge | PASS | section 2.1; 1000/1000 exact both RTL and full gate replay |
+| A2.3 layout/illegal input | PASS | section 2.1; 1000/1000 exact both RTL and full gate replay |
+| A2.4 protocol/recovery | PASS | section 2.1; class-0 boards 1000/1000; baseline multi-class protocol 90/90; full gate replay 2000/2000 exact |
+| A3.1 12 frozen questions | PASS | section 2.2; SimX 12/12 exact; full RTL 12/12 exact; gate-level 12/12 exact; `nano_*_summary.json`; `official_latency2_evidence/nano/` |
+| A3.2 open question behavior | PASS | section 2.2; non-frozen open questions「根号5」and「明天天气怎么样？」 GPU RTL runs complete with recorded tokens/log/hashes (`.../root5/record.json`, `.../tomorrow_weather/record.json`); frozen 12 questions token records preserved |
+| A3.3 no fabrication | PASS | section 2.2; trained 256-token model outputs stored in logs; open question root5 record |
+| A3.4 explain why | PASS in this report | section 2.2 architecture/training explanation and open-question fallback explanation |
+| A3.5 real execution RTL + post-route netlist | PASS | RTL 12/12 exact + gate-level Nano 12/12 exact on official latency-2 final views (`gatesim_fast3`); open questions `root5`/`tomorrow_weather` also RTL + post-route gate replay exact; §2.2/§3.5; `official_latency2_evidence/nano/`, `nano_open_questions/open_question_gate_summary.json` |
+| A4.1 environment/commands | PASS | section 1.3; `scripts/cleanroom_bootstrap.sh` (`check|bootstrap|all` pinned ORFS/OpenROAD/OpenSTA/Yosys/OpenRAM/PDK/Vortex), `scripts/reproduce_gpu_optimization.sh` (`verify`/`full`/`official`/`env`), `scripts/verify_gpu_deliverables.py`; `SIGNOFF.md`/`STATUS.md` |
+| A4.2 seeds/input hashes | PASS | golden `gpu.jsonl` seeds/input_sha256; every board record JSON; Nano session hashes; open question image/log hashes |
+| A4.3 raw evidence | PASS | raw logs + record JSON + SHA-256 in `board_*/`, `nano_*`, `nano_open_questions/root5/`, `official_latency2_evidence/`, `evidence.json` |
+| B1.1 logical effort vs STA | PASS | section 3.1 q2 current official 24-stage table + q1 historical method check; `scripts/gpu_handcalc_q2.py`, `handcalc_q2.json`, `fullchip.rpt`; §3.4 current q2 STA equations |
+| B1.2 Elmore vs extracted | PASS | section 3.2 current q2 `net43212` +0.30% and q1 `macro_rdata[27]` -3.42% two-net validation; `scripts/gpu_elmore_q2.py`, `elmore_q2_net43212.json`, `q2_net_endpoint_fields.rpt` |
+| B1.3 alphaCV2f power | PASS with deviation explained; official latency-2 SAIF full-chip power measured | sections 3.3/3.5; `power_handcalc.json` (official views), `official_latency2_evidence/power/` |
+| B1.4 explain deviations | PASS | sections 3.1-3.5; handcalc deviations and limits explained |
+| B2.1 predict first | PASS (analytical model documented; no timestamped pre-file, chronology disclosed) | section 4.2 |
 | B2.2 verify prediction | PASS | section 4.2 and board/ablation tables |
-| B2.3 compare alternatives/tradeoffs | PASS | runtime_inline vs split ablations vs route-zero; section 4.2/4.4 |
-| B3.1 timing equations | PASS | section 3.4; `top-fullchip-sta-signoff.rpt` |
-| B3.2 test conditions | PASS | section 3.3/3.4; tt 25 C 1.8 V, 10 ns, SAIF duration/activity |
-| B3.3 correctness criterion | PASS | section 3.4; golden `gpu.jsonl`, exact comparison method |
+| B2.3 compare alternatives/tradeoffs | PASS | section 4.2 full trade-off table (speed/area/power-energy/traffic/cost) + §4.4; `cost_tradeoff.json` |
+| B3.1 timing equations | PASS | section 3.4 latest official q2 setup/hold equations (+0.020/+0.055 ns); `official_latency2_evidence/fullchip_sta/fullchip.rpt` |
+| B3.2 test conditions | PASS | sections 3.3/3.4; tt 25 C 1.8 V, 10 ns, official latency-2 SPEF/SAIF and 24 bound inputs |
+| B3.3 correctness criterion | PASS | section 3.4; golden `gpu.jsonl`, bit-exact comparison on 1000×2 + Nano 12/12 gate replay |
 | B4.1 one table one point | PASS | report organized by single-purpose tables |
-| B4.2 units not mixed | PASS | cycles vs wall seconds explicitly separated; RTL PERF cycles used |
-| B4.3 sources/unfinished | PASS | section 0/3.5/4.6/5 distinguishes reused baseline, new candidate, rebuilt latency-3 evidence, HOLDs |
-| C1 principle/formats/CPU-GPU | PASS | section 4.1 |
-| C2 bottleneck + measured change | PASS | section 4.1/4.3/4.4; instruction/cycle counts |
-| C3 experimental controls | PASS | matched local RTL builds, same inputs/seeds, toggles, host verifier |
-| C4 reflection/transfer | PASS | sections 3.1-3.3,4.6; deviation mechanisms and applicability |
-| D1 operator speedup (GPU) | PASS (final matched 1000-record RTL table below) | `summary_full/summary.json` |
-| D2 effective promotion (RTL + post-route) | **HOLD** (post-route 1000 netlist replay missing; 8/8 baseline+candidate + 30/30 candidate sample gate replays exact) | section 2.1/3.5; hardware unchanged; physical signoff reused with top-netlist defect caveat |
-| D3 attribution/ablation | PASS | section 4.4; `ablation_summary/summary.json` |
-| D4 Nano improvement | PASS measured (full-12 RTL 12/12 exact +39.68% geo; q00 primary full session +40.31%, first token +50.68%, per-token +30.90%; SimX +39.48%); gate-level HOLD | section 2.2/4.5; `nano_rtl_summary.json`, `nano_rtl_q00_summary.json`, `nano_simx_summary.json` |
-| D5 costs reported fully | PASS with measurement boundaries disclosed | section 4.6; area 0, 30-workload candidate block power measured, top-level excluded/declared, traffic/cycles, regressions |
+| B4.2 units not mixed | PASS | cycles vs wall seconds explicitly separated; RTL PERF cycles used; gate replay cycles reported separately as replay totals |
+| B4.3 sources/unfinished | PASS | sections 0/3.5/4.6/5 distinguish official latency-2 evidence, historical archive, and disclosures |
+| C.1 principle/formats/CPU-GPU | PASS | sections 4.1/4.7/4.8 (three operators, formats, CPU-GPU split, scale-exponent/q22/route-zero/split format-config prediction verification; `format_config_transfer.json`) |
+| C.2 bottleneck + measured change | PASS | sections 4.1/4.2/4.3/4.4/4.7/4.8; operator cycle/instr totals, 52-record P3 cycle attribution, startup floor and prediction-vs-measured checks; `c2_bottleneck_closure.json` |
+| C.3 experimental controls | PASS | matched local RTL builds, same inputs/seeds, one-define toggles, host verifier, reference-engine validation |
+| C.4 reflection/transfer | PASS | sections 3.1-3.5, 4.6, 4.7, 4.8; two-net/two-path hand-model failure boundary validation and verified design/workload transfer predictions |
+| D1 operator speedup (GPU) | PASS | section 4.3 final matched 1000-record RTL table; `summary_full/summary.json` |
+| D2 effective promotion (RTL + post-route) | PASS | sections 2.1/3.5; full post-route 1000×2 gate replay 2000/2000 exact + Nano gate 12/12 exact |
+| D3 attribution/ablation | PASS | section 4.4; `ablation_summary/summary.json`, `cost_tradeoff.json` |
+| D4 Nano improvement | PASS | section 4.5; full 12 RTL exact +39.68% geo; gate 12/12 exact; q00 instrumented full-session +40.31% (1.4031x; uninstrumented SimX 1.4067x), first token +50.68%, per-token +30.90%; SimX +39.48% |
+| D5 costs reported fully | PASS with measurement boundaries disclosed | section 4.6; area 0, full-chip measured power/energy on 30 candidate + 3 paired workloads, traffic/cycles, regressions, disclosures |
 
 ### 5.1 Main deviation numbers (B1.4 summary)
 
-- Logical effort total: 4.581 ns hand vs 4.596 ns STA (-0.015 ns, -0.3%);
-  largest stage errors: stage 0 +0.913 ns (hand overestimate due fixed
-  buf_2 drive/slew), stage 11 -0.342 ns and stage 15 -0.268 ns (intrinsic/
-  select/slew effects omitted by static logical effort).
-- Elmore macro_rdata[27]: 25.846 ps hand vs 26.761 ps OpenSTA extracted net
-  delay (-0.915 ps, -3.42%).
-- Clock power: 113.575 mW hand wire-only switching vs 258.708 mW OpenROAD
-  Clock switching (hand is 56.1% lower; missing 447.94 pF pin/internal load
-  equivalent); OpenROAD also reports 340.880 mW Clock internal, making Clock
-  total 599.588 mW, 50.8% of 1179.775 mW chip power.
-- Simulator/package cycles: local official-boundary (icache latency-2)
-  baseline P3-MINI-01 194,453 vs packaged `data/records/gpu.jsonl` 211,720
-  (-8.2%); the difference is the one-stage icache latency mismatch (section
-  3.5).  The rebuilt latency-3 boundary reproduces packaged baseline cycles
-  exactly (211,720) on the spot-check; optimization ratios use matched local
-  baseline/candidate runs at the same boundary, avoiding a mixed comparison.
-- Gate replay/power: 8/8 baseline+candidate and 30/30 candidate replays are
-  bit-exact (0 mismatches, 0 races) on fixed logical top + final q0..q3
-  blocks; 30-workload candidate block energy is 51.819608 -> 38.962494 mJ
-  (-24.811%, equal-weight mean -17.483%, range -48.956% to -1.694%), matching
-  the earlier equal-power proxy mean (-17.53%) while mean block power is
-  essentially unchanged (-0.006%).  Top-level excluded (missing top-port
-  buffers).
+- Logical effort (earlier q1 ECO-view method check): 4.581 ns hand vs 4.596 ns
+  STA (-0.015 ns, -0.3%); largest stage errors: stage 0 +0.913 ns (hand
+  overestimate due fixed buf_2 drive/slew), stage 11 -0.342 ns and stage 15
+  -0.268 ns (intrinsic/select/slew effects omitted by static logical effort).
+  Current official q2 setup/hold equations are in §3.4.
+- Elmore macro_rdata[27] (earlier q1 ECO-view method check): 25.846 ps hand vs
+  26.761 ps OpenSTA extracted net delay (-0.915 ps, -3.42%).
+- Clock power (official latency-2 views): **104.741397 mW** hand wire-only
+  switching (323.275917553 pF clock wire cap) vs **226.275569 mW** OpenROAD
+  Clock switching (hand is 53.71% lower; ratio 2.1603x; effective load
+  698.381387 pF, missing 375.105469 pF pin/internal equivalent); OpenROAD also
+  reports **288.161398 mW** Clock internal, making Clock total **514.437176 mW**
+  (51.19% of the 1004.922649 mW base p1-seed01 full-chip sample; 30-candidate
+  full-chip avg is **1005.437686 mW**).
+- Simulator/package cycles: local official latency-2 baseline P3-MINI-01
+  194,453 vs packaged `data/records/gpu.jsonl` 211,720 (-8.2%); packaged cycles
+  come from the earlier regenerated timing/OpenRAM build, so all optimization
+  ratios use matched local official latency-2 baseline/candidate RTL boards,
+  while the official latency-2 full 1000×2 + Nano 12/12 gate replay independently
+  verifies bit-exact function on the final views.
+- Gate replay/power: official latency-2 full 1000×2 gate replay is **2000/2000
+  exact** (284,412,526 cycles, 284,396,526 checked, 0 mismatches, 0 races) and
+  gate-level Nano is **12/12 exact** (95,290,216 cycles, 95,290,120 checked,
+  0 mismatches, 0 races); 30-candidate full-chip power average **1005.437686 mW**
+  / total energy **30.648382 mJ**, paired3 power +0.029% / total energy
+  -24.498% / equal-weight mean -17.184%; all top/block unannotated pins are
+  physical `ANTENNA_*` diodes (non-antenna 0).

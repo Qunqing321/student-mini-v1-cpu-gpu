@@ -1,0 +1,379 @@
+{
+  "schema": "gpu-c1-format-control-experiment-v1",
+  "note": "Controlled new-format inputs derived from frozen inputs.bin by changing only scale floats; baseline and all variants run on the identical image. q22 scale 0.02 is non-power-of-two (significand != 0x800000); gate/up scale 0.02 is non-power-of-two but scale_to_q5_11 denominator 1<<n is still power-of-two.",
+  "runs": 28,
+  "all_complete": true,
+  "formats": {
+    "p1_default": {
+      "ordinal": 0,
+      "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/inputs.bin",
+      "input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+      "baseline_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+      "baseline_status": "OK",
+      "variants": {
+        "baseline": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 95699,
+          "instructions": 8891,
+          "speedup": 1.0,
+          "instruction_speedup": 1.0,
+          "seconds": 19.25,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_default/baseline/0000/record.json"
+        },
+        "scale_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 93827,
+          "instructions": 8738,
+          "speedup": 1.0199516130751276,
+          "instruction_speedup": 1.017509727626459,
+          "seconds": 14.18,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_default/scale_only/0000/record.json"
+        },
+        "q22_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 95603,
+          "instructions": 8912,
+          "speedup": 1.0010041525893538,
+          "instruction_speedup": 0.9976436265709157,
+          "seconds": 14.34,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_default/q22_only/0000/record.json"
+        },
+        "p3_fast": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 93975,
+          "instructions": 8726,
+          "speedup": 1.018345304602288,
+          "instruction_speedup": 1.018909007563603,
+          "seconds": 14.3,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_default/p3_fast/0000/record.json"
+        }
+      }
+    },
+    "p1_scale_nonpow2": {
+      "ordinal": 0,
+      "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/inputs_p1_scale_nonpow2.bin",
+      "input_sha256": "77337b06e44bef9bd1f8ea278fb5c9074768303036ab6c0a86b0475415b20996",
+      "baseline_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+      "baseline_status": "OK",
+      "variants": {
+        "baseline": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 95699,
+          "instructions": 8891,
+          "speedup": 1.0,
+          "instruction_speedup": 1.0,
+          "seconds": 13.17,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_scale_nonpow2/baseline/0000/record.json"
+        },
+        "scale_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 93827,
+          "instructions": 8738,
+          "speedup": 1.0199516130751276,
+          "instruction_speedup": 1.017509727626459,
+          "seconds": 13.08,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_scale_nonpow2/scale_only/0000/record.json"
+        },
+        "q22_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 95603,
+          "instructions": 8912,
+          "speedup": 1.0010041525893538,
+          "instruction_speedup": 0.9976436265709157,
+          "seconds": 19.0,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_scale_nonpow2/q22_only/0000/record.json"
+        },
+        "p3_fast": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 93975,
+          "instructions": 8726,
+          "speedup": 1.018345304602288,
+          "instruction_speedup": 1.018909007563603,
+          "seconds": 14.18,
+          "output_bits_sha256": "c0cd8d6b12518efe8b97879c3b322aaa21a9ef19dd600c39cce70432549da9ec",
+          "log": "work/optimization/format_experiment/p1_scale_nonpow2/p3_fast/0000/record.json"
+        }
+      }
+    },
+    "p2_default": {
+      "ordinal": 330,
+      "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/inputs.bin",
+      "input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+      "baseline_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+      "baseline_status": "OK",
+      "variants": {
+        "baseline": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 102922,
+          "instructions": 9659,
+          "speedup": 1.0,
+          "instruction_speedup": 1.0,
+          "seconds": 15.5,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_default/baseline/0330/record.json"
+        },
+        "scale_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 101043,
+          "instructions": 9505,
+          "speedup": 1.0185960432687073,
+          "instruction_speedup": 1.016201998947922,
+          "seconds": 18.76,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_default/scale_only/0330/record.json"
+        },
+        "q22_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 102814,
+          "instructions": 9678,
+          "speedup": 1.0010504406014744,
+          "instruction_speedup": 0.9980367844595991,
+          "seconds": 15.25,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_default/q22_only/0330/record.json"
+        },
+        "p3_fast": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 101220,
+          "instructions": 9493,
+          "speedup": 1.0168148587235724,
+          "instruction_speedup": 1.0174865690508796,
+          "seconds": 14.78,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_default/p3_fast/0330/record.json"
+        }
+      }
+    },
+    "p2_scale_nonpow2": {
+      "ordinal": 330,
+      "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/inputs_p2_scale_nonpow2.bin",
+      "input_sha256": "b25b1e7adec424a70ed4861266fdd53d4e542c9cb35b38eaf8e38024ddfbfac3",
+      "baseline_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+      "baseline_status": "OK",
+      "variants": {
+        "baseline": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 102922,
+          "instructions": 9659,
+          "speedup": 1.0,
+          "instruction_speedup": 1.0,
+          "seconds": 13.45,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_scale_nonpow2/baseline/0330/record.json"
+        },
+        "scale_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 101043,
+          "instructions": 9505,
+          "speedup": 1.0185960432687073,
+          "instruction_speedup": 1.016201998947922,
+          "seconds": 12.08,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_scale_nonpow2/scale_only/0330/record.json"
+        },
+        "q22_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 102814,
+          "instructions": 9678,
+          "speedup": 1.0010504406014744,
+          "instruction_speedup": 0.9980367844595991,
+          "seconds": 14.63,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_scale_nonpow2/q22_only/0330/record.json"
+        },
+        "p3_fast": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 101220,
+          "instructions": 9493,
+          "speedup": 1.0168148587235724,
+          "instruction_speedup": 1.0174865690508796,
+          "seconds": 10.11,
+          "output_bits_sha256": "11e590698b865ab0de3c7e2e5c42e3e9f7c2d67f75916ce03d465a89ce25f782",
+          "log": "work/optimization/format_experiment/p2_scale_nonpow2/p3_fast/0330/record.json"
+        }
+      }
+    },
+    "p3_default": {
+      "ordinal": 660,
+      "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/inputs.bin",
+      "input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+      "baseline_bits_sha256": "a6df6639daf5caa4a0a61bc6593bc92a4e377d85df3ddadac7da8a13e08ec61b",
+      "baseline_status": "OK",
+      "variants": {
+        "baseline": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 194453,
+          "instructions": 18856,
+          "speedup": 1.0,
+          "instruction_speedup": 1.0,
+          "seconds": 28.94,
+          "output_bits_sha256": "a6df6639daf5caa4a0a61bc6593bc92a4e377d85df3ddadac7da8a13e08ec61b",
+          "log": "work/optimization/format_experiment/p3_default/baseline/0660/record.json"
+        },
+        "scale_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 136609,
+          "instructions": 12984,
+          "speedup": 1.4234274462151102,
+          "instruction_speedup": 1.452248921749846,
+          "seconds": 24.97,
+          "output_bits_sha256": "a6df6639daf5caa4a0a61bc6593bc92a4e377d85df3ddadac7da8a13e08ec61b",
+          "log": "work/optimization/format_experiment/p3_default/scale_only/0660/record.json"
+        },
+        "q22_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 155796,
+          "instructions": 14953,
+          "speedup": 1.2481257541913784,
+          "instruction_speedup": 1.2610178559486391,
+          "seconds": 25.18,
+          "output_bits_sha256": "a6df6639daf5caa4a0a61bc6593bc92a4e377d85df3ddadac7da8a13e08ec61b",
+          "log": "work/optimization/format_experiment/p3_default/q22_only/0660/record.json"
+        },
+        "p3_fast": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 99007,
+          "instructions": 9040,
+          "speedup": 1.9640328461623926,
+          "instruction_speedup": 2.0858407079646017,
+          "seconds": 18.86,
+          "output_bits_sha256": "a6df6639daf5caa4a0a61bc6593bc92a4e377d85df3ddadac7da8a13e08ec61b",
+          "log": "work/optimization/format_experiment/p3_default/p3_fast/0660/record.json"
+        }
+      }
+    },
+    "p3_gate_nonpow2": {
+      "ordinal": 660,
+      "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/inputs_p3_gate_nonpow2.bin",
+      "input_sha256": "d8366c84fe3dc14a2f173b60347fccc60295a28f06943073b08b43b75e6b8ebb",
+      "baseline_bits_sha256": "8df343a38e22cb63a0d5384d6084d33c4a668c209699fba9aea681828089cf43",
+      "baseline_status": "OK",
+      "variants": {
+        "baseline": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 194027,
+          "instructions": 18832,
+          "speedup": 1.0,
+          "instruction_speedup": 1.0,
+          "seconds": 24.07,
+          "output_bits_sha256": "8df343a38e22cb63a0d5384d6084d33c4a668c209699fba9aea681828089cf43",
+          "log": "work/optimization/format_experiment/p3_gate_nonpow2/baseline/0660/record.json"
+        },
+        "scale_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 136169,
+          "instructions": 12960,
+          "speedup": 1.4248984717520141,
+          "instruction_speedup": 1.4530864197530864,
+          "seconds": 23.0,
+          "output_bits_sha256": "8df343a38e22cb63a0d5384d6084d33c4a668c209699fba9aea681828089cf43",
+          "log": "work/optimization/format_experiment/p3_gate_nonpow2/scale_only/0660/record.json"
+        },
+        "q22_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 155352,
+          "instructions": 14921,
+          "speedup": 1.2489507698645657,
+          "instruction_speedup": 1.2621137993432077,
+          "seconds": 20.08,
+          "output_bits_sha256": "8df343a38e22cb63a0d5384d6084d33c4a668c209699fba9aea681828089cf43",
+          "log": "work/optimization/format_experiment/p3_gate_nonpow2/q22_only/0660/record.json"
+        },
+        "p3_fast": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 98495,
+          "instructions": 9008,
+          "speedup": 1.9699172546829788,
+          "instruction_speedup": 2.0905861456483126,
+          "seconds": 14.18,
+          "output_bits_sha256": "8df343a38e22cb63a0d5384d6084d33c4a668c209699fba9aea681828089cf43",
+          "log": "work/optimization/format_experiment/p3_gate_nonpow2/p3_fast/0660/record.json"
+        }
+      }
+    },
+    "p3_q22_nonpow2": {
+      "ordinal": 660,
+      "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/inputs_p3_q22_nonpow2.bin",
+      "input_sha256": "f0af334e2c83c2a647d761098fd741f675738cbc51920b78cb1144b540d18d92",
+      "baseline_bits_sha256": "09be2c2ad0ad6ff7d295d139f939df592b76f1f42266c0e7e010d8f441d8fece",
+      "baseline_status": "OK",
+      "variants": {
+        "baseline": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 215533,
+          "instructions": 21105,
+          "speedup": 1.0,
+          "instruction_speedup": 1.0,
+          "seconds": 32.31,
+          "output_bits_sha256": "09be2c2ad0ad6ff7d295d139f939df592b76f1f42266c0e7e010d8f441d8fece",
+          "log": "work/optimization/format_experiment/p3_q22_nonpow2/baseline/0660/record.json"
+        },
+        "scale_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 157713,
+          "instructions": 15233,
+          "speedup": 1.366615307552326,
+          "instruction_speedup": 1.3854788945053502,
+          "seconds": 27.48,
+          "output_bits_sha256": "09be2c2ad0ad6ff7d295d139f939df592b76f1f42266c0e7e010d8f441d8fece",
+          "log": "work/optimization/format_experiment/p3_q22_nonpow2/scale_only/0660/record.json"
+        },
+        "q22_only": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 215382,
+          "instructions": 21148,
+          "speedup": 1.0007010799416851,
+          "instruction_speedup": 0.9979667108000757,
+          "seconds": 32.3,
+          "output_bits_sha256": "09be2c2ad0ad6ff7d295d139f939df592b76f1f42266c0e7e010d8f441d8fece",
+          "log": "work/optimization/format_experiment/p3_q22_nonpow2/q22_only/0660/record.json"
+        },
+        "p3_fast": {
+          "complete": true,
+          "matches_baseline_exact": true,
+          "cycles": 158161,
+          "instructions": 15187,
+          "speedup": 1.3627442922085722,
+          "instruction_speedup": 1.3896753802594324,
+          "seconds": 24.82,
+          "output_bits_sha256": "09be2c2ad0ad6ff7d295d139f939df592b76f1f42266c0e7e010d8f441d8fece",
+          "log": "work/optimization/format_experiment/p3_q22_nonpow2/p3_fast/0660/record.json"
+        }
+      }
+    }
+  }
+}

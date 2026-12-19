@@ -1,0 +1,67 @@
+{
+  "schema": "gpu-open-question-gate-replay-summary-v1",
+  "questions": [
+    "root5",
+    "tomorrow_weather"
+  ],
+  "engine": "/mnt/e/planA_gate_lat2_full/gatesim_fast3",
+  "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+  "program": "/mnt/e/planA_gate_lat2_full/program",
+  "all_exact": true,
+  "total_cycles": 23910038,
+  "total_checked_cycles": 23910022,
+  "total_mismatched_cycles": 0,
+  "total_races": 0,
+  "rows": [
+    {
+      "name": "root5",
+      "question": "\u6839\u53f75",
+      "exact": true,
+      "cycles": 10548674,
+      "checked_cycles": 10548666,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "rtl_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "tokens_match_rtl": true,
+      "source_trace_sha256": "d7d6a8a7bf01032550704dbb4fc32566e237ef9dd92c8731b323291655182c63",
+      "replay_record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/gate_replay/replay_record.json"
+    },
+    {
+      "name": "tomorrow_weather",
+      "question": "\u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
+      "exact": true,
+      "cycles": 13361364,
+      "checked_cycles": 13361356,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "rtl_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "tokens_match_rtl": true,
+      "source_trace_sha256": "4fdd21423c2cd81e76c8dcab01800a930a49ee20f1be33a8aee7fc316bd22f22",
+      "replay_record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/replay_record.json"
+    }
+  ]
+}

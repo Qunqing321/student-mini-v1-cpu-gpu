@@ -6,50 +6,50 @@
     "voltage_v": 1.8
   },
   "clock_saif": {
-    "file": "/mnt/d/student-mini-v1-gpu-resign/work/power-30/p1-seed01/q0_LL/window.saif.gz",
-    "duration_ps": 1080030000.0,
-    "cycles": 108003.0,
-    "transitions_tc": 216006,
-    "rising_edges": 108003.0,
+    "file": "/mnt/e/planA_gate_lat2_full/power_paired3/saif/base/0000/q0.saif.gz",
+    "duration_ps": 991100000.0,
+    "cycles": 99110.0,
+    "transitions_tc": 198220,
+    "rising_edges": 99110.0,
     "activity_alpha": 1.0
   },
   "clock_cap_pf": {
     "top": {
-      "cap_pf": 0.9846318000000001,
-      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.spef"
+      "cap_pf": 0.9071187330000001,
+      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.spef"
     },
     "q0": {
-      "cap_pf": 129.03543165999966,
-      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco/6_final.spef"
+      "cap_pf": 96.98065266999987,
+      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6/6_final.spef"
     },
     "q1": {
-      "cap_pf": 72.77537383000015,
-      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f/6_final.spef"
+      "cap_pf": 87.62466845000023,
+      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a/6_final.spef"
     },
     "q2": {
-      "cap_pf": 100.74597884999984,
-      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco/6_final.spef"
+      "cap_pf": 72.71622666999991,
+      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.spef"
     },
     "q3": {
-      "cap_pf": 46.99729353999997,
-      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457/6_final.spef"
+      "cap_pf": 65.04725102999994,
+      "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a/6_final.spef"
     }
   },
-  "total_clock_wire_cap_pf": 350.5387096799996,
-  "hand_wire_switching_mw": 113.57454193631987,
-  "openroad_clock_switching_mw": 258.70786141604185,
-  "openroad_clock_internal_mw": 340.8803376951255,
-  "openroad_clock_total_mw": 599.5884636649862,
-  "openroad_total_mw": 1179.7751510748637,
-  "effective_clock_load_cap_pf": 798.4810537532155,
-  "ratio_measured_switching_to_wire_only": 2.2778684114006533,
-  "missing_effective_pin_and_internal_cap_pf": 447.9423440732159,
+  "total_clock_wire_cap_pf": 323.27591755299994,
+  "hand_wire_switching_mw": 104.74139728717196,
+  "openroad_clock_switching_mw": 226.27556923544034,
+  "openroad_clock_internal_mw": 288.16139785340056,
+  "openroad_clock_total_mw": 514.4371759379283,
+  "openroad_total_mw": 1004.9226490082218,
+  "effective_clock_load_cap_pf": 698.3813865291369,
+  "ratio_measured_switching_to_wire_only": 2.1603260515520457,
+  "missing_effective_pin_and_internal_cap_pf": 375.10546897613693,
   "blocks": {
     "top": {
-      "power_json": "/mnt/d/student-mini-v1-gpu-resign/work/power-30/top-results/p1-seed01/power.json",
+      "power_json": "/mnt/e/planA_gate_lat2_full/power_top/power/base/0000/power.json",
       "clock_sparams": {
-        "cap_pf": 0.9846318000000001,
-        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.spef"
+        "cap_pf": 0.9071187330000001,
+        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.spef"
       },
       "power_mw": {
         "Sequential": {
@@ -59,16 +59,16 @@
           "total": 0.0
         },
         "Combinational": {
-          "internal": 0.0,
-          "switching": 0.0,
-          "leakage": 0.0,
-          "total": 0.0
+          "internal": 0.002045080691459589,
+          "switching": 0.006527634923259029,
+          "leakage": 8.826774866577125e-06,
+          "total": 0.008581541806051973
         },
         "Clock": {
-          "internal": 0.1704688766039908,
-          "switching": 0.8798567578196526,
-          "leakage": 1.116237380305307e-07,
-          "total": 1.050325692631304
+          "internal": 0.3034779219888151,
+          "switching": 0.8969217888079584,
+          "leakage": 1.96102190042069e-07,
+          "total": 1.200399943627417
         },
         "Macro": {
           "internal": 0.0,
@@ -83,37 +83,37 @@
           "total": 0.0
         },
         "Total": {
-          "internal": 0.1704688766039908,
-          "switching": 0.8798567578196526,
-          "leakage": 1.116237380305307e-07,
-          "total": 1.050325692631304
+          "internal": 0.3055230772588402,
+          "switching": 0.9034494869410992,
+          "leakage": 9.022881108933234e-06,
+          "total": 1.208981615491211
         }
       }
     },
     "q0": {
-      "power_json": "/mnt/d/student-mini-v1-gpu-resign/work/power-30/final-q0/p1-seed01/power.json",
+      "power_json": "/mnt/e/planA_gate_lat2_full/power_paired3/power/base/q0/0000/power.json",
       "clock_sparams": {
-        "cap_pf": 129.03543165999966,
-        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco/6_final.spef"
+        "cap_pf": 96.98065266999987,
+        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6/6_final.spef"
       },
       "power_mw": {
         "Sequential": {
-          "internal": 195.8978176116943,
-          "switching": 0.137324197567068,
-          "leakage": 0.0004402421609484009,
-          "total": 196.0355937480927
+          "internal": 148.6487835645676,
+          "switching": 0.02349008354940452,
+          "leakage": 0.0003407270412481012,
+          "total": 148.6726105213165
         },
         "Combinational": {
-          "internal": 1.012867200188339,
-          "switching": 3.095658030360937,
-          "leakage": 0.000412492568102607,
-          "total": 4.108937922865152
+          "internal": 0.7780449232086539,
+          "switching": 2.104823011904955,
+          "leakage": 0.0003144999709547847,
+          "total": 2.883182605728507
         },
         "Clock": {
-          "internal": 117.6654100418091,
-          "switching": 92.70459413528442,
-          "leakage": 8.839160869911211e-05,
-          "total": 210.3700935840607
+          "internal": 88.37170153856277,
+          "switching": 69.29849833250046,
+          "leakage": 6.600318869232069e-05,
+          "total": 157.670259475708
         },
         "Macro": {
           "internal": 0.0,
@@ -128,37 +128,37 @@
           "total": 0.0
         },
         "Total": {
-          "internal": 314.5441114902496,
-          "switching": 95.93479335308075,
-          "leakage": 0.07736285624559969,
-          "total": 410.5562567710876
+          "internal": 237.7732545137405,
+          "switching": 71.42603397369385,
+          "leakage": 0.07714415551163256,
+          "total": 309.2764317989349
         }
       }
     },
     "q1": {
-      "power_json": "/mnt/d/student-mini-v1-gpu-resign/work/power-30/p1-seed01/q1_LR/power.json",
+      "power_json": "/mnt/e/planA_gate_lat2_full/power_paired3/power/base/q1/0000/power.json",
       "clock_sparams": {
-        "cap_pf": 72.77537383000015,
-        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f/6_final.spef"
+        "cap_pf": 87.62466845000023,
+        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a/6_final.spef"
       },
       "power_mw": {
         "Sequential": {
-          "internal": 126.1390894651413,
-          "switching": 0.01190503280668054,
-          "leakage": 0.000298533734621742,
-          "total": 126.15129351615911
+          "internal": 133.6440294981003,
+          "switching": 0.01964073817362078,
+          "leakage": 0.0003102014147771115,
+          "total": 133.6639821529388
         },
         "Combinational": {
-          "internal": 0.10850580292753881,
-          "switching": 0.2795963955577463,
-          "leakage": 0.0002852070508652105,
-          "total": 0.388387416023761
+          "internal": 0.2792537561617792,
+          "switching": 0.5996098625473678,
+          "leakage": 0.0003460943958089047,
+          "total": 0.8792097214609385
         },
         "Clock": {
-          "internal": 75.14406740665436,
-          "switching": 54.60027977824211,
-          "leakage": 5.554781878913673e-05,
-          "total": 129.7444105148315
+          "internal": 77.02450454235077,
+          "switching": 61.38001009821892,
+          "leakage": 5.764335853086777e-05,
+          "total": 138.4045779705048
         },
         "Macro": {
           "internal": 0.0,
@@ -173,37 +173,37 @@
           "total": 0.0
         },
         "Total": {
-          "internal": 201.3814747333527,
-          "switching": 54.89173531532288,
-          "leakage": 0.0770293700043112,
-          "total": 256.3502490520477
+          "internal": 210.9296023845673,
+          "switching": 61.99884787201881,
+          "leakage": 0.07712385558988899,
+          "total": 273.0055749416351
         }
       }
     },
     "q2": {
-      "power_json": "/mnt/d/student-mini-v1-gpu-resign/work/power-30/final-q2/p1-seed01/power.json",
+      "power_json": "/mnt/e/planA_gate_lat2_full/power_paired3/power/base/q2/0000/power.json",
       "clock_sparams": {
-        "cap_pf": 100.74597884999984,
-        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco/6_final.spef"
+        "cap_pf": 72.71622666999991,
+        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.spef"
       },
       "power_mw": {
         "Sequential": {
-          "internal": 155.7527482509613,
-          "switching": 0.2236170548712835,
-          "leakage": 0.0003831441972579341,
-          "total": 155.9767574071884
+          "internal": 102.6472300291061,
+          "switching": 0.1632342609809712,
+          "leakage": 0.0002485430741216987,
+          "total": 102.8107106685638
         },
         "Combinational": {
-          "internal": 1.695244340226054,
-          "switching": 5.113601684570312,
-          "leakage": 0.0002231451787793048,
-          "total": 6.809069309383631
+          "internal": 1.767167705111206,
+          "switching": 5.849564913660288,
+          "leakage": 0.0002393167903846916,
+          "total": 7.6169720850884906
         },
         "Clock": {
-          "internal": 94.2477211356163,
-          "switching": 72.3206028342247,
-          "leakage": 6.99975544193876e-05,
-          "total": 166.568398475647
+          "internal": 62.90648877620697,
+          "switching": 50.25865137577057,
+          "leakage": 4.724573088310535e-05,
+          "total": 113.1651848554611
         },
         "Macro": {
           "internal": 0.0,
@@ -218,37 +218,37 @@
           "total": 0.0
         },
         "Total": {
-          "internal": 251.68603658676147,
-          "switching": 77.6577740907669,
-          "leakage": 0.1584277342772111,
-          "total": 329.5022249221802
+          "internal": 167.3138439655304,
+          "switching": 56.27129226922989,
+          "leakage": 0.1582767727086321,
+          "total": 223.7434089183807
         }
       }
     },
     "q3": {
-      "power_json": "/mnt/d/student-mini-v1-gpu-resign/work/power-30/p1-seed01/q3_UR/power.json",
+      "power_json": "/mnt/e/planA_gate_lat2_full/power_paired3/power/base/q3/0000/power.json",
       "clock_sparams": {
-        "cap_pf": 46.99729353999997,
-        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457/6_final.spef"
+        "cap_pf": 65.04725102999994,
+        "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a/6_final.spef"
       },
       "power_mw": {
         "Sequential": {
-          "internal": 90.2964323759079,
-          "switching": 0.001447410454602505,
-          "leakage": 0.0002311315228098465,
-          "total": 90.2981087565422
+          "internal": 89.95825797319412,
+          "switching": 0.1061329603544436,
+          "leakage": 0.0002210770873034562,
+          "total": 90.06461501121521
         },
         "Combinational": {
-          "internal": 0.01386810163239716,
-          "switching": 0.007958232345117722,
-          "leakage": 0.0002236451734916045,
-          "total": 0.02204997872468084
+          "internal": 0.8155640680342913,
+          "switching": 2.676847856491804,
+          "leakage": 0.0004219669449412322,
+          "total": 3.492833813652396
         },
         "Clock": {
-          "internal": 53.65267023444176,
-          "switching": 38.20252791047096,
-          "leakage": 3.979981144652811e-05,
-          "total": 91.8552353978157
+          "internal": 59.55522507429123,
+          "switching": 44.44148764014244,
+          "leakage": 4.376227735747307e-05,
+          "total": 103.996753692627
         },
         "Macro": {
           "internal": 0.0,
@@ -263,32 +263,32 @@
           "total": 0.0
         },
         "Total": {
-          "internal": 143.96314322948461,
-          "switching": 38.21191564202309,
-          "leakage": 0.1410341064911336,
-          "total": 182.3160946369171
+          "internal": 150.3226757049561,
+          "switching": 47.22438380122185,
+          "leakage": 0.1411848934367299,
+          "total": 197.6882517337799
         }
       }
     }
   },
   "totals_mw": {
     "Sequential": {
-      "internal": 568.0860877037048,
-      "switching": 0.37429369569963455,
-      "leakage": 0.0013530516156379235,
-      "total": 568.4617534279824
+      "internal": 474.8983010649681,
+      "switching": 0.3124980430584401,
+      "leakage": 0.0011205486174503676,
+      "total": 475.21191835403425
     },
     "Combinational": {
-      "internal": 2.830485444974329,
-      "switching": 8.496814342834114,
-      "leakage": 0.0011444899712387269,
-      "total": 11.328444626997225
+      "internal": 3.64207553320739,
+      "switching": 11.237373279527674,
+      "leakage": 0.0013307048769561904,
+      "total": 14.880779767736385
     },
     "Clock": {
-      "internal": 340.8803376951255,
-      "switching": 258.70786141604185,
-      "leakage": 0.0002538484170921951,
-      "total": 599.5884636649862
+      "internal": 288.16139785340056,
+      "switching": 226.27556923544034,
+      "leakage": 0.00021485065765380895,
+      "total": 514.4371759379283
     },
     "Macro": {
       "internal": 0.0,
@@ -303,10 +303,11 @@
       "total": 0.0
     },
     "Total": {
-      "internal": 911.7452349164523,
-      "switching": 267.57607515901327,
-      "leakage": 0.4538541786419936,
-      "total": 1179.7751510748637
+      "internal": 766.6448996460531,
+      "switching": 237.8240074031055,
+      "leakage": 0.4537387001279925,
+      "total": 1004.9226490082218
     }
-  }
+  },
+  "view": "official latency-2 final views; base p1-seed01 paired3"
 }

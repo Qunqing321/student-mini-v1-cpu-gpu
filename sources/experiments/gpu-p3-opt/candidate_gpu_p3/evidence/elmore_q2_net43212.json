@@ -1,0 +1,88 @@
+{
+  "spef": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.spef",
+  "net": "net43212",
+  "net_token": "*111957",
+  "total_cap_pf": 0.113662,
+  "driver_node": "*333180:X",
+  "load_node": "*194504:addr1[6]",
+  "path_nodes": [
+    "*333180:X",
+    "*111957:6",
+    "*111957:8",
+    "*111957:10",
+    "*111957:12",
+    "*111957:14",
+    "*111957:16",
+    "*194504:addr1[6]"
+  ],
+  "path_resistors_ohm": [
+    13.7491,
+    65.7808,
+    4.5,
+    81.1409,
+    4.5,
+    616.613,
+    18.9049
+  ],
+  "path_caps_pf": {
+    "*333180:X": 0.0,
+    "*111957:6": 0.00226195,
+    "*111957:8": 0.003479489,
+    "*111957:10": 0.00168085,
+    "*111957:12": 0.00876044,
+    "*111957:14": 0.00806983,
+    "*111957:16": 0.07598877500000001,
+    "*194504:addr1[6]": 0.013420711500000002
+  },
+  "elmore_terms": [
+    {
+      "segment": "*333180:X -> *111957:6",
+      "r_ohm": 13.7491,
+      "c_downstream_pf": 0.1136620455,
+      "delay_ps": 1.56275082978405
+    },
+    {
+      "segment": "*111957:6 -> *111957:8",
+      "r_ohm": 65.7808,
+      "c_downstream_pf": 0.1114000955,
+      "delay_ps": 7.3279874020664
+    },
+    {
+      "segment": "*111957:8 -> *111957:10",
+      "r_ohm": 4.5,
+      "c_downstream_pf": 0.10792060650000002,
+      "delay_ps": 0.48564272925000007
+    },
+    {
+      "segment": "*111957:10 -> *111957:12",
+      "r_ohm": 81.1409,
+      "c_downstream_pf": 0.1062397565,
+      "delay_ps": 8.62038945819085
+    },
+    {
+      "segment": "*111957:12 -> *111957:14",
+      "r_ohm": 4.5,
+      "c_downstream_pf": 0.09747931650000001,
+      "delay_ps": 0.43865692425
+    },
+    {
+      "segment": "*111957:14 -> *111957:16",
+      "r_ohm": 616.613,
+      "c_downstream_pf": 0.08940948650000001,
+      "delay_ps": 55.131051699224514
+    },
+    {
+      "segment": "*111957:16 -> *194504:addr1[6]",
+      "r_ohm": 18.9049,
+      "c_downstream_pf": 0.013420711500000002,
+      "delay_ps": 0.25371720883635007
+    }
+  ],
+  "hand_elmore_ps": 73.82019625160217,
+  "opensta_q2_driver_arrival_ns": 12.89,
+  "opensta_q2_load_arrival_ns": 12.9636,
+  "opensta_extracted_net_delay_ps": 73.599999999999,
+  "error_ps": 0.2201962516031699,
+  "error_percent": 0.2991796896782306,
+  "source_fields_report": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/q2_net_endpoint_fields.rpt"
+}

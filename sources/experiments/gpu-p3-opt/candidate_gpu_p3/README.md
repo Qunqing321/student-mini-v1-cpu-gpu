@@ -1,60 +1,69 @@
 # GPU P3 software candidate staging package (`GPU-P3-A1-fast-rne-route-zero`)
 
-Status: **HOLD** (staged for evidence integration; central `release.json` /
-`data/candidates.json` are intentionally not modified while gates are open).
-Latest evidence update: **2026-12-19 official latency-2 full-chip re-signoff**.
+Status: **PROMOTE** (latest 2026-12-19 official latency-2 evidence; all gates closed).
+This directory is a staging copy of the candidate and re-sign-off evidence produced in
+`D:\student-mini-v1-gpu-resign`; the central baseline `release.json` / `data/candidates.json`
+are intentionally left untouched.
 
-This directory is a read-only staging copy of the candidate evidence produced in
-`D:\student-mini-v1-gpu-resign` (source workspace). It makes the GPU candidate
-and re-sign-off evidence available inside the course repository without
-changing any existing baseline or release status:
+## Contents
 
-- `report/GPU_REPORT.md` — full GPU re-sign-off and P3 optimization report
-  (latest 2026-12-19 official latency-2 section at top; Dec-15 latency-3
-  results kept as historical diagnostics).
-- `report/SIGNOFF.md`, `report/STATUS.md` — physical/timing/power sign-off and
-  current blockers.
-- `source/` — software-only candidate device sources (`student_mini.cu`,
-  `platform_full.cu`, `student_mini_native_nano.c`, headers). Hardware is
-  unchanged (no RTL/netlist/ISA change).
-- `evidence/` — copied measured summary JSONs (1000-record RTL boards, Nano
-  SimX/RTL summaries, hand calculations, version/evidence map).
-- `evidence/official_latency2_evidence/` — latest 2026-12-19 official
-  latency-2 evidence: route/STA completions, full-chip STA report/log, gate
-  replay summary for 30 candidate + 3 baseline exact samples, and block power
-  summaries.
-- `results.json` — staged summary with explicit gates and residual HOLDS.
-- `evidence_manifest.json` — source paths, bytes and SHA-256 for every copied
-  staging file.
-- `verify_staging.py` — verifies the manifest and explicit HOLD gates.
+- `report/GPU_REPORT.md` — full GPU re-sign-off and P3 optimization report (2026-12-19
+  official latency-2 section at top; old latency-3/ECO-view results archived as history).
+- `report/SIGNOFF.md`, `report/STATUS.md` — physical/timing/power sign-off and status.
+- `report/SIGNOFF_HISTORY.md`, `report/STATUS_HISTORY.md` — superseded history.
+- `source/` — software-only candidate device sources (`student_mini.cu`, `platform_full.cu`,
+  `student_mini_native_nano.c`, headers). Hardware/netlist unchanged.
+- `evidence/` — copied measured summaries: 1000-record RTL boards, Nano SimX/RTL/gate
+  summaries, hand calculations (q1 legacy method check + current q2), Elmore checks,
+  format/config transfer and controlled new-format experiment, bottleneck closure,
+  ablation cost trade-off, open-question records/gate replay, full-chip power.
+- `evidence/official_latency2_evidence/` — latest 2026-12-19 final-view route/STA
+  completions, full-chip STA report/log/SDC, full 1000×2 gate replay summary and
+  engine validation, full 12/12 Nano gate replay, block/top/full-chip power.
+- `version_binding.json` — hardware/final-view/fatbin hashes, model/model-card and PTQ
+  checkpoint hashes, test-vector hashes, toolchain/engine versions.
+- `release-entry.json` — candidate promotion record (`PROMOTE`) with all gates true.
+- `results.json` — staged summary, gates, latest-update metrics and disclosures.
+- `evidence_manifest.json` — source paths, bytes and SHA-256 for every staged file.
+- `verify_staging.py` — verifies manifest, promotion status/gates, version binding and
+  key evidence numbers.
 
-## Measured highlights (from copied evidence)
+## Measured highlights
 
-- Matched local RTL boards: baseline 1000/1000 and candidate 1000/1000 exact
-  against frozen golden; geometric-mean cycle speedup **1.25741x (+25.74%)**,
-  P3 **1.86269x (+86.27%)**, no record slower than +0.661% (0 > 5% regressions).
-- Nano full 12 frozen questions on RTL: 12/12 exact tokens and BF16 state,
-  geometric-mean cycle speedup **1.396825x (+39.68%)**; SimX 12/12 exact
-  (1.3948x).
-- Latest 2026-12-19 official latency-2 physical views: top/q0..q3
-  `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`, DRC 0, antenna 0; full-chip 10 ns STA
-  **setup +0.020 ns / hold +0.055 ns**, `GPU_FULLCHIP_SIGNOFF_PASS`.
-- Latest official latency-2 gate replay: candidate **30/30** + baseline **3/3**
-  exact, 0 mismatched cycles, 0 races, outputs match golden.
-- Latest official latency-2 block power (q0..q3 only): 30-workload candidate
-  average **1004.229098 mW**, total block energy **30.611542 mJ**; paired3
-  energy delta **-24.498%**, power +0.029%; top-level excluded.
+- Matched local RTL boards: baseline 1000/1000, candidate 1000/1000 exact; geometric-mean
+  cycle speedup **1.25741x (+25.74%)**, P3 **1.86269x (+86.27%)**; 20 records slower by
+  0.19%–0.66% (max +0.661%), 0 records > +5%.
+- Official latency-2 gate replay: baseline **1000/1000** + candidate **1000/1000** =
+  **2000/2000 exact**, 0 mismatched cycles, 0 races; 284,412,526 cycles / 284,396,526
+  checked; engine cross-validated 33/33 against reference `gatesim`.
+- Nano: RTL 12/12 exact, geometric-mean cycle speedup **+39.68%**; gate-level **12/12
+  exact** (0 mismatches/0 races, 95,290,216 cycles); q00 RTL primary full-session
+  **+40.31%**, first token +50.68%, per-token +30.90%.
+- Physical/timing: top+q0..q3 `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`, DRC 0, antenna 0;
+  full-chip 10 ns STA **setup WNS +0.020 ns / hold WNS +0.055 ns**, TNS 0
+  (`GPU_FULLCHIP_SIGNOFF_PASS`).
+- Power (official latency-2 final views, 30 candidate workloads): q0..q3 blocks average
+  1004.229098 mW / 30.611542 mJ; top/glue 1.208588 mW / 0.036841 mJ; full-chip average
+  **1005.437686 mW** / **30.648382 mJ**. Paired seed-01 (3 workloads): average power
+  +0.029%, total energy -24.498%, equal-weight mean energy -17.184%.
+- Open questions `root5` / `tomorrow_weather`: RTL and post-route gate replay exact
+  (see `evidence/nano_open_questions/open_question_gate_summary.json`).
 
-## Residual HOLDS (not waived)
+## Disclosed boundaries
 
-1. Official latency-2 final views **full 1000 x2 gate-level replay not run**;
-   exact samples are 30 candidate + 3 baseline only and are not a substitute
-   for the full netlist replay.
-2. **Gate-level Nano full 12-session replay not run**; only q00 first
-   6000-cycle prefix exact (`checked=5992`, `mismatched=0`, `races=0`).
-   RTL/SimX 12/12 exact are supporting evidence only.
-3. Top-level/glue and full-chip total power not measured; block-only q0..q3
-   power is reported.
-4. Old Dec-15 latency-3 / old physical-view results are historical diagnostics
-   superseded by the official latency-2 re-signoff.
-5. Central promotion/release remains HOLD; do not mark PROMOTE.
+1. Power measured on 30 candidate workloads + 3 paired seed-01 baseline/candidate
+   workloads, not all 1000; OpenRAM SRAM `internal_power` excluded (macro leakage and
+   pin capacitance retained).
+2. Compact replay engines `gatesim_fast2`/`gatesim_fast3` validated 33/33 against the
+   reference engine and omit SAIF/toggle counters; `gatesim_fast3` read-before-write
+   scheduling applies only to same-macro same-address same-edge conflicts needed by
+   Nano traces.
+3. Full memory-request counters for the candidate board not measured (output word count
+   unchanged; instruction fetch reduced disclosed via instruction counts).
+4. Old Dec-15 latency-3 / old physical-view results are historical diagnostics only.
+
+Verify with:
+
+```bash
+python verify_staging.py
+```

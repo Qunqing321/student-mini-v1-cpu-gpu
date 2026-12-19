@@ -1,26 +1,122 @@
 #!/usr/bin/env python3
-"""Verify staged GPU candidate evidence manifest and explicit HOLD gates."""
+"""Verify staged GPU candidate evidence manifest, promotion gates, version binding and key numbers."""
 import hashlib, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-manifest = json.loads((ROOT/'evidence_manifest.json').read_text())
-results = json.loads((ROOT/'results.json').read_text())
+
 def sha(p):
-    h=hashlib.sha256()
-    with open(p,'rb') as f:
-        for b in iter(lambda:f.read(1<<20),b''): h.update(b)
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
     return h.hexdigest()
-errs=[]
+
+def load(rel):
+    return json.loads((ROOT / rel).read_text(encoding='utf-8'))
+
+errs = []
+manifest = load('evidence_manifest.json')
+results = load('results.json')
 for rel, rec in manifest['files'].items():
-    p=ROOT/rel
-    if not p.exists(): errs.append('missing '+rel); continue
-    if sha(p)!=rec['sha256']: errs.append('sha mismatch '+rel)
-    if p.stat().st_size!=rec['bytes']: errs.append('size mismatch '+rel)
-g=results.get('gates',{})
-for k in ('candidate_rtl_records_1000','candidate_nano_12_sessions_rtl','candidate_gate_level_samples_exact','candidate_block_power_30','candidate_official_latency2_resignoff'):
-    if g.get(k) is not True: errs.append('expected measured gate true: '+k)
-for k in ('candidate_full_postroute_replay_1000','candidate_gate_level_nano','candidate_top_level_power','promote'):
-    if g.get(k) is not False: errs.append('expected HOLD gate false: '+k)
-if results.get('status')!='HOLD': errs.append('staging status must stay HOLD')
-print(json.dumps({'files_checked':len(manifest['files']),'errors':errs,'status':'PASS' if not errs else 'FAIL'},indent=2))
+    p = ROOT / rel
+    if not p.exists():
+        errs.append('missing ' + rel)
+        continue
+    if sha(p) != rec['sha256']:
+        errs.append('sha mismatch ' + rel)
+    if p.stat().st_size != rec['bytes']:
+        errs.append('size mismatch ' + rel)
+
+# promotion gates all true
+expected_true = [
+    'candidate_rtl_records_1000',
+    'candidate_nano_12_sessions_rtl',
+    'candidate_gate_level_samples_exact',
+    'candidate_full_postroute_replay_1000',
+    'candidate_gate_level_nano',
+    'candidate_block_power_30',
+    'candidate_top_level_power',
+    'candidate_official_latency2_resignoff',
+    'candidate_open_question_gate_replay',
+    'promote',
+]
+g = results.get('gates', {})
+for k in expected_true:
+    if g.get(k) is not True:
+        errs.append('expected gate true: ' + k)
+if results.get('status') != 'PROMOTE':
+    errs.append('results status must be PROMOTE')
+if results.get('holds'):
+    errs.append('results holds must be empty after closure')
+
+# release entry
+try:
+    rel = load('release-entry.json')
+    if rel.get('status') != 'PROMOTE':
+        errs.append('release-entry status must be PROMOTE')
+    for k in expected_true:
+        if rel.get('gates', {}).get(k) is not True:
+            errs.append('release-entry gate not true: ' + k)
+except Exception as e:
+    errs.append('release-entry invalid: %s' % e)
+
+# version binding present and bound to actual source/model/test files
+try:
+    vb = load('version_binding.json')
+    if vb.get('candidate_sources', {}).get('student_mini.cu', {}).get('sha256') != sha(ROOT / 'source/student_mini.cu'):
+        errs.append('version_binding student_mini.cu hash mismatch')
+    if vb.get('model', {}).get('parameters') != 11344:
+        errs.append('version_binding model parameters != 11344')
+    for key, relpath in [('full_gate_replay_verified', 'evidence/official_latency2_evidence/gate/replay_full_verified_summary.json'),
+                         ('nano_gate_replay_verified', 'evidence/official_latency2_evidence/nano/nano_verified_summary.json'),
+                         ('fullchip_power_summary', 'evidence/official_latency2_evidence/power/power_fullchip_summary.json')]:
+        if vb.get('evidence_bindings', {}).get(key, {}).get('sha256') != sha(ROOT / relpath):
+            errs.append('version_binding evidence hash mismatch: ' + key)
+except Exception as e:
+    errs.append('version_binding invalid: %s' % e)
+
+# key evidence numbers
+try:
+    gate = load('evidence/official_latency2_evidence/gate/replay_full_verified_summary.json')
+    if not (gate.get('all_exact') is True and gate.get('expected_traces') == 2000 and gate.get('exact_traces') == 2000):
+        errs.append('full gate replay summary not 2000/2000 exact')
+    if gate.get('total_mismatched_cycles') != 0 or gate.get('total_races') != 0:
+        errs.append('full gate replay mismatch/race nonzero')
+except Exception as e:
+    errs.append('gate replay summary invalid: %s' % e)
+try:
+    nano = load('evidence/official_latency2_evidence/nano/nano_verified_summary.json')
+    if not (nano.get('all_exact') is True and nano.get('exact_questions') == 12):
+        errs.append('nano gate replay not 12/12 exact')
+except Exception as e:
+    errs.append('nano summary invalid: %s' % e)
+try:
+    pwr = load('evidence/official_latency2_evidence/power/power_fullchip_summary.json')
+    cand = pwr.get('candidate_30', {})
+    if not (pwr.get('all_exact') is True and abs(cand.get('fullchip_average_mw', 0) - 1005.4376863185774) < 1e-6):
+        errs.append('fullchip power summary numbers mismatch')
+except Exception as e:
+    errs.append('power summary invalid: %s' % e)
+try:
+    oq = load('evidence/nano_open_questions/open_question_gate_summary.json')
+    if oq.get('all_exact') is not True:
+        errs.append('open question gate replay not all exact')
+except Exception as e:
+    errs.append('open question summary invalid: %s' % e)
+
+# report current numbers / no stale typo
+try:
+    report = (ROOT / 'report/GPU_REPORT.md').read_text(encoding='utf-8')
+    for needle in ['+0.020', '+0.055', '2000/2000', '1005.437686', '11,344-parameter']:
+        if needle not in report:
+            errs.append('report missing current number: ' + needle)
+    import re
+    if re.search(r'(?<!1)1,344-parameter', report):
+        errs.append('report still has stale 1,344-parameter typo')
+    if 'version_binding.json' not in report:
+        errs.append('report does not reference version_binding.json')
+except Exception as e:
+    errs.append('report read failed: %s' % e)
+
+print(json.dumps({'files_checked': len(manifest['files']), 'errors': errs, 'status': 'PASS' if not errs else 'FAIL'}, indent=2))
 sys.exit(1 if errs else 0)

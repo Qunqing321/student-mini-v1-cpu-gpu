@@ -1,6 +1,6 @@
 {
-  "baseline_log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_timing/baseline_q00_rtl.log",
-  "candidate_log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_timing/candidate_q00_rtl.log",
+  "baseline_log": "work/optimization/nano_timing/baseline_q00_rtl.log",
+  "candidate_log": "work/optimization/nano_timing/candidate_q00_rtl.log",
   "exact_tokens": true,
   "exact_token_state": true,
   "exact_complete": true,

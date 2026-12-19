@@ -1,0 +1,176 @@
+{
+  "engine": "/mnt/e/gatesim_fast2",
+  "engine_sha256": "b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f",
+  "validated_traces": 33,
+  "total_cycles": 3451768,
+  "failures": {},
+  "all_exact": true,
+  "seconds": 204.053841595,
+  "results": {
+    "cand-0005": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 97427
+    },
+    "cand-0004": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 98017
+    },
+    "cand-0000": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 97401
+    },
+    "cand-0332": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 96855
+    },
+    "cand-0006": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102537
+    },
+    "cand-0007": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 104602
+    },
+    "cand-0009": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 104012
+    },
+    "cand-0331": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 104056
+    },
+    "base-0000": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 99118
+    },
+    "cand-0002": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 103127
+    },
+    "cand-0008": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 104333
+    },
+    "cand-0001": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 103127
+    },
+    "base-0330": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 106341
+    },
+    "cand-0003": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 104628
+    },
+    "cand-0330": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 104646
+    },
+    "base-0660": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 197822
+    },
+    "cand-0338": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 105262
+    },
+    "cand-0665": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102198
+    },
+    "cand-0339": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 91424
+    },
+    "cand-0662": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102032
+    },
+    "cand-0666": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102076
+    },
+    "cand-0334": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 96586
+    },
+    "cand-0333": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 97766
+    },
+    "cand-0335": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 103492
+    },
+    "cand-0336": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 103761
+    },
+    "cand-0337": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 104056
+    },
+    "cand-0660": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102368
+    },
+    "cand-0661": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102302
+    },
+    "cand-0663": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102076
+    },
+    "cand-0664": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102024
+    },
+    "cand-0667": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102006
+    },
+    "cand-0668": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102076
+    },
+    "cand-0669": {
+      "status": "OK",
+      "exit_code": 0,
+      "cycles": 102214
+    }
+  }
+}

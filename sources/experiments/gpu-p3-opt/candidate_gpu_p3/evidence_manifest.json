@@ -1,39 +1,134 @@
 {
   "schema_version": 1,
   "kind": "gpu-p3-candidate-staging-manifest",
-  "status": "HOLD",
+  "status": "PROMOTE",
   "updated": "2026-12-19",
   "source_workspace": "/mnt/d/student-mini-v1-gpu-resign",
   "files": {
+    "evidence/c2_bottleneck_closure.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/c2_bottleneck_closure.json",
+      "sha256": "c50ea4633f4420c6cba01a08e80e3803cea022751854a39b2ef651fad8b2bda5",
+      "bytes": 14872
+    },
     "evidence/candidate_power_30_summary.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/summary.json",
       "sha256": "5ee6112fa36176721280171c34b616314d6df66d85f07dc4999a919544c75bc1",
       "bytes": 44103
+    },
+    "evidence/cost_tradeoff.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_summary/cost_tradeoff.json",
+      "sha256": "4ee72a1b8fbafd3937f49c70e011a4c3059bf4420030dce07628bfcb43b55119",
+      "bytes": 3385
     },
     "evidence/elmore_macro_rdata27.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/elmore_macro_rdata27.json",
       "sha256": "625f652ab3724c7466813d235308ce0433a5198281e2e4535e46a575e957598e",
       "bytes": 2947
     },
+    "evidence/elmore_q2_net43212.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/elmore_q2_net43212.json",
+      "sha256": "6ddac2d300b282ff71628bc4f38d0c92cc725d15e43c25b79c5f256b38292505",
+      "bytes": 2358
+    },
     "evidence/evidence.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/evidence.json",
-      "sha256": "69cebd43f1bbaf3d127395bfd5a103e29dc1924245d5fb74ad9ebc08dbfeb6b1",
-      "bytes": 168721
+      "sha256": "9990bff7355437cd1355cb5911479510b85d156471f56a7953aab0384bffa4a7",
+      "bytes": 235902
+    },
+    "evidence/format_config_transfer.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_config_transfer.json",
+      "sha256": "35f8d41092aab5a7203a75cb9475d2a1111f660d453fb6d80a8946eacdcd5514",
+      "bytes": 37022
+    },
+    "evidence/format_experiment_results.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/results.json",
+      "sha256": "ba8f378f3bc48f61e9419586acb9fa309ffc95a88c709373b96fc1d7c81871d2",
+      "bytes": 16479
     },
     "evidence/gate_power_evidence.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_evidence.json",
-      "sha256": "4fa53d6fd1f7e9fc871956938ee3cbaff1f177569be3693a4ec007e7f2a0c0f8",
-      "bytes": 101161
+      "sha256": "126148bdb81b70369556bcf694a83eec4e9afd2035bc5cb90b8aa1e307e1fcbf",
+      "bytes": 109311
     },
     "evidence/handcalc.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc.json",
       "sha256": "5da8013850bbd63771bc79948081bc498a1b738e60bbd04374dd4cf2f3828610",
       "bytes": 13594
     },
+    "evidence/handcalc_q2.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc_q2.json",
+      "sha256": "205d870d45c626c2af9a482486f956ab19d27b340e6ad436f46f3dc205e1e9ab",
+      "bytes": 16027
+    },
+    "evidence/nano_open_questions/open_question_gate_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/open_question_gate_summary.json",
+      "sha256": "a1a6e9065464799002494f81839ddeb6fb1f389358b3a7b7ccfc5abfa189e594",
+      "bytes": 1769
+    },
+    "evidence/nano_open_questions/root5/gate_replay/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/gate_replay/gatesim.json",
+      "sha256": "9cbba814ec13540b330c20dc74fee55603905eb4f83bc54159055a89bf814c61",
+      "bytes": 1011
+    },
+    "evidence/nano_open_questions/root5/gate_replay/replay_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/gate_replay/replay_record.json",
+      "sha256": "06bebb6ca862dc6e6115231339b3491ffa2dcbda89e3124705f6f7961c761b2a",
+      "bytes": 5818
+    },
+    "evidence/nano_open_questions/root5/image.bin": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/image.bin",
+      "sha256": "ba953cd286ce0d9001a50a4b30e2f9564b6298384f962e17e5926e161ce3e656",
+      "bytes": 1066432
+    },
+    "evidence/nano_open_questions/root5/manifest.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/manifest.json",
+      "sha256": "ff3800950176ee43ecbb8fb1c9e008892cb429bc75fe8349478621bb95f7a5e0",
+      "bytes": 6325
+    },
+    "evidence/nano_open_questions/root5/record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/record.json",
+      "sha256": "07d41cc96ac65f8a60af1ed34240569485a50878ef1f9ee02d7d766141c0f12b",
+      "bytes": 2224
+    },
+    "evidence/nano_open_questions/root5/run.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/run.log",
+      "sha256": "f9f6db6d3fe31c8a7d78622b2e582a7ee8a668b779d5b9c3cd185dc0e76feca2",
+      "bytes": 1923793
+    },
+    "evidence/nano_open_questions/tomorrow_weather/gate_replay/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/gatesim.json",
+      "sha256": "aefcba0cc10a5fd4b7e5c42edcfa680426058ae8a7eeaf30a8a17ff94e0a4fba",
+      "bytes": 1015
+    },
+    "evidence/nano_open_questions/tomorrow_weather/gate_replay/replay_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/replay_record.json",
+      "sha256": "4f7029b4969a946084f800c2fb2937009aa70d065da4a39d826aaf47e343a684",
+      "bytes": 5927
+    },
+    "evidence/nano_open_questions/tomorrow_weather/image.bin": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/image.bin",
+      "sha256": "cfbb3a3856fa99a05531eac51206f016c09af112e6018265b67d9009cdedd8ea",
+      "bytes": 1066432
+    },
+    "evidence/nano_open_questions/tomorrow_weather/manifest.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/manifest.json",
+      "sha256": "af32d7b0407add956f4487ac6c4d3e3d7a438e3d9846ae6ccf6a2d63a7e8e910",
+      "bytes": 6404
+    },
+    "evidence/nano_open_questions/tomorrow_weather/record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/record.json",
+      "sha256": "ce3b20107dce21aaadac3727908cae5544da9be7206aed593a18d8968539e8e8",
+      "bytes": 2302
+    },
+    "evidence/nano_open_questions/tomorrow_weather/run.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/run.log",
+      "sha256": "3f5eeed7317f353b6dc810989a27960962078d3fd59ef8ea76cd07c20eff2263",
+      "bytes": 2082106
+    },
     "evidence/nano_rtl_q00_summary.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_q00_summary.json",
-      "sha256": "552fa7eaafa8b767cf1bba2900ff0019350ede40bc84bb86fe90eb7d280e24de",
-      "bytes": 2712
+      "sha256": "f61aa6fffbac44a0e4170a4414a30dec12bff63bf44b490c54282c2024360722",
+      "bytes": 2644
     },
     "evidence/nano_rtl_summary.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_summary.json",
@@ -90,15 +185,55 @@
       "sha256": "cbc939191d7bef1d76ebee43b26a4e5174744dc373610cb47bd77738832992be",
       "bytes": 1222328
     },
+    "evidence/official_latency2_evidence/gate/gatesim_fast.cpp": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/gatesim_fast.cpp",
+      "sha256": "3302613ea17dedec5140f4e0017ad225f29fc7055a5fb8431075fd148cf65c39",
+      "bytes": 28427
+    },
+    "evidence/official_latency2_evidence/gate/gatesim_fast2.cpp": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/gatesim_fast2.cpp",
+      "sha256": "62e25e19f4e97854eb0f49a4549e7f7f58622b4ba3a115c07a653289c0e89b4a",
+      "bytes": 28427
+    },
     "evidence/official_latency2_evidence/gate/program_summary.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/program_summary.json",
       "sha256": "93d44daf897c52864d7081b1068b6e0cbad0eb8a05e439dec740d8ff36e80d73",
       "bytes": 13090
     },
+    "evidence/official_latency2_evidence/gate/replay_engine_nano_validation.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_engine_nano_validation.json",
+      "sha256": "411637be609921bd2534f0a9ea70c36cbb23e9a61763c04763deb1b57deaea3b",
+      "bytes": 3351
+    },
+    "evidence/official_latency2_evidence/gate/replay_engine_validation.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_engine_validation.json",
+      "sha256": "0a99379b9cde764bec65c7be9f33d878e5a889cb4a823ea4b70b61a7537b49ec",
+      "bytes": 3326
+    },
+    "evidence/official_latency2_evidence/gate/replay_full_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_full_summary.json",
+      "sha256": "5b39dc87b035fac31a89301897acf550f354fa52801d51bd921bcbbb9920e62d",
+      "bytes": 1467635
+    },
+    "evidence/official_latency2_evidence/gate/replay_full_verified_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_full_verified_summary.json",
+      "sha256": "f7dffb3d0c3b912bc718811d4e38df6945890a18d191282ff78bb6c809364bfe",
+      "bytes": 1131150
+    },
     "evidence/official_latency2_evidence/gate/replay_summary.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_summary.json",
       "sha256": "6c509126491072e5215ac9712bcdb8877394fedfef285e6371642cf255e7408b",
       "bytes": 71969
+    },
+    "evidence/official_latency2_evidence/nano/nano_full_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/nano/nano_full_summary.json",
+      "sha256": "1f0fc19f6290e711ac017554105756a06071b680e788f605c79173e9d6ce65c4",
+      "bytes": 11109
+    },
+    "evidence/official_latency2_evidence/nano/nano_verified_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/nano/nano_verified_summary.json",
+      "sha256": "d6b0f09366091923cc809fc3136b86f32af9b230a15b441977cb46f4780bcf13",
+      "bytes": 10921
     },
     "evidence/official_latency2_evidence/power/power30_cand_records.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power30_cand_records.json",
@@ -115,6 +250,11 @@
       "sha256": "29235cc9c457d6a5d38732649455a1d5e77e8555c6c114756b518212aec7d9f9",
       "bytes": 23968
     },
+    "evidence/official_latency2_evidence/power/power_fullchip_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_fullchip_summary.json",
+      "sha256": "c954024bcc831615e07f8887ff0ceecfa5ea10d93aa90ee80e613dfdb2ecd6e5",
+      "bytes": 31436
+    },
     "evidence/official_latency2_evidence/power/power_paired3_records.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_paired3_records.json",
       "sha256": "2e0e423a5858427113d52e26210eef416d4cc3bf4c40c75cd4e30346ff260284",
@@ -130,10 +270,20 @@
       "sha256": "a270895f91478af0358c9e59b6e30d9f3aa89b4be39816a553f8d0ca0b906f94",
       "bytes": 4916
     },
+    "evidence/official_latency2_evidence/power/power_top_records.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_records.json",
+      "sha256": "596447c839e69740a1f2e0dfdfaaf25e26bb160665b10e6c7ead1f0f30249baf",
+      "bytes": 31510
+    },
+    "evidence/official_latency2_evidence/power/power_top_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_summary.json",
+      "sha256": "036e9f70802d333eb2b574108ccd14342a9627db4d663b66f7095d1fc7b1f0a5",
+      "bytes": 34715
+    },
     "evidence/power_handcalc.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/power_handcalc.json",
-      "sha256": "481b2c40193b2065d3ac95215236922af9b55d8312eb8ac2a7deb6776ba184d4",
-      "bytes": 10045
+      "sha256": "511af2a9afa8232718997a5997bed6cefbf72ec07a7f19161b59021f421cda59",
+      "bytes": 10193
     },
     "evidence/records_full.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/records.json",
@@ -145,20 +295,50 @@
       "sha256": "e543097dd773369b1963ac63e530e675ff78134e9a17b8dd4202503eb7aafa34",
       "bytes": 3647
     },
+    "INTEGRATION_PLAN.md": {
+      "source": "staged:INTEGRATION_PLAN.md",
+      "sha256": "bc44e86b54d3dfce6047515eb1ad2ed5d35112bfd2a26d50d022a0209305fe1f",
+      "bytes": 2250
+    },
+    "README.md": {
+      "source": "staged:README.md",
+      "sha256": "8cf826d66547053e505b3d99e00ce600d7635560877f5b94df8a04fb2630d21c",
+      "bytes": 4201
+    },
+    "release-entry.json": {
+      "source": "generated: stale-latency2-closure promotion record from GPU_REPORT/results/evidence",
+      "sha256": "173e9adc64af259e94459930224f8b99bbe2b1323cf1adf9c245f352e0c056ef",
+      "bytes": 5426
+    },
     "report/GPU_REPORT.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md",
-      "sha256": "6627c8a54c31ebd75fc95fe1adcf23ee6e0043483804859abe2458b671be30af",
-      "bytes": 58644
+      "sha256": "fa1a6b5a967497bc94d3a8b55c30ab0e62e23592ab298d04834bda22f0b0a0af",
+      "bytes": 103671
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
-      "sha256": "36ccda102323c22caf0ca85fd286d985ce6d8019d1fa7806e90190f29a8ad273",
-      "bytes": 32338
+      "sha256": "f03f5202c9243de292cbb74a3435e6ace24ddc826cb622868a00b77ab4f73cf8",
+      "bytes": 16576
+    },
+    "report/SIGNOFF_HISTORY.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF_HISTORY.md",
+      "sha256": "c6fd19d7c21aeece2393a93f1312360318e0e0a2400a9a2e662291549e7c7421",
+      "bytes": 26338
     },
     "report/STATUS.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS.md",
-      "sha256": "1498210016913f77ef4665e1230c84af159837d827352fb865df827355d2b58c",
-      "bytes": 45814
+      "sha256": "3d98858a8feede6428494f9ff25607d39bc10a4ece82d4c92112bcb094194206",
+      "bytes": 13092
+    },
+    "report/STATUS_HISTORY.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS_HISTORY.md",
+      "sha256": "d805f988f27823606583de2e13147b6abb2695b7bf2d3c6b10d70c26b9e53712",
+      "bytes": 39760
+    },
+    "results.json": {
+      "source": "staged:results.json",
+      "sha256": "041232ebd05ec9100857cf0a6e3d2fbe0abdee8bd0d4a82dbd83687aa3cef263",
+      "bytes": 8460
     },
     "source/numeric_luts.h": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/numeric_luts.h",
@@ -184,6 +364,16 @@
       "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/student_mini_native_nano.h",
       "sha256": "cb75b7dca7032cfafcdd4c3b9c8f5073d1dc168a57595f1cfc569af20536de4e",
       "bytes": 2417
+    },
+    "verify_staging.py": {
+      "source": "staged:verify_staging.py",
+      "sha256": "70aa5b2535f419e9baa4f7b1b7f44d05521f96dba8de2b75632aae5307bd2c11",
+      "bytes": 5251
+    },
+    "version_binding.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/version_binding.json",
+      "sha256": "1b57b72a2c17006a2e6023f2f9846c719f34270db2234918ba74a2424007c224",
+      "bytes": 16323
     }
   }
 }
