@@ -509,6 +509,6 @@
   },
   "limitations": [
     "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline.",
-    "Routed-gate raw cycle counters are latency-changed by canonical 10ns latency cuts/BIOS v2/independent SDRAM harness (cycle_equivalence=false, performance_eligible=false); they are not used for D.1/D.2 speedup. Disclosure only: vs baseline routed records, 330/1000 routed raw cycles are higher (21/1000 >5%, max +9.15% at P1-MINI-25); RTL 1000-record cycles have 0/1000 slower records (min 1.0238x). See report/measurements/routed_gate_cycle_comparison.json."
+    "Routed-gate raw cycle counters are latency-changed by canonical 10ns latency cuts/BIOS v2/independent SDRAM harness (cycle_equivalence=false, performance_eligible=false); they are not used for D.1/D.2 speedup. Disclosure only: vs baseline routed records, 330/1000 routed raw cycles are higher (20/1000 >5% (21/1000 >= +5%, one exactly +5.0% at ordinal 764), max +9.15% at P1-MINI-25); RTL 1000-record cycles have 0/1000 slower records (min 1.0238x). See report/measurements/routed_gate_cycle_comparison.json."
   ]
 }

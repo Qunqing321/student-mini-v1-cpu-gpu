@@ -98,6 +98,10 @@ def main():
             total_mismatched_cycles=vlat.get('total_mismatched_cycles'), total_races=vlat.get('total_races'),
             source_trace_records_complete=vlat.get('source_trace_records_complete'),
             outputs_match_golden_count=vlat.get('outputs_match_golden_count'),
+            status_expected=vlat.get('status_expected'),
+            status_matches_golden_count=vlat.get('status_matches_golden_count'),
+            all_status_match_golden=vlat.get('all_status_match_golden'),
+            status_mapping_note=vlat.get('status_mapping_note'),
             port_swaps_six_and_no_stripped_ports=vlat.get('port_swaps_six_and_no_stripped_ports'),
             source_trace_sha256_verified=vlat.get('source_trace_sha256_verified'),
             source_trace_bytes_hashed=vlat.get('source_trace_bytes_hashed'),
@@ -162,7 +166,8 @@ def main():
             f"PASS exact full 1000x2 gate-level replay on official latency-2 final views: base {vlat['base_exact']}/1000, "
             f"candidate {vlat['cand_exact']}/1000, total {vlat['total_cycles']} cycles, checked {vlat['total_checked_cycles']}, "
             f"mismatched_cycles={vlat['total_mismatched_cycles']}, races={vlat['total_races']}, "
-            f"all {vlat['outputs_match_golden_count']}/2000 source traces complete and output bits match golden; "
+            f"all {vlat['outputs_match_golden_count']}/2000 source traces complete and output bits match golden, "
+            f"canonical status {vlat.get('status_matches_golden_count')}/2000 matches golden; "
             f"compact replay engine gatesim_fast2 validated exact on 33/33 reference-engine sample replays "
             f"(engine_sha256={vlat['engine_sha256']})"),
         'gate_level_nano': (

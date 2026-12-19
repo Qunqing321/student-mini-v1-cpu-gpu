@@ -308,18 +308,18 @@
   "evidence_bindings": {
     "evidence_index": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\evidence.json",
-      "bytes": 235846,
-      "sha256": "169e24d716bb20229ce1ec387c33354136590c4586f358891962b767f3d5b6d4"
+      "bytes": 243185,
+      "sha256": "03915a5a8f54f9466c136123a857565fc7fd326bd31777936e638ba5f6ba4e62"
     },
     "gate_power_evidence": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\gate_power_evidence.json",
-      "bytes": 109311,
-      "sha256": "126148bdb81b70369556bcf694a83eec4e9afd2035bc5cb90b8aa1e307e1fcbf"
+      "bytes": 109756,
+      "sha256": "a5816d3eba5b4baa74b2a419875a0ba3bd8fa7b6482e2a4bf8255efaa09667db"
     },
     "full_gate_replay_verified": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\gate\\replay_full_verified_summary.json",
-      "bytes": 1345581,
-      "sha256": "70623b29498f6d173eabae65d78a26db9aff5500ad617f4b58d7ac8458b37a67"
+      "bytes": 1755563,
+      "sha256": "11bcd9bb5dda74f167311a316781928d23c941eae488fd8782ba021e40d47e41"
     },
     "nano_gate_replay_verified": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\nano\\nano_verified_summary.json",
@@ -358,8 +358,8 @@
     },
     "b2_prediction_chronology": {
       "path": "B2_PREDICTION_CHRONOLOGY.md",
-      "bytes": 3051,
-      "sha256": "80ef59df328e530130172872ea2902fae88acf798bc47c7c52a2964163cae134"
+      "bytes": 5799,
+      "sha256": "4929233f9b51dce21c2dadf3854339b0d28a91db140d7988c9a2f384097c4bb4"
     },
     "d4_primary_metric": {
       "path": "D4_PRIMARY_METRIC.md",
@@ -383,13 +383,13 @@
     },
     "variant_power_subset": {
       "path": "evidence/variant_power/subset_power_summary.json",
-      "bytes": 7179,
-      "sha256": "d61fe98b2d54f4377a0006727041b47a619c843fd6b451d147996826d9772fde"
+      "bytes": 8035,
+      "sha256": "cfdda04b96fa209d3dff0b95ae05949e47d62e14142a355d1164d049608a06aa"
     },
     "variant_power_replays": {
       "path": "evidence/variant_power/replay_summary.json",
-      "bytes": 5575,
-      "sha256": "ec04d337261b9a2698bddc2d3901bf21e56cdb54ceff3f1bfbf4b31caa4d9b77"
+      "bytes": 6883,
+      "sha256": "4123a9d64096dce41359f2805cad6fb87ae28a3ecc6efe7255e5e32bc6f23668"
     },
     "official_reproduce_log": {
       "path": "evidence/logs/official_reproduce_20261219.log",

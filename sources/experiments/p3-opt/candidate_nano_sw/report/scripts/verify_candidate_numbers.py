@@ -90,7 +90,7 @@ rc = json.loads((CAND / "report/measurements/routed_gate_cycle_comparison.json")
 rc_sum = rc.get("summary", {})
 chk("routed cycle disclosure matches records",
     rc.get("status") == "DISCLOSURE_ONLY" and rc.get("performance_eligible") is False and rc.get("cycle_equivalence") is False
-    and rc_sum.get("records") == 1000 and rc_sum.get("slower_records") == 330 and rc_sum.get("slower_over_5pct_records") == 21
+    and rc_sum.get("records") == 1000 and rc_sum.get("slower_records") == 330 and rc_sum.get("slower_over_5pct_records") == 20 and rc_sum.get("slower_at_least_5pct_records") == 21 and rc_sum.get("slower_exactly_5pct_records") == 1
     and abs(rc_sum.get("max_slowdown_percent", 0) - 9.146757679180894) < 1e-6
     and abs(rc_sum.get("geometric_speedup_baseline_over_candidate", 0) - 1.185788477849977) < 1e-6
     and rc["sources"]["baseline_routed_records_sha256"] == sha(CAND / "cpu_records_baseline_routed.jsonl")

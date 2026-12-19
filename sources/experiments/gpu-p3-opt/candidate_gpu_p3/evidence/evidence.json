@@ -13,16 +13,16 @@
   },
   "files": {
     "/mnt/d/student-mini-v1-gpu-resign/scripts/run_gpu_board.py": {
-      "sha256": "634ed7d1bf3f6d194167146c7bda08e0896958b71998876c89a1b45668470a69",
-      "bytes": 6479
+      "sha256": "9f54f97bd42f86f95a0b3ad4fb0534c2277a794e13b7bd32840d71669261d6ba",
+      "bytes": 7848
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/run_gpu_ablation.py": {
       "sha256": "e4ad4bcdc5f1e6419ecdd5f1ecff6a8a8cb5a3c764fdf4bed4d87c3e36367c55",
       "bytes": 2975
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_gpu_optimization.py": {
-      "sha256": "6601b902f046623e9b48364476fcc5ff413e9ee15e5059088057b1faf5bbdea6",
-      "bytes": 7335
+      "sha256": "60e47caf28309cbb149ffc32593d5360fdac785d27cd563067ebf491eb33df59",
+      "bytes": 8048
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_gpu_ablation.py": {
       "sha256": "8a05a50b823ca6e7bd7d773b8169810756ed2419b798baca4070ea02f90779b6",
@@ -77,8 +77,8 @@
       "bytes": 1936000
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/summary.json": {
-      "sha256": "e543097dd773369b1963ac63e530e675ff78134e9a17b8dd4202503eb7aafa34",
-      "bytes": 3647
+      "sha256": "099840f60b3dcd165d3c9b8765c5a8113a59b0a9a8048e65e50dfdf1a0dd2a47",
+      "bytes": 3922
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_summary/summary.json": {
       "sha256": "9d5274b12636a514489f1471ae2638a4af9788033243674e1cab8ccf018d2dc9",
@@ -577,8 +577,8 @@
       "bytes": 3385
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/verify_gpu_deliverables.py": {
-      "sha256": "fa6a477ec60f36e191d6f18cd53ebd5f192f5e4eb6919c52c0273518ae4f84b9",
-      "bytes": 24022
+      "sha256": "bf9dca8bfd124ddee0bc31056c3f70fbe3c2910a72b722ec35b84388123dd5ad",
+      "bytes": 24296
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/build_gpu_cost_tradeoff.py": {
       "sha256": "4e2edaef8a889d1ff6a813ad69108328812f18d59a6b280c4b137be176145b22",
@@ -597,12 +597,12 @@
       "bytes": 3820
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/finalize_official_evidence.py": {
-      "sha256": "71fa924bfabaa972f5d96c10e304353cebfa06810f786e43c66b200471edaebe",
-      "bytes": 15350
+      "sha256": "febb698441e50f2096a40a54447477d08080e568eead09beb3b4b20a7f296994",
+      "bytes": 15722
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/verify_full_results.py": {
-      "sha256": "90446c54197966a8c26249ec5e4ccd30ee6feceef653a5967e308e388675edf8",
-      "bytes": 21724
+      "sha256": "f2ae04d79bd6fbb97aef4507b54098a2294331af3ae5c13027fd02963d847043",
+      "bytes": 25280
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/compile_planA_gate_sim.py": {
       "sha256": "9056a24bc00d7f3f98e477e13f2369d31a04a4f07512e82424d4b394d875f1e3",
@@ -709,8 +709,8 @@
       "bytes": 2082106
     },
     "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md": {
-      "sha256": "6ad2d1c215787c19adab94ae3d3c39f2ffc6032642c49b3ac4466ddf94aa4f64",
-      "bytes": 104788
+      "sha256": "100ef98de59b28f49fb82538a2899c3bafc9a35ab2e7c90bf155f6ae163d9f5c",
+      "bytes": 123501
     },
     "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md": {
       "sha256": "f03f5202c9243de292cbb74a3435e6ace24ddc826cb622868a00b77ab4f73cf8",
@@ -789,8 +789,8 @@
       "bytes": 1467635
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_full_verified_summary.json": {
-      "sha256": "f7dffb3d0c3b912bc718811d4e38df6945890a18d191282ff78bb6c809364bfe",
-      "bytes": 1131150
+      "sha256": "e26a22932935d42de7a6d7b5f69ddc9fc3d88d9c8911bd4b536deaececacc911",
+      "bytes": 1537128
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_summary.json": {
       "sha256": "6c509126491072e5215ac9712bcdb8877394fedfef285e6371642cf255e7408b",
@@ -1083,6 +1083,14 @@
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/gatesim.json": {
       "sha256": "aefcba0cc10a5fd4b7e5c42edcfa680426058ae8a7eeaf30a8a17ff94e0a4fba",
       "bytes": 1015
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/repair_gpu_board_status.py": {
+      "sha256": "4868f3e253daf8f478c9dd108e585f4b6d097742c6600a2765c1cb2c519c9e1d",
+      "bytes": 4654
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/verify_gate_status.py": {
+      "sha256": "b424b50217c66eff8a0a92337a9bf77eeb3b8f7dd22acfe8802f17194a8684e0",
+      "bytes": 5171
     }
   },
   "board": {
@@ -1192,7 +1200,9 @@
       }
     },
     "regressions_over_5_percent": [],
-    "mean_speedup": 1.4032589035100003,
+    "geometric_mean_speedup": 1.2574100119615692,
+    "arithmetic_mean_speedup": 1.4032589035100003,
+    "speedup_metric_note": "geometric_mean_speedup 1.257410 is the checklist D.1 geometric mean of per-record ratios (+25.74%); arithmetic_mean_speedup 1.403259 is the secondary arithmetic mean of per-record ratios.",
     "max_slowdown_percent": 0.6609062843760061,
     "min_speedup": 0.9934343300813439,
     "max_speedup": 12.057577268195415
@@ -1277,7 +1287,7 @@
     "rows": [
       {
         "index": 0,
-        "question": "你好呀",
+        "question": "\u4f60\u597d\u5440",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1305,7 +1315,7 @@
       },
       {
         "index": 1,
-        "question": "早上好",
+        "question": "\u65e9\u4e0a\u597d",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1333,7 +1343,7 @@
       },
       {
         "index": 2,
-        "question": "嗨",
+        "question": "\u55e8",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1361,7 +1371,7 @@
       },
       {
         "index": 3,
-        "question": "你叫什么",
+        "question": "\u4f60\u53eb\u4ec0\u4e48",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1392,7 +1402,7 @@
       },
       {
         "index": 4,
-        "question": "你是谁呀",
+        "question": "\u4f60\u662f\u8c01\u5440",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1423,7 +1433,7 @@
       },
       {
         "index": 5,
-        "question": "介绍自己",
+        "question": "\u4ecb\u7ecd\u81ea\u5df1",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1454,7 +1464,7 @@
       },
       {
         "index": 6,
-        "question": "今天天气怎么样？",
+        "question": "\u4eca\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1489,7 +1499,7 @@
       },
       {
         "index": 7,
-        "question": "今天会下雨吗？",
+        "question": "\u4eca\u5929\u4f1a\u4e0b\u96e8\u5417\uff1f",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1524,7 +1534,7 @@
       },
       {
         "index": 8,
-        "question": "现在冷不冷？",
+        "question": "\u73b0\u5728\u51b7\u4e0d\u51b7\uff1f",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1559,7 +1569,7 @@
       },
       {
         "index": 9,
-        "question": "一加一等于几？",
+        "question": "\u4e00\u52a0\u4e00\u7b49\u4e8e\u51e0\uff1f",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1588,7 +1598,7 @@
       },
       {
         "index": 10,
-        "question": "1+1是多少？",
+        "question": "1+1\u662f\u591a\u5c11\uff1f",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1617,7 +1627,7 @@
       },
       {
         "index": 11,
-        "question": "一加一？",
+        "question": "\u4e00\u52a0\u4e00\uff1f",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -4690,9 +4700,10 @@
   "status": {
     "rtl_baseline_1000": "PASS",
     "rtl_candidate_1000": "PASS",
-    "host_functional_1000": "PASS (not a substitute for RTL)",
+    "rtl_board_canonical_status": "PASS 1000/1000 per board including 30 dma-error records: kernel status 6 + STUDENT_GPU_DEVICE_STATUS fault=1 (latched in device status register DCR 0xFFF) is mapped to BUS_ERROR by the canonical platform-RTL assembler; raw board logs are SHA-256 bound and unmodified; derived fields re-read by repair_gpu_board_status.py",
+    "host_functional_1000": "PASS (not a substitute for RTL; host cannot inject the target bus fault)",
     "post_route_netlist_sample": "PASS reference gatesim exact sample on official latency-2 final views: 30/30 candidate workloads plus 3/3 baseline seed-01 workloads; 0 mismatched cycles, 0 races, outputs match golden",
-    "post_route_netlist_1000": "PASS exact full 1000x2 gate-level replay on official latency-2 final views: base 1000/1000 + candidate 1000/1000, total 284412526 cycles, checked 284396526, mismatched_cycles=0, races=0, 2000/2000 outputs match golden; compact engine gatesim_fast2 validated 33/33 against the reference engine",
+    "post_route_netlist_1000": "PASS exact full 1000x2 gate-level replay on official latency-2 final views: base 1000/1000 + candidate 1000/1000, total 284412526 cycles, checked 284396526, mismatched_cycles=0, races=0, 2000/2000 outputs match golden, 2000/2000 canonical statuses match golden (status 6 + device_fault=1 -> BUS_ERROR); compact engine gatesim_fast2 validated 33/33 against the reference engine",
     "gate_level_nano": "PASS exact full 12/12 gate-level Nano replays on official latency-2 final views: total 95290216 cycles, checked 95290120, mismatched_cycles=0, races=0; RTL tokens match RTL summary 12/12; engines gatesim_fast3 read-before-write macro conflict scheduling fix validated 33/33 against reference engine",
     "candidate_power_saif": "PASS measured official latency-2 power: q0..q3 block power on 30 candidate workloads (1004.229098 mW avg, 30.611542 mJ) + top-level/glue power on the same 30 workloads (1.208588 mW avg, 0.036841 mJ) => full-chip 1005.437686 mW avg, 30.648382 mJ; paired seed-01 base->cand full-chip 1005.130883->1005.426726 mW (+0.029%), energy 4.053486->3.060451 mJ (-24.498%, mean -17.184%); all top-level unannotated pins are physical ANTENNA_* diodes (0 non-antenna); OpenRAM SRAM internal_power excluded",
     "nano_simx_12": "PASS exact 12/12; geo cycles 1.394814x (+39.48%)",
@@ -4700,7 +4711,7 @@
     "nano_rtl_q00": "PASS exact q00; full-session +40.31%, first-token +50.68%, per-token +30.90%",
     "physical_hardware_change": "NONE (software-only kernel; baseline/candidate share the official latency-2 final routed netlist/DEF/SPEF views)",
     "official_latency2_physical_signoff": "PASS: top+q0..q3 PLATFORM_PHYSICAL_ROUTE_STAGE_PASS, DRC 0, antenna 0; full-chip 10 ns STA setup +0.020 ns / hold +0.055 ns, TNS 0",
-    "open_question_gpu_rtl": "PASS: non-frozen open question 根号5 executed on candidate GPU RTL; complete=true, tokens [67,69,84,97,90,56,71,51,82,8,4], decoded text 我无法获知实时天气。 ; open question 明天天气怎么样？ executed: complete=true, tokens [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4], decoded text 我无法获知实时天气。"
+    "open_question_gpu_rtl": "PASS: non-frozen open question \u6839\u53f75 executed on candidate GPU RTL; complete=true, tokens [67,69,84,97,90,56,71,51,82,8,4], decoded text \u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002 ; open question \u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f executed: complete=true, tokens [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4], decoded text \u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002"
   },
   "holds": [
     "Old latency-3 reconstruction, top-netlist-defect and old-ECO-view results in this file are historical diagnostic records, superseded by the official latency-2 re-signoff results."
@@ -5097,6 +5108,10 @@
       "total_races": 0,
       "source_trace_records_complete": 2000,
       "outputs_match_golden_count": 2000,
+      "status_expected": 2000,
+      "status_matches_golden_count": 2000,
+      "all_status_match_golden": true,
+      "status_mapping_note": "Kernel status 6 + device status register fault=1 is mapped to BUS_ERROR by the canonical platform-RTL assembler; status 6 without a latched fault is UNSUPPORTED_BUS_INJECTION. Device fault bits are re-read from the existing raw board RTL logs whose SHA-256 hashes are bound by the raw board records.",
       "port_swaps_six_and_no_stripped_ports": 2000,
       "source_trace_sha256_verified": 2000,
       "source_trace_bytes_hashed": 2110273917,
@@ -5189,7 +5204,7 @@
   "open_questions": {
     "root5": {
       "kind": "open-question-gpu-rtl",
-      "question": "根号5",
+      "question": "\u6839\u53f75",
       "prompt_tokens": [
         1,
         2,
@@ -5211,7 +5226,7 @@
         8,
         4
       ],
-      "text": "我无法获知实时天气。",
+      "text": "\u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002",
       "token_lines_count": 11,
       "token_line_sha256": "48eff49bf4569d99a7ec44bfbbb6e8428b709e932282f635854d8f37a9cf6bcc",
       "output_complete": true,
@@ -5236,7 +5251,7 @@
     },
     "tomorrow_weather": {
       "kind": "open-question-gpu-rtl",
-      "question": "明天天气怎么样？",
+      "question": "\u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
       "prompt_tokens": [
         1,
         2,
@@ -5263,7 +5278,7 @@
         8,
         4
       ],
-      "text": "我无法获知实时天气。",
+      "text": "\u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002",
       "token_lines_count": 11,
       "token_line_sha256": "fe95edf12503f8449a137642ac5b68f213802f7a3d9adb0415ddf19bd5ae5ae8",
       "output_complete": true,
@@ -5304,7 +5319,7 @@
     "rows": [
       {
         "name": "root5",
-        "question": "根号5",
+        "question": "\u6839\u53f75",
         "exact": true,
         "cycles": 10548674,
         "checked_cycles": 10548666,
@@ -5329,7 +5344,7 @@
       },
       {
         "name": "tomorrow_weather",
-        "question": "明天天气怎么样？",
+        "question": "\u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
         "exact": true,
         "cycles": 13361364,
         "checked_cycles": 13361356,

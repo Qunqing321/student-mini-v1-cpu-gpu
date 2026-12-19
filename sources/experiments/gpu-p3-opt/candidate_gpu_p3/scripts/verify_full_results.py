@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify the full 1000x2 + 12-Nano gate replays and combine top/glue power with block power."""
 from __future__ import annotations
-import argparse, hashlib, json, re, sys
+import argparse, gzip, hashlib, json, re, sys
 from pathlib import Path
 
 R = Path('/mnt/d/student-mini-v1-gpu-resign')
@@ -18,6 +18,40 @@ ENGINE_NANO = BASE / 'gatesim_fast3'
 EXPECTED_SWAPS = {'mem_req_ready_i', 'mem_rsp_valid_i', 'mem_rsp_error_i',
                   'mem_req_valid_o', 'mem_req_rw_o', 'mem_rsp_ready_o'}
 TOP_RES = R / 'work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13'
+DEVICE_STATUS_RE = re.compile(r'^STUDENT_GPU_DEVICE_STATUS fault=([01]) busy=([01])$')
+OUT_RE = re.compile(r'^STUDENT_GPU ordinal=(\d+) status=(\d+) primitive=(-?\d+) bits=([\da-f,]*) selected=([\d,]*)$')
+STATUS_NAMES = {0: 'OK', 1: 'BAD_DESCRIPTOR', 2: 'BAD_LENGTH', 3: 'BAD_PAGE', 4: 'NUMERIC_ERROR', 5: 'BUS_ERROR', 6: 'UNSUPPORTED_BUS_INJECTION'}
+
+
+def canonical_status(status_code: int, device_fault: int) -> str:
+    if status_code == 6 and device_fault == 1:
+        return 'BUS_ERROR'
+    if status_code == 6:
+        return 'UNSUPPORTED_BUS_INJECTION'
+    if device_fault == 1:
+        return 'UNEXPECTED_DEVICE_FAULT'
+    return STATUS_NAMES.get(status_code, 'UNKNOWN')
+
+
+def board_log_status(which: str, ordinal: int) -> dict:
+    board_dir = R / 'work/optimization' / ('board_baseline' if which == 'base' else 'board_candidate_p3fast')
+    rec = json.loads((board_dir / 'records' / f'{ordinal:04d}-c0.json').read_text())
+    log_path = board_dir / rec['log']
+    gz = log_path.read_bytes()
+    if hashlib.sha256(gz).hexdigest() != rec.get('log_gzip_sha256'):
+        raise ValueError(f'raw board log hash mismatch {log_path}')
+    lines = gzip.decompress(gz).decode('utf-8', errors='replace').splitlines()
+    outs = [l for l in lines if l.startswith('STUDENT_GPU ')]
+    if len(outs) != 1 or not OUT_RE.fullmatch(outs[0]):
+        raise ValueError(f'cannot parse raw board output {log_path}')
+    status_code = int(OUT_RE.fullmatch(outs[0]).group(2))
+    device = [DEVICE_STATUS_RE.fullmatch(l).groups() for l in lines if DEVICE_STATUS_RE.fullmatch(l)]
+    fault = max((int(f) for f, _ in device), default=0)
+    canonical = canonical_status(status_code, fault)
+    if rec.get('actual_status') != canonical or rec.get('device_fault') != fault:
+        raise ValueError(f'board record status mismatch {board_dir} {ordinal}: {rec.get("actual_status")} vs {canonical}')
+    return dict(status_code=status_code, device_fault=fault, device_launches=len(device),
+                canonical_status=canonical, status_matches_golden=None)
 
 
 def sha_file(path: Path) -> str:
@@ -38,6 +72,7 @@ def verify_lat2(do_hash: bool = True):
     total_cycles = total_checked = total_mismatch = total_races = 0
     total_base = total_cand = 0
     golden_ok = 0
+    status_ok = 0
     trace_complete = 0
     port_swap_ok = 0
     hash_ok = 0
@@ -76,6 +111,12 @@ def verify_lat2(do_hash: bool = True):
                 golden_ok += 1
             else:
                 errors.append(f'{which}-{o} golden bits')
+            status_info = board_log_status(which, o)
+            status_info['status_matches_golden'] = status_info['canonical_status'] == g['golden']['expected_status']
+            if status_info['status_matches_golden']:
+                status_ok += 1
+            else:
+                errors.append(f'{which}-{o} golden status {status_info["canonical_status"]} != {g["golden"]["expected_status"]}')
             if do_hash:
                 h = sha_file(src)
                 hashed_bytes += src.stat().st_size
@@ -95,6 +136,12 @@ def verify_lat2(do_hash: bool = True):
                              mismatched_cycles=r.get('mismatched_cycles'), races=r.get('races'),
                              macro_read_write_conflicts=r.get('macro_read_write_conflicts'),
                              output_matches_golden=True if bits == g['golden']['output_bits'] else False,
+                             canonical_status=status_info['canonical_status'],
+                             expected_status=g['golden']['expected_status'],
+                             status_code=status_info['status_code'],
+                             device_fault=status_info['device_fault'],
+                             device_launches=status_info['device_launches'],
+                             status_matches_golden=status_info['status_matches_golden'],
                              source_trace_sha256=adapt.get('original_sha256'),
                              adapted_trace_sha256=adapt.get('adapted_sha256'),
                              engine_sha256=r.get('engine_sha256')))
@@ -111,12 +158,20 @@ def verify_lat2(do_hash: bool = True):
                total_races=total_races,
                source_trace_records_complete=trace_complete,
                outputs_match_golden_count=golden_ok,
+               status_expected=len(rows),
+               status_matches_golden_count=status_ok,
+               all_status_match_golden=(len(rows) == 2000 and status_ok == 2000),
+               status_mapping_note=(
+                   'Kernel status 6 + device status register fault=1 is mapped to BUS_ERROR by the canonical '
+                   'platform-RTL assembler; status 6 without a latched fault is UNSUPPORTED_BUS_INJECTION. '
+                   'Device fault bits are re-read from the existing raw board RTL logs whose SHA-256 hashes are '
+                   'bound by the raw board records.'),
                port_swaps_six_and_no_stripped_ports=port_swap_ok,
                source_trace_sha256_verified=hash_ok if do_hash else None,
                source_trace_bytes_hashed=hashed_bytes if do_hash else None,
                errors=errors[:100], error_count=len(errors),
-               all_exact=(len(errors) == 0 and len(rows) == 2000 and golden_ok == 2000 and trace_complete == 2000
-                          and port_swap_ok == 2000 and total_mismatch == 0 and total_races == 0),
+               all_exact=(len(errors) == 0 and len(rows) == 2000 and golden_ok == 2000 and status_ok == 2000
+                          and trace_complete == 2000 and port_swap_ok == 2000 and total_mismatch == 0 and total_races == 0),
                rows=rows)
     outp = LAT2_OUT / 'verified_full_replay_summary.json'
     outp.write_text(json.dumps(out, indent=2) + '\n')

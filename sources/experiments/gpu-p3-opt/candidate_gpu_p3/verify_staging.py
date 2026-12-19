@@ -231,6 +231,8 @@ try:
         for fn in ('replay_record.json', 'gatesim.json', 'gatesim.log'):
             if not (d / fn).is_file():
                 errs.append('missing nano gate raw ' + str((d / fn).relative_to(ROOT)))
+    golden_path = ROOT.parents[3] / 'data/records/gpu.jsonl'
+    goldens = [json.loads(line) for line in golden_path.read_text(encoding='utf-8').splitlines() if line.strip()]
     for bd in ('board_baseline', 'board_candidate_p3fast'):
         files = sorted((raw / bd / 'records').glob('*.json'))
         if len(files) != 1000:
@@ -239,6 +241,13 @@ try:
             r = json.loads(p.read_text(encoding='utf-8'))
             if 'seed' not in r or 'input_sha256' not in r:
                 errs.append('missing seed/input_sha256 in ' + str(p.relative_to(ROOT)))
+                break
+            expected_status = goldens[r['ordinal']]['golden']['expected_status']
+            if r.get('actual_status') != expected_status:
+                errs.append(f"{bd} ordinal {r['ordinal']} actual_status {r.get('actual_status')} != golden {expected_status}")
+                break
+            if r.get('status_code') == 6 and r.get('actual_status') == 'BUS_ERROR' and r.get('device_fault') != 1:
+                errs.append(f"{bd} ordinal {r['ordinal']} BUS_ERROR without device status fault=1")
                 break
     for sub in ('nano_rtl_baseline', 'nano_rtl_candidate', 'nano_simx_baseline', 'nano_simx_candidate'):
         files = sorted((raw / sub / 'records').glob('*.json'))
@@ -252,6 +261,10 @@ try:
     gate_sum = load('evidence/official_latency2_evidence/gate/replay_full_verified_summary.json')
     if len(gate_sum.get('rows', [])) != 2000 or not all('seed' in r and 'input_sha256' in r for r in gate_sum.get('rows', [])):
         errs.append('gate replay verified summary rows missing seed/input_sha256')
+    if not (gate_sum.get('all_status_match_golden') is True
+            and gate_sum.get('status_matches_golden_count') == 2000
+            and all(r.get('status_matches_golden') is True for r in gate_sum.get('rows', []))):
+        errs.append('gate replay canonical status not 2000/2000 golden match')
     ab = [json.loads(l) for l in (ROOT / 'evidence/ablation_full_summary/ablation.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     if len(ab) != 4000 or not all('seed' in r and 'input_sha256' in r for r in ab):
         errs.append('ablation_full_summary rows missing seed/input_sha256')

@@ -32,7 +32,7 @@
 
 清单 D.1 采用逐题比值几何平均 **1.2769× (+27.69%)**（1000 题逐题 `baseline_cycles/candidate_cycles` 的几何平均）；1.2851× 是三算子均值比的几何平均，仅作辅助口径。证据 `results.json`、`cpu_records_candidate.jsonl`、`d3_ablation_results_v2.json`。
 
-**D.2 路由网表口径补充（保护性披露）**：baseline routed 与 candidate routed 均为 100 MHz / sky130hd tt 25 °C 1.8 V、同一 independent-SDRAM harness；按 routed raw cycles 计算，1000 题整体几何 **1.1858×**（P1 1.0386×、P2 1.0268×、P3 1.5703×），整体仍 >0.1%。但 routed raw counters 属 latency-changed（`cycle_equivalence=false`、`performance_eligible=false`），正式性能收益仍只用 RTL 周期；该口径只用于说明“即使按 routed raw counter，整体也非变慢”。逐题 330/1000 条 raw cycles 更高（21 条 >5%，最大 P1-MINI-25 +9.15%），已按 D.5 要求披露在 `measurements/routed_gate_cycle_comparison.json`。
+**D.2 路由网表口径补充（保护性披露）**：baseline routed 与 candidate routed 均为 100 MHz / sky130hd tt 25 °C 1.8 V、同一 independent-SDRAM harness；按 routed raw cycles 计算，1000 题整体几何 **1.1858×**（P1 1.0386×、P2 1.0268×、P3 1.5703×），整体仍 >0.1%。但 routed raw counters 属 latency-changed（`cycle_equivalence=false`、`performance_eligible=false`），正式性能收益仍只用 RTL 周期；该口径只用于说明“即使按 routed raw counter，整体也非变慢”。逐题 330/1000 条 raw cycles 更高（20 条 >5%，另有 1 条恰好 +5.0%，≥5% 共 21 条；最大 P1-MINI-25 +9.15%），已按 D.5 要求披露在 `measurements/routed_gate_cycle_comparison.json`。
 
 ### 2.3 NanoChat（P3 主指标：完整会话 E2E）
 
@@ -52,7 +52,7 @@
   - annotation min 98.6267%；OpenRAM analytical internal power 排除；能量 delta P1/P2/P3 -24.59/-24.49/-40.46%。
 - **D.5 功耗披露**：v2final 重建后的瞬时平均功耗 P1/P2 比旧 baseline 高 +2.42%/+3.00%（均 <5% 晋升上限），P3 为 −3.62%；能量仍全部下降（−24.59%/−24.49%/−40.46%）；原因是新物理重建与实际 v2 workload 活动，旧 v1canonical 数据仅作历史对照。
 - 流量（v2 RTL 1000 records）：cycles 47,585,882 -> 34,670,586（-27.14%），ibus -47.17%，dbus -7.51%，DMA 480 -> 480；面积 +0.27%（top），bank 面积 -2.67%；无约束回退（RTL 1000 题无变慢，最小 1.0238×）。
-- **D.5 routed raw-cycle 披露（不计入 D.1 性能口径）**：v2final routed per-record 周期是 latency-changed 的原始计数（canonical 10ns latency cuts/BIOS v2/独立 SDRAM harness，`cycle_equivalence=false`、`performance_eligible=false`），与 RTL 不逐周期等价；相对 baseline routed 记录，1000 条中 330 条原始计数更高（21 条 >5%，最大 P1-MINI-25 +9.15%）。该口径只作代价披露，不用于性能收益结论；汇总与逐条来源见 `measurements/routed_gate_cycle_comparison.json`。
+- **D.5 routed raw-cycle 披露（不计入 D.1 性能口径）**：v2final routed per-record 周期是 latency-changed 的原始计数（canonical 10ns latency cuts/BIOS v2/独立 SDRAM harness，`cycle_equivalence=false`、`performance_eligible=false`），与 RTL 不逐周期等价；相对 baseline routed 记录，1000 条中 330 条原始计数更高（20 条 >5%，另有 1 条恰好 +5.0%，≥5% 共 21 条；最大 P1-MINI-25 +9.15%）。该口径只作代价披露，不用于性能收益结论；汇总与逐条来源见 `measurements/routed_gate_cycle_comparison.json`。
 
 ### 2.5 最终晋升状态
 
@@ -91,7 +91,7 @@
 - **D.2**：全部门槛 PASS + PROMOTE，2/2；RTL 与 routed 四格全部算对（A2 four place 1000/1000），条件相同（sky130hd tt 25 °C 1.8 V 100 MHz）；RTL 整体几何 1.2851×；即使按 routed raw cycle 整体几何也为 1.1858×（P1/P2/P3 1.0386×/1.0268×/1.5703×），但 raw counters latency-changed 不作为正式性能口径。v2final 重新签核：setup +0.759638 ns / hold +0.254039 ns ≥ 0，DRC 0、antenna 0、PSM clean。
 - **D.3**：五变体 v2 消融全部 1000 records/11 tokens 一致；`d3_ablation_results_v2.json`；v1 日志保留历史。
 - **D.4**：Nano E2E −24.25%，2/2。
-- **D.5**：v2final top/bank 面积、30-seed power/energy、traffic、fallback 齐全；详见 `measurements/d5_canonical_nanosw_top.json`、`power_activity_results.json`。RTL 1000 题无变慢；routed raw cycle 披露（330/1000 高于 baseline routed，21 条 >5%，最大 +9.15%，latency-changed、非性能口径）见 `measurements/routed_gate_cycle_comparison.json`。
+- **D.5**：v2final top/bank 面积、30-seed power/energy、traffic、fallback 齐全；详见 `measurements/d5_canonical_nanosw_top.json`、`power_activity_results.json`。RTL 1000 题无变慢；routed raw cycle 披露（330/1000 高于 baseline routed，20 条 >5%、≥5% 共 21 条，最大 +9.15%，latency-changed、非性能口径）见 `measurements/routed_gate_cycle_comparison.json`。
 
 ## 7. 无法补项（如实披露）
 

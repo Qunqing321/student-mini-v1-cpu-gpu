@@ -22,19 +22,28 @@ def load_records(out: Path):
     return recs
 
 
+def canonical_record_status(rec):
+    """Return the canonical status from the board record (no BUS_ERROR special-case)."""
+    status = rec.get('actual_status')
+    if status:
+        # A status-6 kernel witness only becomes BUS_ERROR when the device status
+        # register latched a real fault; reject stale unmapped status-6 records.
+        if rec.get('status_code') == 6 and status == 'BUS_ERROR' and rec.get('device_fault') != 1:
+            return None
+        return status
+    return None
+
+
 def match_golden(rec, gold):
     obs = gold['observation']
     exp = gold['golden']
-    st = rec.get('status_code')
+    actual_status = canonical_record_status(rec)
     expected_status = exp['expected_status']
-    if expected_status == 'BUS_ERROR':
-        # Platform RTL reports status 6 from kernel before device status mapping.
-        st_ok = st == 6
-    else:
-        exp_code = {'OK': 0, 'BAD_DESCRIPTOR': 1, 'BAD_LENGTH': 2, 'BAD_PAGE': 3, 'NUMERIC_ERROR': 4}[expected_status]
-        st_ok = st == exp_code
+    st_ok = actual_status == expected_status
     return dict(
         status=st_ok,
+        actual_status=actual_status,
+        expected_status=expected_status,
         bits=rec['actual_bits'] == obs['actual_bits'],
         selected=rec['selected'] == obs['selected'],
         primitive=rec['primitive'] == obs['primitive'],
@@ -131,12 +140,19 @@ def main():
         )
     regressions = [dict(ordinal=r['ordinal'], case_id=r['case_id'], seed=r['seed'], slow_percent=(r['candidate_cycles'] / r['baseline_cycles'] - 1) * 100)
                    for r in rows if r['candidate_cycles'] / r['baseline_cycles'] > 1.05]
+    geomean = geomean_ratio([(r['baseline_cycles'], r['candidate_cycles']) for r in rows]) if rows else None
+    arithmetic = sum(r['speedup'] for r in rows) / len(rows) if rows else None
     summary = dict(
         baseline_records=len(base), candidate_records=len(cand), joined=len(rows),
         verify=verify, per_operator=per_op, per_category=per_cat,
         regressions_over_5_percent=regressions,
-        geometric_mean_speedup=geomean_ratio([(r['baseline_cycles'], r['candidate_cycles']) for r in rows]) if rows else None,
-        arithmetic_mean_speedup=sum(r['speedup'] for r in rows) / len(rows) if rows else None,
+        geometric_mean_speedup=geomean,
+        arithmetic_mean_speedup=arithmetic,
+        speedup_metric_note=(
+            f"geometric_mean_speedup {geomean:.6f} is the checklist D.1 geometric mean of per-record "
+            f"ratios (+{(geomean - 1) * 100:.2f}%); arithmetic_mean_speedup {arithmetic:.6f} is the "
+            "secondary arithmetic mean of per-record ratios."
+        ) if rows else None,
         max_slowdown_percent=max((r['candidate_cycles'] / r['baseline_cycles'] - 1) * 100 for r in rows) if rows else None,
         min_speedup=min((r['speedup'] for r in rows), default=None),
         max_speedup=max((r['speedup'] for r in rows), default=None),

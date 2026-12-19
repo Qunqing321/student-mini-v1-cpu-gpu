@@ -2,6 +2,10 @@
 
 本页给出一条从“安装最小工具”到“得到 CPU 结果”的可执行流程，适用于干净 Ubuntu 24.04 容器或已启用的 WSL/Linux。所需最小包：`python3 gcc libc6-dev libstdc++6 ca-certificates`（`libc6-dev` 提供 C1 host 实验编译所需的 libc 头文件）。
 
+## 默认一键入口（A4.1）：自动执行完整 CPU + GPU 链
+
+根目录 `bash reproduce_latest.sh` 默认 `GPU_FULL_CHAIN=auto`：检测到 canonical 完整 workspace（`/mnt/d/student-mini-v1-gpu-resign` 或 `GPU_WORKSPACE`）或离线 workspace bundle（`--bundle`/`GPU_FINAL_VIEW_BUNDLE`）时，自动执行 CPU 一键复现、cleanroom check 与 `reproduce_gpu_optimization.sh official` 完整链（全芯片 STA、final-view gate compile、1000×2 gate replay、Nano 12/12、30+3 SAIF power），随后执行 staged 校验；只有完整 workspace/final views 缺失时才退回 staged 校验并明确打印原因。强制仅 staged 校验设 `GPU_FULL_CHAIN=0` 或传 `--staged`；强制完整链传 `--full`。默认一次实跑完整日志：`logs/reproduce_latest_default_full_20261220.log`（`ALL LATEST CPU+GPU CHECKS PASSED`，`EXIT=0`）。
+
 ## 方式 A：Docker 一次构建并运行
 
 仓库根目录已提供 `Dockerfile`（`FROM ubuntu:24.04`，安装 `python3 gcc libc6-dev libstdc++6 ca-certificates`，然后自动运行一键脚本）：

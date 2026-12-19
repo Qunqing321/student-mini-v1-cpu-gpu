@@ -193,7 +193,7 @@ final netlist/SPEF/SDC views remain in the original workspace and are bound by S
 (2000 traces) and `evidence/raw/nano_gate_full/q00..q11/...` (12 questions); raw RTL board/Nano
 records and logs are under `evidence/raw/board_*` and `evidence/raw/nano_*`.
 
-**Repository-root one-click entry.** `reproduce_latest.sh` runs the CPU one-click reproduction
+**Repository-root one-click entry.** `reproduce_latest.sh` (default `GPU_FULL_CHAIN=auto`) was executed end-to-end on 2026-12-20 with the default entry: CPU reproduction PASS, cleanroom environment check PASS, GPU official 1/9?9/9 PASS (full-chip 10 ns STA, final-view gate program, 1000?2 gate replay 2000/2000 exact with canonical status 2000/2000, Nano 12/12 gate exact, 30+3 power, 83/83 deliverable checks), ending `ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`, `EXIT=0`; log `sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_default_full_20261220.log`. It runs the CPU one-click reproduction and, when the canonical full workspace (`GPU_WORKSPACE` or `/mnt/d/student-mini-v1-gpu-resign`) or an offline workspace bundle (`--bundle`/`GPU_FINAL_VIEW_BUNDLE`) is present, automatically continues with the complete official latency-2 GPU chain (cleanroom check + full-chip STA, final-view gate compile, 1000x2 gate replay, Nano 12/12, 30+3 SAIF power) in the same invocation; only when the full workspace/final views are absent does it fall back to staged manifest/hash verification. It runs the CPU one-click reproduction
 (`sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh`) followed by this
 staged GPU one-click (`one_click_reproduce_gpu.sh`: manifest hash check, seed/input binding checks,
 raw per-record evidence checks, 83-check deliverable verifier and official log check). The root
@@ -391,6 +391,16 @@ IDs and primitive value against `data/records/gpu.jsonl`.
   (see `summary_full/summary.json`).
 - Optimized RTL (`work/optimization/board_candidate_p3fast/records/*.json`):
   **1000/1000 complete** with exact golden output/status/selection/primitive.
+  **Canonical bus-error status mapping:** for the 30 `dma-error` records
+  (P1/P2/P3-MINI-30, ordinals 290–299/620–629/950–959) the kernel emits the
+  status-6 “unavailable witness” marker while the mapped fault adapter latches
+  `STUDENT_GPU_DEVICE_STATUS fault=1` in the device status register (DCR 0xFFF);
+  following the canonical platform-RTL assembler (`run_student_mini_gpu_platform_rtl.py`),
+  `scripts/run_gpu_board.py` maps status 6 + fault=1 to `BUS_ERROR`, and the raw
+  board records retain `status_code=6`, `device_fault=1`, `actual_status=BUS_ERROR`.
+  `scripts/repair_gpu_board_status.py` re-derived these fields idempotently from
+  the existing raw logs without modifying any log or rerunning RTL. Thus both
+  boards are **1000/1000 exact including the 30 BUS_ERROR records**.
   A first run had five transient simulator process failures (`exit -11`, no
   result record) at ordinals 19, 276, 453, 613, 736; those five cases were
   rerun with the same binary/command and all five passed (records verified).
@@ -427,7 +437,10 @@ views is **baseline 1000/1000 + candidate 1000/1000 = 2000/2000 exact** with `mi
 and `races=0` (total cycles 284,412,526; checked cycles 284,396,526; baseline 167,784,943 +
 candidate 116,627,583).  All 2000 source traces are `complete=true, exit_code=0`, all 2000 output
 bits match golden, all 2000 port-adaptation checks (six `[0:1]→[1:0]` memory handshake swaps, no
-stripped ports) pass, and all 2000 source-trace SHA-256 checks pass (2,110,273,917 bytes hashed).
+stripped ports) pass, all 2000 source-trace SHA-256 checks pass (2,110,273,917 bytes hashed), and
+the canonical result status (re-read from the same SHA-bound raw board log device-status bits)
+matches golden for **2000/2000** rows (`status_matches_golden=true`, including the 30 `BUS_ERROR`
+rows with `device_fault=1`; `all_status_match_golden=true` in `replay_full_verified_summary.json`).
 The compact engine `gatesim_fast2` was cross-validated field-for-field against the reference
 `gatesim` engine on all 33/33 canonical official latency-2 sample replays (3,451,768 cycles;
 `failures=0`).  Verified summary:
@@ -1277,7 +1290,7 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | A1.4 version binding | PASS | section 1.2; `work/optimization/evidence.json` hash map; `SIGNOFF.md` toolchain |
 | A2.1 basic function | PASS | section 2.1; baseline/candidate RTL 1000/1000 exact; post-route gate replay 2000/2000 exact |
 | A2.2 numeric edge | PASS | section 2.1; 1000/1000 exact both RTL and full gate replay |
-| A2.3 layout/illegal input | PASS | section 2.1; 1000/1000 exact both RTL and full gate replay |
+| A2.3 layout/illegal input | PASS | section 2.1; baseline/candidate RTL boards 1000/1000 and full gate replay 2000/2000 exact; 30 dma-error records canonical `status 6 + device_fault=1 -> BUS_ERROR` (raw logs/records and gate summary `status_matches_golden_count=2000/2000`) |
 | A2.4 protocol/recovery | PASS | section 2.1; class-0 boards 1000/1000; dedicated 90-record MINI-31/32/33 protocol set 90/90 at baseline RTL, candidate RTL, baseline routed and candidate routed (`a24_gpu_protocol_qualification.json`; routed traces replayed exact on official latency-2 program with 0 mismatches/0 races); full gate replay 2000/2000 exact |
 | A3.1 12 frozen questions | PASS | section 2.2; SimX 12/12 exact; full RTL 12/12 exact; gate-level 12/12 exact; `nano_*_summary.json`; `official_latency2_evidence/nano/` |
 | A3.2 open question behavior | **0/1 (off-topic)** | section 2.2: non-frozen questions???5?and??????????were executed and logged (`.../root5/record.json`, `.../tomorrow_weather/record.json`); root5 returned the weather template ?????????? for ?5 (off-topic/not a reasonable answer, so A3.2 = 0/1 per checklist); tomorrow_weather fallback is reasonable; A3.3 no fabrication and A3.4 explanation remain supported |

@@ -18,7 +18,7 @@
     "geometric_speedup_baseline_over_candidate": 1.185788477849977,
     "geometric_gain_percent": 18.5788477849977,
     "slower_records": 330,
-    "slower_over_5pct_records": 21,
+    "slower_over_5pct_records": 20,
     "max_slowdown_percent": 9.146757679180894,
     "max_slowdown_case": {
       "ordinal": 240,
@@ -45,11 +45,25 @@
         "records": 330,
         "geometric_speedup": 1.570265749301465,
         "slower_records": 40,
-        "slower_over_5pct": 5
+        "slower_over_5pct": 4,
+        "slower_at_least_5pct": 5,
+        "slower_exactly_5pct": 1
       }
-    }
+    },
+    "slower_at_least_5pct_records": 21,
+    "slower_exactly_5pct_records": 1,
+    "slower_exactly_5pct_cases": [
+      {
+        "ordinal": 764,
+        "case_id": "P3-MINI-11",
+        "seed": 5,
+        "baseline_routed_cycles": 1220,
+        "candidate_routed_cycles": 1281,
+        "slowdown_percent": 5.0
+      }
+    ]
   },
-  "disclosure": "330/1000 routed per-record raw cycle counters are higher than baseline routed (21/1000 exceed +5%, max +9.15% at P1-MINI-25). Reasons: routed raw counters are latency-changed by canonical cuts/BIOS v2/independent SDRAM harness and are not cycle-equivalent to RTL; RTL operator evaluation has 0/1000 slower records (min speedup 1.0238x).",
+  "disclosure": "330/1000 routed per-record raw cycle counters are higher than baseline routed (20/1000 exceed +5% (21/1000 are >= +5%; ordinal 764 P3-MINI-11 seed 5 is exactly +5.0%), max +9.15% at P1-MINI-25). Reasons: routed raw counters are latency-changed by canonical cuts/BIOS v2/independent SDRAM harness and are not cycle-equivalent to RTL; RTL operator evaluation has 0/1000 slower records (min speedup 1.0238x).",
   "worst_records": [
     {
       "ordinal": 240,

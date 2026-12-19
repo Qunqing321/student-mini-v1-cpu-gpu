@@ -43,7 +43,7 @@
 | D.2 | 有效晋升（CPU） | 2 | **2** | `release-entry.json`（PROMOTE，全部 gates true）；`a2_four_place_summary.json`（四格 1000/1000）；`fullsoc/nanosw10_uarthack_verilator_summary.json` + `nano12_routed_summary.json`（routed weather 1000/1000 + 12/12 sessions）；`physical/top_physical_results.json`（setup +0.759638/hold +0.254039/DRC 0/antenna 0）；`routed_gate_cycle_comparison.json`（同条件 100 MHz，routed raw 整体几何 1.1858×） | RTL 与 routed 四格全对、条件相同、提速 ≥0.1%、从原始版本改起、v2final 重新签核满足；routed raw counters 已披露 latency-changed 非正式性能口径 |
 | D.3 | 说清原因（CPU） | 2 | **2** | `report/measurements/d3_ablation_results_v2.json`；`d3_ablation.md`；`report/logs/ablation_v2_*` | 五变体逐一关闭/组合对照，各 1000/1000 records、11/11 tokens；P3 收益、Nano 收益、flags 交互均有数据支持 |
 | D.4 | 小模型变快（CPU） | 2 | **2** | `results.json nano`：P3 full session E2E 12,581,881 → 9,530,424 cycles（−24.25%）；P1 first token −23.72%；P2 decode −19.75% | 主指标 ≥2%，三个时间均列出 |
-| D.5 | 代价报全（CPU） | 1 | **1** | `d5_canonical_nanosw_top.json`（面积 top +0.27%、bank −2.67%；P1/P2/P3 184.662/186.218/177.363 mW；能量 −24.59/−24.49/−40.46%；流量 cycles −27.14%、ibus −47.17%、dbus −7.51%）；`routed_gate_cycle_comparison.json`（routed raw 330/1000 更高、21 条 >5%、最大 +9.15%；RTL 0 条变慢） | 面积/功耗/能量/流量/回退均已报；有题变慢（routed raw 口径）已披露并说明为 latency-changed；无漏报 |
+| D.5 | 代价报全（CPU） | 1 | **1** | `d5_canonical_nanosw_top.json`（面积 top +0.27%、bank −2.67%；P1/P2/P3 184.662/186.218/177.363 mW；能量 −24.59/−24.49/−40.46%；流量 cycles −27.14%、ibus −47.17%、dbus −7.51%）；`routed_gate_cycle_comparison.json`（routed raw 330/1000 更高、20 条 >5%（≥5% 共 21 条）、最大 +9.15%；RTL 0 条变慢） | 面积/功耗/能量/流量/回退均已报；有题变慢（routed raw 口径）已披露并说明为 latency-changed；无漏报 |
 
 ## A2 计算
 

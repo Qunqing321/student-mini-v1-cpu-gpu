@@ -2,19 +2,22 @@
 # One-click reproduction entry for the latest CPU (candidate_nano_sw v2final)
 # + GPU (candidate_gpu_p3 official latency-2) project results.
 #
-# Default scope: CPU one-click runs evidence verification, rebuilds/runs the C.1
-# host format/config experiment and replays the v2 RTL q06 1000-record + Nano
-# console from SHA-pinned packaged assets; GPU staged one-click verifies the
-# manifest, seed/input bindings, raw per-record gate evidence, 83-check
-# deliverable verifier and official run log.
+# Default scope (A4.1 one-click): CPU one-click runs evidence verification,
+# rebuilds/runs the C.1 host format/config experiment and replays the v2 RTL
+# q06 1000-record + Nano console from SHA-pinned packaged assets; GPU one-click
+# verifies manifest/seed/input/raw evidence, the 83-check deliverable verifier
+# and official log, and in `auto` mode automatically detects the full GPU
+# workspace/offline bundle and runs the complete official latency-2 EDA chain
+# (cleanroom check + full-chip STA, final-view gate compile, 1000x2 gate replay,
+# Nano 12/12, 30+3 SAIF power) in the same invocation. Set GPU_FULL_CHAIN=0 to
+# restrict to staged verification, or pass --full to require the full chain.
 #
-# Full heavy EDA chain (optional, explicit):
+#   bash reproduce_latest.sh
+#       One command from tool check/install to full CPU+GPU results when the
+#       canonical full GPU workspace (or --bundle / GPU_FINAL_VIEW_BUNDLE) is
+#       available; falls back to staged verification only when it is absent.
 #   bash reproduce_latest.sh --full
-#       Auto-detects the full GPU workspace (GPU_WORKSPACE or canonical
-#       /mnt/d/student-mini-v1-gpu-resign), runs cleanroom_bootstrap.sh check
-#       (or bootstrap --install-system when GPU_BOOTSTRAP=1), then runs
-#       scripts/reproduce_gpu_optimization.sh official (full-chip STA, final-view
-#       gate compile, 1000x2 gate replay, Nano 12/12, power) in one pass.
+#       Force the full GPU official latency-2 chain (errors if workspace/bundle absent).
 #   bash reproduce_latest.sh --full-check
 #       Runs CPU + GPU staged checks plus the full workspace cleanroom/tool/views
 #       environment check (fast; does not run the multi-hour official chain).
@@ -25,7 +28,7 @@
 #       into /mnt/d/student-mini-v1-gpu-resign if absent, then run the official chain.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-export GPU_FULL_CHAIN="${GPU_FULL_CHAIN:-0}"
+export GPU_FULL_CHAIN="${GPU_FULL_CHAIN:-auto}"
 CPU_ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in

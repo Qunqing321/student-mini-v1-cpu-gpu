@@ -17,10 +17,12 @@ fi
 FULL_MODE="${GPU_FULL_CHAIN:-0}"
 BUNDLE="${GPU_FINAL_VIEW_BUNDLE:-}"
 DEFAULT_BUNDLE="$HERE/evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz"
+CANONICAL_BUNDLE="/mnt/e/planA_gate_lat2_full/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz"
 while [ $# -gt 0 ]; do
   case "$1" in
     --full) FULL_MODE=1 ;;
     --full-check) FULL_MODE=check ;;
+    --staged) FULL_MODE=0 ;;
     --bundle) shift; [ $# -gt 0 ] || { echo "--bundle requires a path" >&2; exit 2; }; BUNDLE="$1" ;;
     --bundle=*) BUNDLE="${1#--bundle=}" ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
@@ -28,6 +30,20 @@ while [ $# -gt 0 ]; do
   shift
 done
 if [ -z "$BUNDLE" ] && [ -f "$DEFAULT_BUNDLE" ]; then BUNDLE="$DEFAULT_BUNDLE"; fi
+FULL_WS="${GPU_WORKSPACE:-/mnt/d/student-mini-v1-gpu-resign}"
+if [ -z "$BUNDLE" ] && [ -f "$CANONICAL_BUNDLE" ]; then BUNDLE="$CANONICAL_BUNDLE"; fi
+if [ "$FULL_MODE" = "auto" ]; then
+  if [ -f "$FULL_WS/work/optimization/inputs.bin" ] && [ -f "$FULL_WS/scripts/reproduce_gpu_optimization.sh" ]; then
+    FULL_MODE=1
+    echo "[GPU auto] canonical full workspace detected; enabling full official latency-2 EDA chain"
+  elif [ -n "$BUNDLE" ] && [ -f "$BUNDLE" ]; then
+    FULL_MODE=1
+    echo "[GPU auto] offline workspace bundle detected ($BUNDLE); enabling full official latency-2 EDA chain"
+  else
+    echo "[GPU auto] full workspace/final views not present; running staged verification only (set GPU_WORKSPACE or --bundle for full EDA chain)"
+    FULL_MODE=0
+  fi
+fi
 echo "[GPU 1/5] verify staged manifest, promotion gates, version binding and key numbers"
 "$PY" "$HERE/verify_staging.py"
 echo "[GPU 2/5] run staged-layout 83-check deliverable verifier"
@@ -75,7 +91,6 @@ assert len(ab) == 4000 and all('seed' in r and 'input_sha256' in r for r in ab)
 print(f'PASS raw evidence: board={board_count} nano={nano_count} gate_traces=2000 nano_gate=12 ablation_rows={len(ab)}; seed/input_sha256 bound')
 PY
 echo "[GPU 5/5] check optional full workspace / full official chain (mode=$FULL_MODE)"
-FULL_WS="${GPU_WORKSPACE:-/mnt/d/student-mini-v1-gpu-resign}"
 if [ "$FULL_MODE" != "0" ]; then
   if [ ! -f "$FULL_WS/work/optimization/inputs.bin" ] && [ -n "$BUNDLE" ] && [ -f "$BUNDLE" ]; then
     echo "[GPU full] hydrating minimal workspace bundle into $FULL_WS"

@@ -27,6 +27,25 @@ GOLD = Path('/mnt/d/student-mini-v1-cpu-gpu/data/records/gpu.jsonl')
 STATUS = {0: 'OK', 1: 'BAD_DESCRIPTOR', 2: 'BAD_LENGTH', 3: 'BAD_PAGE', 4: 'NUMERIC_ERROR', 5: 'BUS_ERROR', 6: 'UNSUPPORTED_BUS_INJECTION'}
 OUT_RE = re.compile(r'^STUDENT_GPU ordinal=(\d+) status=(\d+) primitive=(-?\d+) bits=([\da-f,]*) selected=([\d,]*)$')
 PERF_RE = re.compile(r'^PERF: instrs=(\d+), cycles=(\d+), IPC=([0-9.]+)$')
+DEVICE_STATUS_RE = re.compile(r'^STUDENT_GPU_DEVICE_STATUS fault=([01]) busy=([01])$')
+
+
+def canonical_status(status_code: int, device_fault: int) -> str:
+    """Map the kernel status using the canonical platform-RTL device-status rule.
+
+    The kernel returns status 6 as an 'unavailable witness' marker for records
+    that must hit the bus fault.  The mapped platform RTL latches the real bus
+    fault in the device status register (DCR 0xFFF); the canonical assembler
+    (`run_student_mini_gpu_platform_rtl.py`) maps status 6 + device_fault=1 to
+    BUS_ERROR.  Without a latched fault, status 6 remains UNSUPPORTED_BUS_INJECTION.
+    """
+    if status_code == 6 and device_fault == 1:
+        return 'BUS_ERROR'
+    if status_code == 6:
+        return 'UNSUPPORTED_BUS_INJECTION'
+    if device_fault == 1:
+        return 'UNEXPECTED_DEVICE_FAULT'
+    return STATUS.get(status_code, 'UNKNOWN')
 
 
 def sha(path: Path) -> str:
@@ -69,6 +88,10 @@ def run_one(build: Path, outdir: Path, ordinal: int, cls: int, timeout: float):
     outs = [l for l in lines if l.startswith('STUDENT_GPU ')]
     done = [l for l in lines if l.startswith('STUDENT_GPU_COMPLETE ')]
     perf = [l for l in lines if l.startswith('PERF:')]
+    device_status = [DEVICE_STATUS_RE.fullmatch(l).groups() for l in lines if DEVICE_STATUS_RE.fullmatch(l)]
+    device_fault = max((int(f) for f, _ in device_status), default=0)
+    device_busy = max((int(b) for _, b in device_status), default=0)
+    device_launches = len(device_status)
     rec = dict(ordinal=ordinal, counter_class=cls, exit_code=rc, seconds=dt,
                log=str(log_path.relative_to(outdir)), log_gzip_sha256=sha(log_path),
                log_raw_sha256=log_sha, complete=False)
@@ -79,11 +102,15 @@ def run_one(build: Path, outdir: Path, ordinal: int, cls: int, timeout: float):
             rec['error'] = 'parse error'
         else:
             ordinal_out, status, primitive, bits, selected = m.groups()
+            status_code = int(status)
             rec.update(
                 complete=True,
                 output_ordinal=int(ordinal_out),
-                status_code=int(status),
-                actual_status=STATUS.get(int(status), 'UNKNOWN'),
+                status_code=status_code,
+                actual_status=canonical_status(status_code, device_fault),
+                device_fault=device_fault,
+                device_busy=device_busy,
+                device_launches=device_launches,
                 primitive=int(primitive),
                 actual_bits=[int(v, 16) for v in bits.split(',') if v],
                 selected=[int(v) for v in selected.split(',') if v],

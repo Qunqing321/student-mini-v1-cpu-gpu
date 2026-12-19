@@ -128,7 +128,11 @@ def main() -> int:
               and full.get('outputs_match_golden_count') == 2000
               and full.get('port_swaps_six_and_no_stripped_ports') == 2000
               and full.get('source_trace_sha256_verified') == 2000
-              and full.get('source_trace_bytes_hashed') == 2110273917)
+              and full.get('source_trace_bytes_hashed') == 2110273917
+              and full.get('all_status_match_golden') is True
+              and full.get('status_matches_golden_count') == 2000
+              and full.get('status_expected') == 2000
+              and all(r.get('status_matches_golden') is True for r in full.get('rows', [])))
         check('full replay engine SHA-256', full.get('engine_sha256') ==
               'b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f')
 
