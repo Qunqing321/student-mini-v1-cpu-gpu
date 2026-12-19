@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "gpu-p3-candidate-staging-manifest",
   "status": "PROMOTE",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "source_workspace": "/mnt/d/student-mini-v1-gpu-resign",
   "files": {
     "B2_PREDICTION_CHRONOLOGY.md": {
@@ -22,8 +22,8 @@
     },
     "README.md": {
       "source": "staged:README.md",
-      "sha256": "e0b06f4551cf900a77c354c04eedcb7aa43ad7b290f625cc3235530a10802cb6",
-      "bytes": 8644
+      "sha256": "fc90a6341e43d9fa023c6d72b40a6316ff35b6eea125268d4fad5181a362b8a9",
+      "bytes": 9445
     },
     "evidence/ablation_full_summary/ablation.csv": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_full_summary/ablation.csv",
@@ -51257,13 +51257,13 @@
     },
     "report/GPU_REPORT.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/report/GPU_REPORT.md",
-      "sha256": "8cd28e4277e3437e0fb215675b18dc44ed3ba88879cc18e3d5ba7dd1daf01826",
-      "bytes": 113996
+      "sha256": "b5fa5018899cd4424a429735988887bde8931ae7018c4cdb2e7d953467366f03",
+      "bytes": 115195
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
-      "sha256": "76fa0de81288ad802878d86849a39ee7aa61f3d0fbcbf85db4c4936d6d39269d",
-      "bytes": 16344
+      "sha256": "bb292f5d447e27350efe6728dea08832de848513c5f96cd8f5e6985520ce24ee",
+      "bytes": 16685
     },
     "report/SIGNOFF_HISTORY.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF_HISTORY.md",
@@ -51272,8 +51272,8 @@
     },
     "report/STATUS.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS.md",
-      "sha256": "2c46a36ffb7d8e69c79acd455ea74bff52459d4d6ccd926f52e5898a2ce7438b",
-      "bytes": 13186
+      "sha256": "14e5658a3e63d84f22e45228c49653487c583ab874948155a01e3ce2732c31e4",
+      "bytes": 14291
     },
     "report/STATUS_HISTORY.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS_HISTORY.md",
@@ -53989,6 +53989,2731 @@
       "source": "/mnt/d/student-mini-v1-gpu-resign/version_binding.json",
       "sha256": "8456327452d37365ed624a474305a640b4387f1bef7b06e358dadbee56cf2022",
       "bytes": 18581
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0300/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0300/gate_record.json",
+      "sha256": "1904be5719bb82b5822c7284328e914e0d494f9eb599d40c62ecc17426efcc80",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0300/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0300/gatesim.json",
+      "sha256": "aa4b8904c692627d42ca5ab4ef2e4af7067844779b6c7b1582017fa70a3d07cd",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0300/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0300/gatesim.log",
+      "sha256": "254bb2351592bf737ce39a2707a055fe3f3990e7076968409e460e72af4f0ee1",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0301/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0301/gate_record.json",
+      "sha256": "5131e3956af0a9db4bb6f8011f62bb25f35d2e531d8d7caf5a681b0d9b597e0b",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0301/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0301/gatesim.json",
+      "sha256": "7af22f66b666c60895760b033c7ed03801825fde12555b0f9650178d5d3e0ea0",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0301/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0301/gatesim.log",
+      "sha256": "fb358bc5d81ee5f6b4a110dbcd5669c2a799e31e8c1bcbd8918d5462bef07d0d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0302/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0302/gate_record.json",
+      "sha256": "8c657f380dd2301a54e7d3bcf27c4a5125a6303e7833b0bbf4e0d17a0cb4b257",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0302/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0302/gatesim.json",
+      "sha256": "7079dc05b9a7021f7f2765a0e36b0a65ed3dedadaa2be420da98e1a48f70e8e7",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0302/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0302/gatesim.log",
+      "sha256": "87856725ce3d049d88768cbfe47b0fe53a39844d7cd8b245eac37b947244e50d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0303/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0303/gate_record.json",
+      "sha256": "a2460eb65a92cc10b1c203f671e7b82fbafbf3d765aef2e9563ecc5aa033af8a",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0303/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0303/gatesim.json",
+      "sha256": "744883f7642d44a1b601d51e6296589c2fc74661c96a04590ce785bc2c1ff160",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0303/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0303/gatesim.log",
+      "sha256": "a07202c5e86ee8eecce4f12bd5cac0aa3b54fb0486db237108da8566ee831e36",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0304/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0304/gate_record.json",
+      "sha256": "e81f7a8d052d3c12134346eb432736aaa237556f8bc06e2e0498c9de1a986d22",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0304/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0304/gatesim.json",
+      "sha256": "cd3e966fd709d2cedacfe7f07dc4db53e04e7f21d7832fa63ea2811b5515355c",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0304/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0304/gatesim.log",
+      "sha256": "1686053cbc21b75e4d19b6e19b027b775d75d8811c2c397524a8ae21a5f834a9",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0305/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0305/gate_record.json",
+      "sha256": "77896d1314cc92208b52d54513058eeac38fd06f184efb4bd2e824458f8397a4",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0305/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0305/gatesim.json",
+      "sha256": "ddc57b20c292215a9a4fe4ee647737f8fca503f766301064b89677d420762cb7",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0305/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0305/gatesim.log",
+      "sha256": "83d62df947c0c9afef155895760e79e194aa6bad009589df914957af7683b71e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0306/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0306/gate_record.json",
+      "sha256": "fd5e729e55db7d8837c8b90a64743d76d2f3163bb34305911cfac57869e46cec",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0306/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0306/gatesim.json",
+      "sha256": "8f91bdea580dd3249a8dcde5e0184e8eb97d05bfd96a024d65132144bd0e2f35",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0306/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0306/gatesim.log",
+      "sha256": "1abf5a8662878e1f1716022348c6a6356bd6f74ef09ad515e494886df8c78d93",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0307/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0307/gate_record.json",
+      "sha256": "0f72e343bd0017bef6dced77c72003d7bd4651bc422292596a75d6e573ee0cfc",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0307/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0307/gatesim.json",
+      "sha256": "463f1b5fe95999af30f8b68297c945aa7d227289bd213faf196be0562a99b3d1",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0307/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0307/gatesim.log",
+      "sha256": "a96d8b0a3ae2754a1ae3743c316db27d90ffaa4a06f8284fabe3cf3836dfd377",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0308/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0308/gate_record.json",
+      "sha256": "0c89e81647821941e20d070def860762fedfa353820c251eda0ba84145d1a82e",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0308/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0308/gatesim.json",
+      "sha256": "88f004b8ecf00f609373d454044b24b952a0eba44e78a0a78c8f2f4662bc2ad0",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0308/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0308/gatesim.log",
+      "sha256": "3422d898bbe3fa8e8e9d677857d326aeddb489b98514ac80cc47ca385f92e56d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0309/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0309/gate_record.json",
+      "sha256": "8f2a21c68c2b421ef64e5abe686b9c1f6a378441046a00e977c018d952d6c4d9",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0309/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0309/gatesim.json",
+      "sha256": "c6fada1d22e459aa9c243e50d8004cf6c8023f65707a6a604d6bde5321df60ca",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0309/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0309/gatesim.log",
+      "sha256": "cf0b3d4ae1b4a3b0adb7c102e97a9db6e647f1ede7e93f545b7e49dbc4228adf",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0310/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0310/gate_record.json",
+      "sha256": "07c6e8d2cc677a2f84869d9e6c823093a8937713502938c0bc26d1ca475c23a4",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0310/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0310/gatesim.json",
+      "sha256": "57131cd13614165e63a70b8ad5cca91b6df00d3b5fbdfa4b57dceae8489b713b",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0310/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0310/gatesim.log",
+      "sha256": "500c3838c66daeca7746763de513edbdae0ec3ae474a0fd6a335c11b24deb5b0",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0311/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0311/gate_record.json",
+      "sha256": "1fc743a4cbd1f16ab24ead6bf2ceef0bef5279887276ea51f2e54939f1b0642f",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0311/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0311/gatesim.json",
+      "sha256": "51dc43b9f3db69c58167f087cf6cf6dc9f3dcf0b1ec8c39feb44eb237c1051a1",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0311/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0311/gatesim.log",
+      "sha256": "dcefb6b8de58200adb641954a425885437da9dc8279d525056cacda9025377a4",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0312/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0312/gate_record.json",
+      "sha256": "74eb20b7c3a1e82fc99cb5c5b27fd6a8370eba7e559ae73ece6df50a18ebb1fe",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0312/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0312/gatesim.json",
+      "sha256": "c5090c3a8d01c553e4f0a511a21809d2e039b17dbd096b4b24dd65232e512363",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0312/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0312/gatesim.log",
+      "sha256": "8ac0e856a3a06e0be62371b391e0dd75e6d314b0b439de08f42fc6b16fc1f40f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0313/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0313/gate_record.json",
+      "sha256": "d90bdb75303ad445c2128b34c9b79d97b284aac1b259cc185fc4524ac9343e4d",
+      "bytes": 4032
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0313/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0313/gatesim.json",
+      "sha256": "e8ce875728467e79152b4f209ec1344146368671aa88bcb3fc87d0047dbd5465",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0313/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0313/gatesim.log",
+      "sha256": "965669c7d9165d26b4bddcec9e2f996c91e7f44e1edb04ec4601f5c72387c514",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0314/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0314/gate_record.json",
+      "sha256": "03ebed1427d16974002f0f4e7a29a2b9a1f4afca858a840fe6520c3bf09d2c90",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0314/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0314/gatesim.json",
+      "sha256": "d9828f4aad75dbe84581e4128e2140e99629e2921a8f783a2de80847e74ca884",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0314/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0314/gatesim.log",
+      "sha256": "65b30f7ebae1adb1d67cb1ce8515e4afa396bc2a92bef6ad6d66fe5b658c87d5",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0315/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0315/gate_record.json",
+      "sha256": "5bff70c638b786426f27cb46f422019226b333ef5c6712662c6517de01d460a6",
+      "bytes": 4028
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0315/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0315/gatesim.json",
+      "sha256": "432929b40c86bbf6052cafc71e30d6b1a843c82fd153c58a5f5d283c5c24853e",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0315/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0315/gatesim.log",
+      "sha256": "37643b5205ddc2932ac08ce056b1b306bf12b0b7d7eaffd52a250b831ae3f48f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0316/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0316/gate_record.json",
+      "sha256": "a778769fa07cb57ad610188dfa38027eddbc0bc8f50d91bc6951802539a4a037",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0316/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0316/gatesim.json",
+      "sha256": "d781f451250a7267c0fb8e81d07794f1d3f2a5280107ed765a71a11ab916faf0",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0316/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0316/gatesim.log",
+      "sha256": "841448c9cad1e3b9e13d69ae60b7a378786a700af71365aec3ccdc7f2dd019c1",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0317/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0317/gate_record.json",
+      "sha256": "d25d3c271766f15f2ea29bfb034e9d8fab96e711bfb9e88ea276122fed9cea84",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0317/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0317/gatesim.json",
+      "sha256": "3dcdea0af4af980fa145606d594d424c865605b8c8059218dff7c67178b7541d",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0317/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0317/gatesim.log",
+      "sha256": "ff9ec237bcf0f4ae6bcee5b5be22a5d6e750084b83ddac1b28b22c1c0c6195f2",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0318/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0318/gate_record.json",
+      "sha256": "e25658744e0fa39091517146c94f86f65a4e142afd2670869a46809f236f62dc",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0318/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0318/gatesim.json",
+      "sha256": "164e4c6895d906f07f0c9358cf7a0ff8277d409a0388f9a469f30c9e388a99ba",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0318/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0318/gatesim.log",
+      "sha256": "bb0f3a8c67872abca244e047cf14b133855fc1766fa7859ee208dfc73761cc5b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0319/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0319/gate_record.json",
+      "sha256": "76a5c80ea2537549574b32e14a680b2561f0c9a069ff2db4945062597f2b696c",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0319/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0319/gatesim.json",
+      "sha256": "069c56290a0cb9630d7506c14aed78561ed5d5a8faf6b8e0c20efc96cd433ea4",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0319/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0319/gatesim.log",
+      "sha256": "7a97c3e1bd59831d5411dbe37ac8fbf833c8cc8bcec84dfb115b5d8554b7a55a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0320/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0320/gate_record.json",
+      "sha256": "4e8ea97d1a2a7ba26a0e4cb3940f8ead26341f9e83c9678d9cbe3db5f051bf76",
+      "bytes": 4032
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0320/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0320/gatesim.json",
+      "sha256": "54c3b89acf8ae26104f916fd901631d4517ed3fe14db2449c6d912f30b85d715",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0320/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0320/gatesim.log",
+      "sha256": "84911ba3d5bae64c9ef922de01bf0693848ba4a75ca08059a874dabfd266e2ce",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0321/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0321/gate_record.json",
+      "sha256": "e973e5b5b55e7c8c33665638e99684c44de861344d41296b070ffea2b87cedf1",
+      "bytes": 4032
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0321/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0321/gatesim.json",
+      "sha256": "0c41b40b67bc542fda6f2054a455bdbb4fc835c305d003186881f7755676d0a2",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0321/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0321/gatesim.log",
+      "sha256": "b8b4b6fd124ce62f8aa3d6a25299622565f74ec5184024d110dba07b76cacf67",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0322/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0322/gate_record.json",
+      "sha256": "4b7aa465175b45609deeb0b4b5a7e58702172867771ce82e7840f5bb57d57a5b",
+      "bytes": 4032
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0322/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0322/gatesim.json",
+      "sha256": "85c300e587c29f09e67a3c0b15fb1e2cd4dbfbc0dfe3cd0609582601d95c98e4",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0322/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0322/gatesim.log",
+      "sha256": "fa24c17f2a192c7b6a352a275649a252a7a799a38013e2e551fc727b7b180d2d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0323/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0323/gate_record.json",
+      "sha256": "8931dd6b038de3a6da92ded7caa364aaaba99ed32e7320cad872453c15c7626a",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0323/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0323/gatesim.json",
+      "sha256": "7012320b25e9909da623ebe463f7c44ffc148c6abf01c961e2002fd80f16be0a",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0323/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0323/gatesim.log",
+      "sha256": "4c1d61a234cb97d66957b1c6d8d47b736c40a015f5fa203fee1f3d146eb10925",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0324/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0324/gate_record.json",
+      "sha256": "8c97b2b9c28745f63b6157768f3295e59f8398faf22a5108785147e7fa43714f",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0324/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0324/gatesim.json",
+      "sha256": "2cb97dd32bc03bbf423c7baf4ebd2751ec1b1041936e0dfd4f93c493cba18ced",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0324/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0324/gatesim.log",
+      "sha256": "1a1e550b27607dd46bae258d19132f0805448729586a8bb72d8a65558d435be0",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0325/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0325/gate_record.json",
+      "sha256": "a1bb37cb5bfc0345c003b980ddd1821943f68a6a0a63e5da3fa7f4de60c29f40",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0325/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0325/gatesim.json",
+      "sha256": "cd282c6b75882640340b3323e21aac26b865e0aec44ce74e0354a1eb20d387e7",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0325/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0325/gatesim.log",
+      "sha256": "d47a8e1721f75d4ea6699a5d9240bcb6634020053e7e21ed3c9b5e3bfadf38bb",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0326/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0326/gate_record.json",
+      "sha256": "a8f1f7725c1f335eec34ad9496dfe9fa420421023e0d5540c5b48b2854dd3493",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0326/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0326/gatesim.json",
+      "sha256": "4a216df94b9a170e79fbdd5917110b37334a131c6f16911c14eb8b5acae82031",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0326/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0326/gatesim.log",
+      "sha256": "95f1156dcab173eb26b49e80470d2cfb46abeca0c4fd8d488dd8bce4ce8cb8eb",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0327/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0327/gate_record.json",
+      "sha256": "b93c7309199c1f64cd007ed4582e301ff677d5148c899637e06c3132a124b87a",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0327/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0327/gatesim.json",
+      "sha256": "6c3bae16c958eb0237b471106b4ef97684fcb2ae06b18b29e8a624d4fab18a89",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0327/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0327/gatesim.log",
+      "sha256": "04c6791757cea540a40ab93c4b7b61c48431c3b3506ec9d1e5a2178cb20aa6f2",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0328/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0328/gate_record.json",
+      "sha256": "3676d1b11c55ee9dd5acad32ae10d8fed2dae1253536d9f2c81c7dc6e50474fe",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0328/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0328/gatesim.json",
+      "sha256": "85c936e8fad8bf13d6c13b1c67923d77ac760e01b8f23b96f8e0d418aac5d6d4",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0328/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0328/gatesim.log",
+      "sha256": "e13e2438b14750be5343c748c10f90596f004f96ad86e0693fbf0811c9eb4d4b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0329/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0329/gate_record.json",
+      "sha256": "d638541c84a475e15b4072027db7f1abf3038a88ddcf0273254264b04cb9ed5b",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0329/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0329/gatesim.json",
+      "sha256": "a7f66e67af6ed08ea26790e21dd1cc345bd0e9ad864b1dea2e6e5ef17ca64a63",
+      "bytes": 910
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0329/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0329/gatesim.log",
+      "sha256": "b701654f15e89275d0107f568a0f0d8d30a817a357a3e20e6771e8fc939f2e0a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0630/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0630/gate_record.json",
+      "sha256": "4baef0ed07ad0d9c31c745fd5971cae16b85d904d30fe3251b0596308cf9df87",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0630/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0630/gatesim.json",
+      "sha256": "2e3a7b363eb7295436e51af189ab29c2b495a93ce8fcb951ac319bba71e3c8bd",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0630/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0630/gatesim.log",
+      "sha256": "4d13a008d12831a9f242c5760dc8464c3bbf0a519dacce7b5f7c332905744b76",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0631/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0631/gate_record.json",
+      "sha256": "a02e2ec1c360baa2abd46a5dca390ede1d2e619a6300293fd0b1579efab0e0ad",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0631/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0631/gatesim.json",
+      "sha256": "59ecb9c2d1bcf63f732d7ffba3afaa129bb85241c563b29ac645f327cc4401f6",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0631/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0631/gatesim.log",
+      "sha256": "f698b4b8958a3a34a8f16b52ac8be728189900f90f3fc35cb8b9e133e6e22026",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0632/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0632/gate_record.json",
+      "sha256": "64383ee3e70ba715964a1bf6fa42a4e389c9b8b6997ff7d772d7d2d592f5739e",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0632/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0632/gatesim.json",
+      "sha256": "9047eb02bc223372aa546acbb9014fb7d0f4985676ec1d7de460f2101aaf06fb",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0632/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0632/gatesim.log",
+      "sha256": "a0b25861d3332a7b8acda82f913a7d4f08132a786ee740e549168c5a2a74691e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0633/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0633/gate_record.json",
+      "sha256": "d3c20dd8a534e25a040675b1aa9ec09226c8b26d3e4df8594e76df7d0a21599b",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0633/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0633/gatesim.json",
+      "sha256": "1b02f2f8fbedb1a2a5410dac9a38b7fda37aeaeb8b0f0432c9cbf20f4968266a",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0633/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0633/gatesim.log",
+      "sha256": "49dc764071cbdf1fc965815cd2a272307de2636be469c29cd4d7663d50897f99",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0634/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0634/gate_record.json",
+      "sha256": "ce053294a8ecf24aa9c85ba48a766cd0786dc0a7213169368f3bd19516828ff9",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0634/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0634/gatesim.json",
+      "sha256": "79546e32ecbc5adec276d1da2a79235ce4d084895206487292740b2243f7fba8",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0634/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0634/gatesim.log",
+      "sha256": "5a2bb3f2a91c22e3bc08718034fbf66e354a4eb101db279e517a77e93f7ae46e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0635/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0635/gate_record.json",
+      "sha256": "c553cfe3e7a16af30d8305131e9f7e07d5f85b215299c9819b0d42321ff52f77",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0635/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0635/gatesim.json",
+      "sha256": "8af2e2239899438398fefe5056fea132c909d3f8c640716f9659a0c678f41f0d",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0635/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0635/gatesim.log",
+      "sha256": "2774d5d5dc472f4505b4898356c6be5a3d9a76019dc1a4593f57b20f4c59864c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0636/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0636/gate_record.json",
+      "sha256": "f74289a1b4b63dae755297b5fc95e308ae93b3957a97bd44511fcdaf2ea75f77",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0636/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0636/gatesim.json",
+      "sha256": "129dc424246799b0bbc8c07bfdf5e66ea312d21806f01cb7ee2581812027cddf",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0636/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0636/gatesim.log",
+      "sha256": "1e21c588895751584a9367fe222e076aad0b898b844df7820026e35ae58b164c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0637/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0637/gate_record.json",
+      "sha256": "e45345c54d84df6da69238193e9942bb0ffa172c920087d2503a48cbe8aa8aec",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0637/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0637/gatesim.json",
+      "sha256": "a963787dde1d2345b4794a8e1606972fc2e2cddd60eb9011541ef79978340244",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0637/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0637/gatesim.log",
+      "sha256": "fb891457739ea75aca27196e85aace45def43f2e592e5bbe4300687c0a7650fd",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0638/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0638/gate_record.json",
+      "sha256": "ac0b07549d047ec32f3ea4a233dd83d0bc599ac729b03a8ba36575d966e17fab",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0638/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0638/gatesim.json",
+      "sha256": "4ae8b1cd6044c95fb0194edbdd8193cfd7f365c3dbfc5cdfe1154800f3212bb7",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0638/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0638/gatesim.log",
+      "sha256": "30511ae9be2f2167a9006bb85d92b044a2115af67fb0b9049f573314b5072254",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0639/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0639/gate_record.json",
+      "sha256": "06d79e762b70d0a2e6a2b7aee0801aa31548623aca557cdd0a4e5045db8989a7",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0639/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0639/gatesim.json",
+      "sha256": "8f5edb10f45969f910a789cea4f9ee1b2bea895d8e3d7833147a7f31fa6b2c54",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0639/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0639/gatesim.log",
+      "sha256": "4afc0f919ca76fe6922813f77b662f551c26fcbab769569f5ab3e544c99054d5",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0640/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0640/gate_record.json",
+      "sha256": "079adb9710b5469854be1d4a2d551988ce769f0224b0a872c9e33acd1fed1f65",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0640/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0640/gatesim.json",
+      "sha256": "9a8d7702442e407baed6c08a6e28c589a939a7f2ca77966c9e19f5bb158d157c",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0640/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0640/gatesim.log",
+      "sha256": "d85d1d22de17bf47e121564b3a10c2660b96a22f268ddc8967efb4334ab698bd",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0641/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0641/gate_record.json",
+      "sha256": "bf388fa30297e140ec4692a45d3b51b99b721253b8a88c42cdb7f7edcb48212a",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0641/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0641/gatesim.json",
+      "sha256": "8f3d53f26c618c159f26ec86956c8f5671835b2935aff43410db8783bf5ed7c1",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0641/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0641/gatesim.log",
+      "sha256": "b666e70204e78ebf8ee426f6258e81be488435c003c83697b412473b4e03b862",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0642/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0642/gate_record.json",
+      "sha256": "01c5e3078ddd4647446eba8110cb690c347309e1dc1c3c9235bd0c6e643eb598",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0642/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0642/gatesim.json",
+      "sha256": "90f219a092dcc08ec5a1ca6004c538b2095673a8bf9f2ba20044d3d870c254e8",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0642/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0642/gatesim.log",
+      "sha256": "ab6b06137cc6313bad2bcae03a48ddaca970ea455023a7f0775a070ee5beee8e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0643/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0643/gate_record.json",
+      "sha256": "fc553d2ce19df28e60431d9cb04fc8600c7374ca3f41eafadbce101b4cc11f38",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0643/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0643/gatesim.json",
+      "sha256": "6fde408395ca9753dd77da295f5267704220aa1f6492bd290cfb450bb9f7314e",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0643/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0643/gatesim.log",
+      "sha256": "8f7034851dc6ee0e3d02d6d4f3633cc7dc438cf5020789f34394b8de1db26195",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0644/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0644/gate_record.json",
+      "sha256": "b4c51e81a941e9fe424dd9777061e306611f0ba330aadf70e94742f6108b4b9f",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0644/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0644/gatesim.json",
+      "sha256": "85d7ddcad2e4ee548939543bdd59a200d8ec1577b110da5272d565d6b15b4a8a",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0644/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0644/gatesim.log",
+      "sha256": "62b3c4558e54ad752e5755db14b91ff6c121896b4cafda590033a50c412e6726",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0645/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0645/gate_record.json",
+      "sha256": "45a0a001cfea60ca007dc678391ddd86ae9c447fc05e93ddcf22fc5441a45fa9",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0645/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0645/gatesim.json",
+      "sha256": "797b1f30928d69ad33b93494a0aab472c6d87cb1ccfa1b4a8bb78e3cf0c4423e",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0645/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0645/gatesim.log",
+      "sha256": "be8f6b7486dc64b5314a4ced869cc5d6e320260466e64857ed3f605941b0fe7c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0646/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0646/gate_record.json",
+      "sha256": "4d27191d46f56040aa75e24224c05f8fe544abfe46534526661ec075b3f56873",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0646/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0646/gatesim.json",
+      "sha256": "1c993bd5b009de6161d28be725c8fb8f466fe81a8b64f91355a5dc6ced7902d5",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0646/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0646/gatesim.log",
+      "sha256": "99c7ac2b9f4f1459395d8f9508f3de37a8ef4da10d298e8be198284e9f595a21",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0647/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0647/gate_record.json",
+      "sha256": "c7d0d99d5f6e287bff4dca52c571c8c7829e672f7bece0bcdd2c95ee442ec50e",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0647/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0647/gatesim.json",
+      "sha256": "7a3f3a11eb5a85fb0651f7ef6ccfd0d577ed8cc7eb609702e84dbc6fbc0a74fd",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0647/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0647/gatesim.log",
+      "sha256": "8ffdb20698223e6ac14fdc53a0cc5e6343c1f87fdfd0ed831b4fc1850d42a5af",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0648/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0648/gate_record.json",
+      "sha256": "27c3469cb5b2d2e48dbd83b71ba1825c6f407ea2b18df7c7efc78e136b27ef71",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0648/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0648/gatesim.json",
+      "sha256": "33dccd39dd19f5a6e5fc9244a3564ec51bf9640aded7272cc7439a11930aede2",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0648/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0648/gatesim.log",
+      "sha256": "5f60c95d434773f9a904d20428fcc34e568e29f29566fb921cd047ab17783425",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0649/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0649/gate_record.json",
+      "sha256": "29f98406adc4ce4375cbaab93bab7be319054415d42c99c785e0c6b700e29c0b",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0649/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0649/gatesim.json",
+      "sha256": "0f02046cb145c938c7585166bcbfa3bca340ad8c6b9e8dee13c6288b9957685d",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0649/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0649/gatesim.log",
+      "sha256": "e0fbf6ef70cfa6bd2cc49a6c1b7a6c41d041af95c70eed483a81b0a2e669ff97",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0650/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0650/gate_record.json",
+      "sha256": "0ac4a28adfa3c57b9f579114d9ce33149a26c33f4d7d223708699d8bba157038",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0650/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0650/gatesim.json",
+      "sha256": "1e123b7076a5071782f4279b570b40e5fd82dc7e55f1949117745274fb64be6c",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0650/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0650/gatesim.log",
+      "sha256": "4b3bc291dc187771b59581f1e0593db1faf5b102018d84dff9f816380bd8cf02",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0651/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0651/gate_record.json",
+      "sha256": "e898ebbdf11c8d16233ea7a8e467a057371bf5aa4a1c11e15589c587a12d1ef8",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0651/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0651/gatesim.json",
+      "sha256": "e71be98ea0061d24b52f2bd396b7153365aac9388f57b127bd2e1060f6d0a952",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0651/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0651/gatesim.log",
+      "sha256": "1cd80c4c4b443dae928fb87c223f640532fd0e5cb80e9ccad8f32620a191237f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0652/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0652/gate_record.json",
+      "sha256": "d1bbe294b7b0becde5039cff265bdec0ad21beec6fb36de93475a1c8d6556bb6",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0652/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0652/gatesim.json",
+      "sha256": "63956efd7c226058a5c686109602b371de2799b5a797ff556be515dd51fd398a",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0652/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0652/gatesim.log",
+      "sha256": "84d85e21410f485695b2cc111b1833bc5c80dc3366610af7ef035f62505ec618",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0653/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0653/gate_record.json",
+      "sha256": "8aca9ee85c64a7114a501134af3d41afada039d37929b047c434341120f9498c",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0653/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0653/gatesim.json",
+      "sha256": "c96829e915917faab0845ca893e74493e4c50bb6e77f4703fa3d615f96213b92",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0653/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0653/gatesim.log",
+      "sha256": "8e3085bf16a5855c6141e134acc8f6589443fe57a6a43ae63564624339c6e1b0",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0654/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0654/gate_record.json",
+      "sha256": "3f702726b71dc26eec2a3fdbcecdf3b9c9d1debd295b9caca89056efae52f73e",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0654/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0654/gatesim.json",
+      "sha256": "950ff11ca8f131b4b4e1ec154c7e13b4ff59224234dc09e33e54069746fcac99",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0654/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0654/gatesim.log",
+      "sha256": "98da00466de4a19fa208cf90a90299ef0a92d94325435c6db5bdf1550a9a166d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0655/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0655/gate_record.json",
+      "sha256": "981959af31e5c0060fba32e872ad1a73db541eedf5e786209d7be002fb908e88",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0655/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0655/gatesim.json",
+      "sha256": "f7724a39cdaafd25614fe0ffc661a57ea70a66a9a7b498723706092cc55da7bf",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0655/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0655/gatesim.log",
+      "sha256": "e7bcc012fe1dc879765906c48bd333b212b8d2ae0485ef63217da875ba27a37a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0656/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0656/gate_record.json",
+      "sha256": "65be299c49a43371a0e236a2807bdab55018f2744bec572c66542f5322d9f3ac",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0656/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0656/gatesim.json",
+      "sha256": "13fcabcb3104ab819f9d4c37f42e3c9ac3d8d4f9d6ae4df57f81bd5b20648120",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0656/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0656/gatesim.log",
+      "sha256": "10f4d5809d881eb09a06d92c4a059857e072374c6334c1e9e50d5b9ebaaba82e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0657/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0657/gate_record.json",
+      "sha256": "6a81dff9f09fb59ac7153ad98358933fd92b141bb0c9ff5019b33d56ef0a2ffd",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0657/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0657/gatesim.json",
+      "sha256": "6afb6629ef54e2970767a4421acc1670265f8a6a021f4b058683e62614747f37",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0657/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0657/gatesim.log",
+      "sha256": "738d811ab05c14dec0f8cbe8ac844f390ca7e072c558ce0f028c6ee4470c78e4",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0658/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0658/gate_record.json",
+      "sha256": "30350c1d15c07d8452899f9a9f3f71f47f71bec28608cf37eba4e610ef3d12ac",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0658/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0658/gatesim.json",
+      "sha256": "2f8016d667f54491768905214fbe576cf565d18ac10e245c24f398c5ac60af4f",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0658/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0658/gatesim.log",
+      "sha256": "9bde6d74d2ed8b74d791274afb13a4b9cfbf4a7dc931699157a5652b6331a3ec",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0659/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0659/gate_record.json",
+      "sha256": "e9e3959718e03cd704fc1aaf6baa091106b2a50383cfebdf67ae43dc574ba021",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0659/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0659/gatesim.json",
+      "sha256": "13ffc590ebf35ac89486949a15ba0115484ca922c9a6c85272dff0ec217963d3",
+      "bytes": 912
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0659/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0659/gatesim.log",
+      "sha256": "4ad607d622db4cf334e15991700fcaa21ad8ad9091f7e0318797230c1fb0b28d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0960/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0960/gate_record.json",
+      "sha256": "8ec73dccaa27891996f0efb3aad2cfdc3e01136526a4f81183d8e83fc820be6f",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0960/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0960/gatesim.json",
+      "sha256": "491db5ad292e776cb72826fcd9853d6462eb01bc0780c316e33e2f924cc01c64",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0960/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0960/gatesim.log",
+      "sha256": "a8971784e02bc3a7d0c024d77d41297c6f9e735f714dac4844f300753fd4f09c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0961/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0961/gate_record.json",
+      "sha256": "ca7f5f57f4a40e5e2e0944d5290f4e5a0d44313d595257a0b7c92bf83e1ae7e0",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0961/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0961/gatesim.json",
+      "sha256": "cf0312f56de70828ebb0c0d93bd805f01ef19c7332215c753588b13caee8f95f",
+      "bytes": 926
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0961/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0961/gatesim.log",
+      "sha256": "fdbcdff8d603831ab7f519d82cf008f4815186c14b5f7f57c00c27b6ba3dc66c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0962/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0962/gate_record.json",
+      "sha256": "d4dbeaa89336541111d2deeb0bc5f56b6b4bdb0ea83628276ebd2fad802ea8d4",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0962/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0962/gatesim.json",
+      "sha256": "7cbb0816337c8e2b14b3d66bb99ffefda0b4f62d61c21fb1fd637632eb37f1ea",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0962/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0962/gatesim.log",
+      "sha256": "c26fd16c75650afd9c95caaf9b154fb405b48bc7ccc10a2d9025042ba2a221a0",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0963/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0963/gate_record.json",
+      "sha256": "82afc0f34e208b334426ecbcfa811052bded2b2d064951ddd30716062c1ac5d3",
+      "bytes": 4051
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0963/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0963/gatesim.json",
+      "sha256": "9fbcaf272f68eee466d4f32b079ed41f7f2119478519de71de9c981042fdcfbe",
+      "bytes": 927
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0963/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0963/gatesim.log",
+      "sha256": "f1658744e7b3cb08cab4ee49c2855eed065d5ad923d7586a782e5c841ebd5439",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0964/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0964/gate_record.json",
+      "sha256": "f3d463461ae576ed8d6f42605f2b46f5a29acb3962b75a58a131dd71c15890d9",
+      "bytes": 4051
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0964/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0964/gatesim.json",
+      "sha256": "26252c6fd67e4f8c84393f9f63875f19bb07dc6e5aec2872273faebe0a7f58aa",
+      "bytes": 927
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0964/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0964/gatesim.log",
+      "sha256": "e5d22037040264b4e5695216442ed9d4fc716564c4ca62776974901a7f376a92",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0965/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0965/gate_record.json",
+      "sha256": "f65a35cdc5f860edde035cd741d0ce2310332978e672b49ae4b464fda384b657",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0965/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0965/gatesim.json",
+      "sha256": "5831f2dddabb008a14c93af37d629fafdb191d1fabdb9d70b0744d41ee64e26a",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0965/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0965/gatesim.log",
+      "sha256": "de4025b06cb44fd0060388f9aa96e5c6e60fc5e099dc866438284aefe5714b91",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0966/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0966/gate_record.json",
+      "sha256": "1b6ee0defa6eecc8503f1160df1270034e3b2fc5da616e1d31500fcff65dd558",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0966/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0966/gatesim.json",
+      "sha256": "335bfc2e5c61ea9160c51b23a92e9e9cc15cd0eac54e41e529ec74f962139506",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0966/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0966/gatesim.log",
+      "sha256": "1b9313f287c9e0ba9ea3d6418c8f307a3f0a378f21e76d0e53445ec0e8b83364",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0967/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0967/gate_record.json",
+      "sha256": "91f954fd340754391e9d139519b8d9d436a8d57bb2612d5847ac60bfd22e539d",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0967/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0967/gatesim.json",
+      "sha256": "cd02b7edd720da53fddefd50b6ccfa04bdb752af5e36af6a0fa788d3ebda95ef",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0967/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0967/gatesim.log",
+      "sha256": "bc382290715d29fbd89f126a9ea28692f9f512c55f26ef30ecff816e1e1200ac",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0968/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0968/gate_record.json",
+      "sha256": "c0935ffdbe28bd433dec152da56e0403e78f6573ca8ab241414567bec16aaf94",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0968/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0968/gatesim.json",
+      "sha256": "f1e8785b720ec804e51eca4a1ef56fd265b9f2ec4aaa38b65d47673752e99c6f",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0968/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0968/gatesim.log",
+      "sha256": "293a7c6bf80e33931091c918568af14baaa9d26685a32edf5ef9e7b0b3340c32",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0969/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0969/gate_record.json",
+      "sha256": "af0f2012e8c26ec76005139b6f4b9bcbc594624bc1c6548ab98b2fc3a6c6fb90",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0969/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0969/gatesim.json",
+      "sha256": "12126f0a7cc6bf54c8b31bf38b229c6b1ae0b5ff0c52eab0709ef7782b6fe66d",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0969/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0969/gatesim.log",
+      "sha256": "cc2a5f762bcab29e0173e55e7d15d1a87797f1dba4875b5dcb526d5bae012019",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0970/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0970/gate_record.json",
+      "sha256": "f5e6e4a37029852a40f8a6c6873eb7ce08f393074d6c1b9210a655150e9ab60e",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0970/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0970/gatesim.json",
+      "sha256": "111eb5f8ae26718768cac60a3ed733b8858871d5c2c72b3aa1c3db2a55c25f77",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0970/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0970/gatesim.log",
+      "sha256": "f9c8163d70da9854c3a3880d074ee2f0872c22c347535e7c446656cc63334832",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0971/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0971/gate_record.json",
+      "sha256": "8e8aed5f65e52a569cd295b3aefd861f7df42ab5cca9d00180fba7e32b89e712",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0971/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0971/gatesim.json",
+      "sha256": "eabb02b0e5f098bda151c263bc8df625217ee659d61ca32678fbe120e5e6e8b4",
+      "bytes": 926
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0971/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0971/gatesim.log",
+      "sha256": "e274d33644b8bf37881e10b33d08d02ffb829d758e73f6bffc339576f90ef149",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0972/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0972/gate_record.json",
+      "sha256": "6356fc9d399c486ba57117a4e586b92c4d21cff09851250e9da6271346cec0b4",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0972/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0972/gatesim.json",
+      "sha256": "e123224136a46e495de83a84a188de9a1086d1161ee363291ec70059626261e2",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0972/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0972/gatesim.log",
+      "sha256": "5bf8edc61250bdac455d9e1b6d1a92956011bf6c0e01922b1f4c51e6e9f247f9",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0973/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0973/gate_record.json",
+      "sha256": "72d9ccb467e1013b9be34a67bb82620263be699083db51ba04a4b7c80bf90c86",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0973/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0973/gatesim.json",
+      "sha256": "553e497f7d929fcd785ee7a5769368c7f0b95a1a20592fd38b2d101a1e192fe4",
+      "bytes": 927
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0973/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0973/gatesim.log",
+      "sha256": "78d215a2069ddf75b0b084a8cfc7042255cf471db2f3d94e5a6ad5f61958ce0c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0974/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0974/gate_record.json",
+      "sha256": "b3f03cfc11cbec09f357211c8d045da22aad16d643cea132d68fc083a7e7048e",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0974/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0974/gatesim.json",
+      "sha256": "f4c23397742ef6be06bd31093c9cc5b3158fdba41418c0f2dc662c643eb2f880",
+      "bytes": 927
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0974/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0974/gatesim.log",
+      "sha256": "3c039a6f1b1cc143c47e6af8866e568112f84626726260b7d6537e7581e682db",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0975/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0975/gate_record.json",
+      "sha256": "d9abd277ec9820c9e69bbd45d2d8173705641d7cca3bca36b1dae6f8214f21be",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0975/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0975/gatesim.json",
+      "sha256": "cbc3ca01b598444b08b3519b3a0bacfcd4e6635ff00a69de22db4bd5171072ba",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0975/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0975/gatesim.log",
+      "sha256": "a8106abf9c8905d49b36403a5df79ae8d5e990723d422a6f72efa9dd11f74a8e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0976/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0976/gate_record.json",
+      "sha256": "1f82d1330b332b1c10e814a82b334dafc5acbe8612e1518ef61dbdf7f4e05971",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0976/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0976/gatesim.json",
+      "sha256": "9bce3f28b74498330602eda8ecb32bd055974cffabbda38222e6a05a619127a8",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0976/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0976/gatesim.log",
+      "sha256": "85e7a730e4923345386f937575eef3711c617a85455ffa63d9a7b3b76a50d281",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0977/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0977/gate_record.json",
+      "sha256": "221bb0cf1817b6088f47d268a594f955d3a60a78089d74b0c3c7f204bb594f69",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0977/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0977/gatesim.json",
+      "sha256": "6f3504fdf837fc522dcf10400724f2ff9150fe2b323d0c5f6a2c6b15401f9aba",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0977/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0977/gatesim.log",
+      "sha256": "25879e8fae238323d2d09e26935902d31d73e002a66aa085596a3af6f8978e1d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0978/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0978/gate_record.json",
+      "sha256": "8a9d9dde1a5c2e339c7140c9c446d0e3ddb04121109017375e5d36706d8e5969",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0978/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0978/gatesim.json",
+      "sha256": "c96c97ef94ae0af28bcbff7034df806017fdc3dc6c9ec4ef19dda9ff96a4cf27",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0978/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0978/gatesim.log",
+      "sha256": "4155cb29cb9b6afb2ab172d7580c014b04f1ebda82cac7edb2923f0773a1f11f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0979/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0979/gate_record.json",
+      "sha256": "37338c49074c90b135aae47d5d6564f573285a8f34dadc2a7452b7cee0b48591",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0979/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0979/gatesim.json",
+      "sha256": "eb1b55222dd3736270618e9ad988081b76175b66a9dce88c1325fcf88864241c",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0979/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0979/gatesim.log",
+      "sha256": "06fcead4ab22e1219c3227120bb6789a2a8c4615482642c912c3a684e95bbfe7",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0980/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0980/gate_record.json",
+      "sha256": "19cfb1dc384ca3da08a966edf1a6aa918e43cc4ebc9afe1c1a797ef3231c5726",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0980/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0980/gatesim.json",
+      "sha256": "d2a467295d8d035ee06ea2bf640f225e8fc1df58504c49f3ff70f462189f93c6",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0980/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0980/gatesim.log",
+      "sha256": "04139e481903361e56c5223e8b373bf5e76331d9532e52b3ed31a5d4f4b966cb",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0981/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0981/gate_record.json",
+      "sha256": "9801c804ab3720ebc830b57e09c5575fc9b5194f054c5baa5042929743f4d42b",
+      "bytes": 4049
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0981/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0981/gatesim.json",
+      "sha256": "f0ab9886c45ec38d019b9aa14d487256ac881ea0058058a558d99dec2723ddc2",
+      "bytes": 926
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0981/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0981/gatesim.log",
+      "sha256": "249e46db20ee96d4b920cd70f420976dae1a6794308b43a52320bce2153f1c2f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0982/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0982/gate_record.json",
+      "sha256": "d6c2931ae8f6f4f2319d58d9086c275f23103797db4cd6df9d90937ebe62b532",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0982/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0982/gatesim.json",
+      "sha256": "97249c90aea811e170ba2b00aa37a20b7f8219bfac2d9819ee083dd61fc86e0f",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0982/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0982/gatesim.log",
+      "sha256": "e82ee9143b0cdf51caae7b2f9dc4a4477063c6d470f4788533a96c676298a9f6",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0983/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0983/gate_record.json",
+      "sha256": "814cfce92899d104181b2672094f4f816849801241fd3830517393ed86050500",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0983/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0983/gatesim.json",
+      "sha256": "b6e51046bef07a6b7db20a16678426b669860f6f80db510bea5add69a8f4412b",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0983/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0983/gatesim.log",
+      "sha256": "f5d41cf9aad9e7775ad0e55a4890c67ff85a2aef11fab39e19316e5cb58eb7ea",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0984/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0984/gate_record.json",
+      "sha256": "f7ea268dd9ee3a8d0a4ddea3e84f922386e6d39a67779eb6d7492fa297c548a0",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0984/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0984/gatesim.json",
+      "sha256": "2fedf7820fd894db0b85f9e0883ecedaaf0da8448df958e79d6d228134080b4d",
+      "bytes": 927
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0984/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0984/gatesim.log",
+      "sha256": "c4080f8c4bf72776d2dda04627eb3d1f7b896808608d4f4af247eadbc99cd00b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0985/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0985/gate_record.json",
+      "sha256": "fa17b0830e3634d22defd0427c1118c65aba885a26db2c86adb02425818ca582",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0985/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0985/gatesim.json",
+      "sha256": "f9e07361b9a3bebe7ca8b8627f87fb73290452bc011549c323cea735165859d9",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0985/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0985/gatesim.log",
+      "sha256": "85425f42ab23a420debeb452e97e314fc3da47e10ff26f9efb3f4ed7fc31ae64",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0986/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0986/gate_record.json",
+      "sha256": "63665738bf4e034c8a1e1d0acc30c1b7cd5adfdb01bb44cb970e026cd169d6d5",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0986/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0986/gatesim.json",
+      "sha256": "c80219550dd9fb203345fa107d7df627eaf04839fad6ac3d2f744df6953a7fbf",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0986/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0986/gatesim.log",
+      "sha256": "b7f2ad5d899adf7369a7d1bdc8d8d880137b197868102eacc8f874bfecc3b3fe",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0987/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0987/gate_record.json",
+      "sha256": "51ca7d7e2580d2ef1408970b9f44b8a5da4d239e39fbb3eabb4326761f19dc82",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0987/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0987/gatesim.json",
+      "sha256": "0cd1448de00cf76ca15f4c0f203426faa6cca07eddb257726b286b78db9481ba",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0987/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0987/gatesim.log",
+      "sha256": "66af7c0bbed24a9b2b9afc8e45b856d581662853604d55350993d9c25d47c6b2",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0988/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0988/gate_record.json",
+      "sha256": "ba38caada2ce9807f2535d7e1e486fe26b5d6f43fa15c441d9781dc4b8e2a906",
+      "bytes": 4053
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0988/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0988/gatesim.json",
+      "sha256": "d0f63dafa5e27a5862c105a1f143c2a2d7ea7547a870cf9fd5c3df26d7982443",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0988/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0988/gatesim.log",
+      "sha256": "c8e772dda695b2a7f39bba9fe48b6d5b7613015f9688dce4f4454f8be089d617",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0989/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0989/gate_record.json",
+      "sha256": "d5db93de9965843ba303691dc487b2ae5c2a9e07892f734292ff9fcc2780ac45",
+      "bytes": 4052
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0989/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0989/gatesim.json",
+      "sha256": "7fd37d440bc49f3c23a9e001fdeb0112022d8d73db2ec573774939c87f14d7fa",
+      "bytes": 928
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/0989/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0989/gatesim.log",
+      "sha256": "07ca88c7e0609e049768a46053c935c3c5e7e79843f5bfcb9528b3f9148eb403",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/baseline_routed/protocol_qualification.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/protocol_qualification.json",
+      "sha256": "09646d1bf752e21f4d3bae9bc4f52f13cbbf6bc300bdb44ba67e06c05654a497",
+      "bytes": 475102
+    },
+    "report/logs/gpu_protocol_a24/baseline_rtl/completion.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_rtl/completion.json",
+      "sha256": "c666437ad5997d97455325c4578f512c5d27cfe981c0c5957b0cfa48588c7f43",
+      "bytes": 401130
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0300/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0300/gate_record.json",
+      "sha256": "11dabfdf88e7f95bd8c4827fc90f561376711864bebadbd9b7ec6eaeb23e3314",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0300/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0300/gatesim.json",
+      "sha256": "e48a7a2d9eb6a5b6513181beda453652f06fe84fad313fa3640659bc4d6fc340",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0300/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0300/gatesim.log",
+      "sha256": "4079645bb1cc1c86b6fab0c972dbe4dddb46a6518d2756638309969884b35ba8",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0301/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0301/gate_record.json",
+      "sha256": "ef74ec02f0bae13662df5509c3bc0b455dca62c4a9c7e88f6217076e0980126e",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0301/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0301/gatesim.json",
+      "sha256": "de1d65b23aed9986e88619c30c88f6a3395575df087cdc149ccf01da6aeee6db",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0301/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0301/gatesim.log",
+      "sha256": "e8710acd3711397bc3333e67dbeac344672e53b57e7178e9fff8702dfad7ee37",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0302/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0302/gate_record.json",
+      "sha256": "6e54c0a383f68fdb0b2c2a731bf12717cae541cf4a3c2eb8f759211d553fd5ea",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0302/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0302/gatesim.json",
+      "sha256": "dc706d367c6fb676fa384e9106e7866017a7a1c246825095750c4cd47e5f50de",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0302/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0302/gatesim.log",
+      "sha256": "e14b7da8768cd9fbe066674dcef66e107d4a456c282218cbc9041feae3735427",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0303/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0303/gate_record.json",
+      "sha256": "6274ae4190e646386e48d707033fde092d85ba9d470710c3b810e4a1e5ef2561",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0303/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0303/gatesim.json",
+      "sha256": "b4e3eee3a1386094a49db688c075bb321fbc35e8406bf9b4cd4b447895327ecd",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0303/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0303/gatesim.log",
+      "sha256": "670db8770ecf402fe63e8e2496f7a5cab9c9be30bffcb8861a62fa0d6a53ded1",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0304/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0304/gate_record.json",
+      "sha256": "e08d64bc9a7f06bbf3d6a3defd91c43c1ee590ff0a7baf5a67b38aab69f66da7",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0304/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0304/gatesim.json",
+      "sha256": "03402bacd4aef6db41c50e1dcf1e7747154924fbeca954ddf36a02e902462f54",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0304/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0304/gatesim.log",
+      "sha256": "8fc24a01827580959968be3007695d961126b6504c53b5e1477ccdde382e45f6",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0305/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0305/gate_record.json",
+      "sha256": "46e2d0317515adc146b7218323648e98389cdb3e9a48cefb12141d3218c61bb0",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0305/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0305/gatesim.json",
+      "sha256": "47f003050324b1d89e69a87306bfa6c9adf633b14f154c8ebbe36cd9f6ad5e52",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0305/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0305/gatesim.log",
+      "sha256": "11d5f43c376b90b46f10854e583ce06565e30ca10abced9a2c00de3ca349dab8",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0306/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0306/gate_record.json",
+      "sha256": "573598dfc337ea24bffed2db7aabcaffa04e4cba03ed2a97baa9695efd50ac92",
+      "bytes": 4028
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0306/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0306/gatesim.json",
+      "sha256": "27b5cb6c05cfc14a970b34c24c46d8562561239314d54aa75ab9fe9c7b44efd2",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0306/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0306/gatesim.log",
+      "sha256": "80d962aad4ebaf8a8db7255b4749cf012942629f60f6943932db8689d7ed7328",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0307/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0307/gate_record.json",
+      "sha256": "6cb09813b4566b100272ce97ae4061f0872a00ace4dce2807535f32ba148ae76",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0307/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0307/gatesim.json",
+      "sha256": "b93a6f52368c6318ee3699b75d5437114f662f36b7767b375b8e5b084f145556",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0307/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0307/gatesim.log",
+      "sha256": "6eef07d706731b6131be7938c1fe3d72885cfbe57df4615371665a6a133bc9dd",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0308/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0308/gate_record.json",
+      "sha256": "b274e73551a0475fc8411b100ac0a7b598469770ba6c970e5778a76fc411965a",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0308/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0308/gatesim.json",
+      "sha256": "3253cd91cfb58283152d4d69213651501da5dc4b93bd13a60958ea0629c0d860",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0308/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0308/gatesim.log",
+      "sha256": "459cd62b582f0d743f720733c258beb24c451e2d8b0fd02807f5f7ec75d6dbaa",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0309/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0309/gate_record.json",
+      "sha256": "0e7c1146d128ed8c233608b688185df263a6d9921be1209af64cf13c2a36103e",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0309/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0309/gatesim.json",
+      "sha256": "79d5e0e03083567ef0f7e2adfc26c5e403828513e7e47730d09d01cacc9afaff",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0309/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0309/gatesim.log",
+      "sha256": "a3f27e0a7e07db0deda5ba04c9dfda13aba14fea9238446b93ce6c3c501c61b6",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0310/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0310/gate_record.json",
+      "sha256": "45169f9776bde2e49b9b0901f827f98082b60e11596709ba89a6f6e44cb5933a",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0310/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0310/gatesim.json",
+      "sha256": "25082b57a6a54be89b71fc6bcb4ea90e9886dc1a6a11b938d3242db9689ef919",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0310/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0310/gatesim.log",
+      "sha256": "197ee2101959d85c714353ccfd4dbed83b726df78a61569fc902954642b76bf5",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0311/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0311/gate_record.json",
+      "sha256": "5aac2b38268403f22f35a3d0f13727231d116646387aabf9ff05cca13b1328a4",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0311/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0311/gatesim.json",
+      "sha256": "f7f3367d80c8697dd7b7417fa7926d3eb7b1c39eb543a87bcf4427ebafd00100",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0311/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0311/gatesim.log",
+      "sha256": "080fe9040916c0dc10cc41acc9104c7197abf4e6d4bd0ac1a4b1b1b472162960",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0312/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0312/gate_record.json",
+      "sha256": "a91211f32c19cea7a16e247ebe3247be3b32dca3b00e01daabd43f847a02aa3b",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0312/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0312/gatesim.json",
+      "sha256": "edbafb9a59bebb5972fe6fab4372756cae6385144cff04249749c69ac2507287",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0312/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0312/gatesim.log",
+      "sha256": "05895421eeb5f86be29801727a14a75ec2f6676d5064d806a50afc995e2cd22f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0313/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0313/gate_record.json",
+      "sha256": "a10c77cefefbc66235446b955af1631d4b357269e25fd3d381edce0ca889a299",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0313/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0313/gatesim.json",
+      "sha256": "f157e955a2e316f2a94cef52b938d4e5c73ffc3b79782cee081b7eb56476a854",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0313/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0313/gatesim.log",
+      "sha256": "262ee530ca0db776ee478de5ded1feaa860f26123f341beb5a8cd93fdc6e5a1a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0314/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0314/gate_record.json",
+      "sha256": "25fa270b747827a5de1173fa65a70da557e4d87563f9eabbd6157663ab176e80",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0314/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0314/gatesim.json",
+      "sha256": "93dfcdfefe15da04bb28ff3034cf07a1d139f7f8185ddca8b2c38799cd1ccd56",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0314/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0314/gatesim.log",
+      "sha256": "abe32c518cd57e047836f3c9e3fb0a9e3ec84defca748eafc67450df146dae76",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0315/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0315/gate_record.json",
+      "sha256": "2d23e8d790f872536a9f9dd3faf23319e6cf776b39689b9b85a35ea563394625",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0315/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0315/gatesim.json",
+      "sha256": "47d29a60118b8b5685f24d0ae7c836b3f3b1e470cc560f24495176e2c089a7d9",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0315/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0315/gatesim.log",
+      "sha256": "e2c2b6b634e99841b86e7edc62b3a94da0c78b2dc66924dbfa3e5fbd775bd295",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0316/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0316/gate_record.json",
+      "sha256": "f8ba3f1f2a96084df630098d3bb7985fe9a8017816d55a143fe6244f85739be2",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0316/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0316/gatesim.json",
+      "sha256": "263bf075428f2e84c41d3f1c6b5163184b4f766283c09ff28b4ca4568ebacef9",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0316/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0316/gatesim.log",
+      "sha256": "eab7bc5d34dbaf50a2cd2b9f4696bebba2d521b4b64689030eb117a3f5f4603f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0317/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0317/gate_record.json",
+      "sha256": "4fc139e259a784a90b33c8ee63c137ae7ff39f5c3d16ffb4f252d6e631ad1a8e",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0317/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0317/gatesim.json",
+      "sha256": "924a540c071f2429ac2ce7aa161e1e9285fa4a35f851f919b89daa697ebd7d40",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0317/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0317/gatesim.log",
+      "sha256": "f82674f651c8c47bf298ac514fe79fba1db6546aa6961634f5c781a82612691d",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0318/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0318/gate_record.json",
+      "sha256": "2260888e9c1ccce791af8d55c048c35d02d8dd4e9c304bd338661ebe8adac784",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0318/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0318/gatesim.json",
+      "sha256": "91ad953200474a5cb54619c4dd47854433f5a591e3fdb20f3a9b1510b80ee525",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0318/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0318/gatesim.log",
+      "sha256": "155270e506b3756a3121d4a7c451a6edf2e97768eed84a7ef5962c7e666bc585",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0319/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0319/gate_record.json",
+      "sha256": "71c104aadfa4faa803d4ab228c44aafcf1e78be4cdc37a2e309f7d93dd43d2fb",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0319/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0319/gatesim.json",
+      "sha256": "dc150fd72a1f06cef847bf049ad3b665929c4171f20caeda132463824e2cb9c3",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0319/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0319/gatesim.log",
+      "sha256": "f9f48b55d3058bf7250e5a269a10084a47830fe5f5ed7ce315af9a532176cabf",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0320/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0320/gate_record.json",
+      "sha256": "0b19a8d80c8165d9ec5ecf0b94795f0a610c24ee49875ca30ba663e4e7936943",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0320/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0320/gatesim.json",
+      "sha256": "86244a44d4324f92daac62beb94208d65ab0861eb46117a4d2d61d66855f1ff6",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0320/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0320/gatesim.log",
+      "sha256": "a9f449eafb50172a4a7a9e678701addd843831b136d0819117dfb6f86cdbf2cb",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0321/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0321/gate_record.json",
+      "sha256": "083f93c9b87b38dabb858805c62b7824f9b2cdf6e5a226ec5325dce2ededa1b9",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0321/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0321/gatesim.json",
+      "sha256": "bf360fa1f3c85ae660ae93e51f8901cdb0ac85035189cba35dc290340c8ecaa5",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0321/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0321/gatesim.log",
+      "sha256": "fb0d0ddf762f16a7930c7ba01561abfcecd942dfe12174860958ed72a45099d7",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0322/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0322/gate_record.json",
+      "sha256": "ba2c0f21b764d69c13508a40936ecd7056aa302eefe75e124c5541de0937c3df",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0322/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0322/gatesim.json",
+      "sha256": "da1819b91b20b5e95277b3cb3cb4972deca2edff4123425417a612fb3f4b4dc2",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0322/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0322/gatesim.log",
+      "sha256": "cd1739fd217cfde9fada69eda0fa260ddfb2906b42946aa15d8d533b992393f9",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0323/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0323/gate_record.json",
+      "sha256": "f4def6f9d20a52cf71bbd92d9ad4a9bcee0566d4ed68e5888748d45f3a934757",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0323/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0323/gatesim.json",
+      "sha256": "cb3fd61aced95ed46e085a751df0681e1a12a6b18b974a916b99455f6765bd8f",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0323/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0323/gatesim.log",
+      "sha256": "160d219a0ef28f1abfd47f87b4208d124644d16e70322d2e7cf66e49ced1c1ae",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0324/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0324/gate_record.json",
+      "sha256": "85923b9401b79173da54480982a721da40f0aa3c970761e3f6f182107544e8ba",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0324/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0324/gatesim.json",
+      "sha256": "ed9fe658998e44ad4a73a032f86d4060956e26086dacf1fd14519a4be7037af4",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0324/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0324/gatesim.log",
+      "sha256": "19629b9e6e8ad52463d9527320b382abb2c210db5dfb08de5c612eda5f6ec113",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0325/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0325/gate_record.json",
+      "sha256": "eb77c1c0c3e2ab61547e09b6d7afe90c41b73c52e62d8431ac2e7fb88ae3bddf",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0325/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0325/gatesim.json",
+      "sha256": "49458e9a22586cf4d41216d5e7db106a206ad679db2303baf6c255b73d4a989a",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0325/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0325/gatesim.log",
+      "sha256": "33ecbc0cb848f26cd73c39610279683e6155cf91a31dd5e27673573105d0d16a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0326/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0326/gate_record.json",
+      "sha256": "8fb11fdac1937e87aa82e6f32919aee9d8636a92c41b0f59f1593f37b1ec6f7b",
+      "bytes": 4034
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0326/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0326/gatesim.json",
+      "sha256": "462dec21bf90908274fb67ec7fc95d814525859734655af8365a4166416dd64a",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0326/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0326/gatesim.log",
+      "sha256": "d4077a6ddcfa3690fd966a7b9c4de89fe656a0daf7b067eccbfb9ffab09c729b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0327/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0327/gate_record.json",
+      "sha256": "fc8c088daf5f60cfd65f3373c313ee7c7c9a6939d79ac9249cbe1d9b08b3d8b0",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0327/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0327/gatesim.json",
+      "sha256": "a1b188c60d0eca1d03336d3c9b25626542a84699abfcd932f3859083e1f1c5bc",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0327/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0327/gatesim.log",
+      "sha256": "38ca44b6acdace3e613689da44d6d983630b62730a8e162856bd8207425dcbfd",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0328/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0328/gate_record.json",
+      "sha256": "4f789f97c2cde642c6b2331eaf3aa84a665e45025bc87268691ded3069fbd1ad",
+      "bytes": 4035
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0328/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0328/gatesim.json",
+      "sha256": "71725e71679d34cc619383100cf04c4a480f28cf89f8c09a2e0d04f79409b7e1",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0328/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0328/gatesim.log",
+      "sha256": "ce2e87c15a5292cfa966eb59c857d9ba4e7f2a953f2edc6f291fc9976398ca99",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0329/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0329/gate_record.json",
+      "sha256": "f1368a7952829b764f7585b81f6114e61eeb348832b7670833d07c6d4b423a97",
+      "bytes": 4033
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0329/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0329/gatesim.json",
+      "sha256": "d72b222c30995955720b8a93696a146494bdcdbc47deb1d7e0997026717dc6fe",
+      "bytes": 911
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0329/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0329/gatesim.log",
+      "sha256": "4d1cf76c9e1ca186de9b22b8715300571df7f1b48de7c188b8efec6184d46ee0",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0630/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0630/gate_record.json",
+      "sha256": "fc3674c19165e2d1d8dbcfe7b4ced7036709634c66f2e018f7ad577445a58889",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0630/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0630/gatesim.json",
+      "sha256": "0904e385e625b9083c4368580dad0617cc642b93215dd8a023bda7c7eb9e9e59",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0630/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0630/gatesim.log",
+      "sha256": "a777d320b4c531949969efbd0e62d3ba7a16b164782097f6509470b197631a8b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0631/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0631/gate_record.json",
+      "sha256": "61d9a5358c47c50de245cad6d2bf966f1221080ee4b4a2f907fd2c8539ec1bf7",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0631/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0631/gatesim.json",
+      "sha256": "ffd90229d86fbe168168bd5c480b29424f2c09cb8cbe816f8dd111ac5295bd58",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0631/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0631/gatesim.log",
+      "sha256": "48a43de609a008b2c3cb556fa076982ebe7b104ba5fcf942ed6a5caeac518bd0",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0632/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0632/gate_record.json",
+      "sha256": "916f0c43c34dc977d1166f1897b3c2e556193acb1f6de4105d7a79296d8201e7",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0632/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0632/gatesim.json",
+      "sha256": "f06f07c0f36cae29cc8673156e17c5afce41ffaa50ec2713390e691551aea6b5",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0632/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0632/gatesim.log",
+      "sha256": "eec6ce713b279188d33011acaa9b4cb8f0de9f8db0dac2a3285957ba9b3dd1ac",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0633/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0633/gate_record.json",
+      "sha256": "96b5d0481a50f335452cbb1ee3e760a3f0661e66781f4252262d2a15cb8e1b8c",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0633/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0633/gatesim.json",
+      "sha256": "bf6d7adb573111b8f276508b48fe7041fdd7568c287c97623a0b2d353014364d",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0633/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0633/gatesim.log",
+      "sha256": "5e14f9a960ae6e163a5fb528b7584aab28e63f68e5fd2e3e91f2ae5b66f9fc7b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0634/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0634/gate_record.json",
+      "sha256": "c75f4798cf9d76a46a7067ce7b672512674429037a6c56391f79fdfdbecfac2d",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0634/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0634/gatesim.json",
+      "sha256": "df8d114ce081f46c45e117c68dd27443fd84fb03921993f34bae4db1f72cc068",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0634/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0634/gatesim.log",
+      "sha256": "aa7ab3d073e1c14bd17142d72809b583df1565e635ce2065385e0502dcef3f30",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0635/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0635/gate_record.json",
+      "sha256": "5e112eeeb30a76676922fe5ecbb61134f64cfad12d5093d402a2f221473bd187",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0635/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0635/gatesim.json",
+      "sha256": "410bba828aebebd7155c3275db8b9d63036a5968b18248073bdaa59dcd1fcf63",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0635/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0635/gatesim.log",
+      "sha256": "53f10702a2012b66ebd8df98eef35d084dd062f2d8398d2a6531ebefcf3300d5",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0636/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0636/gate_record.json",
+      "sha256": "1efd8b61278472ae78be1e46e951cb88268d8aa4c0058f7977a919e7f55a8523",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0636/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0636/gatesim.json",
+      "sha256": "abb1026a00d70e8cd4fc3006d5c07db1d06c41507666e992634f5fb5713cb1c7",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0636/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0636/gatesim.log",
+      "sha256": "eabb85036fd646b19737199ef97518467b6ef7e6a28f0f607708304f1326efbb",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0637/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0637/gate_record.json",
+      "sha256": "31f15c276c58fdc03e18ca2d08953305b7849c9532320657755ab57606ac09ac",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0637/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0637/gatesim.json",
+      "sha256": "115ae4e0f0f021e2c9530311cc99dd330742952d85a96e91feda420e54b3fb64",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0637/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0637/gatesim.log",
+      "sha256": "ed4b8ebec5e560d0a525c39682f8532c2f341f1d149e0d50011fd97f5e6fda5c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0638/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0638/gate_record.json",
+      "sha256": "a126aa6e4b1f24faae4ce7e0038766b657b8fa6b88b4b32dc7e2b745e2f2d515",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0638/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0638/gatesim.json",
+      "sha256": "8ea8e4e53611d65c7327d2d1874c44d23a06a5c576dae9dac7587f07cab6b9a5",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0638/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0638/gatesim.log",
+      "sha256": "7b5e20da37b2faa44a04084edf1ea0e2dc623f0409696bf708bf4971d32f8dae",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0639/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0639/gate_record.json",
+      "sha256": "857b3bd3c22e7fd157b02e8d8c5152cea89028e6e1b0242ba12503b4127db674",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0639/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0639/gatesim.json",
+      "sha256": "e359b4eb540757772b13ef0d4e24420436fce93bbbddd1c7606b50493b2223ad",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0639/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0639/gatesim.log",
+      "sha256": "2253426f3959e25a5caca3a426c9a19e4bd028b149299c2e88ab53f2b88e4b1e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0640/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0640/gate_record.json",
+      "sha256": "bef95cf46c7181562acf9ef07d25bc6a2edfe2ef515a7bad9ad31f350b40496f",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0640/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0640/gatesim.json",
+      "sha256": "e991b015dbe69948d594faa0eb4a4c694a68fa7b062cf0d98ecad71040c5fb2b",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0640/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0640/gatesim.log",
+      "sha256": "9688f2a2e17be80d2bee03d8228cda13c9900dba0faa47965409ae51e6f8a349",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0641/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0641/gate_record.json",
+      "sha256": "12415019b69deafd5cda9880fb6e4cf974725587ec95ab0a4af69580fd5a2dc5",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0641/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0641/gatesim.json",
+      "sha256": "5e3736b5bb547a145170fe1dbe691b3096c27c9bcec02985b50249cec61de5da",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0641/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0641/gatesim.log",
+      "sha256": "5ba8acf3edc7d68fc540793bb11ace118f137edb9cec02b2b401d8ba21cd2608",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0642/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0642/gate_record.json",
+      "sha256": "6e4016e3a6f99d2053c8f7662d0dbdd6945115a6712c33d0d46b1538438b44d3",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0642/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0642/gatesim.json",
+      "sha256": "f0e18d4f59d49fb60f8cf57f8b268e8c2a842433f5f90936b3e7d0dc4fcac93b",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0642/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0642/gatesim.log",
+      "sha256": "d613b793d578b40433269a52ef8f8053c557ebf6ed8398a5f9c82f29f176c1de",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0643/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0643/gate_record.json",
+      "sha256": "a8c4ab72725b4afee4cff7d9f011693f09957abde3dd37b502f0fc79eed1cb50",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0643/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0643/gatesim.json",
+      "sha256": "f4387f5d80775582ae1e9cc6c68cd799738e0945cb79ba7ff17518b30bf05e4c",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0643/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0643/gatesim.log",
+      "sha256": "329bfadc0ee12d8ca6b9b6724d0d1f0c93fecf65555ebaf2dce753b551f4edfc",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0644/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0644/gate_record.json",
+      "sha256": "17f0a80fe7e578db26d27afe7faf094f66314d4c0cd041a22a531ab72aa67009",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0644/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0644/gatesim.json",
+      "sha256": "228dafc73fcebe3c0e974514f6e5f72b42707813bb11e8e2deabec9e86157c68",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0644/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0644/gatesim.log",
+      "sha256": "a1a2471f4ddac28b8702ce548ce57bd6651967a3a7ee90a6aaa00673fe9bfbe5",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0645/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0645/gate_record.json",
+      "sha256": "5a1f42300247fadc6fc83a9e4e1cd424e6f9e887fa6c1f116919346486d2da46",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0645/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0645/gatesim.json",
+      "sha256": "1d21c47087cc97d032d7423be707b4c4504b2310e3dae547c81283f59f14d077",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0645/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0645/gatesim.log",
+      "sha256": "c48b5156be2399e8b6c65d0ee6bcecc8f092f2ff68568baba4bdafacce773bd5",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0646/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0646/gate_record.json",
+      "sha256": "73db8021a8ed7b955cd522b60002286b5126fd4b31358c9c436106e6caf6111b",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0646/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0646/gatesim.json",
+      "sha256": "bbd5658aa641f9613c598c590b35196b5b09576c088d22564c767cd519c96e0c",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0646/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0646/gatesim.log",
+      "sha256": "fac76b0b95b8e4e2bd2fddff5c9ab3dd65090e14521f5fe2dadfa22eeed3ac6c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0647/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0647/gate_record.json",
+      "sha256": "4db967783076a968337936a2abd40a9d3338d6e615a1d2ac597bff582666d02d",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0647/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0647/gatesim.json",
+      "sha256": "517848ecc61cd7c8b6c81365b0050534d687d7b46ddfd049a2e306ba178c7c95",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0647/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0647/gatesim.log",
+      "sha256": "b3bd66a26a5f045db347671a7159ca9bcf74eeccda0202bd780318094655155b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0648/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0648/gate_record.json",
+      "sha256": "97d9a7e14ca7f1bf3da879e6ac199189c88020e294f71afbe2f4b30bbffa443c",
+      "bytes": 4036
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0648/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0648/gatesim.json",
+      "sha256": "52c6823d829a4b05b4e0973b52ecebc543a0e3b8229f24e0335a54a6119ba05d",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0648/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0648/gatesim.log",
+      "sha256": "c99cb2ca7ffbd4a4d8dae7db41ffa9040a9ef6d3ef148bba126151d143257f59",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0649/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0649/gate_record.json",
+      "sha256": "914964a792590f78adaf8d584b87744457724d148242f6aa8b5fc6115530e481",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0649/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0649/gatesim.json",
+      "sha256": "67cecae280fb8afc320ead0d1f79a8cdc7ad82c38ef1bc1148832976a15bd336",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0649/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0649/gatesim.log",
+      "sha256": "42b9d52a7ca5783709551c8b5918616b1d1078b19e3e5c90f79b89554c2a8e56",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0650/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0650/gate_record.json",
+      "sha256": "b7526c3d504e1f0b9baa5f77adf52fe8dac3c4dbf54dc1acedf2e9e667d7eebc",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0650/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0650/gatesim.json",
+      "sha256": "64777b9fff5743dd8a54465ec27bf3c8be7aa36d76889c9b0ed5a8d39c9d8939",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0650/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0650/gatesim.log",
+      "sha256": "a9ba1b68a3c3379b9fcb7feff6e814c5fbe3a0da66e015d2db71349c16e158a4",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0651/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0651/gate_record.json",
+      "sha256": "2986a72551b349bd4f46fee4fd43aa0a8873143b929bbfa068ab8340be2d38fb",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0651/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0651/gatesim.json",
+      "sha256": "b6d0079bb10ba551618a34d1741d956d963850e4fe5888888386e9037c2d03c8",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0651/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0651/gatesim.log",
+      "sha256": "6daa0ce62d0cf39c76588ec745e4c7528844133aac027651d42aaba9d716b81a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0652/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0652/gate_record.json",
+      "sha256": "9a41bb0b9545ad94ea848ea18453005d6df471ca794eb7d0c225645f080ee6d8",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0652/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0652/gatesim.json",
+      "sha256": "e2bc922da9635bdf047e73eb82bb228b3cbd2fea06d8dbd4bd7f09ab33f1b15b",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0652/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0652/gatesim.log",
+      "sha256": "9be415befb38a182269c9e56e2ebe77d49a29a5ed483dcf30eae13ddc35c39ea",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0653/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0653/gate_record.json",
+      "sha256": "81b409cfdc75e5af0e4957b3ba7038c324708c5c466de1c0c51f39c6e0661c2a",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0653/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0653/gatesim.json",
+      "sha256": "b1a7b3d40d25f54be12bb25485c9e464e878af033354d8efe6f5a7bf1e9f5436",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0653/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0653/gatesim.log",
+      "sha256": "f3fba0847c2086e97a9bc429769219b2a66eab84aa01a1e58adc749754a3dd6e",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0654/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0654/gate_record.json",
+      "sha256": "8d4b1340fc968d74359016fa1d8c771aa65eb397f7c114bf4de61e025bfa1392",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0654/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0654/gatesim.json",
+      "sha256": "ad9282f1e91b385f3fd8e4b64eb1236edd3251eb3d233e7c44c7d741ec9830c4",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0654/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0654/gatesim.log",
+      "sha256": "1186ef66af183efd4612a466591f1b75d500eb0b557cf85cbf3c9ac175b06c80",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0655/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0655/gate_record.json",
+      "sha256": "7d913906c1f9f50f5314980b7e2dc40609953fb524b4428a75bb12c1e5177a30",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0655/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0655/gatesim.json",
+      "sha256": "74e4af7743d554803ae4b2e7f23821a007937937f0bf907dbaca21edbaa31489",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0655/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0655/gatesim.log",
+      "sha256": "449c6e797c8dd81d066f335c6458fb3c3f7659e97ff26155ff772798c213295c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0656/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0656/gate_record.json",
+      "sha256": "140e6f7153ebcff8188461e1bae0987726622223a07071b9a1d7612a0b399506",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0656/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0656/gatesim.json",
+      "sha256": "a2490573581ae5d57faf5807bd984cff944ac506f9b7e058ec65ac430370d7e7",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0656/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0656/gatesim.log",
+      "sha256": "a793a17ac2b2110c8e7de15fa57ef90c380f113cdfac68a4d850b3030d34e5d4",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0657/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0657/gate_record.json",
+      "sha256": "0b1885c49e18b018aa366c7e04cabc4920dbeb5915ac55ec2417c23c667f76a1",
+      "bytes": 4038
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0657/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0657/gatesim.json",
+      "sha256": "e5ac02c30685f890c1e7c3d1a5caa18634fd0d8b87aa0775ca1acd3f0d77af95",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0657/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0657/gatesim.log",
+      "sha256": "fd3e024eee1fc795c5a5136b8eb4a4e9f8c98e3dcbf63209dfcd9a458a21c0cb",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0658/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0658/gate_record.json",
+      "sha256": "6fd4d61223d09ae4c723734b5736088b3113cddac762a3b628a475b1c623055b",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0658/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0658/gatesim.json",
+      "sha256": "3d8b360559acff59f9823620c4b9ea2fcede174a2423c2cb65d5886fcb9ecbff",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0658/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0658/gatesim.log",
+      "sha256": "d8671079952427cfd1fe247a555746bd3d08eedf378deaee17b28c8d2dccbd50",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0659/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0659/gate_record.json",
+      "sha256": "3d3f153923c09d2754a14242737ed4ba0d3bb3d672d84232dd37ed917386f881",
+      "bytes": 4037
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0659/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0659/gatesim.json",
+      "sha256": "b6d77a6055ea54a02145c3a4f1a564de15f8641d338682917026b0f683ca382c",
+      "bytes": 914
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0659/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0659/gatesim.log",
+      "sha256": "81a6fd36cdbc7e20e19869d60f56ebb095a1885c0ed25d76cc01069448a08401",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0960/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0960/gate_record.json",
+      "sha256": "414bb63b7c89a694ca40db03d643f21f1cc838c946329718b5c427644571b2ca",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0960/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0960/gatesim.json",
+      "sha256": "55d17f201999d25f7c07dba5fe8913bf7aee9237c7777ad5737b8d53b96f4ea2",
+      "bytes": 926
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0960/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0960/gatesim.log",
+      "sha256": "03ab61b8ae0e2affc7ca479c6a17c6d03197c3575c88b77f8fcd212db0a621d7",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0961/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0961/gate_record.json",
+      "sha256": "9d165595b5f57558dc2d6ddbc8f7beb28d1b394e41660b03b0c1b907400bb7ff",
+      "bytes": 4046
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0961/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0961/gatesim.json",
+      "sha256": "4694ee437348e8f4cb49a8f55fbcc32887528e74c0c467c01934e7499d8c5fb1",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0961/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0961/gatesim.log",
+      "sha256": "fa575c61b5556a7994b5f0dc6d7a0355cb97a801a6172b73ec4cce875543f3dd",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0962/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0962/gate_record.json",
+      "sha256": "d0d0e9b595e6bac7f0bd217357cd6b5622d6b4f6b1d92a9473eeb217610e1ad1",
+      "bytes": 4049
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0962/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0962/gatesim.json",
+      "sha256": "336c970fb64076a83cfc870848f275ca59841ab7470fed9462fa735eb703c33f",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0962/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0962/gatesim.log",
+      "sha256": "e0799e6c0ea9ddf51fe9c5815505cca90b50ee58eb26c6f0dca08e78f52b0033",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0963/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0963/gate_record.json",
+      "sha256": "9f04364522f81d3b9913f563a63af19837d457652e3ba343c28b2fd190f5f1b4",
+      "bytes": 4047
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0963/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0963/gatesim.json",
+      "sha256": "b217eb70cea20c5ba808ac728cac55043e4f6d8bc8aa49cefa2e4c2c366744f5",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0963/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0963/gatesim.log",
+      "sha256": "632a62505fa656529693aeeb7b52752b282872540052e6cf689b3b8c936f2468",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0964/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0964/gate_record.json",
+      "sha256": "13659170f0bac9b2714ec4ad06fb94927363150e20c63860874fbddb3e42aafb",
+      "bytes": 4046
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0964/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0964/gatesim.json",
+      "sha256": "4d3e0dd6b4fa3554b61e5634c23c4bda6f979781668f284426ac098f0670c095",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0964/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0964/gatesim.log",
+      "sha256": "854192adb645b15135f063de245b78abcce8388d2ee226da178bdac4fc421b0b",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0965/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0965/gate_record.json",
+      "sha256": "6e6ea245924cfbccf347a70d8d5fa13fbc6be76e267c9260b881639f688eca41",
+      "bytes": 4047
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0965/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0965/gatesim.json",
+      "sha256": "91200c79d43c4ae9f1f9f7839635eb7407574df044e072bd819fb82d97a8c124",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0965/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0965/gatesim.log",
+      "sha256": "0a8f7cfd5cd979bcc211b95e32bfa850ce018d3a14b73b8f833893b5f6772778",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0966/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0966/gate_record.json",
+      "sha256": "a8fa1f3f73039873af0c43df9b87e649e22b897591cd274d3cae86f09feab1a7",
+      "bytes": 4049
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0966/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0966/gatesim.json",
+      "sha256": "9b81382c1c191ec25a604b127778e15a6ba9cf5f774263bba93af5703ea868f5",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0966/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0966/gatesim.log",
+      "sha256": "6fc675134ccfd0d81a66d1bea607c3852544a57ab755d1560f3e01c5be9c0ca6",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0967/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0967/gate_record.json",
+      "sha256": "79d2b47d0c4649346edcc44901413f0c0f36ca4cdf6209cc022d31735aac2725",
+      "bytes": 4048
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0967/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0967/gatesim.json",
+      "sha256": "57662d77ed90652f4c56ae459743dd79aa06b8d11e886fc196f0acfa7306d7d3",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0967/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0967/gatesim.log",
+      "sha256": "342aabd64364ab6ae118b67e46dc038797668069c7d77612a93b1f0158373f21",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0968/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0968/gate_record.json",
+      "sha256": "c204487ba9a3de9e5e19d4df031ff29cf9d763ba7a53db7df227a22a68896dba",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0968/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0968/gatesim.json",
+      "sha256": "cff6c2ad8e1a06bd3ffe97f9307cc766e6e3decaf871c36a23229ea6ed1d040f",
+      "bytes": 925
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0968/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0968/gatesim.log",
+      "sha256": "d19a8ea87f0b92cf85d60ca9922fc6fa7396c5936534a729a1a570b8a4c9f90a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0969/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0969/gate_record.json",
+      "sha256": "cf12a78c0905df1516a9d1ba6c11fb2bee2044184de256b3dd895b1a88be84ee",
+      "bytes": 4049
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0969/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0969/gatesim.json",
+      "sha256": "c6ca06b41440bab26f21f31d3699941f29e0bda16311e12b0f8ca783a1ab2465",
+      "bytes": 925
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0969/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0969/gatesim.log",
+      "sha256": "1d3961cc680b6bc732ef03dc21fc57e3253a31b96a7896636ba3cf98afece24a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0970/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0970/gate_record.json",
+      "sha256": "5712643aec9b9dfd91a24fe815d8841db1d5b805a3effed9288bcbbf4eec47f9",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0970/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0970/gatesim.json",
+      "sha256": "5c5f189e4c67194fdec3ee915592b18b77aec53da07f00561802f8a58fa152b2",
+      "bytes": 926
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0970/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0970/gatesim.log",
+      "sha256": "bf4580ed3c6bfa34df3460cc2714cd98ef61c8b1d0fcea9cc93cef90f621a00c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0971/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0971/gate_record.json",
+      "sha256": "453c7b73a22a922c4bc5b83df40b013ecf9832d178bbc98b545b2ecf08597ce3",
+      "bytes": 4046
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0971/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0971/gatesim.json",
+      "sha256": "91c604c94f0e07ce440c9873ac87bb353533885c072cedbc8ae210c3bbe2466e",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0971/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0971/gatesim.log",
+      "sha256": "f1d24fb205029ec51e6e04a9f8873d7e0d36cdfb1dd74604fddcd82bdc9ef25a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0972/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0972/gate_record.json",
+      "sha256": "458fc8f25b30fde6d936182913906ac6b04181db58307be7f086b6d48e67545c",
+      "bytes": 4048
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0972/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0972/gatesim.json",
+      "sha256": "b2437b22c95e5b6fc31a1041954b0c807a0dc76b4c9eaeae3c04a8007ee5ecc1",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0972/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0972/gatesim.log",
+      "sha256": "c11b7959860b051b9cd6d36f2ac88afceef5d5f830451febb9608fe7c0fcced8",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0973/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0973/gate_record.json",
+      "sha256": "74ad6724e3b70585eaee2de5b46d0d307b648cfee7d52e45e9276ff77c7a2052",
+      "bytes": 4047
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0973/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0973/gatesim.json",
+      "sha256": "8bf70882b875c43be280b56efacfa6ec170eddbc80c4fa8db96ba7cfb4b99479",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0973/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0973/gatesim.log",
+      "sha256": "64098531e902442b1f9a6fc6b38ea810faea8ae9f66195f251620e09fb6e16aa",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0974/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0974/gate_record.json",
+      "sha256": "ee441d8bbafdd1b21d9d99edeb046af0dd88bf307c11612796e00fb66e8f50e2",
+      "bytes": 4047
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0974/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0974/gatesim.json",
+      "sha256": "397536112744d97c56985f8ff3d0cc1b62313653467595777d2ec479277b0890",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0974/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0974/gatesim.log",
+      "sha256": "baaa793935990d1454a19e4287c970d6bff93f9fb03e3805b2fe9fd780bc149c",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0975/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0975/gate_record.json",
+      "sha256": "7d97497265a0ea8624a7f2b35d5ab26c54e796aae7913b629f87002d069e8d1a",
+      "bytes": 4048
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0975/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0975/gatesim.json",
+      "sha256": "73931ab708638fc618cc506bed09fd02f8e864077c94a64daf21f7076e100805",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0975/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0975/gatesim.log",
+      "sha256": "031482e35401e8edcca97733e29173132d2899e15c11d0912256ebb51ae84ec2",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0976/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0976/gate_record.json",
+      "sha256": "5716ce9668e3439d562fe084741c987efd2ed984d1a4a4f0b0ed27ce30c8e004",
+      "bytes": 4048
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0976/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0976/gatesim.json",
+      "sha256": "a3bf00f8b1ac3a49ae17145f976540986eda1fcddee16fb60600c4d656551561",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0976/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0976/gatesim.log",
+      "sha256": "d775ca03704612eeda5a5522795b91d8d672a35f6976fce28cc46aed878a0131",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0977/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0977/gate_record.json",
+      "sha256": "0ef7aeaa7f9244bb78f9e70cf35cd1b4c86780d1d08acddc32aafcd3cb32ca6f",
+      "bytes": 4048
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0977/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0977/gatesim.json",
+      "sha256": "71d37ae4f143ae329bf7d65de8e6ecb7c80ad6f189fabf4dc75bb4443ca82ddc",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0977/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0977/gatesim.log",
+      "sha256": "a38bc36ffe9be028297aae847c304f6b1221f1cb5d3553281fa50c2db55401db",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0978/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0978/gate_record.json",
+      "sha256": "d9d5fcdf75029f8b6040afeb97f04bd023c1533cf462326ec45b01f2251849ed",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0978/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0978/gatesim.json",
+      "sha256": "36bd870716f7581e3589e433b76238f2a6d94175b9881a9283d6b985313dfbcb",
+      "bytes": 925
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0978/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0978/gatesim.log",
+      "sha256": "92b8ec60239e47bfccd6495bc2fcb5950e2085429d965de0e0442321a8175456",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0979/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0979/gate_record.json",
+      "sha256": "7a4078be95b5cc6d5ad130c0031b218150e342464d21aa4b0ea256cba2e0c164",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0979/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0979/gatesim.json",
+      "sha256": "ab5c13ce46d8d079ea6b7f865930e4b35d0ac3efb6a1d51596c89ddaabcd57b7",
+      "bytes": 925
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0979/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0979/gatesim.log",
+      "sha256": "64098531e902442b1f9a6fc6b38ea810faea8ae9f66195f251620e09fb6e16aa",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0980/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0980/gate_record.json",
+      "sha256": "510305d2385ae30b43db1065141b527ba1e6cd1e18fd66e64c017f5d2ae7fd12",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0980/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0980/gatesim.json",
+      "sha256": "6a58b470e5e011ae620ec401f96814494c7ed844554663f7d5aaa65f6ef29c5e",
+      "bytes": 926
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0980/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0980/gatesim.log",
+      "sha256": "b6ba17f3e75367f7cf89703cd3903ac0ee5ea50a1f300f3ef8ab65c68557a52a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0981/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0981/gate_record.json",
+      "sha256": "fb97def02d812491a857192ab8dbada7835f63f2aba89ec55f65f6bc596777ee",
+      "bytes": 4047
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0981/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0981/gatesim.json",
+      "sha256": "1419ea77669308152d0272d07d5733a3d219f66ec3f051368641cea884c4dd42",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0981/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0981/gatesim.log",
+      "sha256": "421d3e5a415d28e4ce70f2cf1634aa0662e9bac9157ec3340238dd8673fd6a96",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0982/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0982/gate_record.json",
+      "sha256": "f2516c17aa991542cc72f0c1608907c457b51ecb85ba57cbb7c8dd262ad62b40",
+      "bytes": 4049
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0982/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0982/gatesim.json",
+      "sha256": "2f6195392e9b5775e40bc6bfd46e4fe79024344b02f02a2c15342f4a5bfaadac",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0982/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0982/gatesim.log",
+      "sha256": "d077f21496fd911d74dee3fe25a5c7942755a710b60355ddc9c42f3e46538f1f",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0983/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0983/gate_record.json",
+      "sha256": "f204d146c1ff5fe2d32015f7dacd78f66f7c12dce726945a943ef501382f9187",
+      "bytes": 4047
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0983/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0983/gatesim.json",
+      "sha256": "feb985446db0cdd129363bc7562f87ef1842617601ad9316ddb7ccc70c866d33",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0983/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0983/gatesim.log",
+      "sha256": "49242ba4bc224af94d8bb59330605e6ad1db2fc9a378de1b0268dbb3ec18c8f9",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0984/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0984/gate_record.json",
+      "sha256": "68f1f23b844dbb49514c8ea2ac28d2dde05830bb1c599ca50b2b4e4178e77c20",
+      "bytes": 4046
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0984/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0984/gatesim.json",
+      "sha256": "4f1f8feb16e8eea64470b35c8f210586ec79135398e02a6a8d546ea3806589ce",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0984/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0984/gatesim.log",
+      "sha256": "e4b257b7fba1daaf65ed30ceb8d6f746d3c478f20a131c558efe1c96ce71a161",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0985/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0985/gate_record.json",
+      "sha256": "80eb6fbb0f5949b5abbd78ef9cb5ccbdcb9a897330a1c8fb3858ab76b6f4bd74",
+      "bytes": 4048
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0985/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0985/gatesim.json",
+      "sha256": "aade52d2a695cbf15c4b5d4e4aaa6b5609320c4d502254c0430dc9121603e088",
+      "bytes": 923
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0985/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0985/gatesim.log",
+      "sha256": "4c1225d585dfc7aa10872e8f9588aba0afdce93d82c449b662e5140507bc0e81",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0986/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0986/gate_record.json",
+      "sha256": "09f4d96f7587cbd5807c51c8013e5dad2bf9ce99912e19ae34118fea8e0534e5",
+      "bytes": 4049
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0986/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0986/gatesim.json",
+      "sha256": "9852e7e56416850ed247c9c7ae5f997f21c4d9ffc4a36dbaaeee1090aa05b92a",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0986/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0986/gatesim.log",
+      "sha256": "cb77b5c825e35de1640c1f0e2d6a64e6ff3379bb75f2ceb252cf735a10bbc6f4",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0987/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0987/gate_record.json",
+      "sha256": "966ad87b26a8f2ca1ab99cee2a915c22055425f0bd107c555f548a75e1f0d55e",
+      "bytes": 4048
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0987/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0987/gatesim.json",
+      "sha256": "056f9326d3bd89361f4c320b302a9ac6e2ee204d3eec4f086fca5dc9794e9269",
+      "bytes": 924
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0987/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0987/gatesim.log",
+      "sha256": "9a2f39c4dd5aed317c477dec7a905f9d73d119f45a222697ae0e2d874d5c682a",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0988/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0988/gate_record.json",
+      "sha256": "7d2827a385e04f480f3274d34e4b9120ca6158c1486fd8673eef10aa133379ae",
+      "bytes": 4050
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0988/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0988/gatesim.json",
+      "sha256": "89a612996b8af5bf8d58385ebd9814913cbc7228630d5a9590cab2d32f3b0ba6",
+      "bytes": 926
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0988/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0988/gatesim.log",
+      "sha256": "b2c145856043b2f0be1a861aee5a19d17e5aeeb4f713e4b58c0742fce2687aa3",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0989/gate_record.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0989/gate_record.json",
+      "sha256": "4ee1a707344bb90ebc33256b6488667e38ad91b51c58762eabc311e26d4aaf6d",
+      "bytes": 4049
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0989/gatesim.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0989/gatesim.json",
+      "sha256": "ba1230f447bd60d717f268cee67a3886ce6fb99e05b1af4dc2a1618efd3cd45d",
+      "bytes": 925
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/0989/gatesim.log": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/0989/gatesim.log",
+      "sha256": "49242ba4bc224af94d8bb59330605e6ad1db2fc9a378de1b0268dbb3ec18c8f9",
+      "bytes": 60
+    },
+    "report/logs/gpu_protocol_a24/candidate_routed/protocol_qualification.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_routed/protocol_qualification.json",
+      "sha256": "0b8dca8e40cbfb7087efd3dc135da74333f2bce91067422088db42dc04f9252c",
+      "bytes": 475098
+    },
+    "report/logs/gpu_protocol_a24/candidate_rtl/completion.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/candidate_rtl/completion.json",
+      "sha256": "a686a679c04ff2d7f4a6395a745aa6f03fb125946a3da939d25d7893effc22f6",
+      "bytes": 401127
+    },
+    "report/measurements/a24_gpu_protocol_qualification.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/measurements/a24_gpu_protocol_qualification.json",
+      "sha256": "ba77287834144551da9fd4485d99df1946a52a6b131dbbfd4d1a57d13b3e945d",
+      "bytes": 2060430
     }
   },
   "staged_raw_evidence_note": "evidence/raw/gate_full_replay (2000 traces x replay_record.json/gatesim.json/gatesim.log) and evidence/raw/nano_gate_full (12 questions x same files) are staged copies of the original latency-2 gate replay raw outputs; board/Nano raw records additionally carry seed/input_sha256 binding fields."

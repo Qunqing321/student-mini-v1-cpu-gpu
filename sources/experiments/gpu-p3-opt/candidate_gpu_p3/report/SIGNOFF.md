@@ -83,6 +83,7 @@ inputs and were not modified.
 | Gate-level Nano 12/12 | PASS：12/12 exact，0 mismatches/0 races，tokens 与 RTL summary 12/12 一致 | `official_latency2_evidence/nano/nano_verified_summary.json` |
 | Full-chip 功耗/能耗 | PASS：30 candidate 平均 **1005.437686 mW**、总 energy **30.648382 mJ**；配对3 power +0.029%、total energy −24.498%、mean −17.184% | `official_latency2_evidence/power/power_fullchip_summary.json` |
 | RTL board 1000 条 | PASS：baseline/candidate 均 1000/1000 exact；整体 geo cycle +25.74%，P3 +86.27% | `work/optimization/summary_full/summary.json` |
+| Protocol MINI-31/32/33 四处 90 条 | PASS：baseline RTL / candidate RTL / baseline routed / candidate routed 各 90/90；routed 为真实协议桥 trace 在官方 latency-2 routed program 上逐周期 exact replay（0 mismatches/0 races） | `report/measurements/a24_gpu_protocol_qualification.json`、`report/logs/gpu_protocol_a24/` |
 | Nano SimX / RTL 12 题 | PASS：均 12/12 exact；RTL geo cycle +39.68%，SimX +39.48% | `work/optimization/nano_rtl_summary.json`、`nano_simx_summary.json` |
 | ???? GPU RTL ?? | **A3.5 PASS?A3.2 = 0/1**?????????5????????????????????? tokens/??/??/?????? exact post-route gate replay?0 mismatched/0 races??????5??????????????????????? A3.2 ????? 0/1 | `work/optimization/nano_open_questions/root5/record.json`?`tomorrow_weather/record.json`?`open_question_gate_summary.json` |
 | 复现与证据一致性 | PASS：`scripts/reproduce_gpu_optimization.sh verify` / `official` 与 `scripts/verify_gpu_deliverables.py` | `GPU_REPORT.md` §1.3 |

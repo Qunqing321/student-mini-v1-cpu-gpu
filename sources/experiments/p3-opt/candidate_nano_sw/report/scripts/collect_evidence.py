@@ -202,7 +202,7 @@ def sha256_file(path: Path, chunk: int = 1 << 20) -> str:
 def file_entry(path: Path, base: Path) -> dict:
     rec = {
         "path": str(path),
-        "rel": str(path.relative_to(base)) if base in path.parents else None,
+        "rel": path.relative_to(base).as_posix() if base in path.parents else None,
         "exists": path.exists(),
     }
     if path.exists() and path.is_file():

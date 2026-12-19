@@ -87,7 +87,7 @@ checklist (`清单-个人-设计与分析.md`) and the software-only P3 candidat
 | Post-route gate-level replay, 1000×2 | **PASS**：baseline 1000/1000 + candidate 1000/1000，共 **2000/2000 exact**，0 mismatched cycles、0 races，2000/2000 源 trace SHA-256/输出校验通过 | `official_latency2_evidence/gate/replay_full_verified_summary.json` |
 | Gate-level Nano 12/12 | **PASS**：12/12 exact，0 mismatches、0 races，RTL tokens 12/12 一致 | `official_latency2_evidence/nano/nano_verified_summary.json` |
 | Full-chip power / energy (30 candidate + 3 paired seed-01) | **PASS**：30 candidate 平均 **1005.437686 mW**、总 energy **30.648382 mJ**；paired3 base→cand power **+0.029%**、total energy **−24.498%**、mean energy **−17.184%** | `official_latency2_evidence/power/power_fullchip_summary.json`、`power30_cand_summary.json`、`power_top_summary.json` |
-| Protocol MINI-31/32/33 (baseline RTL multi-class) | **PASS**：90/90；candidate RTL board 的 protocol records（class 0）全部 exact | `inputs/sources/build/student-mini/gpu-protocol-results/*/completion.json`；`work/optimization/summary_full/` |
+| Protocol MINI-31/32/33 four places (MINI-31 backpressure / MINI-32 hold / MINI-33 reset-recovery) | **PASS**：baseline RTL / candidate RTL / baseline routed / candidate routed 各 90/90；RTL 记录覆盖 class 0/4/7 全部 270 runs，routed 90/90 为真实协议桥 RTL trace 在官方 latency-2 routed program 上逐周期 exact replay（baseline 18,928,700 checked cycles、candidate 12,863,513 checked cycles，0 mismatched、0 races） | `report/measurements/a24_gpu_protocol_qualification.json`；`report/logs/gpu_protocol_a24/` |
 | RTL boards, baseline vs candidate, 1000 records | **PASS exact**：两板均 1000/1000；整体 geo cycle **+25.74%**，P3 **+86.27%** | `work/optimization/summary_full/summary.json` |
 | Nano SimX / RTL, 12 frozen questions | **PASS exact 12/12**：SimX geo cycle **+39.48%**；RTL geo cycle **+39.68%**（132,751,799→95,244,669 cycles） | `work/optimization/nano_simx_summary.json`、`nano_rtl_summary.json`、`nano_rtl_q00_summary.json` |
 | Open question GPU RTL runs???5?/??????????(A3.2/A3.5) | **A3.5 PASS; A3.2 = 0/1**????? candidate GPU RTL ??????? tokens/??/??/???? post-route gate replay exact?0 mismatched/0 races?????? A3.2????5?????????????????????????? A3.2 ? 0/1????????????????A3.3 ????A3.4 ???? | `work/optimization/nano_open_questions/root5/record.json`?`tomorrow_weather/record.json`?`open_question_gate_summary.json` |
@@ -362,8 +362,18 @@ IDs and primitive value against `data/records/gpu.jsonl`.
   removed and rerun with the same binary/command and all four passed, leaving
   1000/1000 complete baseline records.
 - The protocol cases MINI-31/32/33 are included in the 1000-record boards and
-  pass in both classes (class 0 here; baseline multi-class protocol evidence is
-  90/90 in `inputs/sources/build/student-mini/gpu-protocol-results/*/completion.json`).
+  pass in both classes.  A2.4 also reruns the dedicated 90-record protocol set
+  (30 backpressure MINI-31 + 30 response-hold MINI-32 + 30 reset-recovery
+  MINI-33, ordinals 300–329/630–659/960–989) at all four places:
+  baseline RTL and candidate RTL 90/90 across counter classes 0/4/7 (270 runs
+  per location), and baseline/candidate routed netlists 90/90 exact via the
+  real protocol bridge RTL traces (`bp_prob/hold/reset`) replayed cycle-exact
+  on the official latency-2 routed top + q0..q3 program with `gatesim_fast3`
+  (baseline 18,928,700 checked cycles, candidate 12,863,513 checked cycles,
+  0 mismatched cycles, 0 races, 0 stability violations, `held_rsp_cycles =
+  hold × responses`, reset reissue counters and golden-bit-exact outputs).
+  Evidence: `report/measurements/a24_gpu_protocol_qualification.json` and
+  `report/logs/gpu_protocol_a24/`.
 
 **Four-place requirement (A2):**
 
@@ -1215,7 +1225,7 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | A2.1 basic function | PASS | section 2.1; baseline/candidate RTL 1000/1000 exact; post-route gate replay 2000/2000 exact |
 | A2.2 numeric edge | PASS | section 2.1; 1000/1000 exact both RTL and full gate replay |
 | A2.3 layout/illegal input | PASS | section 2.1; 1000/1000 exact both RTL and full gate replay |
-| A2.4 protocol/recovery | PASS | section 2.1; class-0 boards 1000/1000; baseline multi-class protocol 90/90; full gate replay 2000/2000 exact |
+| A2.4 protocol/recovery | PASS | section 2.1; class-0 boards 1000/1000; dedicated 90-record MINI-31/32/33 protocol set 90/90 at baseline RTL, candidate RTL, baseline routed and candidate routed (`a24_gpu_protocol_qualification.json`; routed traces replayed exact on official latency-2 program with 0 mismatches/0 races); full gate replay 2000/2000 exact |
 | A3.1 12 frozen questions | PASS | section 2.2; SimX 12/12 exact; full RTL 12/12 exact; gate-level 12/12 exact; `nano_*_summary.json`; `official_latency2_evidence/nano/` |
 | A3.2 open question behavior | **0/1 (off-topic)** | section 2.2: non-frozen questions???5?and??????????were executed and logged (`.../root5/record.json`, `.../tomorrow_weather/record.json`); root5 returned the weather template ?????????? for ?5 (off-topic/not a reasonable answer, so A3.2 = 0/1 per checklist); tomorrow_weather fallback is reasonable; A3.3 no fabrication and A3.4 explanation remain supported |
 | A3.3 no fabrication | PASS | section 2.2; trained 256-token model outputs stored in logs; open question root5 record |

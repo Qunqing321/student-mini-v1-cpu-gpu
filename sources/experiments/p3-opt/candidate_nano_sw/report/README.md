@@ -12,6 +12,7 @@
 - 物理：top setup **+0.759638 ns**、hold **+0.254039 ns**、Fmax 108.22 MHz、DRC 0、antenna 0、PSM clean；25 banks DRC 0 / antenna 0，min setup +1.861 ns / min hold +3.129 ns；12,800 words 功能 sweep 0 mismatch。
 - RTL：1000/1000 records（v2 BIOS，12 sessions、12,000 checks、0 mismatch），12/12 Nano token-exact。
 - A2 四格：baseline RTL / candidate RTL / baseline routed / candidate routed 各 1000/1000、payload 0 mismatch（`measurements/a2_four_place_summary.json`）。
+- A2.4 协议四处 90 条：MINI-31 backpressure 30 + MINI-32 response-hold 30 + MINI-33 reset-recovery 30 在 baseline RTL / candidate RTL / baseline routed / candidate routed 各 90/90 PASS（`measurements/a24_cpu_protocol_qualification.json`、`logs/cpu_protocol_a24/`）；routed 两处使用与 routed top 同构的边界 RTL 协议执行，并附 backpressure/hold/reset × P1/P2/P3 代表样本 9+9 条 routed 门级逐周期 exact replay（0 mismatch、0 races）。
 - Routed gate：weather 1000/1000 records、0 payload mismatch、11/11 tokens；q00..q11 12/12 sessions、12,000 records、0 mismatch、tokens exact（`fullsoc/nanosw10_uarthack_verilator_summary.json`、`fullsoc/nanosw10_uarthack_nano12_routed_summary.json`）。routed raw cycles 因 canonical latency cuts 与 RTL 不等价，只做 latency-aware 功能比较；其 per-case 周期披露见 `measurements/routed_gate_cycle_comparison.json`。
 - 清单 D.1 逐题比值几何平均：**1.2769×（+27.69%）**；三算子均值比几何平均 1.2851×（+28.51%）为辅助口径；RTL 1000 题无变慢题（最小 1.0238×）。
 - Nano E2E（P3 full session）：12,581,881 → **9,530,424 cycles（−24.25%）**；P1 first token −23.72%，P2 decode −19.75%。

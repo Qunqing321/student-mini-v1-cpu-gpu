@@ -16,6 +16,7 @@ are intentionally left untouched.
   runtime_inline/cand) and route-zero 710 (base/route_only/cand), q0..q3 blocks,
   8/8 exact: `evidence/variant_power/subset_power_summary.json`.
 - **Official 1000?2 gate replay:** baseline 1000/1000 + candidate 1000/1000 = 2000/2000 exact.
+- **A2.4 protocol MINI-31/32/33 (90 records):** baseline RTL / candidate RTL / baseline routed / candidate routed each **90/90 PASS**; routed traces replayed cycle-exact on official latency-2 routed program (`report/measurements/a24_gpu_protocol_qualification.json`, `report/logs/gpu_protocol_a24/`, 0 mismatches/0 races).
 - **Nano gate replay:** 12/12 exact; RTL 12/12 exact (+39.68% geo cycles).
 - **Full-chip STA:** setup +0.020 ns / hold +0.055 ns, TNS 0, DRC 0, antenna 0.
 - **Raw evidence:** `evidence/raw/` — per-record RTL board/Nano records+logs (board records now store ordinal, case_id, operator, seed, input_sha256; Nano records store seed=null with training_seed=1/seed_note and input_sha256/input_image_sha256), plus per-trace gate replay raw outputs `evidence/raw/gate_full_replay/{base,cand}-XXXX/{replay_record.json,gatesim.json,gatesim.log}` (2000 traces) and `evidence/raw/nano_gate_full/q00..q11/...` (12 questions); `results.json` summary now names `geometric_mean_speedup` = 1.257410 (checklist D.1 headline) separately from `arithmetic_mean_speedup` = 1.403259 (secondary arithmetic mean).
@@ -26,7 +27,7 @@ are intentionally left untouched.
   and repository-root `reproduce_latest.sh`.
 - **A3.2 disclosure:** `root5` returned the weather template ???????????? for
   ?5 ? answer is off-topic; per checklist A3.2 = **0/1** (A3.3/A3.4 remain supported).
-- **Verify:** `python verify_staging.py` (4759 files) and
+- **Verify:** `python verify_staging.py` (11,342 files) and
   `python scripts/verify_gpu_deliverables_staged.py` (83/83 checks).
 
 ## Contents
@@ -34,6 +35,7 @@ are intentionally left untouched.
 - `report/GPU_REPORT.md` — full GPU re-sign-off and P3 optimization report (2026-12-19
   official latency-2 section at top; old latency-3/ECO-view results archived as history).
 - `report/SIGNOFF.md`, `report/STATUS.md` — physical/timing/power sign-off and status.
+- `report/measurements/a24_gpu_protocol_qualification.json`, `report/logs/gpu_protocol_a24/` — A2.4 four-place protocol qualification (90 records × 4 locations) and raw completion/gate replay evidence.
 - `report/SIGNOFF_HISTORY.md`, `report/STATUS_HISTORY.md` — superseded history.
 - `source/` — software-only candidate device sources (`student_mini.cu`, `platform_full.cu`,
   `student_mini_native_nano.c`, headers). Hardware/netlist unchanged.
@@ -67,6 +69,9 @@ are intentionally left untouched.
 - Official latency-2 gate replay: baseline **1000/1000** + candidate **1000/1000** =
   **2000/2000 exact**, 0 mismatched cycles, 0 races; 284,412,526 cycles / 284,396,526
   checked; engine cross-validated 33/33 against reference `gatesim`.
+- A2.4 protocol: MINI-31 backpressure / MINI-32 hold / MINI-33 reset-recovery each 30
+  records across counter classes 0/4/7; baseline/candidate RTL 90/90 and baseline/candidate
+  routed 90/90 exact (routed checked cycles 18,928,700 / 12,863,513, 0 mismatches, 0 races).
 - Nano: RTL 12/12 exact, geometric-mean cycle speedup **+39.68%**; gate-level **12/12
   exact** (0 mismatches/0 races, 95,290,216 cycles); q00 RTL primary full-session
   **+40.31%**, first token +50.68%, per-token +30.90%.

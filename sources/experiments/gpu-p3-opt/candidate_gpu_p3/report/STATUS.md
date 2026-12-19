@@ -60,9 +60,17 @@ writes to the source repository `D:\student-mini-v1-cpu-gpu` or to
   - top-level/glue power（同一 30 candidate workloads）：平均 **1.208588 mW**（总 top energy **0.036841 mJ**），占 full-chip 平均功耗 **0.1202%**；每个 workload 未注释 pin 为 91 个物理 `ANTENNA_*` diode，非天线未注释 pin 为 0；跨 33 个 top 视图 workload 共 3003 个未注释 pin 全部为 `ANTENNA_*` diode（非天线 0）。汇总：`work/optimization/official_latency2_evidence/power/power_top_summary.json` 与 `power_top_records.json`。
   - full-chip total：30 candidate workloads 平均 **1005.437686 mW**，总 energy **30.648382 mJ**（blocks `1004.229098 mW` / `30.611542 mJ`，top/glue `1.208588 mW` / `0.036841 mJ`）；3 个 seed-01 配对（ordinals `0/330/660`）：base 平均 **1005.130883 mW** / 总 energy **4.053486 mJ**，candidate 平均 **1005.426726 mW** / 总 energy **3.060451 mJ**，平均 power `+0.029%`，总 energy `-24.498%`（mean `-17.184%`）。汇总：`work/optimization/official_latency2_evidence/power/power_fullchip_summary.json`。
 
+### A2.4 protocol 四处实测（2026-12-19）
+
+- MINI-31 反压 30 条 + MINI-32 response-hold 30 条 + MINI-33 reset-recovery 30 条（ordinals 300–329/630–659/960–989，每类 10 seeds）在四处全部 PASS：
+  baseline RTL 90/90（class 0/4/7 共 270 runs）、candidate RTL 90/90（270 runs）、baseline routed 90/90、candidate routed 90/90。
+- Routed 位置使用真实协议桥（`bp_prob/hold/reset`）采集的 RTL 端口 trace，在官方 latency-2 routed top + q0..q3 最终视图 program 上用 `gatesim_fast3` 逐周期 exact replay：
+  baseline checked 18,928,700 cycles、candidate checked 12,863,513 cycles，均 0 mismatched cycles、0 races；`stalled_req_cycles>0`、`stalled_rsp_cycles>0`、`held_rsp_cycles=hold×responses`、`stability_violations=0`、`resets/reissues` 与 `no-spurious-pre-reset-completion`/`reissued-command-passes`、输出对 golden 逐位一致均逐条核对。
+- 汇总：`report/measurements/a24_gpu_protocol_qualification.json`；原始 completion / per-record gate replay：`report/logs/gpu_protocol_a24/`。
+
 ### 未完成项与披露
 
-- 无未完成项：官方 latency-2 视图的 full 1000×2 gate-level replay、full 12/12 Nano gate-level replay、top-level/glue 与 full-chip total power 均已实测完成；先前 HOLD 全部关闭。
+- 无未完成项：官方 latency-2 视图的 full 1000×2 gate-level replay、full 12/12 Nano gate-level replay、top-level/glue 与 full-chip total power 以及 A2.4 protocol 四处 90 条均已实测完成；先前 HOLD 全部关闭。
 - 披露：完整重放使用 gatesim_fast2/gatesim_fast3（均经 33/33 参考引擎样本验证，省略 SAIF/toggle 计数）；power 仅测量 30 candidate + 3 配对 seed-01 workload，不含 1000 条全量功耗；OpenRAM SRAM internal_power 因库模型无效剔除，仅保留 macro leakage 与引脚电容。证据副本在 `work/optimization/official_latency2_evidence/`，索引在 `work/optimization/evidence.json` 与 `gate_power_evidence.json`。
 
 ## 当前状态摘要
