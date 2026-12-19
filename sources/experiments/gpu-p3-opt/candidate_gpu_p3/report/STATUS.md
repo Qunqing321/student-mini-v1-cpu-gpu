@@ -4,7 +4,81 @@ Isolated work for the GPU re-signoff requested on 2026-12-07. Nothing here
 writes to the source repository `D:\student-mini-v1-cpu-gpu` or to
 `D:\student-mini-v1-cpu-gpu-build`.
 
-## Status (2026-12-12)
+## 2026-12-19 官方 latency-2 全芯片重新签核（最新）
+
+本工作区按官方 latency-2 raw-boundary（`project-banked.v`）与权威 GPU fault wrapper
+`integration/student-mini/gpu_fault_physical_top.sv` 完成最新物理实现与全芯片签核；以下只列实测证据。
+
+### 物理实现与全芯片 10 ns STA
+
+- top（wide config `top-config-wide`）：run `0bd83ac5a5f70e1306ddd7d01a3c11959801083c2fc5115b6f9e8c4e245a1905`，
+  result `/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13`，
+  `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`，DRC 0、antenna 0，4 macros / 16442 signal pins audit pass。
+- q0：run `d451f828f1b9c90801d9722a53eb3855a4eda0e236433f8c33dda3e16661818f`，
+  result `work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6`，
+  `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`，DRC 0、antenna 0，8 macros。
+- q1：run `1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa`（`--resume-antenna`），
+  result `work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a`，
+  `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`，DRC 0、antenna 0，8 macros。最终物理库是在 pass8 路由上保留
+  `buffer_r[35]` 时钟 skew cell，并对 `data_slice[5] ... macro_rdata[62]` 与 `net62318` 两条宏读数据
+  路径添加 GCell 对齐的 met1–met4 直连 guide 走廊后 fresh DRT 重布；最终 `6_final.v` SHA-256
+  `a7e0e25fc9f6dec4314247385373c9916955bdc8568a1e7f0deda0a33535a1e7`。修复前 pass8 路由因这两条 net
+  的寄生电容退化（`0.0966→0.4195 pF`、`0.0253→0.3751 pF`）出现 19 条 setup 失败（worst `-2.687 ns`），
+  未作为最终签核结果。
+- q2：run `8a51a85eff141b9e290d8775ce2aba40466b16c6153a25b7c661b1725e071fe7`，
+  result `work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a`，
+  `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`，DRC 0、antenna 0，17 macros。
+- q3：run `3050f1ae9b32d77f8e353dc5dc5d0d299c11a7252f36f44cef8e9c7888993b33`，
+  result `work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a`，
+  `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`，DRC 0、antenna 0，4 macros。
+- 全芯片 10 ns STA（`scripts/run_student_mini_gpu_fullchip_sta.py`，绑定上述 top + q0..q3 的最终
+  `6_final.{v,spef,sdc}` 与 4 个 SRAM library）：
+  - completion：`work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/completion.json`，
+    状态 **`GPU_FULLCHIP_SIGNOFF_PASS`**；
+  - **setup WNS = +0.020 ns，TNS = 0.000 ns；hold WNS = +0.055 ns，TNS = 0.000 ns**（10 ns 时钟）；
+  - 使用 `fullchip_fixed.sdc`（对虚拟 `io_clock` 追加 `set_clock_latency 4.5`）；报告
+    `fullchip.rpt`，日志 `sta.log`；elapsed `412.94 s`，peak RSS `3,609,427,968 B`；
+    24 个绑定输入 SHA-256 校验通过。
+
+### Gate-level replay 与功耗（官方 latency-2 final views）
+
+- 程序 `/mnt/e/planA_gate_lat2_full/program` 由 top 与 q0..q3 最终 `6_final.v` + 4 个 macro model 编译：
+  `nets=767157, elements=658708, flops=105416, macros=37, undriven_nets=0`。
+- 端口映射：物理顶层网表把集成 wrapper 中 6 个 `[0:1]` 上升方向的 2-bit memory 握手向量
+  （`mem_req_valid_o`、`mem_req_ready_i`、`mem_req_rw_o`、`mem_rsp_valid_i`、`mem_rsp_error_i`、
+  `mem_rsp_ready_o`）写成 `[1:0]`；重放对 trace 中这 6 个端口做一致的反向映射，并使用与映射后
+  端口索引一致的 `gpu_rule_lat2`。每个 `replay_record.json` 记录 original/adapted trace SHA 与
+  端口交换列表；所有端口均保留，未删除任何端口。
+- 重放结果**全部精确**：candidate **30/30**（ordinals `0..9, 330..339, 660..669`）+ baseline
+  **3/3**（ordinals `0, 330, 660`），`mismatched_cycles=0`、`races=0`，输出位与 golden 全部一致。
+  candidate checked cycles 范围 `91,416–105,254`；baseline checked cycles 分别
+  `99,110 / 106,333 / 197,814`。汇总：`work/optimization/official_latency2_evidence/gate/replay_summary.json`
+  （源 `/mnt/e/planA_gate_lat2_full/replays/summary_lat2_official.json`）。
+- 30-workload candidate block power（q0..q3，最终 ODB/SDC/SPEF，OpenROAD `report_power` +
+  从 exact gatesim replay 提取的 block SAIF；OpenRAM `internal_power` 剔除，保留 macro leakage 与
+  引脚电容）：平均 block power **1004.229098 mW**，总 block energy **30.611542 mJ**。
+  30 workloads × 4 blocks 共 `1,471,680` 个未注释 pin 全部是物理 only `ANTENNA_*` diode；
+  非天线未注释 pin 为 `0`（包含物理二极管的 pin annotation 为 `96.345%–97.713%`）。汇总：
+  `work/optimization/official_latency2_evidence/power/power30_cand_summary.json`。
+- 3 个 seed-01 workload 配对（ordinals `0/330/660`，同一 official latency-2 views，base vs cand）：
+  base 平均 block power `1003.922514 mW`、总 block energy `4.048615 mJ`；candidate
+  `1004.218141 mW`、`3.056772 mJ`。平均 block power `+0.029%`（range `-0.019% .. +0.126%`），
+  总 block energy `-24.498%`（equal-weight mean `-17.184%`，range `-48.189% .. -1.613%`）。汇总：
+  `work/optimization/official_latency2_evidence/power/power_paired3_summary.json`。
+
+### 仍未完成 / HOLD（如实披露）
+
+- 官方 latency-2 视图 full `1000×2` gate-level replay 未运行；已完成的精确样本为上述 30 candidate +
+  3 baseline。
+- gate-level Nano 完整 12 题重放未运行（仅 q00 前 `6000` cycle 前缀 exact：`checked=5992`,
+  `mismatched=0`, `races=0`）；RTL/SimX `12/12` exact 仅作支持证据。
+- top-level/glue 与 full-chip total power 未测量；30-workload 功耗只覆盖 q0..q3 blocks；
+  30-workload baseline 对照仅在同一新视图上完成 3 个 seed-01 配对。
+- 旧 Dec-15 latency-3 / 旧物理视图结果仅保留为历史诊断记录，已被本次官方 latency-2 结果取代。
+- 证据副本：`work/optimization/official_latency2_evidence/`；`work/optimization/evidence.json` 与
+  `work/optimization/gate_power_evidence.json` 已写入 `official_latency2_resignoff`。
+
+## Status (historical, 2026-12-12)
 
 - Physical implementation: **PASS** for q0, q1, q2, q3 and the top
   (`PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`, DRC 0, antenna 0, macro/PDN audit).

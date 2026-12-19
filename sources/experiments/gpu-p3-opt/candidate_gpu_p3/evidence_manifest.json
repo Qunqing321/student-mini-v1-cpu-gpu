@@ -2,67 +2,13 @@
   "schema_version": 1,
   "kind": "gpu-p3-candidate-staging-manifest",
   "status": "HOLD",
+  "updated": "2026-12-19",
   "source_workspace": "/mnt/d/student-mini-v1-gpu-resign",
   "files": {
-    "report/GPU_REPORT.md": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md",
-      "sha256": "e0ba72751b0c2b3a4bb6fbc8c23e59891bb48427fc367a018bff95b7898d2aa4",
-      "bytes": 52343
-    },
-    "report/SIGNOFF.md": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
-      "sha256": "792dcf0bc1e1827c76ce0d08621198e215d5bda3f5b2f89d23c4195592f4c5e7",
-      "bytes": 26096
-    },
-    "report/STATUS.md": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS.md",
-      "sha256": "7875b52fac9b9f012d6477bc400f88d229caec243a85188e27717e3b08401a9e",
-      "bytes": 39585
-    },
-    "evidence/summary_full.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/summary.json",
-      "sha256": "e543097dd773369b1963ac63e530e675ff78134e9a17b8dd4202503eb7aafa34",
-      "bytes": 3647
-    },
-    "evidence/records_full.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/records.json",
-      "sha256": "025dc8b2eee266bd5e4ee9d60efd5b4d941cb7f88281895f5b9c5bfaece960e1",
-      "bytes": 600459
-    },
-    "evidence/nano_rtl_summary.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_summary.json",
-      "sha256": "ea3004a5eba7876c783d3bd6fc349382d99f1ee777455aa321b7fe947b32198d",
-      "bytes": 12118
-    },
-    "evidence/nano_rtl_q00_summary.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_q00_summary.json",
-      "sha256": "552fa7eaafa8b767cf1bba2900ff0019350ede40bc84bb86fe90eb7d280e24de",
-      "bytes": 2712
-    },
-    "evidence/nano_simx_summary.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_simx_summary.json",
-      "sha256": "e778334bc062d5a5e72fd29ea0e90bc349131d243ebc3aa22371382803e8b99d",
-      "bytes": 12068
-    },
     "evidence/candidate_power_30_summary.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/candidate_power_30/summary.json",
       "sha256": "5ee6112fa36176721280171c34b616314d6df66d85f07dc4999a919544c75bc1",
       "bytes": 44103
-    },
-    "evidence/gate_power_evidence.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_evidence.json",
-      "sha256": "e12c53528082270adc24cc862b74434bf5a461470bf92c35ba1a845760c534db",
-      "bytes": 83850
-    },
-    "evidence/handcalc.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc.json",
-      "sha256": "5da8013850bbd63771bc79948081bc498a1b738e60bbd04374dd4cf2f3828610",
-      "bytes": 13594
-    },
-    "evidence/power_handcalc.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/power_handcalc.json",
-      "sha256": "481b2c40193b2065d3ac95215236922af9b55d8312eb8ac2a7deb6776ba184d4",
-      "bytes": 10045
     },
     "evidence/elmore_macro_rdata27.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/elmore_macro_rdata27.json",
@@ -71,8 +17,148 @@
     },
     "evidence/evidence.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/evidence.json",
-      "sha256": "da553849db9706924c1f0a777828cf963cdc72c6cc1a2ba5061c0dcfbed35663",
-      "bytes": 148751
+      "sha256": "69cebd43f1bbaf3d127395bfd5a103e29dc1924245d5fb74ad9ebc08dbfeb6b1",
+      "bytes": 168721
+    },
+    "evidence/gate_power_evidence.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/gate_power_evidence.json",
+      "sha256": "4fa53d6fd1f7e9fc871956938ee3cbaff1f177569be3693a4ec007e7f2a0c0f8",
+      "bytes": 101161
+    },
+    "evidence/handcalc.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc.json",
+      "sha256": "5da8013850bbd63771bc79948081bc498a1b738e60bbd04374dd4cf2f3828610",
+      "bytes": 13594
+    },
+    "evidence/nano_rtl_q00_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_q00_summary.json",
+      "sha256": "552fa7eaafa8b767cf1bba2900ff0019350ede40bc84bb86fe90eb7d280e24de",
+      "bytes": 2712
+    },
+    "evidence/nano_rtl_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_summary.json",
+      "sha256": "ea3004a5eba7876c783d3bd6fc349382d99f1ee777455aa321b7fe947b32198d",
+      "bytes": 12118
+    },
+    "evidence/nano_simx_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_simx_summary.json",
+      "sha256": "e778334bc062d5a5e72fd29ea0e90bc349131d243ebc3aa22371382803e8b99d",
+      "bytes": 12068
+    },
+    "evidence/official_latency2_evidence/completions/fullchip_sta.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/completions/fullchip_sta.json",
+      "sha256": "c8783a52bf484eda9f2f31427d1a7fbf37c00a212066cc381b780d95f1280639",
+      "bytes": 5224
+    },
+    "evidence/official_latency2_evidence/completions/q0.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/completions/q0.json",
+      "sha256": "27d4daa26be3e65457d641097998016e9d8f5b7bb1cbff68e1eb02ef04890daf",
+      "bytes": 23170
+    },
+    "evidence/official_latency2_evidence/completions/q1.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/completions/q1.json",
+      "sha256": "f3206fa521c379c1a3e738ea74eabaabc238d4f8bec784bef6394c1dac1c6eb5",
+      "bytes": 18820
+    },
+    "evidence/official_latency2_evidence/completions/q2.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/completions/q2.json",
+      "sha256": "c12a3e20a2cc22160729d5df6e0bb44dc5526156bb5f629ce51e183f02727381",
+      "bytes": 31822
+    },
+    "evidence/official_latency2_evidence/completions/q3.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/completions/q3.json",
+      "sha256": "b477f933b2c1ab800949c7c7a8c7028368a496d9eb324005f09666fe8528584a",
+      "bytes": 25868
+    },
+    "evidence/official_latency2_evidence/completions/top.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/completions/top.json",
+      "sha256": "ffdf4c7d7938862bff816867cf176de4c08a0f922d80d13a0bda27908b3190be",
+      "bytes": 14698
+    },
+    "evidence/official_latency2_evidence/fullchip_sta/fullchip.rpt": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/fullchip_sta/fullchip.rpt",
+      "sha256": "bf1dcc8ecb0c060f8bd1685ea7dcaf25c919b07b47fde65f680f1bfb19b0f73f",
+      "bytes": 351892
+    },
+    "evidence/official_latency2_evidence/fullchip_sta/fullchip_fixed.sdc": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/fullchip_sta/fullchip_fixed.sdc",
+      "sha256": "b15d1ca22c558124e9bcf6cc2718adbba39ddb83879c1b1b182daf2cffe38ced",
+      "bytes": 236074
+    },
+    "evidence/official_latency2_evidence/fullchip_sta/sta.log.gz": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/fullchip_sta/sta.log.gz",
+      "sha256": "cbc939191d7bef1d76ebee43b26a4e5174744dc373610cb47bd77738832992be",
+      "bytes": 1222328
+    },
+    "evidence/official_latency2_evidence/gate/program_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/program_summary.json",
+      "sha256": "93d44daf897c52864d7081b1068b6e0cbad0eb8a05e439dec740d8ff36e80d73",
+      "bytes": 13090
+    },
+    "evidence/official_latency2_evidence/gate/replay_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/gate/replay_summary.json",
+      "sha256": "6c509126491072e5215ac9712bcdb8877394fedfef285e6371642cf255e7408b",
+      "bytes": 71969
+    },
+    "evidence/official_latency2_evidence/power/power30_cand_records.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power30_cand_records.json",
+      "sha256": "c0db8f16b01a273ce52161cf072c1826b52995187325ca09095b9f9aca6124f9",
+      "bytes": 118394
+    },
+    "evidence/official_latency2_evidence/power/power30_cand_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power30_cand_summary.json",
+      "sha256": "03700213503f9f213360fa92588496b639c66049b7afd99eb55cbbe08a66900a",
+      "bytes": 26480
+    },
+    "evidence/official_latency2_evidence/power/power30_cand_workloads.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power30_cand_workloads.json",
+      "sha256": "29235cc9c457d6a5d38732649455a1d5e77e8555c6c114756b518212aec7d9f9",
+      "bytes": 23968
+    },
+    "evidence/official_latency2_evidence/power/power_paired3_records.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_paired3_records.json",
+      "sha256": "2e0e423a5858427113d52e26210eef416d4cc3bf4c40c75cd4e30346ff260284",
+      "bytes": 23686
+    },
+    "evidence/official_latency2_evidence/power/power_paired3_summary.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_paired3_summary.json",
+      "sha256": "f097ace70cefc7f77d79a0b42941f7134fa0b4bcfe0f5b8fdc6640d37ddfac5c",
+      "bytes": 6570
+    },
+    "evidence/official_latency2_evidence/power/power_paired3_workloads.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_paired3_workloads.json",
+      "sha256": "a270895f91478af0358c9e59b6e30d9f3aa89b4be39816a553f8d0ca0b906f94",
+      "bytes": 4916
+    },
+    "evidence/power_handcalc.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/power_handcalc.json",
+      "sha256": "481b2c40193b2065d3ac95215236922af9b55d8312eb8ac2a7deb6776ba184d4",
+      "bytes": 10045
+    },
+    "evidence/records_full.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/records.json",
+      "sha256": "025dc8b2eee266bd5e4ee9d60efd5b4d941cb7f88281895f5b9c5bfaece960e1",
+      "bytes": 600459
+    },
+    "evidence/summary_full.json": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/summary.json",
+      "sha256": "e543097dd773369b1963ac63e530e675ff78134e9a17b8dd4202503eb7aafa34",
+      "bytes": 3647
+    },
+    "report/GPU_REPORT.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md",
+      "sha256": "6627c8a54c31ebd75fc95fe1adcf23ee6e0043483804859abe2458b671be30af",
+      "bytes": 58644
+    },
+    "report/SIGNOFF.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
+      "sha256": "36ccda102323c22caf0ca85fd286d985ce6d8019d1fa7806e90190f29a8ad273",
+      "bytes": 32338
+    },
+    "report/STATUS.md": {
+      "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS.md",
+      "sha256": "1498210016913f77ef4665e1230c84af159837d827352fb865df827355d2b58c",
+      "bytes": 45814
     },
     "source/numeric_luts.h": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/candidate/gpu-p3/numeric_luts.h",

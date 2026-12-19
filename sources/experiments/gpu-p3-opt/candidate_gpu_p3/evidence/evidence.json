@@ -1266,37 +1266,47 @@
   "physical_signoff": {
     "status": "GPU_FULLCHIP_SIGNOFF_PASS",
     "clock_period_ns": 10,
-    "setup_wns_ns": 0.048,
+    "setup_wns_ns": 0.02,
     "setup_tns_ns": 0.0,
-    "hold_wns_ns": 0.022,
+    "hold_wns_ns": 0.055,
     "hold_tns_ns": 0.0,
-    "report": "/mnt/d/student-mini-v1-gpu-resign/work/runs/top-fullchip-sta-signoff.rpt",
-    "log": "/mnt/d/student-mini-v1-gpu-resign/work/runs/top-fullchip-sta-signoff.log",
+    "report": "/mnt/d/student-mini-v1-gpu-resign/work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/fullchip.rpt",
+    "log": "/mnt/d/student-mini-v1-gpu-resign/work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/sta.log",
+    "completion": "/mnt/d/student-mini-v1-gpu-resign/work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/completion.json",
     "final_views": {
-      "top": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco",
-      "q0": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco",
-      "q1": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f",
-      "q2": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco",
-      "q3": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457"
+      "top": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13",
+      "q0": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6",
+      "q1": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a",
+      "q2": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a",
+      "q3": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a"
     },
-    "eco_summary": "top q0 clock net met5, q1/q2/q3 shared clock net met5, q0 clock skew + dcache bus upsizing, q2 icache bus upsizing + one repeater",
     "artifacts": {
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.v": "86ea34ba6aa51e266bdfa13734ee98acedb0377bbaf34f64b54fbe975182d3d2",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.spef": "029c5755ee332caf3ae58cfbb9ddcbd31c604d819a16073741212ad6192a1801",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-top-eco/6_final.sdc": "786307b748e83ada7928d8bfe38f19f483e70b868a798a2cd920d4b6a54496ec",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco/6_final.v": "9489dd811ad570e9bd26888587a697520176f4dfa368e9f748f0b766e4be2a24",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-q0-eco/6_final.spef": "171a7bbd17f5f088a5ad3739da646a104677ff7dc7b2f2101dba7fde9c3a9663",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f/6_final.ant.v": "fd1ae72c78daa602e2d69295360afee5df769dcb6b8ebc09bc840c2e7ee804cf",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-3b5e548feab6024f/6_final.spef": "01ad90176f813136d1b827a8a21083f76a0778dc9b60f49db8abc7c6cc7c0526",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco/6_final.v": "2032310e62085ab61ce0c009fbc4b14a90c24b4bc203e71d7cd89f71a804fa32",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-q2-eco/6_final.spef": "1ef988d1d0bc495280acee2a4ed7403e10782c88d9058c65dc25be1e7bced1b0",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457/6_final.ant.v": "36aee9f02dd1a74425c858083fe1861877d08a70da393816c0dee78aa4de8bb2",
-      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-36cd905a95977457/6_final.spef": "28487f87d85aa8debb8b04709cc65232958041b73f3303d3414ef12eb4db47bd"
+      "/mnt/d/student-mini-v1-gpu-resign/scripts/sta": "02cf91acf4e3ecd0aa380cd2398bb61650ce782dc698a634459a6c420ac3ecb0",
+      "/home/qunqing/orfs-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_sp_64x128_w8/vortex_sp_64x128_w8_TT_1p8V_25C.lib": "7f6aadde0d77441a88fb685329d5a839d53dfbaa5b10309e5522f2a6cbef3249",
+      "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_sp_32x256_w1/vortex_sp_32x256_w1_TT_1p8V_25C.lib": "8ee06ee79fbe6a20a47943d325da96da07adff7d4c1c1ee9079f3666e0dcc39c",
+      "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib": "904036192acc9409aea5f98f21a14cf274c06863f7600986073d9be508487d33",
+      "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_dp_80x64_w4/vortex_dp_80x64_w4_TT_1p8V_25C.lib": "b15c2cdff89990023058cd26bc665d5633abe14fe1d5c58a19b2e573bb8109d2",
+      "/mnt/d/student-mini-v1-gpu-resign/scripts/run_student_mini_gpu_fullchip_sta.py": "222c2fa135e1ab69ccc2bab46248bec9ccf6a1016f9b94ed79f844e98d8802f9",
+      "/mnt/d/student-mini-v1-gpu-resign/integration/student-mini/gpu_fullchip_sta.tcl": "0ab3a13ac36a01951704578eddf8d11ee80f55c839b70deb09569af97abeec90",
+      "/mnt/d/student-mini-v1-gpu-resign/work/runs/0bd83ac5a5f70e1306ddd7d01a3c11959801083c2fc5115b6f9e8c4e245a1905/completion.json": "ffdf4c7d7938862bff816867cf176de4c08a0f922d80d13a0bda27908b3190be",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.v": "3d5d9212ecd9f04a388c2c381c4f21ea3bda5f12e6d808df651d52b4bdc542cd",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.spef": "7a0495e7827b2043704e988771de636d59389795af81899bfcde1bd05ed8f28a",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.sdc": "ae6966ad5d2482cfc31ccb67631fb65093b60e805bd7ee3fde7da09b87bb7104",
+      "/mnt/d/student-mini-v1-gpu-resign/work/runs/d451f828f1b9c90801d9722a53eb3855a4eda0e236433f8c33dda3e16661818f/completion.json": "27d4daa26be3e65457d641097998016e9d8f5b7bb1cbff68e1eb02ef04890daf",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6/6_final.v": "28a101e9fbcb8f2957e5f1146fa1f617f0dec9d01516e187e603c0314c27006c",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6/6_final.spef": "c9569fac51919245c3a80f014b8aa0ae874ba824ec70b75f24145611150e3848",
+      "/mnt/d/student-mini-v1-gpu-resign/work/runs/1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa/completion.json": "f3206fa521c379c1a3e738ea74eabaabc238d4f8bec784bef6394c1dac1c6eb5",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a/6_final.v": "a7e0e25fc9f6dec4314247385373c9916955bdc8568a1e7f0deda0a33535a1e7",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a/6_final.spef": "71e16e293d557404dbe9eea3ec2705bcd16833159c88eaf8dc9de332dd6aeedf",
+      "/mnt/d/student-mini-v1-gpu-resign/work/runs/8a51a85eff141b9e290d8775ce2aba40466b16c6153a25b7c661b1725e071fe7/completion.json": "c12a3e20a2cc22160729d5df6e0bb44dc5526156bb5f629ce51e183f02727381",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.v": "3fdc45d5a211fcca80555df27999271108378c9fb5c0be8b1ef89a318966ed8b",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.spef": "de626b98e373b1ae4ac38d1ed21cdd05d94e02e139e3b1f0264c82e9e0283ffb",
+      "/mnt/d/student-mini-v1-gpu-resign/work/runs/3050f1ae9b32d77f8e353dc5dc5d0d299c11a7252f36f44cef8e9c7888993b33/completion.json": "b477f933b2c1ab800949c7c7a8c7028368a496d9eb324005f09666fe8528584a",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a/6_final.v": "acc3af35ed70e34bd9c7c3d5fcf5d0993862bc05a81cc48656f46d5efc9c4a30",
+      "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a/6_final.spef": "3721390d1a8c903f1815bea76e40153b9f252fbcf2e4be32f5c98696a152423c"
     },
-    "bindings": {
-      "/mnt/d/student-mini-v1-gpu-resign/scripts/run_top_sta_var.sh": "7bec4349436443da05c63b9a1d9c02564f2ad42731d9a76cb8000238480c45ad",
-      "/mnt/d/student-mini-v1-gpu-resign/work/runs/top-fullchip-sta-fixed.sdc": "786307b748e83ada7928d8bfe38f19f483e70b868a798a2cd920d4b6a54496ec"
-    }
+    "official_boundary": "official latency-2 raw-boundary project-banked.v + integration/student-mini/gpu_fault_physical_top.sv"
   },
   "power_30": {
     "status": "GPU_POWER_30_WORKLOAD_FINAL_COMPLETE",
@@ -3714,20 +3724,370 @@
     "rtl_baseline_1000": "PASS",
     "rtl_candidate_1000": "PASS",
     "host_functional_1000": "PASS (not a substitute for RTL)",
-    "post_route_netlist_sample": "PASS exact gate replays: 8/8 baseline+candidate on ordinals 0/330/660/710 plus 30/30 candidate on 30 packaged power workloads; final q0..q3 routed blocks + pin-corrected logical top with rebuilt icache-latency-3 boundary; 0 mismatches, 0 races, outputs match golden",
-    "post_route_netlist_1000": "HOLD (sample exact; full 1000x2 not run; physical top ODB lacks 13,498 eliminated top_port_buf cells; official mapped boundary latency-2 disagrees with physical q2 icache latency-3)",
-    "gate_level_nano": "HOLD",
-    "candidate_power_saif": "PASS measured q0..q3 block power on 30 packaged power workloads with exact gatesim SAIF (100% pin annotation, 0 unannotated): total block energy 51.819608 -> 38.962494 mJ (-24.811%), equal-weight mean -17.483%, mean block power 1178.764 -> 1178.696 mW (-0.006%); top-level excluded due missing top-port buffers",
+    "post_route_netlist_sample": "PASS exact gate replays official latency-2 final views: 30/30 candidate workloads (ordinals 0-9,330-339,660-669) and 3/3 baseline seed-01 workloads (0,330,660); 0 mismatched cycles, 0 races, outputs match golden; top+blocks final netlists (nets=767157 elements=658708 flops=105416 macros=37 undriven_nets=0); six ascending SV [0:1] memory handshake vectors adapted to descending [1:0] physical netlist port order",
+    "post_route_netlist_1000": "HOLD (sample exact on official latency-2 views: 30 candidate + 3 baseline workloads; full 1000x2 not run)",
+    "gate_level_nano": "HOLD (full 12 gate-level Nano traces not run; q00 first 6000-cycle prefix exact checked=5992 mismatched=0 races=0; RTL/SimX 12/12 exact remain supporting evidence)",
+    "candidate_power_saif": "PASS measured candidate q0..q3 block power on 30 workloads on official latency-2 final views with exact gatesim SAIF: mean block power 1004.229098 mW, total block energy 30.611542 mJ; unannotated pins are only physical ANTENNA_* diodes (0 non-antenna); Paired base/cand on seed-01 ordinals 0/330/660 (new official latency-2 views): mean block power 1003.922514 -> 1004.218141 mW (0.029%), total block energy 4.048615 -> 3.056772 mJ (-24.498%). top-level excluded",
     "nano_simx_12": "PASS exact 12/12; geo cycles 1.394814x (+39.48%)",
     "nano_rtl_12": "PASS exact 12/12; geo cycles 1.396825x (+39.68%)",
     "nano_rtl_q00": "PASS exact q00; full-session +40.31%, first-token +50.68%, per-token +30.90%",
-    "physical_hardware_change": "NONE (software-only kernel; final physical views reused; top-level physical netlist has documented missing top_port_buf defect)"
+    "physical_hardware_change": "NONE for the software-only candidate; final physical views are the official latency-2 re-implementation (top wide 0bd83ac5 + q0/q1/q2/q3) closed by official full-chip STA PASS setup +0.020 ns / hold +0.055 ns at 10 ns"
   },
   "holds": [
-    "Post-route netlist 1000-record pre/post replay is still HOLD; exact gatesim replay is proven on 8 baseline+candidate traces plus 30 candidate power-workload traces against final q0..q3 blocks + fixed logical top with rebuilt latency-3 boundary, but full 1000x2 is not run.",
-    "Physical top netlist/ODB/DEF/SPEF lost all 13,498 top_port_buf cells because scripts/buffer_top_ports.py:89 used pin .Y instead of Liberty pin .X; synthesis removed 13,499 instances/6,687 nets, so top-level physical power and full-top gate simulation are excluded without a top physical rebuild.",
-    "Official mapped RTL boundary project-banked.v has icache LATENCY=2 (PIPE_EX=0), while physical q2 block (and pre-route q2) contains PIPE_EX=1 latency-3 cells; rebuilt latency-3 boundary replays bit-exact on 8 baseline/candidate traces and 30 candidate workload traces, but official-boundary 1000-record netlist equivalence remains HOLD.",
-    "Candidate q0..q3 block power is measured on all 30 packaged power workloads; top-level remains unmeasured and the 30-workload baseline comparator uses packaged final-view block values (validated against rebuilt baseline gate replay on 3 seed-01 workloads within 0.043%).",
-    "Post-route netlist Nano replay is HOLD for the gate-level Nano harness/replay blocker."
-  ]
+    "Full 1000-record x2 post-route gate replay on official latency-2 final views is HOLD; exact sample replays cover 30 candidate power workloads and 3 baseline seed-01 workloads (0 mismatches, 0 races).",
+    "Top-level/glue and full-chip total power are not measured; measured 30-workload and paired3 power cover q0..q3 blocks only.",
+    "Gate-level Nano full 12-question replay is HOLD (only q00 first 6000-cycle prefix exact); RTL and SimX 12/12 exact are supporting only.",
+    "Old latency-3 reconstruction, top-netlist-defect and old-ECO-view results in this file are historical diagnostic records, superseded by the official latency-2 re-signoff results."
+  ],
+  "official_latency2_resignoff": {
+    "schema": "gpu-official-latency2-resignoff-v1",
+    "boundary": "official latency-2 raw-boundary project-banked.v + integration/student-mini/gpu_fault_physical_top.sv",
+    "top": {
+      "completion": "/mnt/d/student-mini-v1-gpu-resign/work/runs/0bd83ac5a5f70e1306ddd7d01a3c11959801083c2fc5115b6f9e8c4e245a1905/completion.json",
+      "completion_sha256": "ffdf4c7d7938862bff816867cf176de4c08a0f922d80d13a0bda27908b3190be",
+      "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+      "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13",
+      "route_metrics": {
+        "clock_period_ns": 10,
+        "drc": 0,
+        "antenna_nets": 0,
+        "antenna_pins": 0,
+        "budget_setup_ws_ns": -2.28179,
+        "budget_hold_ws_ns": -3.95949,
+        "timing_signoff": "full-chip STA"
+      },
+      "macro_audit": {
+        "macros": 4,
+        "supply_pins_connected": 8,
+        "supply_pins_bad": 0,
+        "connected_signal_pins": 16442,
+        "pins_reached_by_route": 16222,
+        "pins_without_access": 0,
+        "unrouted_pins": 0,
+        "floating_output_pins": 220,
+        "power_grid": {
+          "VDD": "PASS",
+          "VSS": "PASS"
+        }
+      },
+      "artifacts": {
+        "v": "3d5d9212ecd9f04a388c2c381c4f21ea3bda5f12e6d808df651d52b4bdc542cd",
+        "spef": "7a0495e7827b2043704e988771de636d59389795af81899bfcde1bd05ed8f28a",
+        "sdc": "ae6966ad5d2482cfc31ccb67631fb65093b60e805bd7ee3fde7da09b87bb7104"
+      }
+    },
+    "blocks": {
+      "q0": {
+        "completion": "/mnt/d/student-mini-v1-gpu-resign/work/runs/d451f828f1b9c90801d9722a53eb3855a4eda0e236433f8c33dda3e16661818f/completion.json",
+        "completion_sha256": "27d4daa26be3e65457d641097998016e9d8f5b7bb1cbff68e1eb02ef04890daf",
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -0.667902,
+          "budget_hold_ws_ns": -1.05872,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 8,
+          "supply_pins_connected": 16,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 1232,
+          "pins_reached_by_route": 1232,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        },
+        "artifacts": {
+          "v": "28a101e9fbcb8f2957e5f1146fa1f617f0dec9d01516e187e603c0314c27006c",
+          "spef": "c9569fac51919245c3a80f014b8aa0ae874ba824ec70b75f24145611150e3848",
+          "sdc": "4f8f3fa3b9350361d1846f22c68ce62c809d36b88c7dded5703159a1e579cfe0"
+        }
+      },
+      "q1": {
+        "completion": "/mnt/d/student-mini-v1-gpu-resign/work/runs/1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa/completion.json",
+        "completion_sha256": "f3206fa521c379c1a3e738ea74eabaabc238d4f8bec784bef6394c1dac1c6eb5",
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -0.6017,
+          "budget_hold_ws_ns": 0.107649,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 8,
+          "supply_pins_connected": 16,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 1232,
+          "pins_reached_by_route": 1232,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        },
+        "artifacts": {
+          "v": "a7e0e25fc9f6dec4314247385373c9916955bdc8568a1e7f0deda0a33535a1e7",
+          "spef": "71e16e293d557404dbe9eea3ec2705bcd16833159c88eaf8dc9de332dd6aeedf",
+          "sdc": "e0f19fad5281bec19f0505e744cc566069f6313a7cfd58eb87e9f6e13ff72f5f"
+        }
+      },
+      "q2": {
+        "completion": "/mnt/d/student-mini-v1-gpu-resign/work/runs/8a51a85eff141b9e290d8775ce2aba40466b16c6153a25b7c661b1725e071fe7/completion.json",
+        "completion_sha256": "c12a3e20a2cc22160729d5df6e0bb44dc5526156bb5f629ce51e183f02727381",
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -1.03348,
+          "budget_hold_ws_ns": 0.185238,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 17,
+          "supply_pins_connected": 34,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 1524,
+          "pins_reached_by_route": 1524,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        },
+        "artifacts": {
+          "v": "3fdc45d5a211fcca80555df27999271108378c9fb5c0be8b1ef89a318966ed8b",
+          "spef": "de626b98e373b1ae4ac38d1ed21cdd05d94e02e139e3b1f0264c82e9e0283ffb",
+          "sdc": "12a5a862a824381949b60c905b94ceebf481e2090421c008d272bde36034bfcf"
+        }
+      },
+      "q3": {
+        "completion": "/mnt/d/student-mini-v1-gpu-resign/work/runs/3050f1ae9b32d77f8e353dc5dc5d0d299c11a7252f36f44cef8e9c7888993b33/completion.json",
+        "completion_sha256": "b477f933b2c1ab800949c7c7a8c7028368a496d9eb324005f09666fe8528584a",
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -0.820417,
+          "budget_hold_ws_ns": 0.194083,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 4,
+          "supply_pins_connected": 8,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 368,
+          "pins_reached_by_route": 368,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        },
+        "artifacts": {
+          "v": "acc3af35ed70e34bd9c7c3d5fcf5d0993862bc05a81cc48656f46d5efc9c4a30",
+          "spef": "3721390d1a8c903f1815bea76e40153b9f252fbcf2e4be32f5c98696a152423c",
+          "sdc": "570d1a2b8cb69f028768b6b3c57835698dff631ddbf37e61154e02fd00cd6f20"
+        }
+      }
+    },
+    "fullchip_sta": {
+      "completion": "/mnt/d/student-mini-v1-gpu-resign/work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/completion.json",
+      "completion_sha256": "c8783a52bf484eda9f2f31427d1a7fbf37c00a212066cc381b780d95f1280639",
+      "status": "GPU_FULLCHIP_SIGNOFF_PASS",
+      "clock_period_ns": 10,
+      "setup_wns_ns": 0.02,
+      "setup_tns_ns": 0.0,
+      "hold_wns_ns": 0.055,
+      "hold_tns_ns": 0.0,
+      "sdc_fix": "appended set_clock_latency 4.5 for virtual io_clock",
+      "sdc_used": "/mnt/d/student-mini-v1-gpu-resign/work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/fullchip_fixed.sdc",
+      "elapsed_seconds": 412.9365000190155,
+      "peak_rss_bytes": 3609427968,
+      "report": "/mnt/d/student-mini-v1-gpu-resign/work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/fullchip.rpt",
+      "log": "/mnt/d/student-mini-v1-gpu-resign/work/signoff/fullchip-sta/5df515c64b0922521c1e460eb874eed2afc8fb0d0f5a293365ed46294e651888/sta.log",
+      "bindings": {
+        "/mnt/d/student-mini-v1-gpu-resign/scripts/sta": "02cf91acf4e3ecd0aa380cd2398bb61650ce782dc698a634459a6c420ac3ecb0",
+        "/home/qunqing/orfs-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+        "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_sp_64x128_w8/vortex_sp_64x128_w8_TT_1p8V_25C.lib": "7f6aadde0d77441a88fb685329d5a839d53dfbaa5b10309e5522f2a6cbef3249",
+        "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_sp_32x256_w1/vortex_sp_32x256_w1_TT_1p8V_25C.lib": "8ee06ee79fbe6a20a47943d325da96da07adff7d4c1c1ee9079f3666e0dcc39c",
+        "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib": "904036192acc9409aea5f98f21a14cf274c06863f7600986073d9be508487d33",
+        "/mnt/d/student-mini-v1-gpu-resign/work/macros/out/vortex_dp_80x64_w4/vortex_dp_80x64_w4_TT_1p8V_25C.lib": "b15c2cdff89990023058cd26bc665d5633abe14fe1d5c58a19b2e573bb8109d2",
+        "/mnt/d/student-mini-v1-gpu-resign/scripts/run_student_mini_gpu_fullchip_sta.py": "222c2fa135e1ab69ccc2bab46248bec9ccf6a1016f9b94ed79f844e98d8802f9",
+        "/mnt/d/student-mini-v1-gpu-resign/integration/student-mini/gpu_fullchip_sta.tcl": "0ab3a13ac36a01951704578eddf8d11ee80f55c839b70deb09569af97abeec90",
+        "/mnt/d/student-mini-v1-gpu-resign/work/runs/0bd83ac5a5f70e1306ddd7d01a3c11959801083c2fc5115b6f9e8c4e245a1905/completion.json": "ffdf4c7d7938862bff816867cf176de4c08a0f922d80d13a0bda27908b3190be",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.v": "3d5d9212ecd9f04a388c2c381c4f21ea3bda5f12e6d808df651d52b4bdc542cd",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.spef": "7a0495e7827b2043704e988771de636d59389795af81899bfcde1bd05ed8f28a",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13/6_final.sdc": "ae6966ad5d2482cfc31ccb67631fb65093b60e805bd7ee3fde7da09b87bb7104",
+        "/mnt/d/student-mini-v1-gpu-resign/work/runs/d451f828f1b9c90801d9722a53eb3855a4eda0e236433f8c33dda3e16661818f/completion.json": "27d4daa26be3e65457d641097998016e9d8f5b7bb1cbff68e1eb02ef04890daf",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6/6_final.v": "28a101e9fbcb8f2957e5f1146fa1f617f0dec9d01516e187e603c0314c27006c",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6/6_final.spef": "c9569fac51919245c3a80f014b8aa0ae874ba824ec70b75f24145611150e3848",
+        "/mnt/d/student-mini-v1-gpu-resign/work/runs/1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa/completion.json": "f3206fa521c379c1a3e738ea74eabaabc238d4f8bec784bef6394c1dac1c6eb5",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a/6_final.v": "a7e0e25fc9f6dec4314247385373c9916955bdc8568a1e7f0deda0a33535a1e7",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a/6_final.spef": "71e16e293d557404dbe9eea3ec2705bcd16833159c88eaf8dc9de332dd6aeedf",
+        "/mnt/d/student-mini-v1-gpu-resign/work/runs/8a51a85eff141b9e290d8775ce2aba40466b16c6153a25b7c661b1725e071fe7/completion.json": "c12a3e20a2cc22160729d5df6e0bb44dc5526156bb5f629ce51e183f02727381",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.v": "3fdc45d5a211fcca80555df27999271108378c9fb5c0be8b1ef89a318966ed8b",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a/6_final.spef": "de626b98e373b1ae4ac38d1ed21cdd05d94e02e139e3b1f0264c82e9e0283ffb",
+        "/mnt/d/student-mini-v1-gpu-resign/work/runs/3050f1ae9b32d77f8e353dc5dc5d0d299c11a7252f36f44cef8e9c7888993b33/completion.json": "b477f933b2c1ab800949c7c7a8c7028368a496d9eb324005f09666fe8528584a",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a/6_final.v": "acc3af35ed70e34bd9c7c3d5fcf5d0993862bc05a81cc48656f46d5efc9c4a30",
+        "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a/6_final.spef": "3721390d1a8c903f1815bea76e40153b9f252fbcf2e4be32f5c98696a152423c"
+      }
+    },
+    "gate_program": {
+      "summary_path": "/mnt/e/planA_gate_lat2_full/program/summary.json",
+      "top": "vortex_physical_top",
+      "nets": 767157,
+      "elements": 658708,
+      "flops": 105416,
+      "macros": 37,
+      "undriven_nets": 0
+    },
+    "gate_replays": {
+      "summary": "/mnt/e/planA_gate_lat2_full/replays/summary_lat2_official.json",
+      "counts": {
+        "total": 33,
+        "baseline": 3,
+        "candidate": 30,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "all_outputs_match_golden": true
+      },
+      "baseline_ordinals": [
+        0,
+        330,
+        660
+      ],
+      "candidate_ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669
+      ],
+      "port_bit_swaps": {
+        "reason": "integration wrapper SV ports [0:1] were flattened to descending [1:0] in the physical top netlist; trace bits are swapped for the six 2-bit memory handshake vectors so RTL/port semantics match",
+        "ports": [
+          "mem_req_valid_o",
+          "mem_req_ready_i",
+          "mem_req_rw_o",
+          "mem_rsp_valid_i",
+          "mem_rsp_error_i",
+          "mem_rsp_ready_o"
+        ],
+        "qualification_rule": "gpu_rule_lat2"
+      },
+      "candidate_checked_cycles": [
+        91416,
+        105254
+      ],
+      "baseline_checked_cycles": {
+        "0": 99110,
+        "330": 106333,
+        "660": 197814
+      }
+    },
+    "power30_candidate": {
+      "summary": "/mnt/e/planA_gate_lat2_full/power30/summary.json",
+      "schema": "gpu-official-latency2-power-30-v1",
+      "workloads": 30,
+      "blocks": [
+        "q0",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "top_level_measured": false,
+      "trace_boundary": "official latency-2 raw boundary + GPU fault physical top; base/cand RTL activity traces",
+      "cand_average_block_power_mw": 1004.2290978507177,
+      "cand_total_energy_mj": 30.61154170892088,
+      "cand_min_annotation_percent": 96.34469337286782,
+      "cand_max_unannotated_pins": 17900,
+      "cand_replay_mismatched_cycles": 0,
+      "cand_replay_races": 0,
+      "unannotated_note": "All unannotated pins across 30 workloads x 4 blocks (1471680 pins) are physical-only ANTENNA_* diodes; 0 non-antenna unannotated pins; annotation_percent includes these physical diode pins."
+    },
+    "power_paired3": {
+      "schema": "gpu-official-latency2-power-30-v1",
+      "workloads": 3,
+      "blocks": [
+        "q0",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "top_level_measured": false,
+      "trace_boundary": "official latency-2 raw boundary + GPU fault physical top; base/cand RTL activity traces",
+      "base_average_block_power_mw": 1003.9225139116752,
+      "base_total_energy_mj": 4.048614550890067,
+      "base_min_annotation_percent": 96.34469337286782,
+      "base_max_unannotated_pins": 17900,
+      "base_replay_mismatched_cycles": 0,
+      "base_replay_races": 0,
+      "cand_average_block_power_mw": 1004.2181413712873,
+      "cand_total_energy_mj": 3.0567723525291495,
+      "cand_min_annotation_percent": 96.34469337286782,
+      "cand_max_unannotated_pins": 17900,
+      "cand_replay_mismatched_cycles": 0,
+      "cand_replay_races": 0,
+      "average_block_power_delta_percent": 0.029447238757529526,
+      "total_energy_delta_percent": -24.49831135796481,
+      "mean_workload_energy_delta_percent": -17.184208827022335,
+      "min_workload_energy_delta_percent": -48.18936270142673,
+      "max_workload_energy_delta_percent": -1.6126616197266297,
+      "min_workload_power_delta_percent": -0.018914237756773034,
+      "max_workload_power_delta_percent": 0.1257269107070691
+    },
+    "q1_route_fix": {
+      "run": "1917caf721293cfc049bed7f9ab9b0adfe22cda3521a6a4afd4cd2c63befd0fa",
+      "description": "Post-DRT antenna-clean route on the pass8 route: inserted buffer_r[35] clock skew cell kept; macro_rdata[62] and net62318 given a direct GCell-aligned met1-met4 guide corridor and re-detailed; DRC 0, antenna 0; final 6_final.v hash matches pass8 logical netlist a7e0e25f...; fast fullchip proxy 0 max / 0 min failing paths before finish."
+    }
+  }
 }

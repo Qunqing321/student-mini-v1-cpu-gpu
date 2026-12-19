@@ -1,0 +1,982 @@
+{
+  "summary": {
+    "schema": "gpu-official-latency2-power-30-v1",
+    "workloads": 30,
+    "blocks": [
+      "q0",
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "top_level_measured": false,
+    "trace_boundary": "official latency-2 raw boundary + GPU fault physical top; base/cand RTL activity traces",
+    "cand_average_block_power_mw": 1004.2290978507177,
+    "cand_total_energy_mj": 30.61154170892088,
+    "cand_min_annotation_percent": 96.34469337286782,
+    "cand_max_unannotated_pins": 17900,
+    "cand_replay_mismatched_cycles": 0,
+    "cand_replay_races": 0
+  },
+  "workloads": [
+    {
+      "ordinal": 0,
+      "workload": "p1-seed01",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.27551707281964,
+          "q1": 273.02364362549264,
+          "q2": 223.53005396144,
+          "q3": 197.69872026517984
+        },
+        "total_mw": 1003.5279349249321,
+        "energy_mj": 0.9773659616614391,
+        "duration_ps": 973930000,
+        "cycles": 93975,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 97393,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 1,
+      "workload": "p1-seed02",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.25318742811214,
+          "q1": 272.9884052532725,
+          "q2": 223.63211879564918,
+          "q3": 197.76592720882036
+        },
+        "total_mw": 1003.6396386858542,
+        "energy_mj": 1.034943159016466,
+        "duration_ps": 1031190000,
+        "cycles": 99701,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 103119,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 2,
+      "workload": "p1-seed03",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2465344598168,
+          "q1": 272.98278145462973,
+          "q2": 223.60370973183305,
+          "q3": 197.7487128024223
+        },
+        "total_mw": 1003.5817384487019,
+        "energy_mj": 1.0348834528709168,
+        "duration_ps": 1031190000,
+        "cycles": 99701,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 103119,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 3,
+      "workload": "p1-seed04",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.24666098144377,
+          "q1": 272.97745288524317,
+          "q2": 223.67643847246654,
+          "q3": 197.79145582288035
+        },
+        "total_mw": 1003.6920081620339,
+        "energy_mj": 1.0500625789391198,
+        "duration_ps": 1046200000,
+        "cycles": 101202,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104620,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 4,
+      "workload": "p1-seed05",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2673141800333,
+          "q1": 273.0180855796789,
+          "q2": 223.52946904720739,
+          "q3": 197.70892696396916
+        },
+        "total_mw": 1003.5237957708887,
+        "energy_mj": 0.9835436369970904,
+        "duration_ps": 980090000,
+        "cycles": 94591,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 98009,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 5,
+      "workload": "p1-seed06",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.27772993891267,
+          "q1": 273.023550194921,
+          "q2": 223.5087825538358,
+          "q3": 197.69240928872026
+        },
+        "total_mw": 1003.5024719763896,
+        "energy_mj": 0.9776020731746791,
+        "duration_ps": 974190000,
+        "cycles": 94001,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 97419,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 6,
+      "workload": "p1-seed07",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.24822589440737,
+          "q1": 272.98591741418926,
+          "q2": 223.58629405789543,
+          "q3": 197.73922183958342
+        },
+        "total_mw": 1003.5596592060755,
+        "energy_mj": 1.0289396829873971,
+        "duration_ps": 1025290000,
+        "cycles": 99111,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102529,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 7,
+      "workload": "p1-seed08",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2373702893383,
+          "q1": 272.9717619076837,
+          "q2": 223.64220312738325,
+          "q3": 197.76862728758718
+        },
+        "total_mw": 1003.6199626119924,
+        "energy_mj": 1.0497262636943874,
+        "duration_ps": 1045940000,
+        "cycles": 101176,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104594,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 8,
+      "workload": "p1-seed09",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2539624340134,
+          "q1": 272.9827200091677,
+          "q2": 223.66712889925105,
+          "q3": 197.78366637183356
+        },
+        "total_mw": 1003.6874777142657,
+        "energy_mj": 1.0470969611254077,
+        "duration_ps": 1043250000,
+        "cycles": 100907,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104325,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 9,
+      "workload": "p1-seed10",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.246117460134,
+          "q1": 272.9782769965823,
+          "q2": 223.62686239648608,
+          "q3": 197.76640075724572
+        },
+        "total_mw": 1003.6176576104481,
+        "energy_mj": 1.0438025086211704,
+        "duration_ps": 1040040000,
+        "cycles": 100586,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104004,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 330,
+      "workload": "p2-seed01",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.24634041730314,
+          "q1": 272.9774079489288,
+          "q2": 223.69877903838648,
+          "q3": 197.78759260952944
+        },
+        "total_mw": 1003.7101200141478,
+        "energy_mj": 1.050262195380404,
+        "duration_ps": 1046380000,
+        "cycles": 101220,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104638,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 331,
+      "workload": "p2-seed02",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2448802344734,
+          "q1": 272.98023533512605,
+          "q2": 223.6821978149237,
+          "q3": 197.77916677412574
+        },
+        "total_mw": 1003.6864801586489,
+        "energy_mj": 1.044315708875471,
+        "duration_ps": 1040480000,
+        "cycles": 100630,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104048,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 332,
+      "workload": "p2-seed03",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2701755813323,
+          "q1": 273.0231517343782,
+          "q2": 223.52533775847405,
+          "q3": 197.68432200362437
+        },
+        "total_mw": 1003.5029870778089,
+        "energy_mj": 0.9718625378952456,
+        "duration_ps": 968470000,
+        "cycles": 93429,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 96847,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 333,
+      "workload": "p2-seed04",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.26974297472043,
+          "q1": 273.0181892620749,
+          "q2": 223.57521555386484,
+          "q3": 197.71189906168726
+        },
+        "total_mw": 1003.5750468523474,
+        "energy_mj": 0.9810748943019179,
+        "duration_ps": 977580000,
+        "cycles": 94340,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 97758,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 334,
+      "workload": "p2-seed05",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.26940799690783,
+          "q1": 273.02324506308656,
+          "q2": 223.50695345085109,
+          "q3": 197.67470017541197
+        },
+        "total_mw": 1003.4743066862575,
+        "energy_mj": 0.9691354159114537,
+        "duration_ps": 965780000,
+        "cycles": 93160,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 96578,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 335,
+      "workload": "p2-seed06",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.245677664876,
+          "q1": 272.98102943314007,
+          "q2": 223.6501640145434,
+          "q3": 197.76201991771813
+        },
+        "total_mw": 1003.6388910302776,
+        "energy_mj": 1.0386056699937725,
+        "duration_ps": 1034840000,
+        "cycles": 100066,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 103484,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 336,
+      "workload": "p2-seed07",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.23643936694134,
+          "q1": 272.9753675885149,
+          "q2": 223.65185909438884,
+          "q3": 197.76003774313725
+        },
+        "total_mw": 1003.6237037929824,
+        "energy_mj": 1.041289701396333,
+        "duration_ps": 1037530000,
+        "cycles": 100335,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 103753,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 337,
+      "workload": "p2-seed08",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2413937920355,
+          "q1": 272.9762985909474,
+          "q2": 223.67058237432505,
+          "q3": 197.76943691249474
+        },
+        "total_mw": 1003.6577116698027,
+        "energy_mj": 1.0442857758381963,
+        "duration_ps": 1040480000,
+        "cycles": 100630,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 104048,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 338,
+      "workload": "p2-seed09",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2384802366723,
+          "q1": 272.9699132323731,
+          "q2": 223.69172330945733,
+          "q3": 197.78319387114604
+        },
+        "total_mw": 1003.6833106496488,
+        "energy_mj": 1.0564168317911813,
+        "duration_ps": 1052540000,
+        "cycles": 101836,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 105254,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 339,
+      "workload": "p2-seed10",
+      "cand": {
+        "blocks_mw": {
+          "q0": 309.2934428859735,
+          "q1": 273.0599726346554,
+          "q2": 223.41852684621696,
+          "q3": 197.62360652384814
+        },
+        "total_mw": 1003.395548890694,
+        "energy_mj": 0.9172640749739168,
+        "duration_ps": 914160000,
+        "cycles": 87998,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 91416,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 660,
+      "workload": "p3-seed01",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.1615695049986,
+          "q1": 274.12507739063585,
+          "q2": 223.3811508776853,
+          "q3": 197.748571401462
+        },
+        "total_mw": 1005.4163691747817,
+        "energy_mj": 1.0291441954873064,
+        "duration_ps": 1023600000,
+        "cycles": 99007,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102360,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 661,
+      "workload": "p3-seed02",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.1708806862007,
+          "q1": 274.1180809898651,
+          "q2": 223.43014943180606,
+          "q3": 197.81015779881272
+        },
+        "total_mw": 1005.5292689066846,
+        "energy_mj": 1.028596110335404,
+        "duration_ps": 1022940000,
+        "cycles": 98941,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102294,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 662,
+      "workload": "p3-seed03",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.19357442710316,
+          "q1": 274.12165052373894,
+          "q2": 223.3945582411252,
+          "q3": 197.77227920712903
+        },
+        "total_mw": 1005.4820623990963,
+        "energy_mj": 1.025833019342054,
+        "duration_ps": 1020240000,
+        "cycles": 98671,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102024,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 663,
+      "workload": "p3-seed04",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.23280779481865,
+          "q1": 274.1303011353011,
+          "q2": 223.41426847560797,
+          "q3": 197.799838570063
+        },
+        "total_mw": 1005.5772159757908,
+        "energy_mj": 1.02637255280217,
+        "duration_ps": 1020680000,
+        "cycles": 98715,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102068,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 664,
+      "workload": "p3-seed05",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.22129557823064,
+          "q1": 274.1279475085321,
+          "q2": 223.39659208955706,
+          "q3": 197.77528913982675
+        },
+        "total_mw": 1005.5211243161466,
+        "energy_mj": 1.02579243018236,
+        "duration_ps": 1020160000,
+        "cycles": 98663,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102016,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 665,
+      "workload": "p3-seed06",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.15888576803263,
+          "q1": 274.1305621093489,
+          "q2": 223.380696377717,
+          "q3": 197.7843678323552
+        },
+        "total_mw": 1005.4545120874537,
+        "energy_mj": 1.027473965902169,
+        "duration_ps": 1021900000,
+        "cycles": 98837,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102190,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 666,
+      "workload": "p3-seed07",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.1751189606148,
+          "q1": 274.1440162208164,
+          "q2": 223.37736970803232,
+          "q3": 197.75730356923304
+        },
+        "total_mw": 1005.4538084586966,
+        "energy_mj": 1.0262465932176223,
+        "duration_ps": 1020680000,
+        "cycles": 98715,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102068,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 667,
+      "workload": "p3-seed08",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.1807819039095,
+          "q1": 274.14133447018685,
+          "q2": 223.42205447785088,
+          "q3": 197.78735164436512
+        },
+        "total_mw": 1005.5315224963124,
+        "energy_mj": 1.0256220423157887,
+        "duration_ps": 1019980000,
+        "cycles": 98645,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 101998,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 668,
+      "workload": "p3-seed09",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.2068219523062,
+          "q1": 274.12920363713056,
+          "q2": 223.43246293894484,
+          "q3": 197.80504285881764
+        },
+        "total_mw": 1005.5735313871992,
+        "energy_mj": 1.0263687920162865,
+        "duration_ps": 1020680000,
+        "cycles": 98715,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102068,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    },
+    {
+      "ordinal": 669,
+      "workload": "p3-seed10",
+      "cand": {
+        "blocks_mw": {
+          "q0": 310.2014322867035,
+          "q1": 274.104361407808,
+          "q2": 223.3801114925882,
+          "q3": 197.74716319807342
+        },
+        "total_mw": 1005.4330683851731,
+        "energy_mj": 1.02761292187375,
+        "duration_ps": 1022060000,
+        "cycles": 98853,
+        "annotation_percent": {
+          "q0": 97.71324848489989,
+          "q1": 96.34469337286782,
+          "q2": 97.65532390112284,
+          "q3": 97.64417655862394
+        },
+        "unannotated_pins": {
+          "q0": 10784,
+          "q1": 17900,
+          "q2": 8881,
+          "q3": 11491
+        },
+        "replay_checked_cycles": 102206,
+        "replay_mismatched_cycles": 0,
+        "replay_races": 0,
+        "output_matches_golden": true
+      }
+    }
+  ]
+}

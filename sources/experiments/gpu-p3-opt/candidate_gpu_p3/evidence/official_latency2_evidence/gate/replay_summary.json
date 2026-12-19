@@ -1,0 +1,2356 @@
+{
+  "schema": "gpu-latency2-gate-replay-summary-v1",
+  "traces": "official latency-2 raw boundary (activity_lat2_traces)",
+  "engine": "/mnt/e/planA_gate_lat2_full/gatesim",
+  "program": "/mnt/e/planA_gate_lat2_full/program",
+  "program_summary": {
+    "top": "vortex_physical_top",
+    "nets": 767157,
+    "elements": 658708,
+    "flops": 105416,
+    "macros": 37,
+    "macro_instances": [
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q0_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q1_inst/core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro",
+        "model": "vortex_sp_64x128_w8"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[10].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[11].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[12].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[13].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[14].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[15].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[8].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[9].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro",
+        "model": "vortex_sp_32x256_w1"
+      },
+      {
+        "name": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro",
+        "model": "vortex_dp_80x64_w4"
+      },
+      {
+        "name": "vortex_physical_top_q3_inst/core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[0].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "vortex_physical_top_q3_inst/core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[1].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "vortex_physical_top_q3_inst/core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[2].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+        "model": "vortex_sp_32x1024_w4"
+      },
+      {
+        "name": "vortex_physical_top_q3_inst/core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[3].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro",
+        "model": "vortex_sp_32x1024_w4"
+      }
+    ],
+    "instances_simulated": 533907,
+    "physical_only_cells": {},
+    "max_level": 82,
+    "undriven_nets": 0,
+    "undriven_examples": [],
+    "ports": {
+      "busy_o": {
+        "direction": "output",
+        "width": 1
+      },
+      "clk_i": {
+        "direction": "input",
+        "width": 1
+      },
+      "host_cmd_ready_o": {
+        "direction": "output",
+        "width": 1
+      },
+      "host_cmd_valid_i": {
+        "direction": "input",
+        "width": 1
+      },
+      "host_rsp_error_o": {
+        "direction": "output",
+        "width": 1
+      },
+      "host_rsp_ready_i": {
+        "direction": "input",
+        "width": 1
+      },
+      "host_rsp_valid_o": {
+        "direction": "output",
+        "width": 1
+      },
+      "rst_ni": {
+        "direction": "input",
+        "width": 1
+      },
+      "host_cmd_addr_i": {
+        "direction": "input",
+        "width": 12
+      },
+      "host_cmd_data_i": {
+        "direction": "input",
+        "width": 32
+      },
+      "host_cmd_kind_i": {
+        "direction": "input",
+        "width": 2
+      },
+      "host_rsp_data_o": {
+        "direction": "output",
+        "width": 32
+      },
+      "mem_req_addr_o": {
+        "direction": "output",
+        "width": 52
+      },
+      "mem_req_byteen_o": {
+        "direction": "output",
+        "width": 128
+      },
+      "mem_req_data_o": {
+        "direction": "output",
+        "width": 1024
+      },
+      "mem_req_ready_i": {
+        "direction": "input",
+        "width": 2
+      },
+      "mem_req_rw_o": {
+        "direction": "output",
+        "width": 2
+      },
+      "mem_req_tag_o": {
+        "direction": "output",
+        "width": 20
+      },
+      "mem_req_valid_o": {
+        "direction": "output",
+        "width": 2
+      },
+      "mem_rsp_data_i": {
+        "direction": "input",
+        "width": 1024
+      },
+      "mem_rsp_error_i": {
+        "direction": "input",
+        "width": 2
+      },
+      "mem_rsp_ready_o": {
+        "direction": "output",
+        "width": 2
+      },
+      "mem_rsp_tag_i": {
+        "direction": "input",
+        "width": 20
+      },
+      "mem_rsp_valid_i": {
+        "direction": "input",
+        "width": 2
+      }
+    }
+  },
+  "port_adaptation": {
+    "reason": "integration wrapper SV ports [0:1] were flattened to descending [1:0] in the physical top netlist; trace bits are swapped for the six 2-bit memory handshake vectors so RTL/port semantics match",
+    "ports": [
+      "mem_req_valid_o",
+      "mem_req_ready_i",
+      "mem_req_rw_o",
+      "mem_rsp_valid_i",
+      "mem_rsp_error_i",
+      "mem_rsp_ready_o"
+    ],
+    "qualification_rule": "gpu_rule_lat2"
+  },
+  "results": [
+    {
+      "which": "base",
+      "ordinal": 0,
+      "cycles": 99118,
+      "checked_cycles": 99110,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 432.6,
+      "duration_ps": 991100000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48256,
+        48384,
+        15744,
+        15680,
+        15744,
+        48544,
+        15808,
+        0
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/base/runs/0000-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays_base3/base-0000/port-trace.adapted.txt",
+      "trace_sha256": "de87c54050afd748546a17b2b575c58cdc537fd6bf4f24795e92c89926366ce9",
+      "adapted_trace_sha256": "232b59e3b90fa8bae3833102d084be1a01913cb08211b82d3120dd88272e4eeb",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/base-0000/replay_record.json"
+    },
+    {
+      "which": "base",
+      "ordinal": 330,
+      "cycles": 106341,
+      "checked_cycles": 106333,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 469.0,
+      "duration_ps": 1063330000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48608,
+        48448,
+        48448,
+        48608,
+        48544,
+        48640,
+        15808,
+        15776
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/base/runs/0330-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays_base3/base-0330/port-trace.adapted.txt",
+      "trace_sha256": "9967811a80a5c0d75158d389f44fa6683ccbbc765f33e85440b785a808a217f4",
+      "adapted_trace_sha256": "b7ac99651e0ca49d2712b1b70449177184fc5ecf9e064ae64083f0a93376462c",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/base-0330/replay_record.json"
+    },
+    {
+      "which": "base",
+      "ordinal": 660,
+      "cycles": 197822,
+      "checked_cycles": 197814,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 763.9,
+      "duration_ps": 1978140000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48753,
+        48420,
+        15541,
+        16086,
+        15933,
+        48467,
+        48839,
+        48877,
+        15682,
+        48724,
+        48756,
+        15969,
+        15804,
+        15545,
+        48587,
+        16028
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/base/runs/0660-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays_base3/base-0660/port-trace.adapted.txt",
+      "trace_sha256": "69e69933e0c07e19c52f15c00462cff5eb2c1f34667e667b0bbd61b79635a0ef",
+      "adapted_trace_sha256": "0e987643b4242c1ec9722e55522f1deabc722d71fb3094a2fd445c39c41a29e9",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/base-0660/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 0,
+      "cycles": 97401,
+      "checked_cycles": 97393,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 308.8,
+      "duration_ps": 973930000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48256,
+        48384,
+        15744,
+        15680,
+        15744,
+        48544,
+        15808,
+        0
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0000-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0000/port-trace.adapted.txt",
+      "trace_sha256": "705d6c8a39324cc3d8b38844d682d2308fced6f2f50f229efa1c02b861f1bbd5",
+      "adapted_trace_sha256": "336e2ce1d5099122b0ebdc9bb64b4aa02d7443e7c82125eb1d3c5e9d840e3fb0",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0000/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 1,
+      "cycles": 103127,
+      "checked_cycles": 103119,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 319.0,
+      "duration_ps": 1031190000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48608,
+        15488,
+        48384,
+        48576,
+        48544,
+        48256,
+        15680,
+        15680
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0001-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0001/port-trace.adapted.txt",
+      "trace_sha256": "a535ac31a067676589d03b220759646a82fa7206d31e25afbde47e491d562ef1",
+      "adapted_trace_sha256": "111e7f125bd74643a8adec5e4d79f3738dee7f94557d71554c1ea393e23a5dfa",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0001/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 2,
+      "cycles": 103127,
+      "checked_cycles": 103119,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 319.5,
+      "duration_ps": 1031190000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15680,
+        15776,
+        48608,
+        15488,
+        15616,
+        15680,
+        48256,
+        15808
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0002-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0002/port-trace.adapted.txt",
+      "trace_sha256": "325b6c8dbfd15dcfee3d61656b7bf188cfbb7671b2d1d652649a3820d93fa560",
+      "adapted_trace_sha256": "eada78b3d010037745847ed8d772ea628dce7742e9b551d0d708eca69c125de8",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0002/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 3,
+      "cycles": 104628,
+      "checked_cycles": 104620,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 334.7,
+      "duration_ps": 1046200000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48448,
+        48608,
+        15680,
+        48608,
+        48576,
+        15840,
+        48512,
+        48608
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0003-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0003/port-trace.adapted.txt",
+      "trace_sha256": "c0216c798fe11af02f74801659852c60364220788d45fba8ec6a25dfded921e0",
+      "adapted_trace_sha256": "b940f4b0af51cff0a27fce5d0f87d5a47765dbcc5438c80fef9635efe15b553a",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0003/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 4,
+      "cycles": 98017,
+      "checked_cycles": 98009,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 320.8,
+      "duration_ps": 980090000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15840,
+        48512,
+        48448,
+        0,
+        15488,
+        48544,
+        48640,
+        48512
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0004-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0004/port-trace.adapted.txt",
+      "trace_sha256": "58634907eeb06f736b8da88dcd8ca216dfca6bf3d7fb4c54c9fcf8adb4414f1d",
+      "adapted_trace_sha256": "c1c56bea80562a50d77318c0a6577e34ead16b039822a31e8e5db27a6235627f",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0004/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 5,
+      "cycles": 97427,
+      "checked_cycles": 97419,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 314.7,
+      "duration_ps": 974190000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15488,
+        0,
+        48640,
+        15840,
+        48640,
+        48256,
+        15744,
+        48256
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0005-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0005/port-trace.adapted.txt",
+      "trace_sha256": "32733a8350ec643ad789db2a72c8003a694a0e56d5298a0a16a213d1a67d27b9",
+      "adapted_trace_sha256": "5c4d0bcce84e1f206cd5c03a29085329ae75c40ee77a5250c06effaac395d9fb",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0005/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 6,
+      "cycles": 102537,
+      "checked_cycles": 102529,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 329.8,
+      "duration_ps": 1025290000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48544,
+        15744,
+        15616,
+        48256,
+        48256,
+        15680,
+        15488,
+        15616
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0006-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0006/port-trace.adapted.txt",
+      "trace_sha256": "f64df004eda0dc195debb311d771ed75fc88e28eafc5d588aa6d875d6c8736ad",
+      "adapted_trace_sha256": "ca657667b005cc7bb7c2c8f2acda67e7626bfd74ae5b86dd07a13b33b6b6d5b2",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0006/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 7,
+      "cycles": 104602,
+      "checked_cycles": 104594,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 344.7,
+      "duration_ps": 1045940000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15776,
+        15840,
+        48448,
+        15808,
+        15808,
+        15808,
+        48448,
+        15776
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0007-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0007/port-trace.adapted.txt",
+      "trace_sha256": "21631d0a1d955141dd966542cbb7aeb47fb8b1f9768e13081bf5e1ebc6019222",
+      "adapted_trace_sha256": "c5f744035fbdc0baab0c9a5cc6bd4cd28f175fedf31b2b2ab457b4560cb80b31",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0007/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 8,
+      "cycles": 104333,
+      "checked_cycles": 104325,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 342.8,
+      "duration_ps": 1043250000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48256,
+        48544,
+        15840,
+        48448,
+        48384,
+        48576,
+        48576,
+        48640
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0008-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0008/port-trace.adapted.txt",
+      "trace_sha256": "2e7a537c09f7ff18488169102719289d1057bca03af6fa743ff5cd50b9292aba",
+      "adapted_trace_sha256": "918463542a92d6f8b73a99c699e38553cc61f3233031766ae8cf64f4caa0397f",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0008/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 9,
+      "cycles": 104012,
+      "checked_cycles": 104004,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 341.5,
+      "duration_ps": 1040040000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48608,
+        48256,
+        15616,
+        15744,
+        15776,
+        48384,
+        15808,
+        48544
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0009-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0009/port-trace.adapted.txt",
+      "trace_sha256": "b34f86cf100b770b4a9059fe8cdd77229527def51fcc788d6eef416d959f58c3",
+      "adapted_trace_sha256": "a52abc8d3999b1f0404c6686f17de2d3ed39deea6654faef9e530ed88d02bf3d",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0009/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 330,
+      "cycles": 104646,
+      "checked_cycles": 104638,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 326.7,
+      "duration_ps": 1046380000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48608,
+        48448,
+        48448,
+        48608,
+        48544,
+        48640,
+        15808,
+        15776
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0330-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0330/port-trace.adapted.txt",
+      "trace_sha256": "a29a4d62b60de686fb1f833d71b057c306c57f66459b6f4f4d47f97859f026e9",
+      "adapted_trace_sha256": "1a974c45c5b26148c86c1ed15959e06248516c6f8592b42987c593e17c01ef6f",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0330/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 331,
+      "cycles": 104056,
+      "checked_cycles": 104048,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 343.0,
+      "duration_ps": 1040480000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15840,
+        48384,
+        15808,
+        48448,
+        48576,
+        15808,
+        48512,
+        48448
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0331-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0331/port-trace.adapted.txt",
+      "trace_sha256": "3cf2356959b1f41342d86bebd55350417c83ff1e6a45463f894627db3e8eb0bf",
+      "adapted_trace_sha256": "3a072edfb71a33c5c997d6141bff1968771bd5c1af457eddf852700800626e2e",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0331/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 332,
+      "cycles": 96855,
+      "checked_cycles": 96847,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 319.1,
+      "duration_ps": 968470000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15776,
+        48256,
+        0,
+        15488,
+        48608,
+        15744,
+        15680,
+        15744
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0332-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0332/port-trace.adapted.txt",
+      "trace_sha256": "c7d24ea6d89e0abad5ac2a30954f7312420bfe5b0f578f2f35545eabc4f5b7eb",
+      "adapted_trace_sha256": "dcc0d897ce438fa57c52a9b3ebbe72a57ce90aaf0c1351e43e0ba0fd0942e21c",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0332/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 333,
+      "cycles": 97766,
+      "checked_cycles": 97758,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 309.4,
+      "duration_ps": 977580000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15680,
+        0,
+        48608,
+        15808,
+        48608,
+        15616,
+        48608,
+        48512
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0333-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0333/port-trace.adapted.txt",
+      "trace_sha256": "1aff192a5b5d9fd27bba63c19b89fb83755003e55e72995e16e2e19bf28e67d0",
+      "adapted_trace_sha256": "5afb47493f161dc3ceae39562061d4208f2fac17915f5af0921aee14ef221cfb",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0333/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 334,
+      "cycles": 96586,
+      "checked_cycles": 96578,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 309.1,
+      "duration_ps": 965780000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15488,
+        15488,
+        15616,
+        48576,
+        48640,
+        0,
+        48256,
+        15744
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0334-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0334/port-trace.adapted.txt",
+      "trace_sha256": "cd16ff939dc36efa904afa978efc20ab8a0b4149de11b24fd1ce74d1508c6a33",
+      "adapted_trace_sha256": "6e0c4ffc8b2661a247ae571a895872566739b65f03fc6b0900b3e4eb81635531",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0334/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 335,
+      "cycles": 103492,
+      "checked_cycles": 103484,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 376.5,
+      "duration_ps": 1034840000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48256,
+        15616,
+        48512,
+        48384,
+        15840,
+        48384,
+        15808,
+        48544
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0335-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0335/port-trace.adapted.txt",
+      "trace_sha256": "1a45c1f8679c751973b9ca9f4b58089597d63f2abb263846b8e93df35a1dc4e1",
+      "adapted_trace_sha256": "01664a3a1ac4fbca06bdbf651c0eb6826476a90f492630fc225a9a15238465cc",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0335/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 336,
+      "cycles": 103761,
+      "checked_cycles": 103753,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 389.5,
+      "duration_ps": 1037530000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48448,
+        15680,
+        15776,
+        15680,
+        15840,
+        48512,
+        48512,
+        15680
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0336-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0336/port-trace.adapted.txt",
+      "trace_sha256": "fe7f1d234b98b3bd4a0e7fa7dc1b4d0b9baf195d11cba44e626a1cfbc954caa3",
+      "adapted_trace_sha256": "8c4044d1eacd1705f29d0af3f7ac99a0beb9d01334fd05580964adb373eb06f4",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0336/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 337,
+      "cycles": 104056,
+      "checked_cycles": 104048,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 394.3,
+      "duration_ps": 1040480000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48544,
+        15744,
+        48256,
+        15840,
+        15808,
+        48576,
+        15680,
+        48544
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0337-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0337/port-trace.adapted.txt",
+      "trace_sha256": "c4fc378392aa5ce57aa9c3f15607cdc70212d681293b240a20008174e7c916db",
+      "adapted_trace_sha256": "140a947c5bfe798d6c5f220d3c6e7e842de3bea3d104e2f396f3d1bc0a3ced7d",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0337/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 338,
+      "cycles": 105262,
+      "checked_cycles": 105254,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 421.7,
+      "duration_ps": 1052540000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48608,
+        15776,
+        48640,
+        48512,
+        15776,
+        48640,
+        48608,
+        15680
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0338-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0338/port-trace.adapted.txt",
+      "trace_sha256": "d09cdcc31a5cfb748ce5f21221d3280a225e7764ac99d045da7cb77ebf0b6281",
+      "adapted_trace_sha256": "78c23f59298449f1b04e5add14e4f4b3452a8a8dd025cebc4b8f3c9908686f1f",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0338/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 339,
+      "cycles": 91424,
+      "checked_cycles": 91416,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 383.4,
+      "duration_ps": 914160000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15840,
+        15808,
+        15616,
+        0,
+        15776,
+        15808,
+        0,
+        48576
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0339-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0339/port-trace.adapted.txt",
+      "trace_sha256": "d082c6a84a4161d4c6e87525926eff1d84c4eed4990467edc06f23d7ff9f87fa",
+      "adapted_trace_sha256": "004efbd019cab535f5ca42f67c2ea8698dbd1365fb0c67baa35ebd56a2cd9a43",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0339/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 660,
+      "cycles": 102368,
+      "checked_cycles": 102360,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 432.5,
+      "duration_ps": 1023600000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48753,
+        48420,
+        15541,
+        16086,
+        15933,
+        48467,
+        48839,
+        48877,
+        15682,
+        48724,
+        48756,
+        15969,
+        15804,
+        15545,
+        48587,
+        16028
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0660-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0660/port-trace.adapted.txt",
+      "trace_sha256": "bcb687ecc55fcb31079b6b09542ac7894f3dc22f96bedc31fe865a4f9d50a9ac",
+      "adapted_trace_sha256": "fa868ee0db50b577f3090ca6cbee965218741a26797222e9ce4ea41be04bde31",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0660/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 661,
+      "cycles": 102302,
+      "checked_cycles": 102294,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 437.2,
+      "duration_ps": 1022940000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48612,
+        15771,
+        15852,
+        48763,
+        48430,
+        15929,
+        48526,
+        15216,
+        48553,
+        15768,
+        47712,
+        48517,
+        15922,
+        15788,
+        15742,
+        15527
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0661-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0661/port-trace.adapted.txt",
+      "trace_sha256": "03831b6fb9f2a2d34ac82143c5cddf80d03171c0ba3d83a3818f7d50a33a7d93",
+      "adapted_trace_sha256": "1607c4d9bee880e66ff036daacf8c17b4ea3eabd18b05bc0e16c20a0d015758c",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0661/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 662,
+      "cycles": 102032,
+      "checked_cycles": 102024,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 430.4,
+      "duration_ps": 1020240000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15756,
+        48400,
+        48596,
+        48505,
+        48600,
+        15719,
+        48274,
+        15548,
+        15656,
+        15838,
+        48088,
+        48429,
+        48435,
+        15998,
+        48240,
+        15798
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0662-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0662/port-trace.adapted.txt",
+      "trace_sha256": "22eb400227fa04fe6ea91536361f3b0f70a370b58204e1213c45b43aaf5cc59e",
+      "adapted_trace_sha256": "e8147b4e5f0571b489585542ff2c2cbc5b9d31beb92326a55c74bac95bf17858",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0662/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 663,
+      "cycles": 102076,
+      "checked_cycles": 102068,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 355.5,
+      "duration_ps": 1020680000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15534,
+        48412,
+        48458,
+        15452,
+        15542,
+        15664,
+        15704,
+        48486,
+        48529,
+        15597,
+        48472,
+        48337,
+        14592,
+        15624,
+        48533,
+        15416
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0663-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0663/port-trace.adapted.txt",
+      "trace_sha256": "ec9b94ec6bfbaffa6df40b03267a4fe720699219c8a8e9824a6c295e8e947525",
+      "adapted_trace_sha256": "67a9a64a6ad74717055bcc6f74da21de4470151c7bcdfe312840ef7e3dd04043",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0663/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 664,
+      "cycles": 102024,
+      "checked_cycles": 102016,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 361.9,
+      "duration_ps": 1020160000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15598,
+        15865,
+        16001,
+        15410,
+        48630,
+        48769,
+        48782,
+        15986,
+        48664,
+        48369,
+        15939,
+        15800,
+        48516,
+        48696,
+        48643,
+        48694
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0664-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0664/port-trace.adapted.txt",
+      "trace_sha256": "09f84039e8397c3ff747621ac4f81d38942c5176bad321d28c72e26e85f4ee53",
+      "adapted_trace_sha256": "0002df891ded868cfd99e0dc8c2812fcaf6e4756d8f6b407995f335545643bea",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0664/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 665,
+      "cycles": 102198,
+      "checked_cycles": 102190,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 359.0,
+      "duration_ps": 1021900000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15855,
+        48289,
+        48460,
+        47776,
+        15684,
+        15946,
+        16014,
+        48400,
+        16000,
+        48358,
+        15732,
+        15923,
+        48702,
+        48564,
+        48756,
+        15874
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0665-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0665/port-trace.adapted.txt",
+      "trace_sha256": "1d751a954d8fe6b32a4b617f53eda180463a0b7d5d02d04a5e72af111b380e31",
+      "adapted_trace_sha256": "977ecf07118e8d7a4d6e5ebfc80d1f98a80054a33e2ce1b37118df6179b92cdb",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0665/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 666,
+      "cycles": 102076,
+      "checked_cycles": 102068,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 360.8,
+      "duration_ps": 1020680000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48697,
+        48781,
+        15926,
+        15889,
+        15390,
+        48649,
+        15580,
+        48663,
+        48784,
+        15994,
+        48381,
+        48617,
+        15883,
+        48665,
+        48660,
+        15950
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0666-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0666/port-trace.adapted.txt",
+      "trace_sha256": "e3f70580aab56624cbbcdc946bfbc1715ff5bec44ced587107012b5ae5f592bf",
+      "adapted_trace_sha256": "21a85eeb59b7e2b03af06701e7b74dfc8a03a060d335fb84f5c5b8fc08ddde7c",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0666/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 667,
+      "cycles": 102006,
+      "checked_cycles": 101998,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 313.6,
+      "duration_ps": 1019980000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15488,
+        15647,
+        15710,
+        48496,
+        48355,
+        15648,
+        48422,
+        48572,
+        15591,
+        15763,
+        48396,
+        48337,
+        48304,
+        15517,
+        15792,
+        15861
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0667-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0667/port-trace.adapted.txt",
+      "trace_sha256": "40991e57fc5c87cab3cacc2b637e35d33d1d5ecc093c0e945c81a114897ce2c2",
+      "adapted_trace_sha256": "42df39aa8a7aae14b1af70c7ed1d482c1c9e398e0043ea3f9fc3fe3f2211077b",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0667/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 668,
+      "cycles": 102076,
+      "checked_cycles": 102068,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 310.9,
+      "duration_ps": 1020680000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        15864,
+        15766,
+        48574,
+        15732,
+        15764,
+        48518,
+        15410,
+        48430,
+        15410,
+        48726,
+        15592,
+        48024,
+        15807,
+        15816,
+        48465,
+        48333
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0668-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0668/port-trace.adapted.txt",
+      "trace_sha256": "0f41c11b94ddcdd66a3a772244e29743aa517174be2e25315f4156274dcaf68e",
+      "adapted_trace_sha256": "2235a16ba381942514cb882e0ed984ae4b3557f6aa6c160d18845e619d082ce7",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0668/replay_record.json"
+    },
+    {
+      "which": "cand",
+      "ordinal": 669,
+      "cycles": 102214,
+      "checked_cycles": 102206,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "seconds": 306.2,
+      "duration_ps": 1022060000,
+      "outputs_match_golden": true,
+      "output_bits": [
+        48334,
+        15564,
+        48340,
+        48620,
+        48684,
+        48186,
+        15634,
+        15818,
+        15673,
+        15883,
+        48577,
+        48660,
+        15696,
+        15780,
+        48623,
+        48582
+      ],
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0669-c0/port-trace.txt",
+      "adapted_trace": "/mnt/e/planA_gate_lat2_full/replays/cand-0669/port-trace.adapted.txt",
+      "trace_sha256": "1e765eb130afb3e47a62a04efb58c0d390c1875007fdcbe024ced8ac8acec9dc",
+      "adapted_trace_sha256": "ccb358ae5f119a0801e0ab36d4492fb89dcb95622efc01010243f1cbc453b50e",
+      "stripped_ports": [],
+      "port_bit_swaps": [
+        {
+          "port": "mem_req_ready_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_valid_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_error_i",
+          "direction": "I",
+          "width": 2
+        },
+        {
+          "port": "mem_req_valid_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_req_rw_o",
+          "direction": "O",
+          "width": 2
+        },
+        {
+          "port": "mem_rsp_ready_o",
+          "direction": "O",
+          "width": 2
+        }
+      ],
+      "mapping_note": "ascending [0:1] SV ports flattened to descending [1:0] in top netlist",
+      "replay_record": "/mnt/e/planA_gate_lat2_full/replays/cand-0669/replay_record.json"
+    }
+  ],
+  "counts": {
+    "total": 33,
+    "baseline": 3,
+    "candidate": 30,
+    "mismatched_cycles": 0,
+    "races": 0,
+    "all_outputs_match_golden": true
+  }
+}

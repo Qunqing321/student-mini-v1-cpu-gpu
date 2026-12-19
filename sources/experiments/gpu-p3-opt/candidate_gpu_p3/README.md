@@ -2,24 +2,31 @@
 
 Status: **HOLD** (staged for evidence integration; central `release.json` /
 `data/candidates.json` are intentionally not modified while gates are open).
+Latest evidence update: **2026-12-19 official latency-2 full-chip re-signoff**.
 
 This directory is a read-only staging copy of the candidate evidence produced in
 `D:\student-mini-v1-gpu-resign` (source workspace). It makes the GPU candidate
 and re-sign-off evidence available inside the course repository without
 changing any existing baseline or release status:
 
-- `report/GPU_REPORT.md` — full GPU re-sign-off and P3 optimization report.
+- `report/GPU_REPORT.md` — full GPU re-sign-off and P3 optimization report
+  (latest 2026-12-19 official latency-2 section at top; Dec-15 latency-3
+  results kept as historical diagnostics).
 - `report/SIGNOFF.md`, `report/STATUS.md` — physical/timing/power sign-off and
   current blockers.
 - `source/` — software-only candidate device sources (`student_mini.cu`,
   `platform_full.cu`, `student_mini_native_nano.c`, headers). Hardware is
   unchanged (no RTL/netlist/ISA change).
 - `evidence/` — copied measured summary JSONs (1000-record RTL boards, Nano
-  SimX/RTL summaries, 30-workload candidate block power, gate-power evidence,
-  hand calculations, version/evidence map).
+  SimX/RTL summaries, hand calculations, version/evidence map).
+- `evidence/official_latency2_evidence/` — latest 2026-12-19 official
+  latency-2 evidence: route/STA completions, full-chip STA report/log, gate
+  replay summary for 30 candidate + 3 baseline exact samples, and block power
+  summaries.
 - `results.json` — staged summary with explicit gates and residual HOLDS.
 - `evidence_manifest.json` — source paths, bytes and SHA-256 for every copied
   staging file.
+- `verify_staging.py` — verifies the manifest and explicit HOLD gates.
 
 ## Measured highlights (from copied evidence)
 
@@ -29,24 +36,25 @@ changing any existing baseline or release status:
 - Nano full 12 frozen questions on RTL: 12/12 exact tokens and BF16 state,
   geometric-mean cycle speedup **1.396825x (+39.68%)**; SimX 12/12 exact
   (1.3948x).
-- Candidate gate-level block power on 30 packaged workloads: all 30 candidate
-  replays exact (0 mismatched cycles/races, 100% block annotation); block energy
-  **51.819608 -> 38.962494 mJ (-24.811%)**, average block power
-  **1178.764 -> 1178.696 mW (-0.006%)**, top-level excluded.
-- Final promoted physical views: q0..q3/top route DRC 0/antenna 0 and full-chip
-  10 ns STA setup +0.048 ns / hold +0.022 ns; baseline final-view 30-workload
-  power 1179.81 mW vs 1263.79 packaged baseline (-6.64%).
+- Latest 2026-12-19 official latency-2 physical views: top/q0..q3
+  `PLATFORM_PHYSICAL_ROUTE_STAGE_PASS`, DRC 0, antenna 0; full-chip 10 ns STA
+  **setup +0.020 ns / hold +0.055 ns**, `GPU_FULLCHIP_SIGNOFF_PASS`.
+- Latest official latency-2 gate replay: candidate **30/30** + baseline **3/3**
+  exact, 0 mismatched cycles, 0 races, outputs match golden.
+- Latest official latency-2 block power (q0..q3 only): 30-workload candidate
+  average **1004.229098 mW**, total block energy **30.611542 mJ**; paired3
+  energy delta **-24.498%**, power +0.029%; top-level excluded.
 
 ## Residual HOLDS (not waived)
 
-1. Full 1000 x2 post-route netlist replay and official latency-2 vs physical
-   latency-3 q2 equivalence remain HOLD; sample gate replays (8/8
-   baseline+candidate spot records plus 30/30 candidate power workloads) are
-   exact but are not a substitute for the full netlist replay.
-2. Top-level physical netlist lost all 13,498 `top_port_buf` cells due to a
-   `.Y` vs `.X` pin-name bug; top-level/full-chip gate power remains HOLD
-   (block-only power is measured).
-3. Gate-level Nano token replay remains HOLD (RTL and SimX 12/12 exact are
-   supporting evidence only).
-4. Central promotion/release remains HOLD until these items and the CPU routed
-   gate evidence complete; do not mark PROMOTE.
+1. Official latency-2 final views **full 1000 x2 gate-level replay not run**;
+   exact samples are 30 candidate + 3 baseline only and are not a substitute
+   for the full netlist replay.
+2. **Gate-level Nano full 12-session replay not run**; only q00 first
+   6000-cycle prefix exact (`checked=5992`, `mismatched=0`, `races=0`).
+   RTL/SimX 12/12 exact are supporting evidence only.
+3. Top-level/glue and full-chip total power not measured; block-only q0..q3
+   power is reported.
+4. Old Dec-15 latency-3 / old physical-view results are historical diagnostics
+   superseded by the official latency-2 re-signoff.
+5. Central promotion/release remains HOLD; do not mark PROMOTE.

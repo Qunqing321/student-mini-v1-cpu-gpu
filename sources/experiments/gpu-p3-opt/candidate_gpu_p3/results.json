@@ -86,23 +86,58 @@
     "candidate_block_energy_delta_percent": -24.811291823899918,
     "candidate_block_average_power_delta_percent": -0.005773170881917533
   },
+  "latest_update": {
+    "date": "2026-12-19",
+    "kind": "official-latency-2-re-signoff",
+    "report": "report/GPU_REPORT.md (section 2026-12-19)",
+    "evidence_dir": "evidence/official_latency2_evidence/",
+    "physical_signoff": {
+      "status": "GPU_FULLCHIP_SIGNOFF_PASS",
+      "setup_wns_ns": 0.020,
+      "hold_wns_ns": 0.055,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "drc": 0,
+      "antenna": 0,
+      "top_macros": 4,
+      "top_connected_signal_pins": 16442,
+      "completion": "evidence/official_latency2_evidence/completions/fullchip_sta.json"
+    },
+    "gate_replay_official_latency2": {
+      "candidate_exact": 30,
+      "baseline_exact": 3,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "all_outputs_match_golden": true,
+      "summary": "evidence/official_latency2_evidence/gate/replay_summary.json"
+    },
+    "block_power_official_latency2": {
+      "candidate_30_workloads_avg_block_power_mw": 1004.229098,
+      "candidate_30_workloads_total_block_energy_mj": 30.611542,
+      "paired3_energy_delta_percent": -24.498,
+      "paired3_power_delta_percent": 0.029,
+      "scope": "q0..q3 blocks only; top-level/full-chip total power not measured"
+    }
+  },
   "gates": {
     "candidate_rtl_records_1000": true,
     "candidate_nano_12_sessions_rtl": true,
     "candidate_gate_level_samples_exact": true,
     "candidate_block_power_30": true,
+    "candidate_official_latency2_resignoff": true,
     "candidate_full_postroute_replay_1000": false,
     "candidate_gate_level_nano": false,
-    "candidate_top_netlist_buffers_complete": false,
+    "candidate_top_level_power": false,
     "promote": false
   },
   "holds": [
-    "full 1000x2 post-route netlist replay and official latency-2 vs physical latency-3 q2 equivalence remain HOLD",
-    "top-level physical netlist lost 13,498 top_port_buf cells (.Y vs .X pin-name bug); top-level/full-chip power HOLD",
-    "gate-level Nano token replay HOLD",
+    "official latency-2 final views full 1000x2 gate-level replay not run; exact samples are 30 candidate + 3 baseline",
+    "gate-level Nano full 12-session replay not run; only q00 first 6000-cycle prefix exact (checked=5992, mismatched=0, races=0)",
+    "top-level/glue and full-chip total power not measured; block-only q0..q3 power is reported",
+    "old Dec-15 latency-3 / old physical-view results are historical diagnostics superseded by the official latency-2 re-signoff",
     "candidate release/promotion remains HOLD; central release.json/data/candidates.json not modified"
   ],
   "evidence_manifest": "evidence_manifest.json",
   "report": "report/GPU_REPORT.md",
-  "note": "Staging package copied read-only from D:/student-mini-v1-gpu-resign for future integration; all residual HOLDS remain explicit."
+  "note": "Staging package copied read-only from D:/student-mini-v1-gpu-resign for future integration; updated 2026-12-19 with official latency-2 re-signoff evidence; all residual HOLDS remain explicit."
 }

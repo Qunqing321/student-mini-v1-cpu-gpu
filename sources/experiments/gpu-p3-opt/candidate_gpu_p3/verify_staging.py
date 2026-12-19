@@ -17,9 +17,9 @@ for rel, rec in manifest['files'].items():
     if sha(p)!=rec['sha256']: errs.append('sha mismatch '+rel)
     if p.stat().st_size!=rec['bytes']: errs.append('size mismatch '+rel)
 g=results.get('gates',{})
-for k in ('candidate_rtl_records_1000','candidate_nano_12_sessions_rtl','candidate_gate_level_samples_exact','candidate_block_power_30'):
+for k in ('candidate_rtl_records_1000','candidate_nano_12_sessions_rtl','candidate_gate_level_samples_exact','candidate_block_power_30','candidate_official_latency2_resignoff'):
     if g.get(k) is not True: errs.append('expected measured gate true: '+k)
-for k in ('candidate_full_postroute_replay_1000','candidate_gate_level_nano','candidate_top_netlist_buffers_complete','promote'):
+for k in ('candidate_full_postroute_replay_1000','candidate_gate_level_nano','candidate_top_level_power','promote'):
     if g.get(k) is not False: errs.append('expected HOLD gate false: '+k)
 if results.get('status')!='HOLD': errs.append('staging status must stay HOLD')
 print(json.dumps({'files_checked':len(manifest['files']),'errors':errs,'status':'PASS' if not errs else 'FAIL'},indent=2))
