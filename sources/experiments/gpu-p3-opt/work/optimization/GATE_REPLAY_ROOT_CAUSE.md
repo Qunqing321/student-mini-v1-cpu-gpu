@@ -1,4 +1,11 @@
-# GPU post-route gate replay, latency mismatch and candidate block power
+# GPU post-route gate replay, latency mismatch and candidate block power (historical diagnostic, superseded)
+
+> **Historical note (2026-12-19):** this document records the earlier
+> 2026-12-15 latency-3 / old-ECO-view diagnostics that were superseded by the
+> official latency-2 full-chip re-sign-off.  Current results and conclusions
+> are in `GPU_REPORT.md`, `SIGNOFF.md`, `STATUS.md` and
+> `work/optimization/official_latency2_evidence/`.  The numbers below are kept
+> only for traceability of the old root-cause investigation.
 
 All numbers below are measured in `D:\student-mini-v1-gpu-resign`; protected source/build trees were not modified.
 

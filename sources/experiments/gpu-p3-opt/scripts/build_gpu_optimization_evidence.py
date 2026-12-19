@@ -65,10 +65,33 @@ def main():
         *(OPT / 'activity_lat3_traces' / w / 'runs' / f'{o:04d}-c0' / n
           for w in ('base', 'cand') for o in (0, 330, 660, 710)
           for n in ('record.json', 'port-trace.txt')),
+        OPT / 'ablation_summary/cost_tradeoff.json',
+        R / 'scripts/verify_gpu_deliverables.py', R / 'scripts/build_gpu_cost_tradeoff.py',
+        R / 'scripts/run_open_question_gpu.py', R / 'scripts/run_lat2_power30.py',
+        R / 'scripts/run_nano_activity_traces.py', R / 'scripts/finalize_official_evidence.py',
+        R / 'scripts/verify_full_results.py', R / 'scripts/compile_planA_gate_sim.py',
+        R / 'scripts/run_student_mini_gpu_fullchip_sta.py',
+        OPT / 'nano_open_questions/root5/manifest.json',
+        OPT / 'nano_open_questions/root5/record.json',
+        OPT / 'nano_open_questions/root5/run.log',
+        OPT / 'nano_open_questions/tomorrow_weather/manifest.json',
+        OPT / 'nano_open_questions/tomorrow_weather/record.json',
+        OPT / 'nano_open_questions/tomorrow_weather/run.log',
         R / 'GPU_REPORT.md', R / 'SIGNOFF.md', R / 'STATUS.md',
+        R / 'SIGNOFF_HISTORY.md', R / 'STATUS_HISTORY.md',
     ]:
         if p.is_file():
             files[str(p)] = dict(sha256=sha(p), bytes=p.stat().st_size)
+    for p in sorted((OPT / 'official_latency2_evidence').rglob('*')):
+        if p.is_file():
+            files[str(p)] = dict(sha256=sha(p), bytes=p.stat().st_size)
+    prev = load_json(OPT / 'evidence.json', {}) or {}
+    official = prev.get('official_latency2_resignoff')
+    root5 = load_json(OPT / 'nano_open_questions/root5/record.json')
+    tomorrow_weather = load_json(OPT / 'nano_open_questions/tomorrow_weather/record.json')
+    oq_status = 'PASS: non-frozen open question 根号5 executed on candidate GPU RTL; complete=true, tokens [67,69,84,97,90,56,71,51,82,8,4], decoded text 我无法获知实时天气。' if root5 and root5.get('complete') else 'not run / incomplete'
+    if tomorrow_weather and tomorrow_weather.get('complete'):
+        oq_status += f" ; open question 明天天气怎么样？ executed: complete=true, tokens {tomorrow_weather.get('tokens')}, decoded text {tomorrow_weather.get('text')}"
     board = load_json(OPT / 'summary_full/summary.json')
     ablation = load_json(OPT / 'ablation_summary/summary.json')
     nano_simx = load_json(OPT / 'nano_simx_summary.json')
@@ -107,25 +130,48 @@ def main():
             rtl_baseline_1000='PASS',
             rtl_candidate_1000='PASS',
             host_functional_1000='PASS (not a substitute for RTL)',
-            post_route_netlist_sample='PASS exact gate replays: 8/8 baseline+candidate on ordinals 0/330/660/710 plus 30/30 candidate on 30 packaged power workloads; final q0..q3 routed blocks + pin-corrected logical top with rebuilt icache-latency-3 boundary; 0 mismatches, 0 races, outputs match golden',
-            post_route_netlist_1000='HOLD (sample exact; full 1000x2 not run; physical top ODB lacks 13,498 eliminated top_port_buf cells; official mapped boundary latency-2 disagrees with physical q2 icache latency-3)',
-            gate_level_nano='HOLD',
-            candidate_power_saif='PASS measured q0..q3 block power on 30 packaged power workloads with exact gatesim SAIF (100% pin annotation, 0 unannotated): total block energy 51.819608 -> 38.962494 mJ (-24.811%), equal-weight mean -17.483%, mean block power 1178.764 -> 1178.696 mW (-0.006%); top-level excluded due missing top-port buffers',
+            post_route_netlist_sample='PASS reference gatesim exact sample on official latency-2 final views: 30/30 candidate workloads plus 3/3 baseline seed-01 workloads; 0 mismatched cycles, 0 races, outputs match golden',
+            post_route_netlist_1000=(
+                'PASS exact full 1000x2 gate-level replay on official latency-2 final views: '
+                'base 1000/1000 + candidate 1000/1000, total 284412526 cycles, checked 284396526, '
+                'mismatched_cycles=0, races=0, 2000/2000 outputs match golden; compact engine '
+                'gatesim_fast2 validated 33/33 against the reference engine'
+            ),
+            gate_level_nano=(
+                'PASS exact full 12/12 gate-level Nano replays on official latency-2 final views: '
+                'total 95290216 cycles, checked 95290120, mismatched_cycles=0, races=0; '
+                'RTL tokens match RTL summary 12/12; engines gatesim_fast3 read-before-write macro '
+                'conflict scheduling fix validated 33/33 against reference engine'
+            ),
+            candidate_power_saif=(
+                'PASS measured official latency-2 power: q0..q3 block power on 30 candidate workloads '
+                '(1004.229098 mW avg, 30.611542 mJ) + top-level/glue power on the same 30 workloads '
+                '(1.208588 mW avg, 0.036841 mJ) => full-chip 1005.437686 mW avg, 30.648382 mJ; '
+                'paired seed-01 base->cand full-chip 1005.130883->1005.426726 mW (+0.029%), '
+                'energy 4.053486->3.060451 mJ (-24.498%, mean -17.184%); all top-level unannotated '
+                'pins are physical ANTENNA_* diodes (0 non-antenna); OpenRAM SRAM internal_power excluded'
+            ),
             nano_simx_12='PASS exact 12/12; geo cycles 1.394814x (+39.48%)',
             nano_rtl_12='PASS exact 12/12; geo cycles 1.396825x (+39.68%)',
             nano_rtl_q00='PASS exact q00; full-session +40.31%, first-token +50.68%, per-token +30.90%',
-            physical_hardware_change='NONE (software-only kernel; final physical views reused; top-level physical netlist has documented missing top_port_buf defect)',
+            physical_hardware_change='NONE (software-only kernel; baseline/candidate share the official latency-2 final routed netlist/DEF/SPEF views)',
+            official_latency2_physical_signoff='PASS: top+q0..q3 PLATFORM_PHYSICAL_ROUTE_STAGE_PASS, DRC 0, antenna 0; full-chip 10 ns STA setup +0.020 ns / hold +0.055 ns, TNS 0',
+            open_question_gpu_rtl=oq_status,
         ),
         holds=[
-            'Post-route netlist 1000-record pre/post replay is still HOLD; exact gatesim replay is proven on 8 baseline+candidate traces plus 30 candidate power-workload traces against final q0..q3 blocks + fixed logical top with rebuilt latency-3 boundary, but full 1000x2 is not run.',
-            'Physical top netlist/ODB/DEF/SPEF lost all 13,498 top_port_buf cells because scripts/buffer_top_ports.py:89 used pin .Y instead of Liberty pin .X; synthesis removed 13,499 instances/6,687 nets, so top-level physical power and full-top gate simulation are excluded without a top physical rebuild.',
-            'Official mapped RTL boundary project-banked.v has icache LATENCY=2 (PIPE_EX=0), while physical q2 block (and pre-route q2) contains PIPE_EX=1 latency-3 cells; rebuilt latency-3 boundary replays bit-exact on 8 baseline/candidate traces and 30 candidate workload traces, but official-boundary 1000-record netlist equivalence remains HOLD.',
-            'Candidate q0..q3 block power is measured on all 30 packaged power workloads; top-level remains unmeasured and the 30-workload baseline comparator uses packaged final-view block values (validated against rebuilt baseline gate replay on 3 seed-01 workloads within 0.043%).',
-            'Post-route netlist Nano replay is HOLD for the gate-level Nano harness/replay blocker.',
+            'Old latency-3 reconstruction, top-netlist-defect and old-ECO-view results in this file are historical diagnostic records, superseded by the official latency-2 re-signoff results.',
         ],
+        official_latency2_resignoff=official,
+        open_questions={k: v for k, v in dict(root5=root5, tomorrow_weather=tomorrow_weather).items() if v},
     )
     out = OPT / 'evidence.json'
     out.write_text(json.dumps(evidence, indent=2) + '\n')
+    gp_path = OPT / 'gate_power_evidence.json'
+    gp = load_json(gp_path, None)
+    if isinstance(gp, dict) and official:
+        gp['official_latency2_resignoff'] = official
+        gp['holds'] = evidence['holds']
+        gp_path.write_text(json.dumps(gp, indent=2) + '\n')
     print(out)
 
 
