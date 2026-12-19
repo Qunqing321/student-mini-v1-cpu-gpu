@@ -99,7 +99,7 @@ def main():
                 op = g['case']['operator']
                 ratios[op].append(ratio)
                 ratios['all'].append(ratio)
-        per['final_candidate_on_subset'] = dict(
+        per['final_candidate_1000'] = dict(
             n=len(ratios['all']),
             exact_pass=cand_ok,
             exact_fail=cand_fail,

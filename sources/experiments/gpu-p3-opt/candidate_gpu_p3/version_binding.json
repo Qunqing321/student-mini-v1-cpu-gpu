@@ -378,8 +378,8 @@
     },
     "ablation_full_1000_summary": {
       "path": "evidence/ablation_full_summary/summary.json",
-      "bytes": 1943,
-      "sha256": "9100c57cde3d5656abb50c7cf21294d1f9f39740c436344c23199ad72cc1b4bf"
+      "bytes": 1938,
+      "sha256": "f2242c8d7d144bcd04e8ff101063b862f727ffaeb47415fb18c5a059f911ef1e"
     },
     "variant_power_subset": {
       "path": "evidence/variant_power/subset_power_summary.json",

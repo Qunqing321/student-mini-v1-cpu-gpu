@@ -5,6 +5,30 @@ This directory is a staging copy of the candidate and re-sign-off evidence produ
 `D:\student-mini-v1-gpu-resign`; the central baseline `release.json` / `data/candidates.json`
 are intentionally left untouched.
 
+## Latest results at a glance (2026-12-19)
+
+- **Status:** `PROMOTE`; `release-entry.json`, `results.json`, `version_binding.json` bound.
+- **Full 1000-record ablation:** 4 single-define variants each **1000/1000 exact**:
+  `scale_only` +13.165%, `q22_only` +6.384%, `route_only` +2.415%,
+  `runtime_inline` +0.128%; final candidate +25.741% (P3 +86.269%).
+  Evidence: `evidence/ablation_full_summary/summary.json` (+`.jsonl`/`.csv`).
+- **Measured SAIF power trade-off subset:** ordinal 660 (base/scale_only/q22_only/
+  runtime_inline/cand) and route-zero 710 (base/route_only/cand), q0..q3 blocks,
+  8/8 exact: `evidence/variant_power/subset_power_summary.json`.
+- **Official 1000?2 gate replay:** baseline 1000/1000 + candidate 1000/1000 = 2000/2000 exact.
+- **Nano gate replay:** 12/12 exact; RTL 12/12 exact (+39.68% geo cycles).
+- **Full-chip STA:** setup +0.020 ns / hold +0.055 ns, TNS 0, DRC 0, antenna 0.
+- **Raw evidence:** `evidence/raw/` (per-record RTL board/Nano records/logs);
+  **logs:** `evidence/logs/` (`official_reproduce_20261219.log` EXIT=0, original
+  `production_full_replay.log` 2000/2000, `production_nano_full.log` 12/12 skipped=0,
+  power logs, `activity_lat2_traces_complete_summary.json` 2000/2000);
+  **scripts:** `scripts/` (532 files); one-click: `one_click_reproduce_gpu.sh`
+  and repository-root `reproduce_latest.sh`.
+- **A3.2 disclosure:** `root5` returned the weather template ???????????? for
+  ?5 ? answer is off-topic; per checklist A3.2 = **0/1** (A3.3/A3.4 remain supported).
+- **Verify:** `python verify_staging.py` (4759 files) and
+  `python scripts/verify_gpu_deliverables_staged.py` (83/83 checks).
+
 ## Contents
 
 - `report/GPU_REPORT.md` — full GPU re-sign-off and P3 optimization report (2026-12-19

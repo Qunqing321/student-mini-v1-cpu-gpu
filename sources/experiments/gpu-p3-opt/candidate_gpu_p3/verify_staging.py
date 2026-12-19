@@ -167,13 +167,14 @@ except Exception as e:
 # late closure evidence checks: full 1000 ablation, measured variant power, logs
 try:
     full = load('evidence/ablation_full_summary/summary.json')
-    for key in ['scale_only', 'q22_only', 'route_only', 'runtime_inline', 'final_candidate_on_subset']:
+    final_key = 'final_candidate_1000' if 'final_candidate_1000' in full else 'final_candidate_on_subset'
+    for key in ['scale_only', 'q22_only', 'route_only', 'runtime_inline', final_key]:
         v = full.get(key, {})
         if not (v.get('n') == 1000 and v.get('exact_pass') == 1000 and not v.get('exact_fail')):
             errs.append('full ablation summary not 1000/1000 exact: ' + key)
     if abs(full['scale_only']['all_gain_pct'] - 13.164727198133841) > 1e-6:
         errs.append('full ablation scale_only gain mismatch')
-    if abs(full['final_candidate_on_subset']['all_gain_pct'] - 25.741001196156923) > 1e-6:
+    if abs(full[final_key]['all_gain_pct'] - 25.741001196156923) > 1e-6:
         errs.append('full ablation final candidate gain mismatch')
 except Exception as e:
     errs.append('full ablation summary invalid: %s' % e)

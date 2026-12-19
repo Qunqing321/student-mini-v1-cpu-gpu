@@ -90,7 +90,7 @@ checklist (`清单-个人-设计与分析.md`) and the software-only P3 candidat
 | Protocol MINI-31/32/33 (baseline RTL multi-class) | **PASS**：90/90；candidate RTL board 的 protocol records（class 0）全部 exact | `inputs/sources/build/student-mini/gpu-protocol-results/*/completion.json`；`work/optimization/summary_full/` |
 | RTL boards, baseline vs candidate, 1000 records | **PASS exact**：两板均 1000/1000；整体 geo cycle **+25.74%**，P3 **+86.27%** | `work/optimization/summary_full/summary.json` |
 | Nano SimX / RTL, 12 frozen questions | **PASS exact 12/12**：SimX geo cycle **+39.48%**；RTL geo cycle **+39.68%**（132,751,799→95,244,669 cycles） | `work/optimization/nano_simx_summary.json`、`nano_rtl_summary.json`、`nano_rtl_q00_summary.json` |
-| Open question GPU RTL runs「根号5」/「明天天气怎么样？」(A3.2/A3.5) | **PASS**：非冻结开放问题在 candidate GPU RTL 实跑完成，tokens/文本/完整日志与哈希已记录；两题 RTL 端口 trace 均完成 post-route gate replay exact（0 mismatched/0 races） | `work/optimization/nano_open_questions/root5/record.json`、`tomorrow_weather/record.json`、`open_question_gate_summary.json` |
+| Open question GPU RTL runs???5?/??????????(A3.2/A3.5) | **A3.5 PASS; A3.2 = 0/1**????? candidate GPU RTL ??????? tokens/??/??/???? post-route gate replay exact?0 mismatched/0 races?????? A3.2????5?????????????????????????? A3.2 ? 0/1????????????????A3.3 ????A3.4 ???? | `work/optimization/nano_open_questions/root5/record.json`?`tomorrow_weather/record.json`?`open_question_gate_summary.json` |
 | Host functional pre-check (1000 records) | **PASS** 1000/1000（supporting only，不作为 RTL/门级替代证据） | `work/optimization/host_verify_base.log`、`host_verify_p3fast.log` |
 
 The candidate `GPU-P3-A1-fast-rne-route-zero` is **software-only** (device kernel source, no RTL/netlist
@@ -1184,7 +1184,7 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | A2.3 layout/illegal input | PASS | section 2.1; 1000/1000 exact both RTL and full gate replay |
 | A2.4 protocol/recovery | PASS | section 2.1; class-0 boards 1000/1000; baseline multi-class protocol 90/90; full gate replay 2000/2000 exact |
 | A3.1 12 frozen questions | PASS | section 2.2; SimX 12/12 exact; full RTL 12/12 exact; gate-level 12/12 exact; `nano_*_summary.json`; `official_latency2_evidence/nano/` |
-| A3.2 open question behavior | PASS | section 2.2; non-frozen open questions「根号5」and「明天天气怎么样？」 GPU RTL runs complete with recorded tokens/log/hashes (`.../root5/record.json`, `.../tomorrow_weather/record.json`); frozen 12 questions token records preserved |
+| A3.2 open question behavior | **0/1 (off-topic)** | section 2.2: non-frozen questions???5?and??????????were executed and logged (`.../root5/record.json`, `.../tomorrow_weather/record.json`); root5 returned the weather template ?????????? for ?5 (off-topic/not a reasonable answer, so A3.2 = 0/1 per checklist); tomorrow_weather fallback is reasonable; A3.3 no fabrication and A3.4 explanation remain supported |
 | A3.3 no fabrication | PASS | section 2.2; trained 256-token model outputs stored in logs; open question root5 record |
 | A3.4 explain why | PASS in this report | section 2.2 architecture/training explanation and open-question fallback explanation |
 | A3.5 real execution RTL + post-route netlist | PASS | RTL 12/12 exact + gate-level Nano 12/12 exact on official latency-2 final views (`gatesim_fast3`); open questions `root5`/`tomorrow_weather` also RTL + post-route gate replay exact; §2.2/§3.5; `official_latency2_evidence/nano/`, `nano_open_questions/open_question_gate_summary.json` |

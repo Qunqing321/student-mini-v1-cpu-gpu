@@ -51,7 +51,7 @@
     "p3_ratio": 1.0030566903901879,
     "all_ratio": 1.0012802167841786
   },
-  "final_candidate_on_subset": {
+  "final_candidate_1000": {
     "n": 1000,
     "exact_pass": 1000,
     "exact_fail": [],
