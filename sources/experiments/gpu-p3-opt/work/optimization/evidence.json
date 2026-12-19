@@ -97,8 +97,8 @@
       "bytes": 4302
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_rtl_q00_summary.json": {
-      "sha256": "552fa7eaafa8b767cf1bba2900ff0019350ede40bc84bb86fe90eb7d280e24de",
-      "bytes": 2712
+      "sha256": "f61aa6fffbac44a0e4170a4414a30dec12bff63bf44b490c54282c2024360722",
+      "bytes": 2644
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc.json": {
       "sha256": "5da8013850bbd63771bc79948081bc498a1b738e60bbd04374dd4cf2f3828610",
@@ -577,8 +577,8 @@
       "bytes": 3385
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/verify_gpu_deliverables.py": {
-      "sha256": "ea47dff219be26c808287106e8cea90fb05e8fc798657ffb8a27a68f256cbfd0",
-      "bytes": 20512
+      "sha256": "5f6d95c00374bf692054484dc84e33ea9860d920af75444987a9ba3d56944a17",
+      "bytes": 22165
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/build_gpu_cost_tradeoff.py": {
       "sha256": "4e2edaef8a889d1ff6a813ad69108328812f18d59a6b280c4b137be176145b22",
@@ -693,16 +693,16 @@
       "bytes": 2082106
     },
     "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md": {
-      "sha256": "c5dccb594376db3ae0059016057d8ecafdb74a22284d0031223f886a6fc3ecf5",
-      "bytes": 98779
+      "sha256": "53af44af6033cf89670d013c79288f1ee29235397ea0e20a134123315d8f16fe",
+      "bytes": 100391
     },
     "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md": {
-      "sha256": "568d8925b97b8eaab802d5e5f8da4222ca587cc13f3177e5d8aae75c682f4068",
-      "bytes": 15908
+      "sha256": "ab8aa578c19ecdfeee2f26ab40130b6dd35e783bb6696aa56c0afce4ea1666a2",
+      "bytes": 16044
     },
     "/mnt/d/student-mini-v1-gpu-resign/STATUS.md": {
-      "sha256": "ff99f2fb71c388d0c562b09d60ccbf37b4b369d9b6f838871daec561bbd087c3",
-      "bytes": 12595
+      "sha256": "2b0ae098e2c6e91733ad11552007930aaddb9709f80ed3704a66f6a9a9cbdfd6",
+      "bytes": 12878
     },
     "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF_HISTORY.md": {
       "sha256": "c6fd19d7c21aeece2393a93f1312360318e0e0a2400a9a2e662291549e7c7421",
@@ -823,6 +823,26 @@
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_summary.json": {
       "sha256": "036e9f70802d333eb2b574108ccd14342a9627db4d663b66f7095d1fc7b1f0a5",
       "bytes": 34715
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/open_question_gate_summary.json": {
+      "sha256": "a1a6e9065464799002494f81839ddeb6fb1f389358b3a7b7ccfc5abfa189e594",
+      "bytes": 1769
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/gate_replay/replay_record.json": {
+      "sha256": "06bebb6ca862dc6e6115231339b3491ffa2dcbda89e3124705f6f7961c761b2a",
+      "bytes": 5818
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/gate_replay/gatesim.json": {
+      "sha256": "9cbba814ec13540b330c20dc74fee55603905eb4f83bc54159055a89bf814c61",
+      "bytes": 1011
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/replay_record.json": {
+      "sha256": "4f7029b4969a946084f800c2fb2937009aa70d065da4a39d826aaf47e343a684",
+      "bytes": 5927
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/gatesim.json": {
+      "sha256": "aefcba0cc10a5fd4b7e5c42edcfa680426058ae8a7eeaf30a8a17ff94e0a4fba",
+      "bytes": 1015
     }
   },
   "board": {
@@ -1387,8 +1407,8 @@
     ]
   },
   "nano_rtl_q00": {
-    "baseline_log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_timing/baseline_q00_rtl.log",
-    "candidate_log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_timing/candidate_q00_rtl.log",
+    "baseline_log": "work/optimization/nano_timing/baseline_q00_rtl.log",
+    "candidate_log": "work/optimization/nano_timing/candidate_q00_rtl.log",
     "exact_tokens": true,
     "exact_token_state": true,
     "exact_complete": true,
@@ -5026,5 +5046,72 @@
       "log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/run.log",
       "log_sha256": "3f5eeed7317f353b6dc810989a27960962078d3fd59ef8ea76cd07c20eff2263"
     }
+  },
+  "open_questions_gate_replay": {
+    "schema": "gpu-open-question-gate-replay-summary-v1",
+    "questions": [
+      "root5",
+      "tomorrow_weather"
+    ],
+    "engine": "/mnt/e/planA_gate_lat2_full/gatesim_fast3",
+    "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+    "program": "/mnt/e/planA_gate_lat2_full/program",
+    "all_exact": true,
+    "total_cycles": 23910038,
+    "total_checked_cycles": 23910022,
+    "total_mismatched_cycles": 0,
+    "total_races": 0,
+    "rows": [
+      {
+        "name": "root5",
+        "question": "\u6839\u53f75",
+        "exact": true,
+        "cycles": 10548674,
+        "checked_cycles": 10548666,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "rtl_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "tokens_match_rtl": true,
+        "source_trace_sha256": "d7d6a8a7bf01032550704dbb4fc32566e237ef9dd92c8731b323291655182c63",
+        "replay_record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/gate_replay/replay_record.json"
+      },
+      {
+        "name": "tomorrow_weather",
+        "question": "\u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
+        "exact": true,
+        "cycles": 13361364,
+        "checked_cycles": 13361356,
+        "mismatched_cycles": 0,
+        "races": 0,
+        "rtl_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "tokens_match_rtl": true,
+        "source_trace_sha256": "4fdd21423c2cd81e76c8dcab01800a930a49ee20f1be33a8aee7fc316bd22f22",
+        "replay_record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/replay_record.json"
+      }
+    ]
   }
 }

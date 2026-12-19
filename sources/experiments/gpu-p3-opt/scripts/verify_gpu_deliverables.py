@@ -276,6 +276,10 @@ def main() -> int:
               str(st.get('gate_level_nano', '')).startswith('PASS'))
         check('evidence.json holds only historical note',
               len(ev.get('holds', [])) == 1 and 'historical diagnostic' in ev['holds'][0])
+        oqg_ev = ev.get('open_questions_gate_replay') or {}
+        if (OPT / 'nano_open_questions/open_question_gate_summary.json').is_file():
+            check('evidence.json open-question gate replay all_exact',
+                  oqg_ev.get('all_exact') is True and len(oqg_ev.get('rows', [])) == 2)
     gp = load(OPT / 'gate_power_evidence.json')
     if gp:
         check('gate_power_evidence official section and historical holds',
@@ -316,18 +320,37 @@ def main() -> int:
                   rec.get('tokens') == [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
                   str(rec.get('tokens')))
             check('open question tomorrow_weather non-empty decoded text', bool(rec.get('text')), str(rec.get('text')))
+            check('open question tomorrow_weather teardown disclosed if signal',
+                  rec.get('returncode') == 0 or bool(rec.get('teardown_note')))
             log = record_path(rec.get('log', ''))
             img = record_path(rec.get('image', ''))
             check('open question tomorrow_weather log/image hashes',
                   log.is_file() and img.is_file()
                   and sha256(log) == rec.get('log_sha256') and sha256(img) == rec.get('image_sha256'))
 
+    oqg_path = OPT / 'nano_open_questions/open_question_gate_summary.json'
+    if oqg_path.is_file():
+        oqg = load(oqg_path)
+        if oqg:
+            check('open-question post-route gate replay all exact',
+                  oqg.get('all_exact') is True and oqg.get('total_mismatched_cycles') == 0
+                  and oqg.get('total_races') == 0
+                  and all(r.get('exact') and r.get('tokens_match_rtl') for r in oqg.get('rows', [])),
+                  str({r.get('name'): (r.get('exact'), r.get('cycles'), r.get('checked_cycles')) for r in oqg.get('rows', [])}))
+            for r in oqg.get('rows', []):
+                rp = OPT / 'nano_open_questions' / r['name'] / 'gate_replay/replay_record.json'
+                gp2 = OPT / 'nano_open_questions' / r['name'] / 'gate_replay/gatesim.json'
+                check(f"open-question gate replay record {r['name']}",
+                      rp.is_file() and gp2.is_file()
+                      and load(gp2).get('mismatched_cycles') == 0 and load(gp2).get('races') == 0)
+
     # 10. Report / signoff documentation consistency
     for rel, needles in [
         ('GPU_REPORT.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000',
                            '12/12', '11,344', 'GPU_FULLCHIP_SIGNOFF_PASS', '323.275917553',
                            '104.741397', '514.437176', '73.820 ps', '4.183 ns',
-                           '1.2221x', 'cleanroom_bootstrap.sh']),
+                           '1.2221x', 'cleanroom_bootstrap.sh'] +
+                          (['open_question_gate_summary.json'] if (OPT / 'nano_open_questions/open_question_gate_summary.json').is_file() else [])),
         ('SIGNOFF.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000', '12/12']),
         ('STATUS.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000', '12/12']),
     ]:

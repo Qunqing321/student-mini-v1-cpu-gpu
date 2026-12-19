@@ -84,7 +84,7 @@ inputs and were not modified.
 | Full-chip 功耗/能耗 | PASS：30 candidate 平均 **1005.437686 mW**、总 energy **30.648382 mJ**；配对3 power +0.029%、total energy −24.498%、mean −17.184% | `official_latency2_evidence/power/power_fullchip_summary.json` |
 | RTL board 1000 条 | PASS：baseline/candidate 均 1000/1000 exact；整体 geo cycle +25.74%，P3 +86.27% | `work/optimization/summary_full/summary.json` |
 | Nano SimX / RTL 12 题 | PASS：均 12/12 exact；RTL geo cycle +39.68%，SimX +39.48% | `work/optimization/nano_rtl_summary.json`、`nano_simx_summary.json` |
-| 开放问题 GPU RTL 实测 | PASS：非冻结问题「根号5」（及补充「明天天气怎么样？」）完成并记录 tokens/文本/日志/哈希；输出完整（`STUDENT_NATIVE_GPU_COMPLETE`、`status=0`、tokens、PERF），进程随后于 CHIP uninitialize teardown 以 signal 11 退出，已如实披露 | `work/optimization/nano_open_questions/root5/record.json`、`tomorrow_weather/record.json` |
+| 开放问题 GPU RTL 实测 | PASS：非冻结问题「根号5」（及补充「明天天气怎么样？」）完成并记录 tokens/文本/日志/哈希；输出完整（`STUDENT_NATIVE_GPU_COMPLETE`、`status=0`、tokens、PERF），进程随后于 CHIP uninitialize teardown 以 signal 11 退出，已如实披露；两题均已做 official latency-2 final-view 门级 replay，`exact=true`、0 mismatched/0 races | `work/optimization/nano_open_questions/root5/record.json`、`tomorrow_weather/record.json`、`open_question_gate_summary.json` |
 | 复现与证据一致性 | PASS：`scripts/reproduce_gpu_optimization.sh verify` / `official` 与 `scripts/verify_gpu_deliverables.py` | `GPU_REPORT.md` §1.3 |
 
 ## 工具链与环境

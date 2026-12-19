@@ -106,6 +106,7 @@ def main():
     official = prev.get('official_latency2_resignoff')
     root5 = load_json(OPT / 'nano_open_questions/root5/record.json')
     tomorrow_weather = load_json(OPT / 'nano_open_questions/tomorrow_weather/record.json')
+    oq_gate = load_json(OPT / 'nano_open_questions/open_question_gate_summary.json')
     oq_status = 'PASS: non-frozen open question 根号5 executed on candidate GPU RTL; complete=true, tokens [67,69,84,97,90,56,71,51,82,8,4], decoded text 我无法获知实时天气。' if root5 and root5.get('complete') else 'not run / incomplete'
     if tomorrow_weather and tomorrow_weather.get('complete'):
         oq_status += f" ; open question 明天天气怎么样？ executed: complete=true, tokens {tomorrow_weather.get('tokens')}, decoded text {tomorrow_weather.get('text')}"
@@ -180,6 +181,7 @@ def main():
         ],
         official_latency2_resignoff=official,
         open_questions={k: v for k, v in dict(root5=root5, tomorrow_weather=tomorrow_weather).items() if v},
+        open_questions_gate_replay=oq_gate,
     )
     out = OPT / 'evidence.json'
     out.write_text(json.dumps(evidence, indent=2) + '\n')
