@@ -51247,8 +51247,8 @@
     },
     "one_click_reproduce_gpu.sh": {
       "source": "staged:one_click_reproduce_gpu.sh",
-      "sha256": "4248dd0e73ac2ee4a28f4b0e4fe394f76e917f9a20bd6450389905aeecebb0c0",
-      "bytes": 6432
+      "sha256": "20a2cfe4ba3faab8c92a44087dd611b1089f28b40d151bd106b54bc025a2dd61",
+      "bytes": 6590
     },
     "release-entry.json": {
       "source": "generated: latest latency-2 GPU promotion record",
@@ -56722,8 +56722,8 @@
     },
     "scripts/gpu_offline_bundle.py": {
       "source": "staged:scripts/gpu_offline_bundle.py",
-      "sha256": "5b6602304aa45ebe02d46c9401291cec739e61408f88a8c658c267e0432cfe41",
-      "bytes": 15414
+      "sha256": "5e0f687e0bcbfaf86076363412ab2c2b68e3a89c1d6108f0bd33e4e8f0e1e6df",
+      "bytes": 15492
     },
     "evidence/b2_preregistration/prereg_scale_route_20261220.md": {
       "source": "staged:evidence/b2_preregistration/prereg_scale_route_20261220.md",

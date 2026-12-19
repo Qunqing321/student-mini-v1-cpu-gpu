@@ -87,6 +87,10 @@ if [ "$FULL_MODE" != "0" ]; then
     fi
     mkdir -p "$FULL_WS"
     "$PY" "$HERE/scripts/gpu_offline_bundle.py" hydrate --bundle "$BUNDLE" --dest "$FULL_WS"
+    if [ ! -d "$FULL_WS/candidate/gpu-p3" ]; then
+      mkdir -p "$FULL_WS/candidate/gpu-p3"
+      cp -f "$HERE/source/"* "$FULL_WS/candidate/gpu-p3/"
+    fi
     if [ ! -d "$FULL_WS/integration" ]; then mkdir -p "$FULL_WS/integration"; fi
   fi
   if [ ! -f "$FULL_WS/scripts/cleanroom_bootstrap.sh" ] || [ ! -f "$FULL_WS/work/optimization/inputs.bin" ]; then

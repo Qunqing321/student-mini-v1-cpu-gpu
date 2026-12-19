@@ -108,6 +108,7 @@ def add_rule_tree(ws: Path, rel: str, entries: dict, max_bytes: int | None = Non
 
 def collect(ws: Path) -> dict:
     entries: dict[str, Path] = {}
+    add_rule_tree(ws, 'candidate/gpu-p3', entries, max_bytes=2 * 1024 * 1024)
     for rid in RUN_IDS:
         add_rule_file(ws, f'work/runs/{rid}/completion.json', entries)
     for view in FINAL_VIEWS:
