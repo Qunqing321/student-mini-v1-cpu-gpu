@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-b2-preregistration-supplementary",
+  "status": "PREREGISTERED_BEFORE_BUILD_AND_RUN",
+  "created_local_date": "2026-12-20",
+  "candidate_id": "GPU-P3-A1-scale-route-prereg",
+  "note": "Supplementary prospective prediction for a new combination (FAST_SCALE + P3_ROUTE_ZERO); NOT a retroactive prediction for the 2026-12-15 main change.",
+  "source": {
+    "path": "source/student_mini.cu",
+    "sha256": "d27059868a37f55f276fab1f30d0ff1b84bac04098e45ebc26105233e1fc1a9a"
+  },
+  "defines": [
+    "COURSE_PROMOTION_GPU_FAST_SCALE=1",
+    "COURSE_PROMOTION_P3_ROUTE_ZERO=1"
+  ],
+  "harness": {
+    "input": "work/optimization/inputs.bin",
+    "input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "golden": "data/records/gpu.jsonl",
+    "counter_class": 0,
+    "one_case_per_process": true,
+    "workers": 5
+  },
+  "predictions": [
+    {
+      "ordinal": 0,
+      "case_id": "P1-MINI-01",
+      "seed": 1,
+      "baseline_cycles": 95699,
+      "predicted_cycles": 93827,
+      "tolerance_cycles": 300,
+      "predicted_range": [93527, 94127],
+      "basis": "scale_only=93827; P1 does not execute P3 route-zero branch",
+      "direction": "matches scale_only; clearly faster than baseline"
+    },
+    {
+      "ordinal": 330,
+      "case_id": "P2-MINI-01",
+      "seed": 1,
+      "baseline_cycles": 102922,
+      "predicted_cycles": 101043,
+      "tolerance_cycles": 350,
+      "predicted_range": [100693, 101393],
+      "basis": "scale_only=101043; P2 does not execute P3 route-zero branch",
+      "direction": "matches scale_only"
+    },
+    {
+      "ordinal": 660,
+      "case_id": "P3-MINI-01",
+      "seed": 1,
+      "baseline_cycles": 194453,
+      "predicted_cycles": 136609,
+      "tolerance_cycles": 1000,
+      "predicted_range": [135609, 137609],
+      "basis": "scale_only=136609; q22 remains generic division path; slower than final 99007",
+      "direction": "faster than baseline but slower than final candidate 99007"
+    },
+    {
+      "ordinal": 670,
+      "case_id": "P3-MINI-02",
+      "seed": 1,
+      "baseline_cycles": 360474,
+      "predicted_cycles": 245214,
+      "tolerance_cycles": 1500,
+      "predicted_range": [243714, 246714],
+      "basis": "scale_only=245214; q22 remains generic division path; slower than final 169978",
+      "direction": "faster than baseline but slower than final candidate 169978"
+    },
+    {
+      "ordinal": 710,
+      "case_id": "P3-MINI-06",
+      "seed": 1,
+      "baseline_cycles": 338625,
+      "predicted_cycles": 28200,
+      "tolerance_cycles": 400,
+      "predicted_range": [27800, 28600],
+      "basis": "route_only=28237, final=28084; route==0 early exit bypasses gate/up scale calls",
+      "direction": "close to route_only 28237 and final 28084"
+    }
+  ],
+  "predicted_sample_geomean_speedup": 1.9201851055597905,
+  "correctness_prediction": "5/5 complete, exit_code=0, status=OK, output bits/selected/primitive bit-exact vs golden"
+}
