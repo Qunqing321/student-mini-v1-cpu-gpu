@@ -5,6 +5,7 @@
 #   scripts/cleanroom_bootstrap.sh check       # validate pinned tools, inputs and final views
 #   scripts/cleanroom_bootstrap.sh bootstrap   # install/reconstruct missing pinned pieces, then validate
 #   scripts/cleanroom_bootstrap.sh all         # bootstrap + reproduce_gpu_optimization.sh official
+#   scripts/cleanroom_bootstrap.sh bootstrap --rebuild-physical   # rebuild top/q0..q3 ORFS views first (hours)
 #
 # Pinned dependency versions (see GPU_REPORT.md section 1.3):
 #   ORFS       https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts.git @ aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5
@@ -55,6 +56,14 @@ export PATH="/home/qunqing/cc-bin:/home/qunqing/hosttools/bin:$PATH"
 ORFS_COMMIT=aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5
 OPENRAM_COMMIT=b2b069ce119d1488cbe6883b2240bceb5c7ce29a
 PDK_VERSION=120b0bd69c745825a0b8b76f364043a1cd08bb6a
+YOSYS_VERSION=20261202
+YOSYS_URL=${OSS_CAD_SUITE_URL:-https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-02/oss-cad-suite-linux-x64-20261202.tgz}
+VORTEX_SRC_COMMIT=7fe19369587c087f902c3e2bc2add612aa910a95
+VORTEX_SRC_URL=${VORTEX_SRC_URL:-https://github.com/vortexgpgpu/vortex/archive/7fe19369587c087f902c3e2bc2add612aa910a95.tar.gz}
+VORTEX_PREBUILT_COMMIT=203a9ec5a05930e126338e4d411913844d861b35
+VORTEX_PREBUILT_URL=${VORTEX_PREBUILT_URL:-https://github.com/vortexgpgpu/vortex-toolchain-prebuilt/archive/203a9ec5a05930e126338e4d411913844d861b35.tar.gz}
+OPENROAD_DEB_SHA256=f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3
+MANIFEST_DIR="$R/scripts/cleanroom_manifests"
 FROZEN_SRC=${STUDENT_MINI_FROZEN_SRC:-/mnt/d/student-mini-v1-cpu-gpu}
 
 say() { echo "[cleanroom] $*"; }
@@ -112,34 +121,54 @@ ensure_openroad() {
   local openroad="$OPENROAD_DEB_DIR/usr/bin/openroad" sta="$OPENROAD_DEB_DIR/usr/bin/sta"
   if [ ! -x "$openroad" ] || [ ! -x "$sta" ]; then
     if [ "$MODE" = "check" ]; then die "OpenROAD/OpenSTA missing under $OPENROAD_DEB_DIR"; fi
-    if [ -n "${OPENROAD_DEB:-}" ] && [ -f "$OPENROAD_DEB" ]; then
-      say "extracting OpenROAD 26Q2 deb from $OPENROAD_DEB"
+    local deb=${OPENROAD_DEB:-}
+    if [ -z "$deb" ] && [ -f /home/qunqing/openroad.deb ]; then deb=/home/qunqing/openroad.deb; fi
+    if [ -z "$deb" ] && [ -n "${OPENROAD_DEB_URL:-}" ]; then
+      deb=/tmp/openroad.deb
+      say "downloading OpenROAD 26Q2-1164-g08f67ee5ec from $OPENROAD_DEB_URL"
+      curl -fL --retry 3 "$OPENROAD_DEB_URL" -o "$deb"
+    fi
+    if [ -n "$deb" ] && [ -f "$deb" ]; then
+      local got; got=$(sha256sum "$deb" | awk '{print $1}')
+      [ "$got" = "$OPENROAD_DEB_SHA256" ] || die "OpenROAD deb SHA-256 mismatch: got $got expected $OPENROAD_DEB_SHA256"
+      say "extracting verified OpenROAD 26Q2 deb from $deb"
       mkdir -p "$OPENROAD_DEB_DIR"
-      dpkg-deb -x "$OPENROAD_DEB" "$OPENROAD_DEB_DIR"
+      dpkg-deb -x "$deb" "$OPENROAD_DEB_DIR"
     else
-      die "OpenROAD 26Q2-1164-g08f67ee5ec not installed. Provide OPENROAD_DEB=/path/to/openroad.deb (and matching /home/qunqing/or-deps runtime libraries) then re-run bootstrap."
+      die "OpenROAD 26Q2-1164-g08f67ee5ec (sha256 $OPENROAD_DEB_SHA256) not installed. Provide OPENROAD_DEB=/path/to/openroad.deb or OPENROAD_DEB_URL=https://... then re-run bootstrap."
     fi
   fi
-  [ -d "$OR_DEPS_ROOT/usr/lib/x86_64-linux-gnu" ] || {
-    [ "$MODE" = "check" ] && die "OpenROAD runtime deps missing: $OR_DEPS_ROOT" || die "provide OpenROAD runtime dependency root at $OR_DEPS_ROOT (see scripts/env.sh LD_LIBRARY_PATH)"
-  }
-  say "OpenROAD/OpenSTA present under $OPENROAD_DEB_DIR"
+  if [ ! -d "$OR_DEPS_ROOT/usr/lib/x86_64-linux-gnu" ]; then
+    if [ "$MODE" = "check" ]; then die "OpenROAD runtime deps missing: $OR_DEPS_ROOT"; fi
+    say "OpenROAD runtime deps root missing; creating compatibility layout for system libraries"
+    mkdir -p "$OR_DEPS_ROOT/usr/lib/x86_64-linux-gnu" "$OR_DEPS_ROOT/usr/share/tcltk"
+    if [ -d /usr/share/tcltk/tcl8.6 ] && [ ! -e "$OR_DEPS_ROOT/usr/share/tcltk/tcl8.6" ]; then
+      ln -s /usr/share/tcltk/tcl8.6 "$OR_DEPS_ROOT/usr/share/tcltk/tcl8.6"
+    fi
+    say "ensure the OpenROAD deb runtime libraries (libtcl8.6, libqt5*, etc.) are installed via apt; see GPU_REPORT.md section 1.3"
+  fi
+  say "OpenROAD/OpenSTA present under $OPENROAD_DEB_DIR (OpenROAD sha256 pinned $OPENROAD_DEB_SHA256)"
 }
 
 ensure_yosys() {
   local yosys="$YOSYS_ROOT/bin/yosys"
   if [ ! -x "$yosys" ]; then
-    if [ "$MODE" = "check" ]; then die "Yosys 0.71 missing: $yosys"; fi
-    if [ -n "${OSS_CAD_SUITE_TARBALL:-}" ] && [ -f "$OSS_CAD_SUITE_TARBALL" ]; then
-      say "extracting oss-cad-suite from $OSS_CAD_SUITE_TARBALL"
-      mkdir -p "$YOSYS_ROOT"
-      tar -xJf "$OSS_CAD_SUITE_TARBALL" -C "$YOSYS_ROOT" --strip-components=1
-    else
-      die "Yosys 0.71+185 missing. Provide OSS_CAD_SUITE_TARBALL (YosysHQ oss-cad-suite-build release) or install at $YOSYS_ROOT."
+    if [ "$MODE" = "check" ]; then die "Yosys 0.71+185 (oss-cad-suite $YOSYS_VERSION) missing: $yosys"; fi
+    local tb=${OSS_CAD_SUITE_TARBALL:-}
+    if [ -z "$tb" ]; then
+      tb=/tmp/oss-cad-suite-$YOSYS_VERSION.tgz
+      say "downloading oss-cad-suite $YOSYS_VERSION from $YOSYS_URL"
+      curl -fL --retry 3 "$YOSYS_URL" -o "$tb"
     fi
+    [ -f "$tb" ] || die "OSS CAD Suite tarball not found: $tb"
+    say "extracting oss-cad-suite from $tb"
+    mkdir -p "$(dirname "$YOSYS_ROOT")"
+    tar -xzf "$tb" -C "$(dirname "$YOSYS_ROOT")"
+    [ -x "$yosys" ] || die "extracted archive did not provide $yosys"
   fi
+  [ "$(cat "$YOSYS_ROOT/VERSION" 2>/dev/null | tr -d '[:space:]')" = "$YOSYS_VERSION" ] || die "Yosys root version mismatch (expected $YOSYS_VERSION)"
   "$yosys" -V | head -1
-  say "Yosys OK"
+  say "Yosys OK (oss-cad-suite $YOSYS_VERSION)"
 }
 
 ensure_pdk() {
@@ -153,19 +182,69 @@ ensure_pdk() {
 }
 
 ensure_vortex_toolchain() {
-  [ -d "$R/third_party/vortex-src" ] || {
-    if [ -f "$R/third_party/vortex-src.tar.gz" ]; then tar -xzf "$R/third_party/vortex-src.tar.gz" -C "$R/third_party"; fi
-  }
-  [ -d "$R/third_party/vortex-src" ] || die "Vortex 3.0 source missing: third_party/vortex-src (pinned release tarball third_party/vortex-src.tar.gz)"
-  if [ -f "$R/third_party/download-lists/all-sha.txt" ] && [ -d "$R/third_party/toolchain-parts" ]; then
-    say "verifying Vortex v3.0.1 toolchain split parts (SHA-1 manifest)"
-    (cd "$R" && bash scripts/verify_parts.sh) | tee /tmp/vortex_parts_check.log
-    if [ "$MODE" = "bootstrap" ]; then bash "$R/scripts/assemble_toolchain.sh"; fi
-  else
-    [ "$MODE" = "check" ] && die "Vortex toolchain split parts/manifest missing under third_party/"
+  mkdir -p "$R/third_party"
+  if [ ! -d "$R/third_party/vortex-src" ]; then
+    if [ "$MODE" = "check" ]; then
+      die "Vortex 3.0 source missing: third_party/vortex-src (pinned commit $VORTEX_SRC_COMMIT)"
+    fi
+    if [ -f "$R/third_party/vortex-src.tar.gz" ]; then
+      tar -xzf "$R/third_party/vortex-src.tar.gz" -C "$R/third_party"
+    elif [ -d "$R/third_party/vortex-src" ]; then
+      :
+    else
+      say "downloading Vortex source commit $VORTEX_SRC_COMMIT"
+      tmp=$(mktemp -d)
+      curl -fL --retry 3 "$VORTEX_SRC_URL" -o "$tmp/src.tar.gz"
+      tar -xzf "$tmp/src.tar.gz" -C "$tmp"
+      srcroot=$(find "$tmp" -maxdepth 1 -mindepth 1 -type d | head -1)
+      mv "$srcroot" "$R/third_party/vortex-src"
+      rm -rf "$tmp"
+    fi
+  fi
+  [ -d "$R/third_party/vortex-src" ] || die "Vortex 3.0 source missing: third_party/vortex-src"
+  grep -q 'VORTEX_VERSION=3.0' "$R/third_party/vortex-src/VERSION" 2>/dev/null || die "unexpected Vortex source VERSION (expected VORTEX_VERSION=3.0 / TOOLCHAIN_REV=v3.0.1)"
+  mkdir -p "$R/third_party/download-lists"
+  for mf in all-sha.txt all.txt; do
+    if [ ! -f "$R/third_party/download-lists/$mf" ] && [ -f "$MANIFEST_DIR/$mf" ]; then
+      cp "$MANIFEST_DIR/$mf" "$R/third_party/download-lists/$mf"
+    fi
+  done
+  local manifest="$R/third_party/download-lists/all-sha.txt"
+  local sizemanifest="$R/third_party/download-lists/all.txt"
+  [ -f "$manifest" ] || die "Vortex toolchain SHA-1 manifest missing: $manifest"
+  local parts_dir="$R/third_party/toolchain-parts"
+  local missing_parts=0
+  while IFS='|' read -r rel _size; do
+    rel=${rel%$'\r'}; [ -z "$rel" ] && continue
+    [ -f "$parts_dir/$rel" ] || missing_parts=1
+  done < "$sizemanifest"
+  if [ "$missing_parts" = 1 ]; then
+    if [ "$MODE" = "check" ]; then die "Vortex toolchain split parts missing under $parts_dir (manifest $sizemanifest)"; fi
+    say "downloading Vortex prebuilt toolchain commit $VORTEX_PREBUILT_COMMIT"
+    tmp=$(mktemp -d)
+    curl -fL --retry 3 "$VORTEX_PREBUILT_URL" -o "$tmp/prebuilt.tar.gz"
+    tar -xzf "$tmp/prebuilt.tar.gz" -C "$tmp"
+    root=$(find "$tmp" -maxdepth 1 -mindepth 1 -type d | head -1)
+    while IFS='|' read -r rel size; do
+      rel=${rel%$'\r'}; size=${size%$'\r'}; [ -z "$rel" ] && continue
+      [ -f "$root/$rel" ] || die "prebuilt archive missing $rel"
+      [ "$(stat -c %s "$root/$rel")" = "$size" ] || die "size mismatch for $rel"
+      mkdir -p "$parts_dir/$(dirname "$rel")"
+      cp "$root/$rel" "$parts_dir/$rel"
+    done < "$sizemanifest"
+    rm -rf "$tmp"
+  fi
+  say "verifying Vortex v3.0.1 toolchain split parts (SHA-1 manifest)"
+  (cd "$R" && bash scripts/verify_parts.sh) | tee /tmp/vortex_parts_check.log
+  grep -q '^BAD ' /tmp/vortex_parts_check.log && die "Vortex toolchain part SHA-1 mismatch"
+  for pkg in verilator riscv32-gnu-toolchain llvm-vortex chipstar pocl mesa-vortex sv2v libc32 libcrt32 llvm-vortex-host; do
+    [ -e "$R/third_party/vortex-tools/$pkg" ] || [ "$MODE" = "bootstrap" ] || [ "$MODE" = "all" ] || die "missing toolchain component third_party/vortex-tools/$pkg (run bootstrap)"
+  done
+  if [ "$MODE" = "bootstrap" ] || [ "$MODE" = "all" ]; then
+    if [ ! -e "$R/third_party/vortex-tools/verilator/bin/verilator" ]; then bash "$R/scripts/assemble_toolchain.sh"; fi
   fi
   for pkg in verilator riscv32-gnu-toolchain llvm-vortex chipstar pocl mesa-vortex sv2v libc32 libcrt32 llvm-vortex-host; do
-    [ -e "$R/third_party/vortex-tools/$pkg" ] || die "missing toolchain component third_party/vortex-tools/$pkg (run bootstrap after supplying third_party/toolchain-parts)"
+    [ -e "$R/third_party/vortex-tools/$pkg" ] || die "missing toolchain component third_party/vortex-tools/$pkg after bootstrap"
   done
   if [ ! -e "$TOOLS_LINK" ]; then
     [ "$MODE" = "bootstrap" ] || die "missing symlink $TOOLS_LINK -> third_party/vortex-tools"
@@ -178,12 +257,7 @@ ensure_vortex_toolchain() {
   say "Vortex v3.0.1 toolchain OK"
 }
 
-ensure_inputs_and_views() {
-  [ -d "$R/candidate/gpu-p3" ] || die "candidate sources missing"
-  [ -f "$R/work/optimization/inputs.bin" ] || die "frozen input image missing: work/optimization/inputs.bin (copy from frozen deliverable tree)"
-  [ -d "$FROZEN_SRC" ] || die "read-only frozen source package missing: $FROZEN_SRC (required for golden gpu.jsonl and Nano model/images)"
-  [ -f "$FROZEN_SRC/data/records/gpu.jsonl" ] || die "golden records missing: $FROZEN_SRC/data/records/gpu.jsonl"
-  [ -f "$R/work/optimization/nano_inputs.json" ] || die "Nano frozen input manifest missing"
+verify_final_views() {
   for f in \
     work/runs/0bd83ac5a5f70e1306ddd7d01a3c11959801083c2fc5115b6f9e8c4e245a1905/completion.json \
     work/runs/d451f828f1b9c90801d9722a53eb3855a4eda0e236433f8c33dda3e16661818f/completion.json \
@@ -205,8 +279,22 @@ ensure_inputs_and_views() {
     [ "$name" = top ] || [ -f "$R/$view/6_final.odb" ] || die "missing $view/6_final.odb"
   done
   [ -f "$R/work/macros/out/vortex_dp_80x64_w4/vortex_dp_80x64_w4_TT_1p8V_25C.lib" ] || die "macro views missing under work/macros/out"
+  say "official latency-2 final views and macro views OK"
+}
+
+ensure_inputs_and_views() {
+  [ -d "$R/candidate/gpu-p3" ] || die "candidate sources missing"
+  [ -f "$R/work/optimization/inputs.bin" ] || die "frozen input image missing: work/optimization/inputs.bin (copy from frozen deliverable tree)"
+  [ -d "$FROZEN_SRC" ] || die "read-only frozen source package missing: $FROZEN_SRC (required for golden gpu.jsonl and Nano model/images)"
+  [ -f "$FROZEN_SRC/data/records/gpu.jsonl" ] || die "golden records missing: $FROZEN_SRC/data/records/gpu.jsonl"
+  [ -f "$R/work/optimization/nano_inputs.json" ] || die "Nano frozen input manifest missing"
   mkdir -p "$LAT2_BASE" "$NANO_TRACES"
-  say "frozen inputs, macro views and official latency-2 final views OK"
+  say "frozen task inputs and Nano manifest OK"
+  if [ "$REBUILD_PHYSICAL" = 1 ]; then
+    say "final-view reuse check deferred: --rebuild-physical will rebuild top/q0..q3 first"
+  else
+    verify_final_views
+  fi
 }
 
 rebuild_physical_if_requested() {
@@ -239,6 +327,7 @@ run_bootstrap() {
   ensure_vortex_toolchain
   ensure_inputs_and_views
   rebuild_physical_if_requested
+  verify_final_views
   say "environment check PASS"
 }
 

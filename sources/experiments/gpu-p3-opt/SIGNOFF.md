@@ -97,10 +97,15 @@ inputs and were not modified.
   LLVM/clang 20.1.8、chipStar、POCL、Mesa、sv2v v0.0.13、libc32/libcrt32）；
   预构建分包由 `scripts/verify_parts.sh` / `scripts/assemble_toolchain.sh` 校验重组。
 - 复现与 clean-room 入口：`scripts/cleanroom_bootstrap.sh`（`check|bootstrap|all`，固定 ORFS
-  `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`、OpenROAD `26Q2-1164-g08f67ee5ec`、OpenSTA 3.1.0、
-  Yosys `0.71+185`、OpenRAM `b2b069ce119d1488cbe6883b2240bceb5c7ce29a`、sky130A CIEL
-  `120b0bd69c745825a0b8b76f364043a1cd08bb6a`、Vortex v3.0.1 分包校验）与
+  `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`、OpenROAD `26Q2-1164-g08f67ee5ec`（deb SHA-256
+  `f3f1eeaa...`）、OpenSTA 3.1.0、Yosys `0.71+185`/oss-cad-suite `20261202`、OpenRAM
+  `b2b069ce119d1488cbe6883b2240bceb5c7ce29a`、sky130A CIEL `120b0bd69c745825a0b8b76f364043a1cd08bb6a`、
+  Vortex v3.0 源与 release-v3.0.1 分包 `203a9ec5...` SHA-1 校验，缺失时自动从固定 URL 下载）与
   `scripts/reproduce_gpu_optimization.sh`（`verify|full|official|env`）；详见 `GPU_REPORT.md` §1.3。
+- 新格式受控实验：`scripts/run_format_experiment.py` 在派生输入上只改 scale 字段，验证
+  q22 scale 非 2 的幂时 `q22_only` 收益消失（1.0007x）、最终候选降至 1.3627x，而 gate/up
+  非 2 的幂与 P1/P2 非 2 的幂 scale 仍保持 fast scale 收益；28 次运行全部与 baseline 逐位一致
+  （`work/optimization/format_experiment/results.json`）。
 - 当前官方 q2 视图手算与迁移验证：`scripts/gpu_handcalc_q2.py`（24 级逻辑努力）、
   `scripts/gpu_elmore_q2.py`（`net43212`，+0.30%）、`scripts/analyze_format_config_transfer.py`、
   `scripts/analyze_c2_bottleneck.py`；证据和表格见 `GPU_REPORT.md` §3.1/§3.2/§4.8。

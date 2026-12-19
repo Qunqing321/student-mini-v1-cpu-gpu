@@ -1,0 +1,37 @@
+{
+  "variant": "p3_fast",
+  "ordinal": 0,
+  "experiment": "p1_scale_nonpow2",
+  "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/inputs_p1_scale_nonpow2.bin",
+  "input_sha256": "77337b06e44bef9bd1f8ea278fb5c9074768303036ab6c0a86b0475415b20996",
+  "attempt": 1,
+  "exit_code": 0,
+  "seconds": 14.18276972400001,
+  "complete": true,
+  "binary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/p3_fast/student_mini",
+  "binary_sha256": "0f45ae6c070a8af1a102aab569487b7b0be36365111f6f19b1b1f47b5894871d",
+  "output_ordinal": 0,
+  "status_code": 0,
+  "actual_status": "OK",
+  "primitive": 0,
+  "actual_bits": [
+    48256,
+    48384,
+    15744,
+    15680,
+    15744,
+    48544,
+    15808,
+    0
+  ],
+  "selected": [
+    0
+  ],
+  "instructions": 8726,
+  "cycles": 93975,
+  "ipc": 0.093,
+  "perf_line": "PERF: instrs=8726, cycles=93975, IPC=0.093",
+  "log_sha256": "75e2a2f8fe1e6cf48ce1ccf671dfbb3f1cd0e35f572a372046b3ae7e27e670bd",
+  "log_gz": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/p3_fast/0000/run.log.gz",
+  "log_gz_sha256": "4e940136e7a91bc817f2a9be3ad8480d2c720ea050d88940921a7cea6a6ec8de"
+}

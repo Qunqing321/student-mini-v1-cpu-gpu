@@ -75,7 +75,9 @@ def main():
         R / 'scripts/gpu_elmore_q2.py', R / 'scripts/q2_delay_probe.tcl',
         R / 'scripts/run_q2_delay_probe.sh',
         R / 'scripts/analyze_format_config_transfer.py', R / 'scripts/analyze_c2_bottleneck.py',
-        R / 'scripts/replay_open_question_gate.py',
+        R / 'scripts/replay_open_question_gate.py', R / 'scripts/run_format_experiment.py',
+        R / 'scripts/cleanroom_manifests/all-sha.txt', R / 'scripts/cleanroom_manifests/all.txt',
+        OPT / 'format_experiment/results.json',
         OPT / 'handcalc_q2.json', OPT / 'elmore_q2_net43212.json',
         OPT / 'format_config_transfer.json', OPT / 'c2_bottleneck_closure.json',
         OPT / 'q2_delay_probe.log', OPT / 'q2_net_endpoint_fields.rpt',
@@ -93,6 +95,11 @@ def main():
     for p in sorted((OPT / 'official_latency2_evidence').rglob('*')):
         if p.is_file():
             files[str(p)] = dict(sha256=sha(p), bytes=p.stat().st_size)
+    fexp_dir = OPT / 'format_experiment'
+    if fexp_dir.is_dir():
+        for p in sorted(fexp_dir.rglob('*')):
+            if p.is_file() and p.name in ('results.json', 'record.json', 'run.log.gz'):
+                files[str(p)] = dict(sha256=sha(p), bytes=p.stat().st_size)
     for p in [
         OPT / 'nano_open_questions/open_question_gate_summary.json',
         OPT / 'nano_open_questions/root5/gate_replay/replay_record.json',

@@ -83,10 +83,12 @@ writes to the source repository `D:\student-mini-v1-cpu-gpu` or to
   两题的 RTL 端口 trace 已用 `gatesim_fast3` 在官方 latency-2 final views 做门级 replay：
   root5 10,548,674 cycles / checked 10,548,666 / mismatched 0 / races 0；tomorrow_weather
   13,361,364 / 13,361,356 / 0 / 0，均 exact（`open_question_gate_summary.json`）。
-- 复现入口：`scripts/cleanroom_bootstrap.sh check|bootstrap|all`（固定工具/PDK 版本与输入校验）+
-  `scripts/reproduce_gpu_optimization.sh verify|full|official`；自包含校验 `scripts/verify_gpu_deliverables.py`
-  当前 74 项 PASS；最新 q2 手算/迁移验证证据在 `work/optimization/{handcalc_q2,elmore_q2_net43212,format_config_transfer,c2_bottleneck_closure}.json`。
-  报告 `GPU_REPORT.md`；签核 `SIGNOFF.md`。
+- 复现入口：`scripts/cleanroom_bootstrap.sh check|bootstrap|all`（固定工具/PDK 版本与输入校验；
+  Yosys/Vortex 分包缺失时自动从固定 URL 下载并校验，OpenROAD deb 校验 SHA-256；
+  `--rebuild-physical` 可先重建 top/q0..q3）+ `scripts/reproduce_gpu_optimization.sh verify|full|official`；
+  自包含校验 `scripts/verify_gpu_deliverables.py` 当前 83 项 PASS；最新 q2 手算/迁移/新格式实验证据在
+  `work/optimization/{handcalc_q2,elmore_q2_net43212,format_config_transfer,c2_bottleneck_closure}.json`
+  与 `work/optimization/format_experiment/results.json`。报告 `GPU_REPORT.md`；签核 `SIGNOFF.md`。
 
 ## 工具链与环境
 

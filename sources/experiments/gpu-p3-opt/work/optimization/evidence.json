@@ -577,8 +577,8 @@
       "bytes": 3385
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/verify_gpu_deliverables.py": {
-      "sha256": "5f6d95c00374bf692054484dc84e33ea9860d920af75444987a9ba3d56944a17",
-      "bytes": 22165
+      "sha256": "de1a6d7d236d632cc3a418314328f1be426fcc1f602ad9995e8f99c95d62fd6d",
+      "bytes": 23934
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/build_gpu_cost_tradeoff.py": {
       "sha256": "4e2edaef8a889d1ff6a813ad69108328812f18d59a6b280c4b137be176145b22",
@@ -613,8 +613,8 @@
       "bytes": 6080
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/cleanroom_bootstrap.sh": {
-      "sha256": "ed08ed8bd09b785e9fb8bdde90864887a3cf660d93efa92a55add1a9c5f7cf56",
-      "bytes": 12741
+      "sha256": "6f839f55a801d9b3ba4d08eccde3dd312991126839139b0ad4743c4c169304a1",
+      "bytes": 17552
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/gpu_handcalc_q2.py": {
       "sha256": "85aa7e6e980dcbd4ddaaacf274d56e3b87860c289574e346b4d94ba5527b1ba4",
@@ -643,6 +643,22 @@
     "/mnt/d/student-mini-v1-gpu-resign/scripts/replay_open_question_gate.py": {
       "sha256": "b8b944743f66558c9d741fbe0b1a6b0212568891d481e6fa8f312d3bd06f4a9a",
       "bytes": 6953
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/run_format_experiment.py": {
+      "sha256": "42409db61c3356b981534a5a5316aa50dc98f20454e0c73fa408def842c57d83",
+      "bytes": 9211
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/cleanroom_manifests/all-sha.txt": {
+      "sha256": "5d9ee97c539ca722239f3986e26e3a67b956ad8a38bfd9c4544d6e1cec76adeb",
+      "bytes": 2252
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/scripts/cleanroom_manifests/all.txt": {
+      "sha256": "6aafc7c9b3c91d355a5b47ff6cde9abc2c9eaf3921a016011be5df8ddcea35d2",
+      "bytes": 1506
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/results.json": {
+      "sha256": "ba8f378f3bc48f61e9419586acb9fa309ffc95a88c709373b96fc1d7c81871d2",
+      "bytes": 16479
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/handcalc_q2.json": {
       "sha256": "205d870d45c626c2af9a482486f956ab19d27b340e6ad436f46f3dc205e1e9ab",
@@ -693,16 +709,16 @@
       "bytes": 2082106
     },
     "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md": {
-      "sha256": "53af44af6033cf89670d013c79288f1ee29235397ea0e20a134123315d8f16fe",
-      "bytes": 100391
+      "sha256": "dbc65f0f0c732a5f97edf964f8a07ba0c636eda717a88597595a7468f3ef4d89",
+      "bytes": 103125
     },
     "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md": {
-      "sha256": "ab8aa578c19ecdfeee2f26ab40130b6dd35e783bb6696aa56c0afce4ea1666a2",
-      "bytes": 16044
+      "sha256": "f03f5202c9243de292cbb74a3435e6ace24ddc826cb622868a00b77ab4f73cf8",
+      "bytes": 16576
     },
     "/mnt/d/student-mini-v1-gpu-resign/STATUS.md": {
-      "sha256": "2b0ae098e2c6e91733ad11552007930aaddb9709f80ed3704a66f6a9a9cbdfd6",
-      "bytes": 12878
+      "sha256": "3d98858a8feede6428494f9ff25607d39bc10a4ece82d4c92112bcb094194206",
+      "bytes": 13092
     },
     "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF_HISTORY.md": {
       "sha256": "c6fd19d7c21aeece2393a93f1312360318e0e0a2400a9a2e662291549e7c7421",
@@ -823,6 +839,230 @@
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_summary.json": {
       "sha256": "036e9f70802d333eb2b574108ccd14342a9627db4d663b66f7095d1fc7b1f0a5",
       "bytes": 34715
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/baseline/0000/record.json": {
+      "sha256": "a7c8ef1a13f36966f981a012e0cf953a60146cb7323394a17dd9e5ada7e437aa",
+      "bytes": 1137
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/baseline/0000/run.log.gz": {
+      "sha256": "426acf4647e9eab90baa1fe2a35c762c12c14654b591dd5c51d2e2924e3b10b5",
+      "bytes": 2960
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/p3_fast/0000/record.json": {
+      "sha256": "88e1e2c92810c86fa9eaad4f99b81a6865c56a7435c75f395ce0d233404cfedf",
+      "bytes": 1139
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/p3_fast/0000/run.log.gz": {
+      "sha256": "e63f2f8c171bdc8e29fe4ab92645a754a9f53c7a131a6699455253234a6923ee",
+      "bytes": 2520
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/q22_only/0000/record.json": {
+      "sha256": "835b65bd275b75a23b12af1246559a871ec08f1ebeec0d0c7a7791722f4a9402",
+      "bytes": 1143
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/q22_only/0000/run.log.gz": {
+      "sha256": "057218a1bbc079b43d1fc770092e00187be005fef54755105fd4f9a235d1f5d3",
+      "bytes": 2490
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/scale_only/0000/record.json": {
+      "sha256": "bb2f5ba622c0e8b8c9cffe472da156796f5f2d0df3258ef7ec01f078f6c080bc",
+      "bytes": 1149
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/scale_only/0000/run.log.gz": {
+      "sha256": "1995b88354f3feb8a1aa0d1fbac4d9e1f55df9d14f2ad3f45c8f7233a544516d",
+      "bytes": 2493
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/baseline/0000/record.json": {
+      "sha256": "a0fccae28afa2f92336bfe92452d957da9bccbf6cf7829660cff33e3dc1388c1",
+      "bytes": 1190
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/baseline/0000/run.log.gz": {
+      "sha256": "ef4be800e674b35e705a7c8256563efd656d8c99bcfccb756af44f850c0f41aa",
+      "bytes": 2493
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/p3_fast/0000/record.json": {
+      "sha256": "2048c986ab7789577de77ff57275989d8711a302d883a1d5a39e83e90f98e488",
+      "bytes": 1186
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/p3_fast/0000/run.log.gz": {
+      "sha256": "4e940136e7a91bc817f2a9be3ad8480d2c720ea050d88940921a7cea6a6ec8de",
+      "bytes": 2515
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/q22_only/0000/record.json": {
+      "sha256": "3459d9970134955716cc466e202d7091a596ed2750d5c3417fe2aa7583b0dbce",
+      "bytes": 1189
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/q22_only/0000/run.log.gz": {
+      "sha256": "318cc1f160eef0a5e87774f3a356486684f661c86d8373121267f4e2958a52d7",
+      "bytes": 2961
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/scale_only/0000/record.json": {
+      "sha256": "5b76b4dd875b3275f958b45d96c3a1f9e2ed6becc64e303ebe5a58490928a57d",
+      "bytes": 1196
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_scale_nonpow2/scale_only/0000/run.log.gz": {
+      "sha256": "5c89be6f5b1a6d1376a1717b074bee2128217bb9d437730c6b56c4da960212cc",
+      "bytes": 2483
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/baseline/0330/record.json": {
+      "sha256": "f3b31133499b46e4a60198dcde412922190b21ce2631fa8b9d0b1a3152ca9431",
+      "bytes": 1143
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/baseline/0330/run.log.gz": {
+      "sha256": "28adcd8a62c034651ebbd439ee5770c5f45dccb4d7477b797e549c77995b1c10",
+      "bytes": 2491
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/p3_fast/0330/record.json": {
+      "sha256": "b9153dddca95c971626094c771f6ff45928012d5c82fb42c4bf6f52b114db185",
+      "bytes": 1141
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/p3_fast/0330/run.log.gz": {
+      "sha256": "ad34e45d270d3dafe0bc3c4671d771ccbe634714bac5d9bad8aa492caa948d52",
+      "bytes": 2509
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/q22_only/0330/record.json": {
+      "sha256": "c3514bef8c14286d4f1f7568aa81b6a7f0b976315759a9f70b6a9f7993c041ad",
+      "bytes": 1144
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/q22_only/0330/run.log.gz": {
+      "sha256": "32188b7d46614fb9a57354c1475d05045589679905d6ea35cf313c5e9e332c31",
+      "bytes": 2482
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/scale_only/0330/record.json": {
+      "sha256": "54448f64c359ac9a19068d7d3f6de01a14cd7cba86c7fccc4973080bb769408c",
+      "bytes": 1150
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_default/scale_only/0330/run.log.gz": {
+      "sha256": "7374aa5cfd1a7842ffe553c1e04e77d287c7ab7248fd9c326a8ea7429b39fef4",
+      "bytes": 2971
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/baseline/0330/record.json": {
+      "sha256": "a944ee8da0ad98e1973e25bff83c458a9fde8755bd2bf1e62f32cb7bb1167a8c",
+      "bytes": 1191
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/baseline/0330/run.log.gz": {
+      "sha256": "77df99e38c19da7c91b4bc65cc5a1f27e1c4683b56c84b1e7da16c04101717e7",
+      "bytes": 2485
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/p3_fast/0330/record.json": {
+      "sha256": "03541917b80431db6f64ae27c000086cdae2da9fd365277796c25239da66aaed",
+      "bytes": 1188
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/p3_fast/0330/run.log.gz": {
+      "sha256": "2c9b29a9fb0cffd807415694d9e8b41d25a4814cf56482944d9e5b36bee19c7a",
+      "bytes": 2508
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/q22_only/0330/record.json": {
+      "sha256": "eaa97c551dcd4e523cb39ec81779068264e2d45baebeeb3f870028838f7e7217",
+      "bytes": 1191
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/q22_only/0330/run.log.gz": {
+      "sha256": "8a83e95c55b1bbe1e056bd161c4f9479030d1949ecb9be47129d5cfa2785787f",
+      "bytes": 2950
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/scale_only/0330/record.json": {
+      "sha256": "5e52a111506920ca0fddd391bf07661347eca55d2668ab2de87df40df9ee5adf",
+      "bytes": 1197
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p2_scale_nonpow2/scale_only/0330/run.log.gz": {
+      "sha256": "b621f7faa0495d24e846c6a27828f34ae53c07ddf500e7b277129add772ddae9",
+      "bytes": 2489
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/baseline/0660/record.json": {
+      "sha256": "490a34466d176dc7f224ca50c4bc123a4512d8eb33a0c84d490d3470229dfea2",
+      "bytes": 1227
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/baseline/0660/run.log.gz": {
+      "sha256": "c5b1552bb918f3833c9e0f9960d510ddba3a0e69a6ae32c63b6825359fd1cf5d",
+      "bytes": 2965
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/p3_fast/0660/record.json": {
+      "sha256": "c540553b091a8fa7caa223cc2516b8bcc6273c42e3ee85cd1fce053811428167",
+      "bytes": 1227
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/p3_fast/0660/run.log.gz": {
+      "sha256": "ba30610f1b1598f52794109e07c2e7b989af3fbc8dddf59aac012ce46d616288",
+      "bytes": 2690
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/q22_only/0660/record.json": {
+      "sha256": "9af99cc35c3043a979125bc6e525852d562781d46ae484af42609a67fec28d11",
+      "bytes": 1234
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/q22_only/0660/run.log.gz": {
+      "sha256": "1ff675a92ba28b6bdf9a433ddf520d18a6054954ed1da019507d8c36fb79b993",
+      "bytes": 2997
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/scale_only/0660/record.json": {
+      "sha256": "6a9b50ddd8a6a9ae1a1bcc7e979c31874fa17cb12590d240cee641d8c6e77da3",
+      "bytes": 1240
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_default/scale_only/0660/run.log.gz": {
+      "sha256": "f834765c5384bdb27ee9392c0a1914c33c2f32d06febdcd4b4c6854c2a343b09",
+      "bytes": 2978
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/baseline/0660/record.json": {
+      "sha256": "2668c25bb0976b6805319605522a2429e934f9c5f95529d89e770f7031459049",
+      "bytes": 1278
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/baseline/0660/run.log.gz": {
+      "sha256": "a7330078da6737b2fe6798759bcbddb36cd13f72e2380e516432af59edaa2f6c",
+      "bytes": 2961
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/p3_fast/0660/record.json": {
+      "sha256": "9f9691121eb0264c582a7c80df1ec2bb34eee1ccb0f16f549158c4662696c7de",
+      "bytes": 1265
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/p3_fast/0660/run.log.gz": {
+      "sha256": "9d0ccfb038b4618d6301f014f77bbc7a5203931822a2afe3589b176b6dd49bbb",
+      "bytes": 2685
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/q22_only/0660/record.json": {
+      "sha256": "88932c3e1df09d1b7ae2e008efdbcd4cfc4574355a4b35d0656217755729cf50",
+      "bytes": 1278
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/q22_only/0660/run.log.gz": {
+      "sha256": "0852b289e0d924df1e67aeec4da22307b38a5e63c23950362db4e8644b2b3d3b",
+      "bytes": 2978
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/scale_only/0660/record.json": {
+      "sha256": "543a62359b9094a6edd8f34f626b8253ee65c93c8662970a98d522431822359c",
+      "bytes": 1284
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_gate_nonpow2/scale_only/0660/run.log.gz": {
+      "sha256": "2dc0d4ac8924b65337b915c85bd7e401a3e80a56395bc27b8d2fa7908d5974ec",
+      "bytes": 3422
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/baseline/0660/record.json": {
+      "sha256": "3d66e903d1ba2ced36427ed2855d2054c94ccbe000151f71437145360b8f6864",
+      "bytes": 1269
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/baseline/0660/run.log.gz": {
+      "sha256": "4e1c759e7e8cae7d7ab158e48118015ceb89579d859b732474d99663ce115db8",
+      "bytes": 2980
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/p3_fast/0660/record.json": {
+      "sha256": "0a35f96af56e3f7a70469a02c54408e5fd23fc076591c1add9609cc8f366ae19",
+      "bytes": 1266
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/p3_fast/0660/run.log.gz": {
+      "sha256": "2548471daad047257da4b157a2f1b71f5115c2a050ae527549b76d2d78ae6794",
+      "bytes": 2976
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/q22_only/0660/record.json": {
+      "sha256": "284d36c26e0667493fed2ed5a685e431c3293698d0c9dd8b8c83f091b33a0378",
+      "bytes": 1269
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/q22_only/0660/run.log.gz": {
+      "sha256": "e9931567f4e774c30acfb3176b9daeb480ddb76d424b31d96aa0b24e482b5263",
+      "bytes": 2997
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/scale_only/0660/record.json": {
+      "sha256": "77f81307f5c1294e6bc66901641fd7306cf9e4142c1c258a7f86619bf3983a16",
+      "bytes": 1274
+    },
+    "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p3_q22_nonpow2/scale_only/0660/run.log.gz": {
+      "sha256": "73da069e12253b862ace89750472a27c4d7297b7de48c8650d956600c44612cd",
+      "bytes": 2970
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/open_question_gate_summary.json": {
       "sha256": "a1a6e9065464799002494f81839ddeb6fb1f389358b3a7b7ccfc5abfa189e594",

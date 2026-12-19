@@ -186,7 +186,14 @@ OpenSTA 3.1.0, Yosys `0.71+185` git `0511be530`, OpenRAM `b2b069ce119d1488cbe688
 sky130A CIEL `120b0bd69c745825a0b8b76f364043a1cd08bb6a`, Vortex v3.0.1 split parts verified by
 `scripts/verify_parts.sh`/`assemble_toolchain.sh`, frozen source/golden and official final views) and
 `all` then calls `scripts/reproduce_gpu_optimization.sh official`; `check` was run successfully in this
-workspace.  `scripts/reproduce_gpu_optimization.sh` supports:
+workspace.  Missing Yosys is auto-downloaded from the pinned oss-cad-suite `20261202` release URL;
+missing Vortex source/toolchain split parts are downloaded from the pinned Vortex v3.0 commit
+`7fe19369587c087f902c3e2bc2add612aa910a95` and prebuilt toolchain commit
+`203a9ec5a05930e126338e4d411913844d861b35` and SHA-1-verified against the mirrored manifests in
+`scripts/cleanroom_manifests/`; the OpenROAD deb is SHA-256-verified against
+`f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3` when supplied via
+`OPENROAD_DEB`/`OPENROAD_DEB_URL`; `--rebuild-physical` runs the locked ORFS top/q0..q3 flows before
+the official chain.  `scripts/reproduce_gpu_optimization.sh` supports:
 - `env` — checks/prints tool and input availability;
 - `verify` — runs the self-contained `scripts/verify_gpu_deliverables.py` (works offline in a
   clean checkout of this deliverable snapshot: recomputes/cross-checks every official evidence
@@ -1016,6 +1023,31 @@ All valid P3 records have q22 scale `2^-6` (significand `0x800000`); if a new
 format supplies a non-power-of-two q22 significand the fast branch is skipped and
 the q22-only gain is predicted to vanish (boundary prediction, not present in the
 frozen 1000 records and disclosed as such).
+
+**New controlled new-format RTL experiment (C.1 5-point validation).**  To test
+the q22/scale format boundary directly rather than only on natural dataset
+groups, a dedicated controlled input image was derived from the frozen
+`inputs.bin` by changing only the scale floats of one representative record
+(P1-MINI-01 seed1 ordinal 0, P2-MINI-01 seed1 ordinal 330, P3-MINI-01 seed1
+ordinal 660), and baseline/`scale_only`/`q22_only`/`p3_fast` binaries were run
+on the identical modified image (28 runs: 7 formats × 4 variants; all complete,
+every variant output bit-exact with baseline status/bits/selected/primitive;
+`scripts/run_format_experiment.py`, `work/optimization/format_experiment/results.json`).
+
+| format (modified scale field) | baseline cycles | scale_only speedup | q22_only speedup | p3_fast (final) speedup | prediction |
+|---|---:|---:|---:|---:|---|
+| P3 default (q22=2^-6, gate/up=2^-6) | 194,453 | 1.4234x | 1.2481x | 1.9640x | reference |
+| P3 gate/up scale 0.02 (non-power-of-two significand) | 194,027 | 1.4249x | 1.2490x | 1.9699x | scale_to_q5_11 denominator `1<<n` still power-of-two, scale gain persists; q22 unaffected — verified |
+| P3 q22 scale 0.02 (non-power-of-two significand) | 215,533 | 1.3666x | 1.0007x | 1.3627x | q22 fast path skipped, q22_only gain vanishes, final drops to scale-only level — verified |
+| P1 default / P1 scale 0.02 | 95,699 / 95,699 | 1.0200x / 1.0200x | 1.0010x / 1.0010x | 1.0183x / 1.0183x | scale gain persists for non-pow2 significand — verified |
+| P2 default / P2 scale 0.02 | 102,922 / 102,922 | 1.0186x / 1.0186x | 1.0011x / 1.0011x | 1.0168x / 1.0168x | scale gain persists — verified |
+
+The non-power-of-two q22 run increases baseline cycles to 215,533 (generic
+division path instead of the power-of-two shift loop) and eliminates q22_only
+acceleration (1.0007x); the final candidate loses the q22 contribution and lands
+at 1.3627x, matching the scale-only-only prediction, while changing gate/up
+significands leaves all P3 gains intact.  This directly validates the C.1
+format/config transfer claim on a new input format.
 
 **C.2 bottleneck → prediction → measured closure.**  Measured full-board totals
 (`work/optimization/c2_bottleneck_closure.json`) show the serial single-thread

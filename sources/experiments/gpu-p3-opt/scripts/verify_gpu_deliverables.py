@@ -208,7 +208,12 @@ def main() -> int:
               all(x in bt for x in ['aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5',
                                     'b2b069ce119d1488cbe6883b2240bceb5c7ce29a',
                                     '120b0bd69c745825a0b8b76f364043a1cd08bb6a',
-                                    '26Q2-1164-g08f67ee5ec', 'scripts/reproduce_gpu_optimization.sh']))
+                                    '26Q2-1164-g08f67ee5ec', '203a9ec5a05930e126338e4d411913844d861b35',
+                                    '20261202', 'f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3',
+                                    'scripts/reproduce_gpu_optimization.sh']))
+        check('cleanroom manifests present',
+              (R / 'scripts/cleanroom_manifests/all-sha.txt').is_file()
+              and (R / 'scripts/cleanroom_manifests/all.txt').is_file())
     else:
         errors.append('missing scripts/cleanroom_bootstrap.sh')
     hq2 = load(OPT / 'handcalc_q2.json')
@@ -249,6 +254,26 @@ def main() -> int:
               close(q22.get('p3', {}).get('geomean_cycle_speedup'), 1.2221127299525403, 1e-5)
               and abs(q22.get('p1', {}).get('geomean_cycle_speedup', 0) - 1.0) < 0.01
               and abs(q22.get('p2', {}).get('geomean_cycle_speedup', 0) - 1.0) < 0.01)
+    fexp = load(OPT / 'format_experiment/results.json')
+    if fexp:
+        fm = fexp.get('formats', {})
+        def sp(exp, var):
+            return fm.get(exp, {}).get('variants', {}).get(var, {}).get('speedup')
+        check('new-format RTL experiment complete and bit-exact',
+              fexp.get('all_complete') is True and fexp.get('runs') == 28
+              and all(v.get('matches_baseline_exact') is True
+                      for f in fm.values() for v in f.get('variants', {}).values()))
+        check('new-format q22 non-power-of-two prediction verified',
+              close(sp('p3_default', 'q22_only'), 1.2481, 2e-3)
+              and close(sp('p3_default', 'p3_fast'), 1.9640, 2e-3)
+              and sp('p3_q22_nonpow2', 'q22_only') is not None and sp('p3_q22_nonpow2', 'q22_only') < 1.01
+              and sp('p3_q22_nonpow2', 'scale_only') is not None and sp('p3_q22_nonpow2', 'scale_only') > 1.3
+              and close(sp('p3_q22_nonpow2', 'p3_fast'), 1.3627, 3e-3))
+        check('new-format non-pow2 gate scale and P1/P2 scale predictions verified',
+              close(sp('p3_gate_nonpow2', 'scale_only'), 1.4249, 2e-3)
+              and close(sp('p3_gate_nonpow2', 'p3_fast'), 1.9699, 2e-3)
+              and close(sp('p1_scale_nonpow2', 'scale_only'), 1.0200, 2e-3)
+              and close(sp('p2_scale_nonpow2', 'scale_only'), 1.0186, 2e-3))
     c2 = load(OPT / 'c2_bottleneck_closure.json')
     if c2:
         check('C2 bottleneck closure totals/predictions',
@@ -349,7 +374,7 @@ def main() -> int:
         ('GPU_REPORT.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000',
                            '12/12', '11,344', 'GPU_FULLCHIP_SIGNOFF_PASS', '323.275917553',
                            '104.741397', '514.437176', '73.820 ps', '4.183 ns',
-                           '1.2221x', 'cleanroom_bootstrap.sh'] +
+                           '1.2221x', '1.3627x', 'cleanroom_bootstrap.sh'] +
                           (['open_question_gate_summary.json'] if (OPT / 'nano_open_questions/open_question_gate_summary.json').is_file() else [])),
         ('SIGNOFF.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000', '12/12']),
         ('STATUS.md', ['+0.020 ns', '+0.055 ns', '1005.437686 mW', '2000/2000', '12/12']),

@@ -1,0 +1,37 @@
+{
+  "variant": "q22_only",
+  "ordinal": 0,
+  "experiment": "p1_default",
+  "input_file": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/inputs.bin",
+  "input_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+  "attempt": 1,
+  "exit_code": 0,
+  "seconds": 14.340059848000003,
+  "complete": true,
+  "binary": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/q22_only/student_mini",
+  "binary_sha256": "e20d6805ef1f1e9679432bb7df892556ca276d1a1e87c3e7dfc9c080048abc44",
+  "output_ordinal": 0,
+  "status_code": 0,
+  "actual_status": "OK",
+  "primitive": 0,
+  "actual_bits": [
+    48256,
+    48384,
+    15744,
+    15680,
+    15744,
+    48544,
+    15808,
+    0
+  ],
+  "selected": [
+    0
+  ],
+  "instructions": 8912,
+  "cycles": 95603,
+  "ipc": 0.093,
+  "perf_line": "PERF: instrs=8912, cycles=95603, IPC=0.093",
+  "log_sha256": "e72216bfe27f748d287f59111d936e8dba469e03fb7a9333032a55728ac3a83f",
+  "log_gz": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/q22_only/0000/run.log.gz",
+  "log_gz_sha256": "057218a1bbc079b43d1fc770092e00187be005fef54755105fd4f9a235d1f5d3"
+}
