@@ -138,5 +138,80 @@ try:
 except Exception as e:
     errs.append('report read failed: %s' % e)
 
+
+# raw evidence / run-log / one-click script presence checks
+try:
+    for rel, needles in [
+        ('evidence/logs/official_reproduce_20261219.log', ['Official latency-2 GPU reproduction complete.', 'EXIT=0']),
+        ('evidence/logs/production_full_replay.log', ['SUMMARY lat2 exact=2000/2000 all_exact=True']),
+        ('evidence/raw/board_baseline/records/0000-c0.json', []),
+        ('evidence/raw/board_candidate_p3fast/records/0000-c0.json', []),
+        ('evidence/raw/ablation_summary/summary.json', []),
+        ('scripts/verify_gpu_deliverables_staged.py', []),
+        ('scripts/cleanroom_bootstrap.sh', []),
+        ('scripts/reproduce_gpu_optimization.sh', []),
+        ('one_click_reproduce_gpu.sh', []),
+    ]:
+        p = ROOT / rel
+        if not p.is_file():
+            errs.append('missing raw/script evidence: ' + rel)
+            continue
+        if needles:
+            txt = p.read_text(encoding='utf-8', errors='replace')
+            for needle in needles:
+                if needle not in txt:
+                    errs.append('%s missing %r' % (rel, needle))
+except Exception as e:
+    errs.append('raw/script check failed: %s' % e)
+
+# late closure evidence checks: full 1000 ablation, measured variant power, logs
+try:
+    full = load('evidence/ablation_full_summary/summary.json')
+    for key in ['scale_only', 'q22_only', 'route_only', 'runtime_inline', 'final_candidate_on_subset']:
+        v = full.get(key, {})
+        if not (v.get('n') == 1000 and v.get('exact_pass') == 1000 and not v.get('exact_fail')):
+            errs.append('full ablation summary not 1000/1000 exact: ' + key)
+    if abs(full['scale_only']['all_gain_pct'] - 13.164727198133841) > 1e-6:
+        errs.append('full ablation scale_only gain mismatch')
+    if abs(full['final_candidate_on_subset']['all_gain_pct'] - 25.741001196156923) > 1e-6:
+        errs.append('full ablation final candidate gain mismatch')
+except Exception as e:
+    errs.append('full ablation summary invalid: %s' % e)
+try:
+    vp = load('evidence/variant_power/subset_power_summary.json')
+    if len(vp.get('rows', [])) != 8 or not all(r.get('output_matches_golden') and r.get('replay_mismatched_cycles') == 0 and r.get('replay_races') == 0 for r in vp['rows']):
+        errs.append('variant power subset rows not exact/golden-matched')
+    by = {(r['ordinal'], r['variant']): r for r in vp['rows']}
+    if abs(by[(660, 'cand')]['energy_mj'] - 1.0291441954873064) > 1e-6 or abs(by[(710, 'route_only')]['energy_mj'] - 0.31602395718016096) > 1e-6:
+        errs.append('variant power subset numeric mismatch')
+except Exception as e:
+    errs.append('variant power subset invalid: %s' % e)
+try:
+    for rel, needles in [
+        ('evidence/logs/official_reproduce_20261219.log', ['Official latency-2 GPU reproduction complete.', 'EXIT=0']),
+        ('evidence/logs/production_full_replay.log', ['SUMMARY lat2 exact=2000/2000 all_exact=True']),
+        ('evidence/logs/production_nano_full.log', ['FINISH nano completed=12 skipped=0 failed=0']),
+        ('evidence/logs/activity_lat2_traces_complete_summary.json', ['"all_complete": true']),
+        ('evidence/logs/production_power30.log', ['cand_average_block_power_mw']),
+        ('evidence/logs/production_power_paired3.log', ['total_energy_delta_percent']),
+        ('evidence/raw/board_baseline/records/0000-c0.json', []),
+        ('evidence/raw/board_candidate_p3fast/records/0000-c0.json', []),
+        ('evidence/raw/ablation_summary/summary.json', []),
+        ('evidence/variant_power/replay_summary.json', ['gpu-variant-subset-reference-replay-summary-v1']),
+        ('scripts/verify_gpu_deliverables_staged.py', []),
+        ('one_click_reproduce_gpu.sh', []),
+    ]:
+        q = ROOT / rel
+        if not q.is_file():
+            errs.append('missing closure evidence: ' + rel)
+            continue
+        if needles:
+            txt = q.read_text(encoding='utf-8', errors='replace')
+            for nd in needles:
+                if nd not in txt:
+                    errs.append('%s missing %r' % (rel, nd))
+except Exception as e:
+    errs.append('closure evidence check failed: %s' % e)
+
 print(json.dumps({'files_checked': len(manifest['files']), 'errors': errs, 'status': 'PASS' if not errs else 'FAIL'}, indent=2))
 sys.exit(1 if errs else 0)

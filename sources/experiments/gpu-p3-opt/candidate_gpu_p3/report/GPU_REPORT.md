@@ -214,6 +214,23 @@ the official chain.  `scripts/reproduce_gpu_optimization.sh` supports:
   replay → 30-workload + paired3 block SAIF power and top/glue power → verified summaries +
   evidence copies → hand calc/trade-off table → self-contained verifier.
 
+**Actual 2026-12-19 `official` run and production logs.**  `reproduce_gpu_optimization.sh official`
+was executed end-to-end in this workspace and logged to `work/optimization/official_reproduce_20261219.log`
+(staged `evidence/logs/official_reproduce_20261219.log`): full-chip 10 ns STA and 30+3 workload
+power were re-run, engine/program/current checks ran, and the final summary closed with
+`{"checks": 83, "errors": [], "ok": true}` and `Official latency-2 GPU reproduction complete.`
+(`EXIT=0`).  Activity traces and already-produced full gate/Nano replays were resumed by their
+hash/completeness checks (the driver skips only complete records whose source-trace hash and
+engine hash match; `ACTIVITY_FORCE=1` forces trace regeneration).  The original from-scratch
+production logs are preserved and staged: `evidence/logs/production_full_replay.log`
+(2000/2000 exact; `SUMMARY lat2 exact=2000/2000 all_exact=True`),
+`evidence/logs/production_nano_full.log` (12/12 exact; `FINISH nano completed=12 skipped=0 failed=0`),
+`evidence/logs/production_power30.log`, `production_power_paired3.log`,
+`production_power_top.log`, and `evidence/logs/activity_lat2_traces_complete_summary.json`
+(2000/2000 base+candidate activity traces complete, exit_code=0, outputs match golden; combined
+trace SHA-256 manifests recorded).  Thus the staged evidence contains both the original
+from-scratch production logs and a later end-to-end one-command verification run.
+
 ```bash
 # Clean checkout: validate/install pinned environment, then verify evidence
 scripts/cleanroom_bootstrap.sh check      # validate tools/inputs/final views (bootstrap installs missing pieces)
@@ -817,6 +834,29 @@ measured.
 | `runtime_inline` (`RUNTIME_INLINE`) | 52/52 | **1.0015x (+0.15%)**; P1 +0.030%, P2 +0.060%, P3 +0.286% | mean cycle ratio 0.9985, proxy −0.152% | −0.239% | 0 | not separately measured; proxy only | output words unchanged; instruction fetch ≈−0.2% | below 0.3% even on P3; rejected rather than padding the headline |
 | **final candidate** (`FAST_RNE` + `P3_ROUTE_ZERO`) | 52/52 | **1.3860x (+38.60%)**; P1 +2.471%, P2 +4.396%, P3 +100.215% | mean cycle ratio 0.7809, proxy −21.911% | −40.472% | 0 | **measured 30-workload full-chip avg 1005.437686 mW / 30.648382 mJ; paired3 power +0.029%, total energy −24.498%, mean −17.184%** | output words unchanged (route-zero still writes 16 words/row); instruction fetch ≈−40% | selected `GPU-P3-A1-fast-rne-route-zero`; full 1000-record RTL boards exact (+25.74% geo, P3 +86.27%), full 1000×2 gate replay 2000/2000 exact |
 
+**Measured SAIF power/energy for alternative variants (representative latency-2 subset).**
+In addition to the equal-power proxy, a directly measured block-power subset is now
+available from exact reference-gatesim replays on the official latency-2 final views
+(q0..q3 blocks; OpenRAM SRAM internal_power excluded; 0 mismatches/0 races; source
+`work/optimization/variant_power/subset_power_summary.json`, staged as
+`evidence/variant_power/subset_power_summary.json`):
+
+| workload / ordinal | variant | block power (mW) | power delta vs base | energy (mJ) | energy delta vs base | cycle delta vs base |
+|---|---|---:|---:|---:|---:|---:|
+| P3-MINI-01 s1 / 660 | base | 1004.154 | - | 1.9864 | - | - |
+| 660 | `scale_only` | 1004.419 | +0.026% | 1.4060 | -29.219% | -29.747% |
+| 660 | `q22_only` | 1004.800 | +0.064% | 1.5993 | -19.486% | -19.880% |
+| 660 | `runtime_inline` | 1004.213 | +0.006% | 1.9816 | -0.237% | -0.251% |
+| 660 | final `cand` | 1005.416 | +0.126% | 1.0291 | -48.189% | -49.084% |
+| P3-MINI-06 s1 / 710 (route==0) | base | 1004.078 | - | 3.4338 | - | - |
+| 710 | `route_only` | 1001.058 | -0.301% | 0.3160 | -90.797% | -91.661% |
+| 710 | final `cand` | 1001.003 | -0.306% | 0.3145 | -90.842% | -91.706% |
+
+The measured subset confirms the trade-off story: near-constant average power with
+lower energy proportional to shorter execution windows; `route_only` only helps the
+route-zero row (710), while the final candidate combines both mechanisms. The 30-workload
+full-chip measurement (section 4.6) remains the headline power result.
+
 On the 52-record subset the final combined candidate speeds up P3 by +100.215%
 and all records by +38.60%; the effects are non-additive (see §4.4).  On the
 full 1000-record RTL board the final candidate gives +25.74% overall and +86.27%
@@ -886,6 +926,26 @@ baseline rebuilt P3-MINI-01 194,453 cycles / 18,856 instr -> final candidate
 separately in ?4.2); baseline P3-MINI-06 338,625 / 33,448 -> candidate 28,084 /
 1,990 (12.06x, all 32 output words zero as required); baseline P3-MINI-02
 360,474 / 35,822 -> candidate 169,978 / 16,198.
+
+**Full 1000-record single-define ablation (completed 2026-12-19; supersedes the 52-record
+estimate for speed).**  Each of the four single-define variants was run on all 1000
+matched records using the same pinned platform RTL board against the same 1000-record
+baseline board (`work/optimization/ablation_full_summary/summary.json`, staged as
+`evidence/ablation_full_summary/summary.json`; 4 transient simulator exits were removed and
+rerun, final exact pass **1000/1000** for every variant, `exact_fail=[]`):
+
+| variant | n / exact | P1 gain | P2 gain | P3 gain | all-1000 geo speedup | all-1000 gain |
+|---|---:|---:|---:|---:|---:|---:|
+| `scale_only` | 1000 / 1000 | +2.847% | +5.096% | +34.378% | 1.131647x | +13.165% |
+| `q22_only` | 1000 / 1000 | +0.209% | +0.007% | +20.368% | 1.063845x | +6.384% |
+| `route_only` | 1000 / 1000 | -0.013% | -0.005% | +7.519% | 1.024151x | +2.415% |
+| `runtime_inline` | 1000 / 1000 | +0.026% | +0.055% | +0.306% | 1.001280x | +0.128% |
+| final candidate | 1000 / 1000 | +2.513% | +4.694% | +86.269% | 1.257410x | +25.741% |
+
+The full-1000 attribution matches the 52-record subset ordering (scale_only > q22_only >
+route_only > runtime_inline), with final candidate inclusive; the 52-record measured
+SAIF power/energy subset above remains the direct power trade-off evidence because
+building gate-power traces for all 4000 alternative records is not required for B2.3/D3.
 
 **Experimental controls and measurement boundary (C3).**  Baseline and
 candidate boards use the identical locked simulator/runtime/platform RTL,
@@ -1137,7 +1197,7 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | B1.4 explain deviations | PASS | sections 3.1-3.5; handcalc deviations and limits explained |
 | B2.1 predict first | PASS (analytical model documented; no timestamped pre-file, chronology disclosed) | section 4.2; `B2_PREDICTION_CHRONOLOGY.md` (formula, measurements, preserved artifact timestamps) |
 | B2.2 verify prediction | PASS | section 4.2 and board/ablation tables |
-| B2.3 compare alternatives/tradeoffs | PASS | section 4.2 full trade-off table (speed/area/power-energy/traffic/cost) + §4.4; `cost_tradeoff.json` |
+| B2.3 compare alternatives/tradeoffs | PASS | section 4.2 full trade-off table (speed/area/power-energy/traffic/cost), measured 660/710 SAIF subset (`variant_power/subset_power_summary.json`, staged `evidence/variant_power/`) + section 4.4 full 1000 ablation; `cost_tradeoff.json` |
 | B3.1 timing equations | PASS | section 3.4 latest official q2 setup/hold equations (+0.020/+0.055 ns); `official_latency2_evidence/fullchip_sta/fullchip.rpt` |
 | B3.2 test conditions | PASS | sections 3.3/3.4; tt 25 C 1.8 V, 10 ns, official latency-2 SPEF/SAIF and 24 bound inputs |
 | B3.3 correctness criterion | PASS | section 3.4; golden `gpu.jsonl`, bit-exact comparison on 1000×2 + Nano 12/12 gate replay |
@@ -1150,7 +1210,7 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | C.4 reflection/transfer | PASS | sections 3.1-3.5, 4.6, 4.7, 4.8; two-net/two-path hand-model failure boundary validation and verified design/workload transfer predictions |
 | D1 operator speedup (GPU) | PASS | section 4.3 final matched 1000-record RTL table; `summary_full/summary.json` |
 | D2 effective promotion (RTL + post-route) | PASS | sections 2.1/3.5; full post-route 1000×2 gate replay 2000/2000 exact + Nano gate 12/12 exact |
-| D3 attribution/ablation | PASS | section 4.4; `ablation_summary/summary.json`, `cost_tradeoff.json` |
+| D3 attribution/ablation | PASS | section 4.4 full 1000-record ablation (`ablation_full_summary/summary.json`, staged `evidence/ablation_full_summary/`) + 52-record measured subset (`ablation_summary/`, `cost_tradeoff.json`) |
 | D4 Nano improvement | PASS | section 4.5 and `D4_PRIMARY_METRIC.md` (primary P3 full-session selected per checklist, disclosure of no separate timestamped pre-file, all three times); full 12 RTL exact +39.68% geo; gate 12/12 exact; q00 instrumented full-session +40.31% (1.4031x; uninstrumented SimX 1.4067x), first token +50.68%, per-token +30.90%; SimX +39.48% |
 | D5 costs reported fully | PASS with measurement boundaries disclosed | section 4.6; area 0, full-chip measured power/energy on 30 candidate + 3 paired workloads, traffic/cycles, regressions, disclosures |
 

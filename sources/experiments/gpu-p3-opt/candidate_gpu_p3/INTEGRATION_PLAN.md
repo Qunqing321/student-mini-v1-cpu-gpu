@@ -44,3 +44,13 @@ re-signoff. Do not mix old latency-3 numbers with the latest latency-2 results.
   `data/candidates.json`.
 - Candidate is device-software-only; baseline and candidate share the same official
   latency-2 final routed netlist/DEF/SPEF/SDC; area change is 0.
+
+## Added closure evidence (2026-12-19 late)
+
+- Full 1000-record single-define ablation completed: 4 variants each 1000/1000 exact;
+  summary under `evidence/ablation_full_summary/`.
+- Measured SAIF block-power trade-off subset (ordinal 660 and route-zero 710) under
+  `evidence/variant_power/` and `evidence/cost_tradeoff.json`.
+- Original production logs and `official` EXIT=0 log under `evidence/logs/`; staged
+  one-click entries `one_click_reproduce_gpu.sh` and root `reproduce_latest.sh`.
+- Staged raw per-record evidence under `evidence/raw/`; manifest now binds all staged files.

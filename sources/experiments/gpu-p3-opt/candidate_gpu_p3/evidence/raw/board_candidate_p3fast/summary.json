@@ -1,0 +1,12 @@
+{
+  "build": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/p3_fast",
+  "build_sha256": "0f45ae6c070a8af1a102aab569487b7b0be36365111f6f19b1b1f47b5894871d",
+  "ordinals": [
+    19,
+    736
+  ],
+  "cls": 0,
+  "workers": 5,
+  "failures": 0,
+  "elapsed_seconds": 17.13706906600055
+}

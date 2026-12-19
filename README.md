@@ -1,7 +1,15 @@
 # student-mini-v1-cpu-gpu：CPU + GPU 课程最小 baseline 工作包
 
+> **最新交付状态（先看这里，避免误读旧 baseline）**
+> - **CPU 优化候选**：`sources/experiments/p3-opt/candidate_nano_sw` 为 **`PROMOTE`**（v2final；A2 四格 + 11,344 参数 Nano RTL/网表 + D.3/D.5 闭环），以该目录 `release-entry.json`、`results.json`、`report/candidate_nano_sw_report.md` 为准。
+> - **GPU 优化候选（最新，官方 latency-2，2026-12-19）**：`sources/experiments/gpu-p3-opt/candidate_gpu_p3` 为 **`PROMOTE`**，以该目录 `release-entry.json`、`results.json`、`version_binding.json`、`report/GPU_REPORT.md` 为准；含 full-chip 10 ns STA setup +0.020/hold +0.055 ns、1000×2 门级重放 2000/2000 exact、Nano 12/12 门级重放、全芯片功耗、`evidence/raw/` 逐题原始记录日志、`scripts/` 脚本归档与 `evidence/logs/official_reproduce_20261219.log`（官方链 1/9–9/9 完整运行，83 检查，`EXIT=0`）。
+> - **一键入口**：`bash reproduce_latest.sh`（CPU + GPU）；GPU 单独 `python sources/experiments/gpu-p3-opt/candidate_gpu_p3/verify_staging.py` / `bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh`；CPU 单独 `bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh`（`--with-sqrt5` 可复现 √5，或根 `Dockerfile`）。
+> - **注意**：本文件其余内容、根 `release.json` / `report.html` / `data/candidates.json` 仍是 **baseline 工作包**（`PARTIAL_NOT_RELEASED`，candidate 表为 `NOT_RUN`），不代表最新候选状态；根 `verify_release.py` 的 `problem_count=0` 只校验 baseline 包完整性。
+
 > **说明**：本文件、根目录 `release.json` / `report.html` 描述的是 **baseline 工作包**（`status=PARTIAL_NOT_RELEASED`）。CPU 优化候选（`sources/experiments/p3-opt/candidate_nano_sw`）的最终交付状态为 `PROMOTE`，以 `sources/experiments/p3-opt/candidate_nano_sw/release-entry.json`、`results.json` 和 `report/CPU_SCORECARD.md` 为准；根 `verify_release.py` 的 `problem_count=0` 只校验 baseline 包完整性。
-> **CPU 一键复现**：`bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh`（或仓库根 `Dockerfile`；详见 `sources/experiments/p3-opt/candidate_nano_sw/report/ONE_CLICK_REPRO.md`）。
+> **最新 CPU+GPU 一键复现（推荐）**：`bash reproduce_latest.sh`（CPU candidate_nano_sw v2final + GPU candidate_gpu_p3 官方 latency-2）；CPU 单独入口 `bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh`（`--with-sqrt5` 可复现 √5 日志；或根 `Dockerfile`；详见 `report/ONE_CLICK_REPRO.md`）；GPU 单独入口 `bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh`（含 `scripts/` 脚本归档、`evidence/raw/` 逐题 RTL board/Nano 原始记录日志与 83 项 staged 校验器）。
+>
+> **GPU 优化候选（最新）**：`sources/experiments/gpu-p3-opt/candidate_gpu_p3` 已同步为 **`PROMOTE`**，以该目录 `release-entry.json`、`results.json`、`version_binding.json`、`report/GPU_REPORT.md` 为准；含官方 latency-2 完整 1000×2 门级重放、Nano 12/12 门级重放、全芯片功耗、B2/D4 说明文档和实际运行日志 `evidence/logs/`。校验入口：`python sources/experiments/gpu-p3-opt/candidate_gpu_p3/verify_staging.py`。根 `data/candidates.json` 仍是 baseline 的 `NOT_RUN` 记录，不代表候选状态。
 
 本包是 `student-mini-v1` 中 **CPU + GPU** 课程（`SPEC.json` 的 route B）的白名单交付：
 CPU（VexRiscv RV32IM）与 GPU（Vortex）× P1/P2/P3 共 **六个 baseline** 的全部输入、golden、实际执行结果、

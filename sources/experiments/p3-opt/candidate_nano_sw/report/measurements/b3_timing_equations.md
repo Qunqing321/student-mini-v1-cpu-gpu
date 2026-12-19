@@ -40,3 +40,8 @@
 ## 历史附录
 
 旧 v1canonical 10 ns top（setup +0.290046 / hold +0.202292 ns）与旧 12 ns fullsoc（setup +0.071342 / hold +0.345554 ns）的旧版 B3.1 方程保留在 git 历史中，只作历史路径分析；当前评分与报告主文以本节 v2final 数值为准。
+
+## 4. Fmax 口径说明
+
+- 由 10 ns 签核 setup slack `+0.759638 ns` 保守推得最小周期 `10 - 0.759638 = 9.240362 ns`，对应 `Fmax = 108.22 MHz`（`physical/top_physical_results.json` 的 `fmax_hz = 108,220,868.4` 即此口径）。
+- 原始汇总日志 `report/logs/nanosw_v2final_6_finish.rpt` 中 OpenSTA `report_clock_min_period` 行同时打印 `core_clock period_min = 9.06 fmax = 110.37`；该命令给出的是较乐观的独立估计，和 10 ns 签核最差 setup slack 不直接相等。为避免口径混用，报告与 JSON 统一采用保守的 108.22 MHz，原始日志保留不改。

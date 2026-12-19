@@ -95,7 +95,51 @@
       "antenna": 0,
       "completion": "evidence/official_latency2_evidence/completions/fullchip_sta.json"
     },
-    "area_delta_percent": 0.0
+    "area_delta_percent": 0.0,
+    "ablation_full_1000": {
+      "n_ordinals": 1000,
+      "exact_pass_per_variant": 1000,
+      "variants": {
+        "scale_only": {
+          "all_ratio": 1.1316472719813384,
+          "all_gain_pct": 13.164727198133841
+        },
+        "q22_only": {
+          "all_ratio": 1.063844900940004,
+          "all_gain_pct": 6.384490094000395
+        },
+        "route_only": {
+          "all_ratio": 1.0241512238087669,
+          "all_gain_pct": 2.4151223808766886
+        },
+        "runtime_inline": {
+          "all_ratio": 1.0012802167841786,
+          "all_gain_pct": 0.1280216784178556
+        },
+        "final_candidate_on_subset": {
+          "all_ratio": 1.2574100119615692,
+          "all_gain_pct": 25.741001196156923
+        }
+      },
+      "source": "evidence/ablation_full_summary/summary.json"
+    },
+    "variant_power_subset": {
+      "rows": 8,
+      "all_outputs_match_golden": true,
+      "scope": {
+        "blocks": [
+          "q0",
+          "q1",
+          "q2",
+          "q3"
+        ],
+        "top_level_measured": false,
+        "workloads_ordinal_660": "P3-MINI-01 seed1: base, scale_only, q22_only, runtime_inline, cand",
+        "workloads_ordinal_710": "P3-MINI-06 seed1 (route==0 row): base, route_only, cand",
+        "note": "route_only is measured on the route-zero workload 710 where its early-exit branch is active; 660 is non-route-zero"
+      },
+      "source": "evidence/variant_power/subset_power_summary.json"
+    }
   },
   "evidence": {
     "results": "results.json",
@@ -113,7 +157,13 @@
     "b2_prediction_chronology": "B2_PREDICTION_CHRONOLOGY.md",
     "d4_primary_metric": "D4_PRIMARY_METRIC.md",
     "logs_cleanroom": "evidence/logs/cleanroom_check.log",
-    "logs_verify": "evidence/logs/reproduce_verify.log"
+    "logs_verify": "evidence/logs/reproduce_verify.log",
+    "ablation_full_summary": "evidence/ablation_full_summary/summary.json",
+    "variant_power_subset": "evidence/variant_power/subset_power_summary.json",
+    "variant_power_replays": "evidence/variant_power/replay_summary.json",
+    "logs_official": "evidence/logs/official_reproduce_20261219.log",
+    "logs_production_full_replay": "evidence/logs/production_full_replay.log",
+    "logs_production_nano_full": "evidence/logs/production_nano_full.log"
   },
   "disclosures": [
     "power measured on 30 candidate workloads + 3 paired seed-01 baseline/candidate workloads, not all 1000",

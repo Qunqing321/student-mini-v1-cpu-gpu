@@ -1,0 +1,256 @@
+{
+  "note": "52-record matched ablation subset for speed; area=0 for every option because device-software-only on unchanged routed netlist; measured SAIF block-power/energy is now available for representative latency-2 workloads: ordinal 660 (P3-MINI-01 seed1) for scale_only/q22_only/runtime_inline/baseline/final candidate and ordinal 710 (P3-MINI-06 seed1, route-zero) for route_only/baseline/final candidate; q0..q3 blocks only, OpenRAM SRAM internal_power excluded; final candidate additionally has 30-workload full-chip measured power/energy.",
+  "subset_n": 52,
+  "rows": [
+    {
+      "variant": "scale_only",
+      "n": 52,
+      "exact_pass": 52,
+      "geomean_cycle_ratio": 0.8493983335348813,
+      "mean_cycle_ratio": 0.8612660863471557,
+      "equal_power_energy_proxy_mean_delta_percent": -13.873391365284427,
+      "total_cycles_variant": 7598439,
+      "total_cycles_baseline": 9872973,
+      "total_instruction_ratio": 0.7600919261465505,
+      "instruction_delta_percent": -23.990807385344947,
+      "area_delta_percent": 0.0,
+      "power_measurement": "measured subset block SAIF on ordinal 660: power 0.026%, energy -29.219% vs baseline; proxy also reported for 52 subset",
+      "measured_power_subset_ordinals": {
+        "660": {
+          "block_total_mw": 1004.4194340371178,
+          "energy_mj": 1.4059662353764768,
+          "cycles": 136609,
+          "duration_ps": 1399780000,
+          "power_delta_vs_base_percent": 0.026445798521312902,
+          "energy_delta_vs_base_percent": -29.218852912405502,
+          "cycle_delta_vs_base_percent": -29.7470339876474,
+          "min_annotation_percent": 96.34469337286782
+        }
+      }
+    },
+    {
+      "variant": "q22_only",
+      "n": 52,
+      "exact_pass": 52,
+      "geomean_cycle_ratio": 0.9144328449582637,
+      "mean_cycle_ratio": 0.9203011950502046,
+      "equal_power_energy_proxy_mean_delta_percent": -7.969880494979542,
+      "total_cycles_variant": 8452860,
+      "total_cycles_baseline": 9872973,
+      "total_instruction_ratio": 0.8510315126247394,
+      "instruction_delta_percent": -14.896848737526058,
+      "area_delta_percent": 0.0,
+      "power_measurement": "measured subset block SAIF on ordinal 660: power 0.064%, energy -19.486% vs baseline; proxy also reported for 52 subset",
+      "measured_power_subset_ordinals": {
+        "660": {
+          "block_total_mw": 1004.8000273964136,
+          "energy_mj": 1.5992899636055016,
+          "cycles": 155796,
+          "duration_ps": 1591650000,
+          "power_delta_vs_base_percent": 0.06434769461651779,
+          "energy_delta_vs_base_percent": -19.48627548700478,
+          "cycle_delta_vs_base_percent": -19.879868142944567,
+          "min_annotation_percent": 96.34469337286782
+        }
+      }
+    },
+    {
+      "variant": "route_only",
+      "n": 52,
+      "exact_pass": 52,
+      "geomean_cycle_ratio": 0.9546616895964137,
+      "mean_cycle_ratio": 0.9837513492202808,
+      "equal_power_energy_proxy_mean_delta_percent": -1.6248650779719154,
+      "total_cycles_variant": 9587155,
+      "total_cycles_baseline": 9872973,
+      "total_instruction_ratio": 0.9689072102227209,
+      "instruction_delta_percent": -3.109278977727914,
+      "area_delta_percent": 0.0,
+      "power_measurement": "measured subset block SAIF on route-zero ordinal 710: power -0.301%, energy -90.797% vs baseline; proxy also reported for 52 subset",
+      "measured_power_subset_ordinals": {
+        "710": {
+          "block_total_mw": 1001.0578642977634,
+          "energy_mj": 0.31602395718016096,
+          "cycles": 28237,
+          "duration_ps": 315690000,
+          "power_delta_vs_base_percent": -0.3008218600010881,
+          "energy_delta_vs_base_percent": -90.79668947061685,
+          "cycle_delta_vs_base_percent": -91.66127722406792,
+          "min_annotation_percent": 96.34469337286782
+        }
+      }
+    },
+    {
+      "variant": "runtime_inline",
+      "n": 52,
+      "exact_pass": 52,
+      "geomean_cycle_ratio": 0.9984762770428447,
+      "mean_cycle_ratio": 0.9984793752175629,
+      "equal_power_energy_proxy_mean_delta_percent": -0.15206247824370855,
+      "total_cycles_variant": 9859252,
+      "total_cycles_baseline": 9872973,
+      "total_instruction_ratio": 0.9976101702154702,
+      "instruction_delta_percent": -0.238982978452984,
+      "area_delta_percent": 0.0,
+      "power_measurement": "measured subset block SAIF on ordinal 660: power 0.006%, energy -0.237% vs baseline; proxy also reported for 52 subset",
+      "measured_power_subset_ordinals": {
+        "660": {
+          "block_total_mw": 1004.2131556911045,
+          "energy_mj": 1.9816439465199271,
+          "cycles": 193964,
+          "duration_ps": 1973330000,
+          "power_delta_vs_base_percent": 0.005903294963838235,
+          "energy_delta_vs_base_percent": -0.23726877316520012,
+          "cycle_delta_vs_base_percent": -0.25147464940113995,
+          "min_annotation_percent": 96.34469337286782
+        }
+      }
+    },
+    {
+      "variant": "final_candidate",
+      "n": 52,
+      "exact_pass": 52,
+      "geomean_cycle_ratio": 0.7215179117136995,
+      "mean_cycle_ratio": 0.7808926239674826,
+      "equal_power_energy_proxy_mean_delta_percent": -21.91073760325174,
+      "total_cycles_variant": 6090518,
+      "total_cycles_baseline": 9872973,
+      "total_instruction_ratio": 0.5952822218124577,
+      "instruction_delta_percent": -40.47177781875423,
+      "area_delta_percent": 0.0,
+      "power_measurement": "measured 30-workload full-chip (paired3 power +0.029%, total energy -24.498%, mean -17.184%) + measured subset block SAIF on ordinals 660/710",
+      "measured_power_subset_ordinals": {
+        "660": {
+          "block_total_mw": 1005.4163691747817,
+          "energy_mj": 1.0291441954873064,
+          "cycles": 99007,
+          "duration_ps": 1023600000,
+          "power_delta_vs_base_percent": 0.1257269107070691,
+          "energy_delta_vs_base_percent": -48.18936270142673,
+          "cycle_delta_vs_base_percent": -49.08435457411302,
+          "min_annotation_percent": 96.34469337286782
+        },
+        "710": {
+          "block_total_mw": 1001.0030029079644,
+          "energy_mj": 0.3144751033935661,
+          "cycles": 28084,
+          "duration_ps": 314160000,
+          "power_delta_vs_base_percent": -0.3062857154580545,
+          "energy_delta_vs_base_percent": -90.84179548881191,
+          "cycle_delta_vs_base_percent": -91.70645994832041,
+          "min_annotation_percent": 96.34469337286782
+        }
+      }
+    }
+  ],
+  "measured_subset_saif_power": {
+    "source": "work/optimization/variant_power/subset_power_summary.json",
+    "method": "official latency-2 final routed q0..q3 block ODB/SDC/SPEF + reference-gatesim exact replay SAIF on representative latency-2 workloads; OpenRAM SRAM internal_power excluded (macro leakage and pin capacitance retained)",
+    "scope": {
+      "blocks": [
+        "q0",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "top_level_measured": false,
+      "workloads_ordinal_660": "P3-MINI-01 seed1: base, scale_only, q22_only, runtime_inline, cand",
+      "workloads_ordinal_710": "P3-MINI-06 seed1 (route==0 row): base, route_only, cand",
+      "note": "route_only is measured on the route-zero workload 710 where its early-exit branch is active; 660 is non-route-zero"
+    },
+    "variants": {
+      "base": {
+        "660": {
+          "block_total_mw": 1004.1538775258233,
+          "energy_mj": 1.986356951288932,
+          "cycles": 194453,
+          "duration_ps": 1978140000,
+          "power_delta_vs_base_percent": 0.0,
+          "energy_delta_vs_base_percent": 0.0,
+          "cycle_delta_vs_base_percent": 0.0,
+          "min_annotation_percent": 96.34469337286782
+        },
+        "710": {
+          "block_total_mw": 1004.0783514705254,
+          "energy_mj": 3.4338073910599904,
+          "cycles": 338625,
+          "duration_ps": 3419860000,
+          "power_delta_vs_base_percent": 0.0,
+          "energy_delta_vs_base_percent": 0.0,
+          "cycle_delta_vs_base_percent": 0.0,
+          "min_annotation_percent": 96.34469337286782
+        }
+      },
+      "cand": {
+        "660": {
+          "block_total_mw": 1005.4163691747817,
+          "energy_mj": 1.0291441954873064,
+          "cycles": 99007,
+          "duration_ps": 1023600000,
+          "power_delta_vs_base_percent": 0.1257269107070691,
+          "energy_delta_vs_base_percent": -48.18936270142673,
+          "cycle_delta_vs_base_percent": -49.08435457411302,
+          "min_annotation_percent": 96.34469337286782
+        },
+        "710": {
+          "block_total_mw": 1001.0030029079644,
+          "energy_mj": 0.3144751033935661,
+          "cycles": 28084,
+          "duration_ps": 314160000,
+          "power_delta_vs_base_percent": -0.3062857154580545,
+          "energy_delta_vs_base_percent": -90.84179548881191,
+          "cycle_delta_vs_base_percent": -91.70645994832041,
+          "min_annotation_percent": 96.34469337286782
+        }
+      },
+      "q22_only": {
+        "660": {
+          "block_total_mw": 1004.8000273964136,
+          "energy_mj": 1.5992899636055016,
+          "cycles": 155796,
+          "duration_ps": 1591650000,
+          "power_delta_vs_base_percent": 0.06434769461651779,
+          "energy_delta_vs_base_percent": -19.48627548700478,
+          "cycle_delta_vs_base_percent": -19.879868142944567,
+          "min_annotation_percent": 96.34469337286782
+        }
+      },
+      "runtime_inline": {
+        "660": {
+          "block_total_mw": 1004.2131556911045,
+          "energy_mj": 1.9816439465199271,
+          "cycles": 193964,
+          "duration_ps": 1973330000,
+          "power_delta_vs_base_percent": 0.005903294963838235,
+          "energy_delta_vs_base_percent": -0.23726877316520012,
+          "cycle_delta_vs_base_percent": -0.25147464940113995,
+          "min_annotation_percent": 96.34469337286782
+        }
+      },
+      "scale_only": {
+        "660": {
+          "block_total_mw": 1004.4194340371178,
+          "energy_mj": 1.4059662353764768,
+          "cycles": 136609,
+          "duration_ps": 1399780000,
+          "power_delta_vs_base_percent": 0.026445798521312902,
+          "energy_delta_vs_base_percent": -29.218852912405502,
+          "cycle_delta_vs_base_percent": -29.7470339876474,
+          "min_annotation_percent": 96.34469337286782
+        }
+      },
+      "route_only": {
+        "710": {
+          "block_total_mw": 1001.0578642977634,
+          "energy_mj": 0.31602395718016096,
+          "cycles": 28237,
+          "duration_ps": 315690000,
+          "power_delta_vs_base_percent": -0.3008218600010881,
+          "energy_delta_vs_base_percent": -90.79668947061685,
+          "cycle_delta_vs_base_percent": -91.66127722406792,
+          "min_annotation_percent": 96.34469337286782
+        }
+      }
+    }
+  }
+}

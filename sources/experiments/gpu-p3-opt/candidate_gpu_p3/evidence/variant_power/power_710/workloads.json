@@ -1,0 +1,92 @@
+[
+  {
+    "ordinal": 710,
+    "workload": "ordinal-710",
+    "base": {
+      "blocks_mw": {
+        "q0": 309.31735679041594,
+        "q1": 273.06705903902184,
+        "q2": 223.98814659391067,
+        "q3": 197.70578904717698
+      },
+      "total_mw": 1004.0783514705254,
+      "energy_mj": 3.4338073910599904,
+      "duration_ps": 3419860000,
+      "cycles": 338625,
+      "annotation_percent": {
+        "q0": 97.71324848489989,
+        "q1": 96.34469337286782,
+        "q2": 97.65532390112284,
+        "q3": 97.64417655862394
+      },
+      "unannotated_pins": {
+        "q0": 10784,
+        "q1": 17900,
+        "q2": 8881,
+        "q3": 11491
+      },
+      "replay_checked_cycles": 341986,
+      "replay_mismatched_cycles": 0,
+      "replay_races": 0,
+      "output_matches_golden": true
+    },
+    "route_only": {
+      "blocks_mw": {
+        "q0": 309.7003211514675,
+        "q1": 273.7495816327282,
+        "q2": 221.35858602996447,
+        "q3": 196.24937548360327
+      },
+      "total_mw": 1001.0578642977634,
+      "energy_mj": 0.31602395718016096,
+      "duration_ps": 315690000,
+      "cycles": 28237,
+      "annotation_percent": {
+        "q0": 97.71324848489989,
+        "q1": 96.34469337286782,
+        "q2": 97.65532390112284,
+        "q3": 97.64417655862394
+      },
+      "unannotated_pins": {
+        "q0": 10784,
+        "q1": 17900,
+        "q2": 8881,
+        "q3": 11491
+      },
+      "replay_checked_cycles": 31569,
+      "replay_mismatched_cycles": 0,
+      "replay_races": 0,
+      "output_matches_golden": true
+    },
+    "cand": {
+      "blocks_mw": {
+        "q0": 309.68575608858373,
+        "q1": 273.76133887446485,
+        "q2": 221.2902715837117,
+        "q3": 196.2656363612041
+      },
+      "total_mw": 1001.0030029079644,
+      "energy_mj": 0.3144751033935661,
+      "duration_ps": 314160000,
+      "cycles": 28084,
+      "annotation_percent": {
+        "q0": 97.71324848489989,
+        "q1": 96.34469337286782,
+        "q2": 97.65532390112284,
+        "q3": 97.64417655862394
+      },
+      "unannotated_pins": {
+        "q0": 10784,
+        "q1": 17900,
+        "q2": 8881,
+        "q3": 11491
+      },
+      "replay_checked_cycles": 31416,
+      "replay_mismatched_cycles": 0,
+      "replay_races": 0,
+      "output_matches_golden": true
+    },
+    "delta_power_percent": -0.3062857154580545,
+    "delta_energy_percent": -90.84179548881191
+  }
+]

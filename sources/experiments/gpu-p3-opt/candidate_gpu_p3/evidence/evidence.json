@@ -577,8 +577,8 @@
       "bytes": 3385
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/verify_gpu_deliverables.py": {
-      "sha256": "de1a6d7d236d632cc3a418314328f1be426fcc1f602ad9995e8f99c95d62fd6d",
-      "bytes": 23934
+      "sha256": "fa6a477ec60f36e191d6f18cd53ebd5f192f5e4eb6919c52c0273518ae4f84b9",
+      "bytes": 24022
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/build_gpu_cost_tradeoff.py": {
       "sha256": "4e2edaef8a889d1ff6a813ad69108328812f18d59a6b280c4b137be176145b22",
@@ -589,8 +589,8 @@
       "bytes": 7719
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/run_lat2_power30.py": {
-      "sha256": "8031a18e0c9ea0838fbe8968de309726b791aa363dd5565ae614fb0567c70c98",
-      "bytes": 10378
+      "sha256": "ef40914f579a1e952766aac8f83be8613c6ac8b0046cfe0479e4b184c15cf84f",
+      "bytes": 10442
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/run_nano_activity_traces.py": {
       "sha256": "6cd079a35da38d71589d2e87d0fd38946d5cd5325611a83ecfe607099a96ecfc",
@@ -709,8 +709,8 @@
       "bytes": 2082106
     },
     "/mnt/d/student-mini-v1-gpu-resign/GPU_REPORT.md": {
-      "sha256": "dbc65f0f0c732a5f97edf964f8a07ba0c636eda717a88597595a7468f3ef4d89",
-      "bytes": 103125
+      "sha256": "6ad2d1c215787c19adab94ae3d3c39f2ffc6032642c49b3ac4466ddf94aa4f64",
+      "bytes": 104788
     },
     "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md": {
       "sha256": "f03f5202c9243de292cbb74a3435e6ace24ddc826cb622868a00b77ab4f73cf8",
@@ -833,12 +833,12 @@
       "bytes": 4916
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_records.json": {
-      "sha256": "596447c839e69740a1f2e0dfdfaaf25e26bb160665b10e6c7ead1f0f30249baf",
-      "bytes": 31510
+      "sha256": "2db1eeb6244cc0ab4fe0fa1e5309065dda80d07205d16ab88a5b4898eb2ed4b7",
+      "bytes": 14284
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/official_latency2_evidence/power/power_top_summary.json": {
-      "sha256": "036e9f70802d333eb2b574108ccd14342a9627db4d663b66f7095d1fc7b1f0a5",
-      "bytes": 34715
+      "sha256": "499760b240337319d3eddc5aa7a868bcc536f9ec9e6cd00eeaf5c4c7272e80d3",
+      "bytes": 16103
     },
     "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_experiment/p1_default/baseline/0000/record.json": {
       "sha256": "a7c8ef1a13f36966f981a012e0cf953a60146cb7323394a17dd9e5ada7e437aa",

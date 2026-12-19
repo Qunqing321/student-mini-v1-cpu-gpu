@@ -41,7 +41,7 @@
 
 ### 2.4 物理与功耗（v2final）
 
-- **top**：setup **+0.759638 ns**，hold **+0.254039 ns**，Fmax **108.22 MHz**，DRC **0**，antenna **0**，PSM `All shapes on net VDD/VSS are connected`；stdcells 270,258，area 8,939,200 µm²，GDS 400,808,406 bytes SHA `b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e`，netlist SHA `bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15`。
+- **top**：setup **+0.759638 ns**，hold **+0.254039 ns**，Fmax **108.22 MHz**（保守口径：由 10 ns 签核最差 setup slack +0.759638 ns 推得最小周期 9.240362 ns；原始 `report/logs/nanosw_v2final_6_finish.rpt` 的 `report_clock_min_period` 行打印 9.06 ns/110.37 MHz，该行较乐观，签核与报告采用保守的 108.22 MHz），DRC **0**，antenna **0**，PSM `All shapes on net VDD/VSS are connected`；stdcells 270,258，area 8,939,200 µm²，GDS 400,808,406 bytes SHA `b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e`，netlist SHA `bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15`。
 - **25 banks**：DRC 0 / antenna 0，min setup **+1.861 ns**，min hold **+3.129 ns**；全 12,800 words 功能 sweep 0 mismatch。
 - **D.5 30-seed activity power**（v2final top+bank ODB，无 legacy bank 复用）：
   - P1 184.662 mW（baseline 180.297，2.42%）

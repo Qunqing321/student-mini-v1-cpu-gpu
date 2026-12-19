@@ -1,0 +1,33 @@
+{
+  "schema": "gpu-latency2-activity-traces-complete-summary-v1",
+  "root": "D:\\student-mini-v1-gpu-resign\\work\\planA_flat\\activity_lat2_traces",
+  "whiches": {
+    "base": {
+      "runs_found": 1000,
+      "records": 1000,
+      "complete": 1000,
+      "exit_code_0": 1000,
+      "total_trace_bytes": 1054044198,
+      "seconds_min": 7.244807422999656,
+      "seconds_max": 158.19943271400007,
+      "seconds_sum": 33564.99507732493,
+      "bad": [],
+      "trace_sha256_manifest_sha256": "4d02990a2b5cfe8f4474f6f5270386ffcfc6fd65369f7a286c32f10c890bc58c"
+    },
+    "cand": {
+      "runs_found": 1000,
+      "records": 1000,
+      "complete": 1000,
+      "exit_code_0": 1000,
+      "total_trace_bytes": 1056229719,
+      "seconds_min": 8.49791914600064,
+      "seconds_max": 72.75733137300267,
+      "seconds_sum": 32833.336326936944,
+      "bad": [],
+      "trace_sha256_manifest_sha256": "1d928df72dd94a08e8f7906d5c8fcfde6840d2fe8b575f61af8de92f0994a73f"
+    }
+  },
+  "total_runs": 2000,
+  "all_complete": true,
+  "all_outputs_match_golden": true
+}

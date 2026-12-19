@@ -1,0 +1,17 @@
+{
+  "schema": "gpu-official-latency2-top-power-v1",
+  "scope": "vortex_physical_top",
+  "includes": "top-level/glue standard cells, block abstract macro pins, top-level interconnect; block-internal power excluded (measured separately on q0..q3)",
+  "base_workloads": 3,
+  "base_average_power_mw": 1.208369571765881,
+  "base_average_dynamic_mw": 1.2083605494505416,
+  "base_average_leakage_mw": 9.022315339279885e-06,
+  "base_min_annotation_percent": 99.57028852056476,
+  "base_max_unannotated_pins": 91,
+  "cand_workloads": 30,
+  "cand_average_power_mw": 1.2085884678596652,
+  "cand_average_dynamic_mw": 1.2085794461503003,
+  "cand_average_leakage_mw": 9.021709364750071e-06,
+  "cand_min_annotation_percent": 99.57028852056476,
+  "cand_max_unannotated_pins": 91
+}

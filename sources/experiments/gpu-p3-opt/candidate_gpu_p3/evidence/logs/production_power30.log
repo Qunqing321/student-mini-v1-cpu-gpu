@@ -1,0 +1,27 @@
+q0 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q1 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q2 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q3 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+cand q2 done 30 annot% 97.655
+cand q3 done 30 annot% 97.644
+cand q0 done 30 annot% 97.713
+cand q1 done 30 annot% 96.345
+{
+  "schema": "gpu-official-latency2-power-30-v1",
+  "workloads": 30,
+  "blocks": [
+    "q0",
+    "q1",
+    "q2",
+    "q3"
+  ],
+  "top_level_measured": false,
+  "trace_boundary": "official latency-2 raw boundary + GPU fault physical top; base/cand RTL activity traces",
+  "cand_average_block_power_mw": 1004.2290978507177,
+  "cand_total_energy_mj": 30.61154170892088,
+  "cand_min_annotation_percent": 96.34469337286782,
+  "cand_max_unannotated_pins": 17900,
+  "cand_replay_mismatched_cycles": 0,
+  "cand_replay_races": 0
+}
+exit=True

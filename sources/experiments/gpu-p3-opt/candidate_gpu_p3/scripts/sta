@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+source /mnt/d/student-mini-v1-gpu-resign/scripts/env.sh
+exec "$STA" "$@"

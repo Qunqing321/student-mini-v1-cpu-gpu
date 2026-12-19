@@ -1,0 +1,73 @@
+q0 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q1 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q2 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q3 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+base q2 done 1 annot% 97.655
+base q0 done 1 annot% 97.713
+base q3 done 1 annot% 97.644
+base q1 done 1 annot% 96.345
+scale_only q2 done 1 annot% 97.655
+scale_only q0 done 1 annot% 97.713
+scale_only q3 done 1 annot% 97.644
+scale_only q1 done 1 annot% 96.345
+q22_only q2 done 1 annot% 97.655
+q22_only q0 done 1 annot% 97.713
+runtime_inline q2 done 1 annot% 97.655
+q22_only q3 done 1 annot% 97.644
+q22_only q1 done 1 annot% 96.345
+cand q2 done 1 annot% 97.655
+runtime_inline q0 done 1 annot% 97.713
+runtime_inline q3 done 1 annot% 97.644
+runtime_inline q1 done 1 annot% 96.345
+cand q0 done 1 annot% 97.713
+cand q3 done 1 annot% 97.644
+cand q1 done 1 annot% 96.345
+{
+  "schema": "gpu-official-latency2-power-30-v1",
+  "workloads": 1,
+  "blocks": [
+    "q0",
+    "q1",
+    "q2",
+    "q3"
+  ],
+  "top_level_measured": false,
+  "trace_boundary": "official latency-2 raw boundary + GPU fault physical top; base/cand RTL activity traces",
+  "base_average_block_power_mw": 1004.1538775258233,
+  "base_total_energy_mj": 1.986356951288932,
+  "base_min_annotation_percent": 96.34469337286782,
+  "base_max_unannotated_pins": 17900,
+  "base_replay_mismatched_cycles": 0,
+  "base_replay_races": 0,
+  "scale_only_average_block_power_mw": 1004.4194340371178,
+  "scale_only_total_energy_mj": 1.4059662353764768,
+  "scale_only_min_annotation_percent": 96.34469337286782,
+  "scale_only_max_unannotated_pins": 17900,
+  "scale_only_replay_mismatched_cycles": 0,
+  "scale_only_replay_races": 0,
+  "q22_only_average_block_power_mw": 1004.8000273964136,
+  "q22_only_total_energy_mj": 1.5992899636055016,
+  "q22_only_min_annotation_percent": 96.34469337286782,
+  "q22_only_max_unannotated_pins": 17900,
+  "q22_only_replay_mismatched_cycles": 0,
+  "q22_only_replay_races": 0,
+  "runtime_inline_average_block_power_mw": 1004.2131556911045,
+  "runtime_inline_total_energy_mj": 1.9816439465199271,
+  "runtime_inline_min_annotation_percent": 96.34469337286782,
+  "runtime_inline_max_unannotated_pins": 17900,
+  "runtime_inline_replay_mismatched_cycles": 0,
+  "runtime_inline_replay_races": 0,
+  "cand_average_block_power_mw": 1005.4163691747817,
+  "cand_total_energy_mj": 1.0291441954873064,
+  "cand_min_annotation_percent": 96.34469337286782,
+  "cand_max_unannotated_pins": 17900,
+  "cand_replay_mismatched_cycles": 0,
+  "cand_replay_races": 0,
+  "average_block_power_delta_percent": 0.1257269107070691,
+  "total_energy_delta_percent": -48.18936270142673,
+  "mean_workload_energy_delta_percent": -48.18936270142673,
+  "min_workload_energy_delta_percent": -48.18936270142673,
+  "max_workload_energy_delta_percent": -48.18936270142673,
+  "min_workload_power_delta_percent": 0.1257269107070691,
+  "max_workload_power_delta_percent": 0.1257269107070691
+}

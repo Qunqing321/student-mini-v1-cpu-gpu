@@ -1,0 +1,28 @@
+{
+  "start_time": 1797676048.5396898,
+  "total": 12,
+  "completed": 12,
+  "skipped": 12,
+  "failed": 0,
+  "nano_done": [
+    "q00",
+    "q02",
+    "q01",
+    "q09",
+    "q10",
+    "q11",
+    "q03",
+    "q05",
+    "q04",
+    "q06",
+    "q07",
+    "q08"
+  ],
+  "failures": {},
+  "completed_cycles": 95290216,
+  "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+  "workers": 12,
+  "engine": "/mnt/e/planA_gate_lat2_full/gatesim_fast3",
+  "elapsed_seconds": 0.7120482921600342,
+  "finished": true
+}

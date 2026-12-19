@@ -1,0 +1,44 @@
+q0 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q1 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q2 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+q3 sanitized libs ['vortex_dp_80x64_w4_TT_1p8V_25C.lib', 'vortex_sp_32x256_w1_TT_1p8V_25C.lib', 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib', 'vortex_sp_64x128_w8_TT_1p8V_25C.lib'] removed {'vortex_dp_80x64_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_32x256_w1_TT_1p8V_25C.lib': 4, 'vortex_sp_32x1024_w4_TT_1p8V_25C.lib': 4, 'vortex_sp_64x128_w8_TT_1p8V_25C.lib': 4}
+base q2 done 3 annot% 97.655
+base q0 done 3 annot% 97.713
+base q3 done 3 annot% 97.644
+base q1 done 3 annot% 96.345
+cand q2 done 3 annot% 97.655
+cand q0 done 3 annot% 97.713
+cand q3 done 3 annot% 97.644
+cand q1 done 3 annot% 96.345
+{
+  "schema": "gpu-official-latency2-power-30-v1",
+  "workloads": 3,
+  "blocks": [
+    "q0",
+    "q1",
+    "q2",
+    "q3"
+  ],
+  "top_level_measured": false,
+  "trace_boundary": "official latency-2 raw boundary + GPU fault physical top; base/cand RTL activity traces",
+  "base_average_block_power_mw": 1003.9225139116752,
+  "base_total_energy_mj": 4.048614550890067,
+  "base_min_annotation_percent": 96.34469337286782,
+  "base_max_unannotated_pins": 17900,
+  "base_replay_mismatched_cycles": 0,
+  "base_replay_races": 0,
+  "cand_average_block_power_mw": 1004.2181413712873,
+  "cand_total_energy_mj": 3.0567723525291495,
+  "cand_min_annotation_percent": 96.34469337286782,
+  "cand_max_unannotated_pins": 17900,
+  "cand_replay_mismatched_cycles": 0,
+  "cand_replay_races": 0,
+  "average_block_power_delta_percent": 0.029447238757529526,
+  "total_energy_delta_percent": -24.49831135796481,
+  "mean_workload_energy_delta_percent": -17.184208827022335,
+  "min_workload_energy_delta_percent": -48.18936270142673,
+  "max_workload_energy_delta_percent": -1.6126616197266297,
+  "min_workload_power_delta_percent": -0.018914237756773034,
+  "max_workload_power_delta_percent": 0.1257269107070691
+}
+exit=True

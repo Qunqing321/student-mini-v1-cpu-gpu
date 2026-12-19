@@ -73,4 +73,24 @@ Verify with:
 
 ```bash
 python verify_staging.py
+python scripts/verify_gpu_deliverables_staged.py
+bash one_click_reproduce_gpu.sh
 ```
+
+## Added 2026-12-19 closure evidence
+
+- `evidence/ablation_full_summary/{summary.json,ablation.jsonl,ablation.csv}` ? full
+  1000-record single-define ablation for `scale_only` / `q22_only` / `route_only` /
+  `runtime_inline` plus final candidate; every variant **1000/1000 exact**; all-1000
+  geometric gains +13.165% / +6.384% / +2.415% / +0.128%, final candidate +25.741%.
+- `evidence/variant_power/subset_power_summary.json` ? measured reference-gatesim SAIF
+  block power/energy on q0..q3 final views for representative workloads: ordinal 660
+  (base, scale_only, q22_only, runtime_inline, cand) and ordinal 710 route-zero
+  (base, route_only, cand); 0 mismatches/0 races; OpenRAM internal_power excluded.
+- `evidence/logs/` ? `official_reproduce_20261219.log` (`EXIT=0`, 83 checks),
+  original from-scratch `production_full_replay.log` (2000/2000 exact),
+  `production_nano_full.log` (12/12 exact, skipped=0), production power logs and
+  `activity_lat2_traces_complete_summary.json` (2000/2000 complete/golden-matched).
+- `evidence/raw/` ? raw per-record RTL board/Nano records and logs (4123 files);
+  `scripts/` ? full helper script archive; `one_click_reproduce_gpu.sh` and repository-root
+  `reproduce_latest.sh` ? staged one-click verification entries.
