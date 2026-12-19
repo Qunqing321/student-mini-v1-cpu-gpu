@@ -6,9 +6,9 @@
   "source_workspace": "/mnt/d/student-mini-v1-gpu-resign",
   "files": {
     "B2_PREDICTION_CHRONOLOGY.md": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/B2_PREDICTION_CHRONOLOGY.md",
-      "sha256": "80ef59df328e530130172872ea2902fae88acf798bc47c7c52a2964163cae134",
-      "bytes": 3051
+      "source": "staged:B2_PREDICTION_CHRONOLOGY.md",
+      "sha256": "4929233f9b51dce21c2dadf3854339b0d28a91db140d7988c9a2f384097c4bb4",
+      "bytes": 5799
     },
     "D4_PRIMARY_METRIC.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/D4_PRIMARY_METRIC.md",
@@ -22,8 +22,8 @@
     },
     "README.md": {
       "source": "staged:README.md",
-      "sha256": "c0ef620cfaad648dc8d29eb5bb61406c07db450bc53d3a396815d6330f1d4d6a",
-      "bytes": 10084
+      "sha256": "f9291a233ab20a7fd465667377166a947631d905ba4badebff3e657474ba2cbf",
+      "bytes": 11146
     },
     "evidence/ablation_full_summary/ablation.csv": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_full_summary/ablation.csv",
@@ -51196,9 +51196,9 @@
       "bytes": 600459
     },
     "evidence/summary_full.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/summary_full/summary.json",
-      "sha256": "e543097dd773369b1963ac63e530e675ff78134e9a17b8dd4202503eb7aafa34",
-      "bytes": 3647
+      "source": "staged:evidence/summary_full.json",
+      "sha256": "be16f6e448c397ca3de01133a61c1dd512761547749a4dbcd27d7a21f72d10d3",
+      "bytes": 4099
     },
     "evidence/variant_power/logs/power_660.log": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/logs/power_660.log",
@@ -51246,9 +51246,9 @@
       "bytes": 8035
     },
     "one_click_reproduce_gpu.sh": {
-      "source": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh",
-      "sha256": "3d7daf41d81ce7bff1b5c4e553f3fa99950359a9607a0d0ddf59a7d56871b2d4",
-      "bytes": 5278
+      "source": "staged:one_click_reproduce_gpu.sh",
+      "sha256": "4248dd0e73ac2ee4a28f4b0e4fe394f76e917f9a20bd6450389905aeecebb0c0",
+      "bytes": 6432
     },
     "release-entry.json": {
       "source": "generated: latest latency-2 GPU promotion record",
@@ -51256,9 +51256,9 @@
       "bytes": 7696
     },
     "report/GPU_REPORT.md": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/report/GPU_REPORT.md",
-      "sha256": "6404c7083cbfa8abd413025fe55e4bc6d30927b52d1146e48985bccaf0df516f",
-      "bytes": 115963
+      "source": "staged:report/GPU_REPORT.md",
+      "sha256": "625ca496dcbf6449a3f2c34e499943de7742195abd29d201d002d0f7585b2376",
+      "bytes": 120312
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
@@ -53986,9 +53986,9 @@
       "bytes": 13467
     },
     "version_binding.json": {
-      "source": "/mnt/d/student-mini-v1-gpu-resign/version_binding.json",
-      "sha256": "8456327452d37365ed624a474305a640b4387f1bef7b06e358dadbee56cf2022",
-      "bytes": 18581
+      "source": "staged:version_binding.json",
+      "sha256": "060bf3cf8537ba7f55e885f306c94432386cc0f59ee66cd3bd3aef001c9aecf2",
+      "bytes": 19283
     },
     "report/logs/gpu_protocol_a24/baseline_routed/0300/gate_record.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0300/gate_record.json",
@@ -56714,6 +56714,101 @@
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/measurements/a24_gpu_protocol_qualification.json",
       "sha256": "ba77287834144551da9fd4485d99df1946a52a6b131dbbfd4d1a57d13b3e945d",
       "bytes": 2060430
+    },
+    "scripts/run_b2_prereg_scale_route.py": {
+      "source": "staged:scripts/run_b2_prereg_scale_route.py",
+      "sha256": "df23f88503943779702eb0599f457abd0539779ebe7a64443caf10b75cf77b22",
+      "bytes": 9110
+    },
+    "scripts/gpu_offline_bundle.py": {
+      "source": "staged:scripts/gpu_offline_bundle.py",
+      "sha256": "5b6602304aa45ebe02d46c9401291cec739e61408f88a8c658c267e0432cfe41",
+      "bytes": 15414
+    },
+    "evidence/b2_preregistration/prereg_scale_route_20261220.md": {
+      "source": "staged:evidence/b2_preregistration/prereg_scale_route_20261220.md",
+      "sha256": "294918492b32aea728371156bfb7503369f596a59c80f34837f50430a6d649f3",
+      "bytes": 4583
+    },
+    "evidence/b2_preregistration/prereg_scale_route_20261220.json": {
+      "source": "staged:evidence/b2_preregistration/prereg_scale_route_20261220.json",
+      "sha256": "f325d2955a0a3847bf7769fd13e90a5ddfc1d0621f0aacc3ad82611143a6f6d9",
+      "bytes": 2977
+    },
+    "evidence/b2_preregistration/verification_scale_route_20261220.json": {
+      "source": "staged:evidence/b2_preregistration/verification_scale_route_20261220.json",
+      "sha256": "aebbdb76864d0a163debdd6a15847cae3d247bbd16887477bac7e8145c96bef4",
+      "bytes": 5369
+    },
+    "evidence/offline_bundle/README.md": {
+      "source": "staged:evidence/offline_bundle/README.md",
+      "sha256": "ba4cc9b4b279a8e20663e3bb4efb162f25bf3518f6277570c201d90174e07fd6",
+      "bytes": 1698
+    },
+    "evidence/offline_bundle/workspace_bundle_manifest.json": {
+      "source": "staged:evidence/offline_bundle/workspace_bundle_manifest.json",
+      "sha256": "2fd6e62e143af4bd7c71b6638bb3bd7e6e48d6d34bb95108f716a2248cd26338",
+      "bytes": 2852027
+    },
+    "evidence/b2_preregistration/raw/0000-c0.json": {
+      "source": "staged:evidence/b2_preregistration/raw/0000-c0.json",
+      "sha256": "c54d0785246d3affe5e59beee1df7bcd636f6fd983e7fc2bce8b5747ea99fc82",
+      "bytes": 807
+    },
+    "evidence/b2_preregistration/raw/0000-c0.log.gz": {
+      "source": "staged:evidence/b2_preregistration/raw/0000-c0.log.gz",
+      "sha256": "5e8c24e6e44214a328bae4b79ad8ed0e2135aba4bbb800c5756fdce8a39726a0",
+      "bytes": 2572
+    },
+    "evidence/b2_preregistration/raw/0330-c0.json": {
+      "source": "staged:evidence/b2_preregistration/raw/0330-c0.json",
+      "sha256": "7755b85a4804f970832e6c47e9f538f95822e39e51092ea1b7aaa48bf6554141",
+      "bytes": 808
+    },
+    "evidence/b2_preregistration/raw/0330-c0.log.gz": {
+      "source": "staged:evidence/b2_preregistration/raw/0330-c0.log.gz",
+      "sha256": "3914d4b56f13dd7bfda5f76bf62f110dc5803043134dba8b55550d34f470e2c6",
+      "bytes": 2541
+    },
+    "evidence/b2_preregistration/raw/0660-c0.json": {
+      "source": "staged:evidence/b2_preregistration/raw/0660-c0.json",
+      "sha256": "cba66b9f5b9edac019482ce64e228155bde813f923692b24f5351b281a9231fa",
+      "bytes": 898
+    },
+    "evidence/b2_preregistration/raw/0660-c0.log.gz": {
+      "source": "staged:evidence/b2_preregistration/raw/0660-c0.log.gz",
+      "sha256": "61c55e5b39c9ec54b41187c6a0162a2eae6c283fa93db6428e21e21e6c3f77eb",
+      "bytes": 2730
+    },
+    "evidence/b2_preregistration/raw/0670-c0.json": {
+      "source": "staged:evidence/b2_preregistration/raw/0670-c0.json",
+      "sha256": "3587fffc29654a84ac32c3c3719ec716a65df526b5c46ebee7ab0dc77112a7fb",
+      "bytes": 1068
+    },
+    "evidence/b2_preregistration/raw/0670-c0.log.gz": {
+      "source": "staged:evidence/b2_preregistration/raw/0670-c0.log.gz",
+      "sha256": "b6cd3ef7d612e3a765f19ca6686754d5c7d2f66c158c516d846019e86e4bd091",
+      "bytes": 3221
+    },
+    "evidence/b2_preregistration/raw/0710-c0.json": {
+      "source": "staged:evidence/b2_preregistration/raw/0710-c0.json",
+      "sha256": "608ddbf95f1804eeb0b27c898c3fecb318472f269c43e4d3cc829362ca6bedbf",
+      "bytes": 941
+    },
+    "evidence/b2_preregistration/raw/0710-c0.log.gz": {
+      "source": "staged:evidence/b2_preregistration/raw/0710-c0.log.gz",
+      "sha256": "cb50c73673509b179e55c69ec839c5c85a6041c38f5e982d1099fb2159bab158",
+      "bytes": 2205
+    },
+    "evidence/b2_preregistration/raw/board_summary.json": {
+      "source": "staged:evidence/b2_preregistration/raw/board_summary.json",
+      "sha256": "6797e65e6d6b02c96ed24f42193930d8180057d8c0c79e68adefebcbf299655f",
+      "bytes": 305
+    },
+    "evidence/b2_preregistration/raw/build_Makefile": {
+      "source": "staged:evidence/b2_preregistration/raw/build_Makefile",
+      "sha256": "ecfc414256c9d4d9124373a90a0c7c3432023b66a851238980a53b31a98b7d11",
+      "bytes": 1349
     }
   },
   "staged_raw_evidence_note": "evidence/raw/gate_full_replay (2000 traces x replay_record.json/gatesim.json/gatesim.log) and evidence/raw/nano_gate_full (12 questions x same files) are staged copies of the original latency-2 gate replay raw outputs; board/Nano raw records additionally carry seed/input_sha256 binding fields."

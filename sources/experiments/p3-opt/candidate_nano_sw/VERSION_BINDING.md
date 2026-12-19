@@ -27,7 +27,7 @@
 - power_activity_results.json：`c21f5a0e75c1ac6fc4dff4588316fd4ebcb2085d5fa8cb24dffbbec6f63af947`
 - top physical：`f400d89f3c156757bb40b4e70a47729d9f782370de5c326eb600a0866abce6b0`；bank physical：`5972d65cf1a181759c22fb7545c7f08a26d23454d77fcdf80179d27930b3ffab`
 - GDS manifest：`e435f8aec05fed9d0aea17c7f44f0e3b155dbaa3efe6cbae0638130da6f2f304`；GDS bankframe audit：`1c27cfada41ed9aa0412a5112af3a263a157536fa5b6b79b40d68541e18b846c`
-- D5：`7130f0ed72d5a7efed1b2d5f4d4514805a3485896af253d6d975acd30edbc30d`
+- D5：`d24f7574daaf1ce19866eb34c34a11c3e407a50373ffacb7569b8f28a81c42bf`
 - v2final closure manifest：`b7a07844def40d35868c445361438fecdc76dd43d881e38453de189054b52bfc`
 
 ## 工具链

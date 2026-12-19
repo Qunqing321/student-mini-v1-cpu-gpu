@@ -252,24 +252,26 @@
     "annotation_percent_min": 98.62674977499474,
     "vectorless_report": {
       "status": "PASS",
+      "source": "report/logs/nanosw_v2final_6_finish.rpt finish report_power table (lines 1082-1091)",
+      "source_report_sha256": "90d4cb812bdf9bd94771490739b9e539b728880a4e219f302c54a3fc14225354",
       "groups": {
         "Sequential": {
           "internal_w": 0.076,
-          "switching_w": 0.000764,
+          "switching_w": 0.000815,
           "leakage_w": 1.55e-07,
           "total_w": 0.0768
         },
         "Combinational": {
-          "internal_w": 0.00222,
-          "switching_w": 0.00452,
+          "internal_w": 0.00221,
+          "switching_w": 0.00433,
           "leakage_w": 1.22e-07,
-          "total_w": 0.00674
+          "total_w": 0.00654
         },
         "Clock": {
-          "internal_w": 0.0467,
-          "switching_w": 0.038,
-          "leakage_w": 3.47e-08,
-          "total_w": 0.0847
+          "internal_w": 0.0473,
+          "switching_w": 0.0377,
+          "leakage_w": 3.45e-08,
+          "total_w": 0.0851
         },
         "Macro": {
           "internal_w": 969000000.0,
@@ -277,15 +279,23 @@
           "leakage_w": 0.000422,
           "total_w": 969000000.0
         },
+        "Pad": {
+          "internal_w": 0.0,
+          "switching_w": 0.0,
+          "leakage_w": 0.0,
+          "total_w": 0.0
+        },
         "Total": {
           "internal_w": 969000000.0,
-          "switching_w": 0.0433,
+          "switching_w": 0.0429,
           "leakage_w": 0.000422,
           "total_w": 969000000.0
         }
       },
-      "stdcell_clock_total_mw": 168.24,
-      "macro_internal_note": "OpenRAM analytical internal power is uncharacterised (9.69e8 W in the report); excluded."
+      "stdcell_clock_total_mw": 168.44,
+      "switching_total_mw": 42.84,
+      "macro_internal_note": "OpenRAM analytical internal power is uncharacterised (9.69e8 W in the report); excluded from stdcell total.",
+      "note": "Synced to the packaged v2final finish report_power table; previous 168.24/43.3/6.74/84.7 values came from a different capture and are superseded."
     },
     "evidence": "power_activity_results.json",
     "physical_variant": "v2final",

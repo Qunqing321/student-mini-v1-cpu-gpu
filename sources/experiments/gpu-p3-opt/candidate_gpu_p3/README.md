@@ -29,6 +29,17 @@ are intentionally left untouched.
   ?5 ? answer is off-topic; per checklist A3.2 = **0/1** (A3.3/A3.4 remain supported).
 - **Verify:** `python verify_staging.py` (11,342 files) and
   `python scripts/verify_gpu_deliverables_staged.py` (83/83 checks).
+- **Offline full-chain bundle:** `scripts/gpu_offline_bundle.py` (`pack|verify|hydrate`) and
+  `evidence/offline_bundle/workspace_bundle_manifest.json`; `bash one_click_reproduce_gpu.sh --full --bundle <tar.gz>`
+  (or `GPU_FINAL_VIEW_BUNDLE=...`) hydrates the minimal final-view/workspace overlay into the canonical
+  workspace if absent and then runs the official latency-2 chain.  Recorded archive:
+  `/mnt/e/planA_gate_lat2_full/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz`
+  (759,102,796 bytes, SHA-256 `a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166`,
+  `verify` PASS); kept outside git due to size.  See `report/GPU_REPORT.md` §1.3.
+- **B2.1/B2.2 supplementary prospective preregistration (2026-12-20):** `evidence/b2_preregistration/`
+  and `B2_PREDICTION_CHRONOLOGY.md` document a new committed-before-run prediction for
+  `FAST_SCALE + P3_ROUTE_ZERO` (5 RTL records, 5/5 golden exact, sample geomean 1.912305x vs predicted
+  1.920185x; strict ranges 2/5 inside, 3/5 falsified with data-supported layout explanation).
 
 ## Contents
 

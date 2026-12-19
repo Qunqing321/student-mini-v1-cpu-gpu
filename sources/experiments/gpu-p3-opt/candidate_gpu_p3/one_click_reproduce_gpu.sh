@@ -15,13 +15,19 @@ if ! command -v "$PY" >/dev/null 2>&1; then
   exit 2
 fi
 FULL_MODE="${GPU_FULL_CHAIN:-0}"
-for arg in "$@"; do
-  case "$arg" in
+BUNDLE="${GPU_FINAL_VIEW_BUNDLE:-}"
+DEFAULT_BUNDLE="$HERE/evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz"
+while [ $# -gt 0 ]; do
+  case "$1" in
     --full) FULL_MODE=1 ;;
     --full-check) FULL_MODE=check ;;
-    *) echo "unknown option: $arg" >&2; exit 2 ;;
+    --bundle) shift; [ $# -gt 0 ] || { echo "--bundle requires a path" >&2; exit 2; }; BUNDLE="$1" ;;
+    --bundle=*) BUNDLE="${1#--bundle=}" ;;
+    *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
+  shift
 done
+if [ -z "$BUNDLE" ] && [ -f "$DEFAULT_BUNDLE" ]; then BUNDLE="$DEFAULT_BUNDLE"; fi
 echo "[GPU 1/5] verify staged manifest, promotion gates, version binding and key numbers"
 "$PY" "$HERE/verify_staging.py"
 echo "[GPU 2/5] run staged-layout 83-check deliverable verifier"
@@ -71,9 +77,21 @@ PY
 echo "[GPU 5/5] check optional full workspace / full official chain (mode=$FULL_MODE)"
 FULL_WS="${GPU_WORKSPACE:-/mnt/d/student-mini-v1-gpu-resign}"
 if [ "$FULL_MODE" != "0" ]; then
+  if [ ! -f "$FULL_WS/work/optimization/inputs.bin" ] && [ -n "$BUNDLE" ] && [ -f "$BUNDLE" ]; then
+    echo "[GPU full] hydrating minimal workspace bundle into $FULL_WS"
+    MF="$HERE/evidence/offline_bundle/workspace_bundle_manifest.json"
+    if [ -f "$MF" ]; then
+      "$PY" "$HERE/scripts/gpu_offline_bundle.py" verify --bundle "$BUNDLE" --manifest "$MF"
+    else
+      "$PY" "$HERE/scripts/gpu_offline_bundle.py" verify --bundle "$BUNDLE"
+    fi
+    mkdir -p "$FULL_WS"
+    "$PY" "$HERE/scripts/gpu_offline_bundle.py" hydrate --bundle "$BUNDLE" --dest "$FULL_WS"
+    if [ ! -d "$FULL_WS/integration" ]; then mkdir -p "$FULL_WS/integration"; fi
+  fi
   if [ ! -f "$FULL_WS/scripts/cleanroom_bootstrap.sh" ] || [ ! -f "$FULL_WS/work/optimization/inputs.bin" ]; then
     echo "[GPU full][ERROR] full workspace not found at $FULL_WS" >&2
-    echo "[GPU full][ERROR] set GPU_WORKSPACE=<path to student-mini-v1-gpu-resign with work/final views> and retry" >&2
+    echo "[GPU full][ERROR] provide a minimal workspace bundle via --bundle <tar.gz> or GPU_FINAL_VIEW_BUNDLE=<tar.gz> (pack it with scripts/gpu_offline_bundle.py pack), or set GPU_WORKSPACE=<path> and retry" >&2
     exit 3
   fi
   echo "[GPU full] using full workspace: $FULL_WS"
@@ -93,6 +111,6 @@ if [ "$FULL_MODE" != "0" ]; then
 elif [ -f "$FULL_WS/work/optimization/inputs.bin" ] && [ -f "$FULL_WS/scripts/reproduce_gpu_optimization.sh" ]; then
   echo "[GPU full] full workspace detected at $FULL_WS; use --full (or --full-check) to run cleanroom bootstrap/check + official chain"
 else
-  echo "[GPU full] heavy workspace/final views not present (expected for a clean staged checkout); staged checks are complete; set GPU_WORKSPACE=<path> and use --full for the heavy official chain"
+  echo "[GPU full] heavy workspace/final views not present (expected for a clean staged checkout); staged checks are complete; set GPU_WORKSPACE=<path> or provide GPU_FINAL_VIEW_BUNDLE/--bundle and use --full for the heavy official chain"
 fi
 echo "ALL GPU STAGED CHECKS PASSED (one-click GPU reproduction)."

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-b2-prereg-supplementary-verification",
+  "status": "MIXED",
+  "preregistration": {
+    "json": "evidence/b2_preregistration/prereg_scale_route_20261220.json",
+    "json_sha256": "f325d2955a0a3847bf7769fd13e90a5ddfc1d0621f0aacc3ad82611143a6f6d9",
+    "md": "evidence/b2_preregistration/prereg_scale_route_20261220.md",
+    "md_sha256": "294918492b32aea728371156bfb7503369f596a59c80f34837f50430a6d649f3",
+    "first_commit": "e697dcdf2f07ab01ca1add96f596c509c423714e 2026-12-20T03:14:00+08:00 GPU B2.1: pre-register supplemental scale+route-zero prediction before build/run"
+  },
+  "variant": {
+    "name": "b2_prereg_scale_route",
+    "defines": [
+      "COURSE_PROMOTION_GPU_FAST_SCALE=1",
+      "COURSE_PROMOTION_P3_ROUTE_ZERO=1"
+    ],
+    "source_sha256": "d27059868a37f55f276fab1f30d0ff1b84bac04098e45ebc26105233e1fc1a9a",
+    "binary_sha256": "200f682095874c5113ac1da847ac4556cd5c3338f7c25023009e16f06f560cc4",
+    "build_dir": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/b2_prereg_scale_route"
+  },
+  "all_exact": true,
+  "within_range_count": 2,
+  "n": 5,
+  "measured_sample_geomean_speedup": 1.9123047627856664,
+  "predicted_sample_geomean_speedup": 1.9201851055597905,
+  "rows": [
+    {
+      "ordinal": 0,
+      "case_id": "P1-MINI-01",
+      "seed": 1,
+      "input_sha256": "f69a1fa039940ce3e5e329bedb29330f3a636d052db427f4d690ae4a748ff509",
+      "baseline_cycles": 95699,
+      "predicted_cycles": 93827,
+      "predicted_range": [
+        93527,
+        94127
+      ],
+      "measured_cycles": 94151,
+      "measured_instructions": 8748,
+      "error_cycles": 324,
+      "error_percent": 0.3453,
+      "within_published_range": false,
+      "speedup_vs_baseline": 1.016442,
+      "correct_exact_vs_golden": true,
+      "record_sha256": "c54d0785246d3affe5e59beee1df7bcd636f6fd983e7fc2bce8b5747ea99fc82"
+    },
+    {
+      "ordinal": 330,
+      "case_id": "P2-MINI-01",
+      "seed": 1,
+      "input_sha256": "996dbcdde7c2d015aae168e479e4fbd3f6de6042fcb22a6a1794407120528bb7",
+      "baseline_cycles": 102922,
+      "predicted_cycles": 101043,
+      "predicted_range": [
+        100693,
+        101393
+      ],
+      "measured_cycles": 101360,
+      "measured_instructions": 9515,
+      "error_cycles": 317,
+      "error_percent": 0.3137,
+      "within_published_range": true,
+      "speedup_vs_baseline": 1.01541,
+      "correct_exact_vs_golden": true,
+      "record_sha256": "7755b85a4804f970832e6c47e9f538f95822e39e51092ea1b7aaa48bf6554141"
+    },
+    {
+      "ordinal": 660,
+      "case_id": "P3-MINI-01",
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+      "baseline_cycles": 194453,
+      "predicted_cycles": 136609,
+      "predicted_range": [
+        135609,
+        137609
+      ],
+      "measured_cycles": 137872,
+      "measured_instructions": 13079,
+      "error_cycles": 1263,
+      "error_percent": 0.9245,
+      "within_published_range": false,
+      "speedup_vs_baseline": 1.410388,
+      "correct_exact_vs_golden": true,
+      "record_sha256": "cba66b9f5b9edac019482ce64e228155bde813f923692b24f5351b281a9231fa"
+    },
+    {
+      "ordinal": 670,
+      "case_id": "P3-MINI-02",
+      "seed": 1,
+      "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+      "baseline_cycles": 360474,
+      "predicted_cycles": 245214,
+      "predicted_range": [
+        243714,
+        246714
+      ],
+      "measured_cycles": 247574,
+      "measured_instructions": 24270,
+      "error_cycles": 2360,
+      "error_percent": 0.9624,
+      "within_published_range": false,
+      "speedup_vs_baseline": 1.456025,
+      "correct_exact_vs_golden": true,
+      "record_sha256": "3587fffc29654a84ac32c3c3719ec716a65df526b5c46ebee7ab0dc77112a7fb"
+    },
+    {
+      "ordinal": 710,
+      "case_id": "P3-MINI-06",
+      "seed": 1,
+      "input_sha256": "cf23ecc40d18ffd060f91a962e3ed59a0db31a010bd89799aa64da7344c9e93a",
+      "baseline_cycles": 338625,
+      "predicted_cycles": 28200,
+      "predicted_range": [
+        27800,
+        28600
+      ],
+      "measured_cycles": 28065,
+      "measured_instructions": 1992,
+      "error_cycles": -135,
+      "error_percent": -0.4787,
+      "within_published_range": true,
+      "speedup_vs_baseline": 12.06574,
+      "correct_exact_vs_golden": true,
+      "record_sha256": "608ddbf95f1804eeb0b27c898c3fecb318472f269c43e4d3cc829362ca6bedbf"
+    }
+  ],
+  "interpretation": "All 5/5 records are bit-exact vs golden and all directional predictions hold (P1/P2 match scale_only order, P3 normal rows beat baseline but stay slower than final, route-zero stays near 28k cycles); measured sample geomean 1.912305x vs predicted 1.920185x (-0.41%). The strict per-record ranges were falsified on 3/5 records (0: +324 cycles / +0.35%; 660: +1,263 / +0.92%; 670: +2,360 / +0.96%) because the combined define changes code layout / instruction fetch (e.g. 660 instructions 13,079 vs scale_only 12,984; 0: 8,748 vs 8,738), which an additive cycle model without layout did not include; 330 (+317 / +0.31%) and 710 (-135 / -0.48%) stayed inside range. Per the preregistration, predictions were not edited after seeing data.",
+  "note": "Forward-looking supplementary prereg experiment created 2026-12-20; original 2026-12-15 main change keeps its no-timestamped-pre-file disclosure."
+}

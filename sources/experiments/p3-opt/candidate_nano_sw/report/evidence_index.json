@@ -22,15 +22,15 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\release-entry.json",
       "rel": "release-entry.json",
       "exists": true,
-      "bytes": 23586,
-      "sha256": "d097cf402b0bf5839536c4d3b086663a896beedd094b64e8d060cb0956261bdf"
+      "bytes": 24659,
+      "sha256": "9ef07fb3b3f0db809e31e1443289e9288f5466a63549d8982bd4c14c6494d41a"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\results.json",
       "rel": "results.json",
       "exists": true,
-      "bytes": 17828,
-      "sha256": "b7422c4f90a031755233acb4e960eca90e901f028ab6c351893484875d66cf85"
+      "bytes": 18846,
+      "sha256": "b351f6bd5cf12e4594842cf31edb2f5454c740d788117c32902267b967ddcd0d"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\gate_1000_results.json",
@@ -50,8 +50,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\version_binding.json",
       "rel": "version_binding.json",
       "exists": true,
-      "bytes": 21626,
-      "sha256": "81a231a01b7e915d33cf662f45a16a4f2798724cfa46c9aa3f666362f7aff77e"
+      "bytes": 22063,
+      "sha256": "5cc62e9e0d5e970b7ca9ae9c54cee95de114cce840520519253948f769107bf9"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\VERSION_BINDING.md",
@@ -239,8 +239,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\d5_canonical_nanosw_top.json",
       "rel": "report/measurements/d5_canonical_nanosw_top.json",
       "exists": true,
-      "bytes": 6690,
-      "sha256": "7130f0ed72d5a7efed1b2d5f4d4514805a3485896af253d6d975acd30edbc30d"
+      "bytes": 7438,
+      "sha256": "d24f7574daaf1ce19866eb34c34a11c3e407a50373ffacb7569b8f28a81c42bf"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\phase2_root_cause_sram_mapping.md",
@@ -911,8 +911,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\firmware_workaround\\v2final_physical_closure.json",
       "rel": "firmware_workaround/v2final_physical_closure.json",
       "exists": true,
-      "bytes": 44315,
-      "sha256": "b7a07844def40d35868c445361438fecdc76dd43d881e38453de189054b52bfc"
+      "bytes": 45081,
+      "sha256": "856e6bc7dd3d07a83690fb25bd765958884243e9782655ec080ae456c52b3d86"
     }
   ],
   "build_artifacts": [
@@ -4911,8 +4911,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\d5_canonical_nanosw_top.json",
       "rel": "measurements/d5_canonical_nanosw_top.json",
       "exists": true,
-      "bytes": 6690,
-      "sha256": "7130f0ed72d5a7efed1b2d5f4d4514805a3485896af253d6d975acd30edbc30d"
+      "bytes": 7438,
+      "sha256": "d24f7574daaf1ce19866eb34c34a11c3e407a50373ffacb7569b8f28a81c42bf"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\firmware_version_binding.md",

@@ -206,6 +206,43 @@ workspace/final views and OpenROAD/ORFS/Vortex toolchain; opt in explicitly with
 
 The same entry auto-detects the canonical full workspace (`/mnt/d/student-mini-v1-gpu-resign`) or `GPU_WORKSPACE=<path>`: `bash reproduce_latest.sh --full` runs `cleanroom_bootstrap.sh check` (or `bootstrap --install-system` when `GPU_BOOTSTRAP=1`) followed by `reproduce_gpu_optimization.sh official` (full-chip 10 ns STA, final-view gate compile, 1000x2 gate replay, Nano 12/12, 30+3 power) in one pass; `bash reproduce_latest.sh --full-check` runs the CPU/GPU staged checks plus the fast cleanroom tools/inputs/final-view check. The cleanroom check was re-run on 2026-12-19 with EXIT=0 (log `evidence/logs/cleanroom_check_20261219.log`). The full `bash reproduce_latest.sh --full` one-click chain was actually executed end-to-end on 2026-12-20 in the canonical full workspace: CPU reproduction PASS, cleanroom environment check PASS, GPU official 1/9–9/9 PASS (full-chip 10 ns STA, final-view gate program, 1000×2 gate replay 2000/2000 exact, Nano 12/12 gate exact, 30+3 power, 83/83 deliverable checks), `ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`, `EXIT=0`; complete log at `sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_full_20261220.log`. The `--full` rerun path is idempotent: compile writes to `$LAT2_BASE/program` (`--out $LAT2_BASE`), `compile.log` is overwritten, and power30/paired3 reuse completed per-workload `power.json + annotation.rpt` outputs.
 
+**Offline minimal final-view / workspace bundle (A4.1 boundary closure).** The staged package now ships
+`scripts/gpu_offline_bundle.py` (`pack|verify|hydrate`, Python 3 standard library only) plus the packed
+manifest `evidence/offline_bundle/workspace_bundle_manifest.json`.  The bundle contains only the minimal
+overlay needed by the official latency-2 chain: the five final views (`top` + `q0..q3` `6_final.{v,sdc,spef,odb}`
+and block abstract `_typ.lib`/`.lef`), the five guarded `completion.json`, macro models/liberty files,
+`planA_flat` config files, frozen `inputs.bin`, Nano questions/images and minimal activity/native runtime
+libraries, `scripts/`/`integration/student-mini/`/`inputs/sources/scripts/`, and the small evidence summaries used
+by the post-run builders.  Because the full-size final views/ODBs exceed the package size budget, the packed
+archive itself is kept outside the git tree; its exact size/SHA-256 and per-member hashes are recorded in
+`evidence/offline_bundle/workspace_bundle_manifest.json` (packed archive in this workspace:
+`/mnt/e/planA_gate_lat2_full/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz`,
+**759,102,796 bytes**, SHA-256 **`a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166`**,
+14,197 file members + 14 symlink members, 4,015,628,056 bytes uncompressed; `gpu_offline_bundle.py verify`
+against the packaged manifest returned `status: PASS`).  On a clean machine:
+
+```bash
+# optional: rebuild the archive from a full workspace (WSL/Linux)
+python3 scripts/gpu_offline_bundle.py pack --workspace /mnt/d/student-mini-v1-gpu-resign \
+  --out /path/gpu_official_latency2_workspace_bundle.tar.gz \
+  --manifest-out evidence/offline_bundle/workspace_bundle_manifest.json
+# verify the archive against the packaged manifest
+python3 scripts/gpu_offline_bundle.py verify --bundle /path/gpu_official_latency2_workspace_bundle.tar.gz \
+  --manifest evidence/offline_bundle/workspace_bundle_manifest.json
+# one-click: if the canonical workspace is absent, verify+hydrate the bundle, then run cleanroom check + full official chain
+bash one_click_reproduce_gpu.sh --full --bundle /path/gpu_official_latency2_workspace_bundle.tar.gz
+# or from repo root: bash reproduce_latest.sh --full --bundle /path/gpu_official_latency2_workspace_bundle.tar.gz
+```
+
+`one_click_reproduce_gpu.sh --full/--full-check` accepts `--bundle <tar.gz>` or
+`GPU_FINAL_VIEW_BUNDLE=<tar.gz>` (and auto-detects the staged default path); when
+`/mnt/d/student-mini-v1-gpu-resign/work/optimization/inputs.bin` is missing it verifies and hydrates the
+bundle into the canonical workspace path required by the frozen helper scripts, then executes
+`cleanroom_bootstrap.sh check` and `reproduce_gpu_optimization.sh official` (STA → gate program compile →
+compact engine validation → 1000×2 activity/gate replay → Nano 12/12 → 30+3 SAIF power → evidence refresh/verifier).
+The lightweight default `bash one_click_reproduce_gpu.sh` remains the staged manifest/raw/seed/83-check
+verification and still passes in a clean checkout without the heavy bundle or EDA tools.
+
 **One-command entry and pinned clean-room bootstrap.**  `scripts/cleanroom_bootstrap.sh`
 (`check|bootstrap|all`, options `--install-system`, `--rebuild-physical`) validates or installs the pinned
 dependencies (ORFS `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`, OpenROAD `26Q2-1164-g08f67ee5ec`,
@@ -854,6 +891,22 @@ vs measured 28,084 cycles because the row still performs descriptor/validation,
 
 See `B2_PREDICTION_CHRONOLOGY.md` for the full chronology, available filesystem timestamps
 of the preserved 2026-12-15 builds/logs, and the explicit no-timestamped-prereg disclosure.
+
+**2026-12-20 supplementary prospective preregistration (new combination, not a retroactive fix).**
+The original 2026-12-15 main-change disclosure is unchanged. A new combination
+`COURSE_PROMOTION_GPU_FAST_SCALE=1 + COURSE_PROMOTION_P3_ROUTE_ZERO=1` (no fast q22) was
+predicted in `evidence/b2_preregistration/prereg_scale_route_20261220.md`/`.json` and
+committed (`e697dcdf2f07ab01ca1add96f596c509c423714e`, 2026-12-20T03:14:00+08:00) before
+building or running. Predicted cycles for ordinals 0/330/660/670/710 were
+`93,827 / 101,043 / 136,609 / 245,214 / 28,200` (ranges ±300/±350/±1,000/±1,500/±400) with
+predicted sample geomean 1.920185x; measured RTL cycles were
+`94,151 / 101,360 / 137,872 / 247,574 / 28,065`, **5/5 exact vs golden**, all directional
+predictions hold, sample geomean **1.912305x (-0.41%)**, but strict per-record ranges were
+falsified on 3/5 records (0: +0.35%, 660: +0.92%, 670: +0.96%; 330: +0.31% and 710: -0.48%
+inside range) due to code-layout/instruction-fetch changes (e.g. 660 instructions 13,079 vs
+scale_only 12,984). Full raw evidence and verification:
+`evidence/b2_preregistration/verification_scale_route_20261220.json` and
+`evidence/b2_preregistration/raw/`; runner `scripts/run_b2_prereg_scale_route.py`.
 
 **B2.3 scheme trade-off table (52-record matched subset; all 52/52 exact,
 `work/optimization/ablation_summary/cost_tradeoff.json`).**  Speed is the

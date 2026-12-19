@@ -103,7 +103,7 @@ chk("final status historical markers consistent",
     and any("330/1000" in s for s in res.get("limitations", [])))
 chk("version_binding d5 hash current",
     vb["test_vectors"]["d5_canonical_top"]["sha256"] == sha(CAND / "report/measurements/d5_canonical_nanosw_top.json")
-    and vb["test_vectors"]["d5_canonical_top"]["sha256"] == "7130f0ed72d5a7efed1b2d5f4d4514805a3485896af253d6d975acd30edbc30d")
+    and vb["test_vectors"]["d5_canonical_top"]["sha256"] == "d24f7574daaf1ce19866eb34c34a11c3e407a50373ffacb7569b8f28a81c42bf")
 evi = json.loads((CAND / "report/evidence_index.json").read_text(encoding="utf-8"))
 evi_by_rel = {e.get("rel"): e for e in evi.get("report_workspace_files", [])}
 chk("evidence_index binds routed disclosure and current d5",

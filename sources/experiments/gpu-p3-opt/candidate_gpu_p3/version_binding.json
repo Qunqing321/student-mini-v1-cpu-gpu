@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "gpu-p3-candidate-version-binding",
   "status": "PROMOTE",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "candidate_id": "GPU-P3-A1-fast-rne-route-zero",
   "platform": "gpu",
   "source_package": "D:\\student-mini-v1-cpu-gpu",
@@ -410,6 +410,21 @@
       "path": "evidence/logs/activity_lat2_traces_complete_summary.json",
       "bytes": 1090,
       "sha256": "3b414da8dd0de2f894fcfd82f092b7d027577b1b4459b0dd13a70d14487d9af6"
+    },
+    "b2_supplementary_prereg_json": {
+      "path": "evidence/b2_preregistration/prereg_scale_route_20261220.json",
+      "bytes": 2977,
+      "sha256": "f325d2955a0a3847bf7769fd13e90a5ddfc1d0621f0aacc3ad82611143a6f6d9"
+    },
+    "b2_supplementary_prereg_verification": {
+      "path": "evidence/b2_preregistration/verification_scale_route_20261220.json",
+      "bytes": 5369,
+      "sha256": "aebbdb76864d0a163debdd6a15847cae3d247bbd16887477bac7e8145c96bef4"
+    },
+    "offline_bundle_manifest": {
+      "path": "evidence/offline_bundle/workspace_bundle_manifest.json",
+      "bytes": 2852027,
+      "sha256": "2fd6e62e143af4bd7c71b6638bb3bd7e6e48d6d34bb95108f716a2248cd26338"
     }
   }
 }

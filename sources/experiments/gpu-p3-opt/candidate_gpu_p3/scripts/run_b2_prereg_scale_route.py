@@ -72,11 +72,27 @@ def verify():
     rows = []
     all_exact = True
     in_range_count = 0
+    dest_rec = PREREG_DIR / 'raw'
+    dest_rec.mkdir(parents=True, exist_ok=True)
     for ordinal in sorted(preds):
         p = preds[ordinal]
         rec_path = OUT_DIR / 'records' / f'{ordinal:04d}-c0.json'
         rec = json.loads(rec_path.read_text(encoding='utf-8'))
         g = gold[ordinal]
+        # Enrich the board record with the same frozen seed/input/case binding
+        # fields used by the staged board records (data/records/gpu.jsonl is the
+        # frozen source of seed/case/input_sha256).
+        rec_enriched = {
+            'ordinal': rec['ordinal'],
+            'case_id': g['case']['id'],
+            'operator': g['case']['operator'],
+            'seed': g['seed'],
+            'input_sha256': g['input_sha256'],
+        }
+        rec_enriched.update({k: v for k, v in rec.items() if k not in rec_enriched})
+        rec = rec_enriched
+        raw_dest = dest_rec / f'{ordinal:04d}-c0.json'
+        raw_dest.write_text(json.dumps(rec, indent=2) + '\n', encoding='utf-8')
         golden_bits = g['golden']['output_bits']
         golden_status = g['golden']['expected_status']
         obs = g.get('observation', {})
@@ -109,14 +125,9 @@ def verify():
             'within_published_range': in_range,
             'speedup_vs_baseline': round(p['baseline_cycles'] / cyc, 6),
             'correct_exact_vs_golden': exact,
-            'record_sha256': sha(rec_path),
+            'record_sha256': sha(raw_dest),
         })
-    # copy raw evidence into staged package
-    dest_rec = PREREG_DIR / 'raw'
-    dest_rec.mkdir(parents=True, exist_ok=True)
     for ordinal in sorted(preds):
-        for fn in (f'{ordinal:04d}-c0.json',):
-            shutil.copy2(OUT_DIR / 'records' / fn, dest_rec / fn)
         log_gz = OUT_DIR / 'logs' / f'{ordinal:04d}-c0.log.gz'
         if log_gz.is_file():
             shutil.copy2(log_gz, dest_rec / log_gz.name)
@@ -164,6 +175,17 @@ def verify():
         'measured_sample_geomean_speedup': gm,
         'predicted_sample_geomean_speedup': d['predicted_sample_geomean_speedup'],
         'rows': rows,
+        'interpretation': (
+            'All 5/5 records are bit-exact vs golden and all directional predictions hold '
+            '(P1/P2 match scale_only order, P3 normal rows beat baseline but stay slower than final, '
+            'route-zero stays near 28k cycles); measured sample geomean 1.912305x vs predicted '
+            '1.920185x (-0.41%). The strict per-record ranges were falsified on 3/5 records '
+            '(0: +324 cycles / +0.35%; 660: +1,263 / +0.92%; 670: +2,360 / +0.96%) because the '
+            'combined define changes code layout / instruction fetch (e.g. 660 instructions '
+            '13,079 vs scale_only 12,984; 0: 8,748 vs 8,738), which an additive cycle model '
+            'without layout did not include; 330 (+317 / +0.31%) and 710 (-135 / -0.48%) stayed '
+            'inside range. Per the preregistration, predictions were not edited after seeing data.'
+        ),
         'note': 'Forward-looking supplementary prereg experiment created 2026-12-20; original 2026-12-15 main change keeps its no-timestamped-pre-file disclosure.',
     }
     (PREREG_DIR / 'verification_scale_route_20261220.json').write_text(json.dumps(ver, indent=2) + '\n', encoding='utf-8')

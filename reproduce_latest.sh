@@ -20,16 +20,22 @@
 #       environment check (fast; does not run the multi-hour official chain).
 #   bash reproduce_latest.sh --with-sqrt5
 #       Default scope plus CPU A3 sqrt5 RTL console replay.
+#   GPU_FINAL_VIEW_BUNDLE=/path/bundle.tar.gz bash reproduce_latest.sh --full
+#       (or --bundle <path>): hydrate the minimal GPU final-view/workspace bundle
+#       into /mnt/d/student-mini-v1-gpu-resign if absent, then run the official chain.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export GPU_FULL_CHAIN="${GPU_FULL_CHAIN:-0}"
 CPU_ARGS=()
-for arg in "$@"; do
-  case "$arg" in
+while [ $# -gt 0 ]; do
+  case "$1" in
     --full) GPU_FULL_CHAIN=1 ;;
     --full-check) GPU_FULL_CHAIN=check ;;
-    *) CPU_ARGS+=("$arg") ;;
+    --bundle) shift; [ $# -gt 0 ] || { echo "--bundle requires a path" >&2; exit 2; }; export GPU_FINAL_VIEW_BUNDLE="$1" ;;
+    --bundle=*) export GPU_FINAL_VIEW_BUNDLE="${1#--bundle=}" ;;
+    *) CPU_ARGS+=("$1") ;;
   esac
+  shift
 done
 export GPU_FULL_CHAIN
 echo "[latest 1/2] CPU candidate_nano_sw one-click reproduction"

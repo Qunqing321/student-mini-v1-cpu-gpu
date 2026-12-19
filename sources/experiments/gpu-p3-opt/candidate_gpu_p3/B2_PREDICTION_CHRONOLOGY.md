@@ -52,3 +52,42 @@ recorded for transparency and are not a substitute for a pre-written prediction 
 
 Note: `98,238` is the earlier fast-RNE-only variant; final combined candidate on the
 published 1000-record board is `99,007 cycles / 9,040 instructions` for P3-MINI-01.
+
+## 2026-12-20 supplementary prospective preregistration (new combination, NOT a retroactive fix)
+
+The original 2026-12-15 main-change disclosure above is unchanged: there is still no
+standalone timestamped pre-file for the original fast-RNE + route-zero change.  To
+strengthen the B2.1/B2.2 evidence chain prospectively, a new supplementary experiment
+was **written and committed before building/running** a new combination
+`COURSE_PROMOTION_GPU_FAST_SCALE=1 + COURSE_PROMOTION_P3_ROUTE_ZERO=1`
+(`GPU-P3-A1-scale-route-prereg`, source `source/student_mini.cu` SHA-256
+`d27059868a37f55f276fab1f30d0ff1b84bac04098e45ebc26105233e1fc1a9a`):
+
+- Preregistration files: `evidence/b2_preregistration/prereg_scale_route_20261220.md`
+  (SHA-256 `294918492b32aea728371156bfb7503369f596a59c80f34837f50430a6d649f3`) and
+  `prereg_scale_route_20261220.json` (SHA-256
+  `f325d2955a0a3847bf7769fd13e90a5ddfc1d0621f0aacc3ad82611143a6f6d9`).
+- First commit introducing the preregistration (before build/run):
+  `e697dcdf2f07ab01ca1add96f596c509c423714e` (2026-12-20T03:14:00+08:00,
+  "GPU B2.1: pre-register supplemental scale+route-zero prediction before build/run").
+- Formula/model: new combination = `scale_only` mechanism (fast power-of-two scale RNE)
+  plus `route_zero` early exit, **without** fast q22; predictions were point cycles
+  `93,827 / 101,043 / 136,609 / 245,214 / 28,200` for ordinals
+  `0 (P1-MINI-01 s1) / 330 (P2-MINI-01 s1) / 660 (P3-MINI-01 s1) /
+  670 (P3-MINI-02 s1) / 710 (P3-MINI-06 s1, route-zero)` with published tolerance
+  ranges ±300/±350/±1,000/±1,500/±400 cycles, plus 5/5 bit-exact golden prediction
+  and predicted sample geomean 1.920185x.
+- Measured on the pinned GPU RTL board (same binary/harness/input, one case per
+  process, counter class 0): cycles `94,151 / 101,360 / 137,872 / 247,574 / 28,065`;
+  **5/5 exact vs golden**, all directional predictions hold, sample geomean
+  **1.912305x** vs predicted 1.920185x (-0.41%).  Strict per-record ranges were
+  **falsified on 3/5** records: ordinal 0 +324 cycles (+0.35%), 660 +1,263 (+0.92%),
+  670 +2,360 (+0.96%); 330 (+317, +0.31%) and 710 (-135, -0.48%) stayed inside range.
+  Explanation: the combined define changes code layout/instruction fetch (e.g. 660
+  instructions 13,079 vs scale_only 12,984; 0: 8,748 vs 8,738), which the additive
+  cycle model without layout did not include.  Predictions were not edited after
+  seeing the data.
+- Verification/raw evidence: `evidence/b2_preregistration/verification_scale_route_20261220.json`
+  and `evidence/b2_preregistration/raw/` (5 enriched board records with
+  case_id/operator/seed/input_sha256, gzipped RTL logs, board/build summaries).
+  Runner: `scripts/run_b2_prereg_scale_route.py` (`build` then `verify`).
