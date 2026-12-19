@@ -18,7 +18,7 @@ are intentionally left untouched.
 - **Official 1000?2 gate replay:** baseline 1000/1000 + candidate 1000/1000 = 2000/2000 exact.
 - **Nano gate replay:** 12/12 exact; RTL 12/12 exact (+39.68% geo cycles).
 - **Full-chip STA:** setup +0.020 ns / hold +0.055 ns, TNS 0, DRC 0, antenna 0.
-- **Raw evidence:** `evidence/raw/` (per-record RTL board/Nano records/logs);
+- **Raw evidence:** `evidence/raw/` — per-record RTL board/Nano records+logs (board records now store ordinal, case_id, operator, seed, input_sha256; Nano records store seed=null with training_seed=1/seed_note and input_sha256/input_image_sha256), plus per-trace gate replay raw outputs `evidence/raw/gate_full_replay/{base,cand}-XXXX/{replay_record.json,gatesim.json,gatesim.log}` (2000 traces) and `evidence/raw/nano_gate_full/q00..q11/...` (12 questions); `results.json` summary now names `geometric_mean_speedup` = 1.257410 (checklist D.1 headline) separately from `arithmetic_mean_speedup` = 1.403259 (secondary arithmetic mean).
   **logs:** `evidence/logs/` (`official_reproduce_20261219.log` EXIT=0, original
   `production_full_replay.log` 2000/2000, `production_nano_full.log` 12/12 skipped=0,
   power logs, `activity_lat2_traces_complete_summary.json` 2000/2000);

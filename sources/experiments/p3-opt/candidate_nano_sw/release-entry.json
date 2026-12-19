@@ -112,7 +112,11 @@
         "speedup": 1.7185
       },
       "geometric_speedup": 1.2851,
-      "geometric_gain_percent": 28.51
+      "geometric_gain_percent": 28.51,
+      "geometric_speedup_method": "geometric_mean_of_operator_mean_ratios",
+      "checklist_d1_per_case_geometric_speedup": 1.2768813003173476,
+      "checklist_d1_per_case_geometric_gain_percent": 27.68813003173476,
+      "metric_note": "1.2851 is the geometric mean of operator-mean ratios; checklist D.1 per-record ratio geometric mean is 1.276881 (+27.69%)."
     },
     "nano_metrics": {
       "primary_metric": "P3 full session E2E",

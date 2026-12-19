@@ -57,7 +57,20 @@
         "p2": 0.59,
         "p3": -0.12,
         "nano": -118
-      }
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "variant": "p3_only",
@@ -109,7 +122,20 @@
         "p2": -0.38,
         "p3": 3.81,
         "nano": -3487
-      }
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "variant": "nano_only",
@@ -161,7 +187,20 @@
         "p2": -14.26,
         "p3": 139.27,
         "nano": 1917
-      }
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "variant": "flags_off",
@@ -213,7 +252,20 @@
         "p2": -13.31,
         "p3": 26.46,
         "nano": 82
-      }
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
     },
     {
       "variant": "baseline_flags_on",
@@ -265,7 +317,20 @@
         "p2": -0.09,
         "p3": 14.32,
         "nano": 518
-      }
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
     }
   ],
   "payload_cross_variant_mismatches": {
@@ -275,5 +340,23 @@
     "flags_off": 0,
     "baseline_flags_on": 0
   },
-  "validation": "all 5 variants 1000/1000 records, payload exact vs golden, 11/11 tokens exact; full_check console sha equals v2 q06 console"
+  "validation": "all 5 variants 1000/1000 records, payload exact vs golden, 11/11 tokens exact; full_check console sha equals v2 q06 console",
+  "inputs": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "input_image_dir": "7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64",
+    "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+    "rtl_inputs_bin_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "note": "Each variant replayed the same q06 weather input image (1000 records x 10 seeds + 11 tokens); input image SHA-256 is hash of image.bin in selected-native-image/7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64"
+  }
 }

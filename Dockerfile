@@ -5,4 +5,4 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /work
 COPY . /work
-RUN bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh
+RUN bash reproduce_latest.sh

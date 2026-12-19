@@ -105,8 +105,10 @@
     }
   },
   "regressions_over_5_percent": [],
-  "mean_speedup": 1.4032589035100003,
   "max_slowdown_percent": 0.6609062843760061,
   "min_speedup": 0.9934343300813439,
-  "max_speedup": 12.057577268195415
+  "max_speedup": 12.057577268195415,
+  "geometric_mean_speedup": 1.2574100119615692,
+  "arithmetic_mean_speedup": 1.4032589035100003,
+  "speedup_metric_note": "geometric_mean_speedup 1.257410 is the checklist D.1 geometric mean of per-record ratios (+25.74%); arithmetic_mean_speedup 1.403259 is the secondary arithmetic mean of per-record ratios."
 }

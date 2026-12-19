@@ -13,7 +13,6 @@
     "rtl_records_baseline": 1000,
     "rtl_records_candidate": 1000,
     "joined_records": 1000,
-    "mean_speedup": 1.4032589035100003,
     "per_operator": {
       "p1": {
         "n": 330,
@@ -97,10 +96,12 @@
     "candidate_block_power_summary": "evidence/official_latency2_evidence/power/power_paired3_summary.json",
     "geomean_speedup_all_1000": 1.2574100119615692,
     "arithmetic_mean_speedup_all_1000": 1.4032589035100003,
-    "speedup_metric_note": "mean_speedup is the arithmetic mean of per-record ratios (1.403259); the checklist D.1 / report overall speedup is the per-record geometric mean 1.257410 (+25.74%). summary.candidate_block_* fields now use the official latency-2 paired3 block power summary; old latency-3 candidate_power_30_summary numbers are historical only.",
+    "speedup_metric_note": "geometric_mean_speedup 1.257410 (checklist D.1: geometric mean of per-record cycle ratios) is the headline speedup (+25.74%); arithmetic_mean_speedup 1.403259 is the arithmetic mean of per-record ratios and is reported only as a secondary statistic.",
     "ablation_full_1000_exact_per_variant": 1000,
     "ablation_full_1000_final_candidate_gain_percent": 25.741001196156923,
-    "variant_power_subset_exact_rows": 8
+    "variant_power_subset_exact_rows": 8,
+    "geometric_mean_speedup": 1.2574100119615692,
+    "arithmetic_mean_speedup": 1.4032589035100003
   },
   "latest_update": {
     "date": "2026-12-19",

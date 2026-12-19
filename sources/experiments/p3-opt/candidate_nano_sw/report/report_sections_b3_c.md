@@ -56,7 +56,7 @@
 
 - 基线均值周期：P1 24,506.2、P2 40,836.5、P3 77,619.5；候选（v2 最终）：P1 22,074.7、P2 36,707.9、P3 45,167.4（`results.json`）。
 - 合计 1000 题周期从 47,585,882 降到 34,670,586（−12,915,296 cycles，−27.14%）。其中 P3 贡献约 10.71M cycles（330×(77,619.5−45,167.4)=10.71M），占总降幅约 82.9%，说明 P3 计算是主要瓶颈；P1/P2 合计约 2.20M cycles。
-- 访存流量：ibus 15,287,872→8,076,832 bytes（−47.17%），dbus 7,344,766→6,793,254（−7.51%），说明取指/代码布局是重要辅助瓶颈；P3 循环代码缩短与 `--gc-sections` 使指令流量大幅下降。
+- 访存流量：ibus 15,287,872→8,076,832 bytes（−47.17%），dbus 7,344,766→6,793,190（−7.51%），说明取指/代码布局是重要辅助瓶颈；P3 循环代码缩短与 `--gc-sections` 使指令流量大幅下降。
 - 关键路径（静态时序，v2final 当前对象）：10 ns top 最差 setup 为 `data_mem_quad0.0.0.storage → VexRiscv.dBusWishbone_DAT_MISO_regNext[19]`，slack **+0.759638 ns**（12.94−12.18，其中数据路径 4.73 ns、连线 0.88 ns）；最差 hold slack **+0.254039 ns**（3.14−2.89）；DRC 0 / antenna 0（`logs/nanosw_v2final_6_finish.rpt`、`measurements/b3_timing_equations.md`、`physical/top_physical_results.json`）。关键路径位于 SRAM 读出到数据总线/DFI 输出，不在 P3 组合计算内部；旧 10 ns/12 ns 路径（+0.290/+0.202 等）仅为历史附录。
 - 消融进一步验证瓶颈归因（`measurements/d3_ablation.md`、`measurements/d3_ablation_results_v2.json`）：`p3_only` 中 P3 仍为 52,400.78 cycles（1.481×），说明 P3 周期主要来自 P3 scalar/operator 源码；`nano_only` 中 P3 回到 79,956.12（比 baseline 慢约 3.0%），而 Nano E2E 达到 9,218,161（−26.73%），说明 Nano 会话瓶颈在 Nano expert 与编译/布局而非 P3 单算子；`flags_off` Nano 13,057,905（比 baseline 慢 +3.78%），说明编译选项/code layout 对会话耗时影响很大；`baseline_flags_on` Nano 10,911,729（−13.27%）但 P3 为 89,366.72（比 baseline 慢 +15.1%），说明源码 × flags/布局存在强交互。
 - 由此预测：继续减少 P3 软件周期会继续降低 P1/P2/P3 总周期；整会话收益小于算子收益（P3 算子 −41.8% vs Nano E2E −24.25%），因为会话还包含 P1/P2、RMSNorm、LM head、路由和运行开销；而 `nano_only` 比完整 candidate 快约 3.3% 说明代码布局/取指对 Nano 仍有可见影响。该方向与实测一致；原主改动历史预测记录缺失（B2.1），已用 2026-12-16 预注册 `baseline_flags_on` 实验补充见 `measurements/b2_prediction_new_experiment.md`。

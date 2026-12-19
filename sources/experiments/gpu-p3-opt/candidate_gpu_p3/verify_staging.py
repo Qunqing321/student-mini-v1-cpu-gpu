@@ -214,5 +214,52 @@ try:
 except Exception as e:
     errs.append('closure evidence check failed: %s' % e)
 
+# raw per-record evidence completeness and seed/input binding checks
+try:
+    raw = ROOT / 'evidence/raw'
+    gate_dirs = sorted((raw / 'gate_full_replay').glob('base-0*')) + sorted((raw / 'gate_full_replay').glob('cand-0*'))
+    if len(gate_dirs) != 2000:
+        errs.append(f'gate_full_replay dir count {len(gate_dirs)} != 2000')
+    for d in gate_dirs:
+        for fn in ('replay_record.json', 'gatesim.json', 'gatesim.log'):
+            if not (d / fn).is_file():
+                errs.append('missing gate raw ' + str((d / fn).relative_to(ROOT)))
+    nano_gate = sorted((raw / 'nano_gate_full').glob('q??'))
+    if len(nano_gate) != 12:
+        errs.append(f'nano_gate_full dir count {len(nano_gate)} != 12')
+    for d in nano_gate:
+        for fn in ('replay_record.json', 'gatesim.json', 'gatesim.log'):
+            if not (d / fn).is_file():
+                errs.append('missing nano gate raw ' + str((d / fn).relative_to(ROOT)))
+    for bd in ('board_baseline', 'board_candidate_p3fast'):
+        files = sorted((raw / bd / 'records').glob('*.json'))
+        if len(files) != 1000:
+            errs.append(f'{bd} raw record count {len(files)} != 1000')
+        for p in files:
+            r = json.loads(p.read_text(encoding='utf-8'))
+            if 'seed' not in r or 'input_sha256' not in r:
+                errs.append('missing seed/input_sha256 in ' + str(p.relative_to(ROOT)))
+                break
+    for sub in ('nano_rtl_baseline', 'nano_rtl_candidate', 'nano_simx_baseline', 'nano_simx_candidate'):
+        files = sorted((raw / sub / 'records').glob('*.json'))
+        if len(files) != 12:
+            errs.append(f'{sub} raw nano record count {len(files)} != 12')
+        for p in files:
+            r = json.loads(p.read_text(encoding='utf-8'))
+            if 'seed' not in r or 'input_sha256' not in r or 'input_image_sha256' not in r:
+                errs.append('missing seed/input image sha in ' + str(p.relative_to(ROOT)))
+                break
+    gate_sum = load('evidence/official_latency2_evidence/gate/replay_full_verified_summary.json')
+    if len(gate_sum.get('rows', [])) != 2000 or not all('seed' in r and 'input_sha256' in r for r in gate_sum.get('rows', [])):
+        errs.append('gate replay verified summary rows missing seed/input_sha256')
+    ab = [json.loads(l) for l in (ROOT / 'evidence/ablation_full_summary/ablation.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
+    if len(ab) != 4000 or not all('seed' in r and 'input_sha256' in r for r in ab):
+        errs.append('ablation_full_summary rows missing seed/input_sha256')
+    nv = load('evidence/official_latency2_evidence/nano/nano_verified_summary.json')
+    if len(nv.get('questions', [])) != 12 or not all('input_sha256' in q and 'input_image_sha256' in q for q in nv.get('questions', [])):
+        errs.append('nano_verified_summary questions missing input_sha256')
+except Exception as e:
+    errs.append('raw seed/input evidence check failed: %s' % e)
+
 print(json.dumps({'files_checked': len(manifest['files']), 'errors': errs, 'status': 'PASS' if not errs else 'FAIL'}, indent=2))
 sys.exit(1 if errs else 0)

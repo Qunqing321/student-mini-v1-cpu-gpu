@@ -11,7 +11,9 @@
       "seconds": 432.6151309949928,
       "replay_record_sha256": "6e1cfc2f7ef3153b527e0ddb3ff54370e75c467c9848fceee155cce579008d4e",
       "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/base/runs/0000-c0/port-trace.txt",
-      "source": "official_replays"
+      "source": "official_replays",
+      "seed": 1,
+      "input_sha256": "f69a1fa039940ce3e5e329bedb29330f3a636d052db427f4d690ae4a748ff509"
     },
     {
       "which": "cand",
@@ -23,7 +25,9 @@
       "seconds": 308.788669105008,
       "replay_record_sha256": "c3581c8d10f998acfbc2897664e097c48d550655e79ca74de7441b9e444c8914",
       "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0000-c0/port-trace.txt",
-      "source": "official_replays"
+      "source": "official_replays",
+      "seed": 1,
+      "input_sha256": "f69a1fa039940ce3e5e329bedb29330f3a636d052db427f4d690ae4a748ff509"
     },
     {
       "which": "base",
@@ -35,7 +39,9 @@
       "seconds": 469.0369686699996,
       "replay_record_sha256": "f18967fe2ef28a5caadd0fd41724ad86693070cd17bf569f16700cc9d853e96e",
       "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/base/runs/0330-c0/port-trace.txt",
-      "source": "official_replays"
+      "source": "official_replays",
+      "seed": 1,
+      "input_sha256": "996dbcdde7c2d015aae168e479e4fbd3f6de6042fcb22a6a1794407120528bb7"
     },
     {
       "which": "cand",
@@ -47,7 +53,9 @@
       "seconds": 326.6800477569923,
       "replay_record_sha256": "5fb05fa01498161ccdcac986f7d3da4a24227661b3c68e116ea9dffa2b75212e",
       "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0330-c0/port-trace.txt",
-      "source": "official_replays"
+      "source": "official_replays",
+      "seed": 1,
+      "input_sha256": "996dbcdde7c2d015aae168e479e4fbd3f6de6042fcb22a6a1794407120528bb7"
     },
     {
       "which": "base",
@@ -59,7 +67,9 @@
       "seconds": 763.9228074630082,
       "replay_record_sha256": "dce4b6e93f0e1793de3cab79df425af6ef032cc05f78f6a13bdd9ce5b86c25c3",
       "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/base/runs/0660-c0/port-trace.txt",
-      "source": "official_replays"
+      "source": "official_replays",
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "which": "cand",
@@ -71,7 +81,9 @@
       "seconds": 432.5209992630116,
       "replay_record_sha256": "4a458510353e7788bda231348c0f9365041b2fde7bfa1a65f2559e101a29dc20",
       "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/planA_flat/activity_lat2_traces/cand/runs/0660-c0/port-trace.txt",
-      "source": "official_replays"
+      "source": "official_replays",
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "which": "q22_only",
@@ -82,7 +94,9 @@
       "races": 0,
       "seconds": 985.3038373539999,
       "replay_record_sha256": "55cb23927f2de3d424f5ae1ba5cff65793c77e3ffa46c7e0cfb19c00a292b7e3",
-      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/q22_only/runs/0660-c0/port-trace.txt"
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/q22_only/runs/0660-c0/port-trace.txt",
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "which": "runtime_inline",
@@ -93,7 +107,9 @@
       "races": 0,
       "seconds": 1198.732692993,
       "replay_record_sha256": "47d00d86877bfae8a55387223784dc91a6a7d2f1a079685fb79b759984e221d7",
-      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/runtime_inline/runs/0660-c0/port-trace.txt"
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/runtime_inline/runs/0660-c0/port-trace.txt",
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "which": "scale_only",
@@ -104,7 +120,9 @@
       "races": 0,
       "seconds": 852.194961956,
       "replay_record_sha256": "8ab958149466de8cc6cea122881e46e56f1a90f3299e4f628525c81126d9f829",
-      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/scale_only/runs/0660-c0/port-trace.txt"
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/scale_only/runs/0660-c0/port-trace.txt",
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "which": "base",
@@ -115,7 +133,9 @@
       "races": 0,
       "seconds": 1941.4597741930002,
       "replay_record_sha256": "6b2c2022b9f0bd91265c0c34ad4ffc62752eb3f621c117502e74229d84bfc798",
-      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/base/runs/0710-c0/port-trace.txt"
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/base/runs/0710-c0/port-trace.txt",
+      "seed": 1,
+      "input_sha256": "cf23ecc40d18ffd060f91a962e3ed59a0db31a010bd89799aa64da7344c9e93a"
     },
     {
       "which": "cand",
@@ -126,7 +146,9 @@
       "races": 0,
       "seconds": 178.26317033499998,
       "replay_record_sha256": "20ec0f490d392b8f7e85688601d82044c62462e603d2cf82f1367a9bcfb937f5",
-      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/cand/runs/0710-c0/port-trace.txt"
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/cand/runs/0710-c0/port-trace.txt",
+      "seed": 1,
+      "input_sha256": "cf23ecc40d18ffd060f91a962e3ed59a0db31a010bd89799aa64da7344c9e93a"
     },
     {
       "which": "route_only",
@@ -137,7 +159,9 @@
       "races": 0,
       "seconds": 177.11490037399997,
       "replay_record_sha256": "37ddd7645c1faa712db75b6d4fc1a289577f928fe903768fb0b14ab4e9002f49",
-      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/route_only/runs/0710-c0/port-trace.txt"
+      "source_trace": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/variant_power/traces/route_only/runs/0710-c0/port-trace.txt",
+      "seed": 1,
+      "input_sha256": "cf23ecc40d18ffd060f91a962e3ed59a0db31a010bd89799aa64da7344c9e93a"
     }
   ]
 }

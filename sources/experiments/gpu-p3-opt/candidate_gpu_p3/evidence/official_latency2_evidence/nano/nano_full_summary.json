@@ -38,7 +38,13 @@
       ],
       "rtl_cycles": 4753114,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "8f27d85e2e1c9abd62415c42e7e65bdac3d34589de6c91a33a3e7240dd8606c0",
+      "input_image_sha256": "8f27d85e2e1c9abd62415c42e7e65bdac3d34589de6c91a33a3e7240dd8606c0",
+      "input_image_dir": "b18424d4fed6e859c47dd4870335b7729eb7b2ab1f9e2e5d36a18dfffe196974",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 1,
@@ -66,7 +72,13 @@
       ],
       "rtl_cycles": 4740491,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "7a231e329ed220b90d6ad8640d825e1a98e7c43de970d160a3ff266eb8861157",
+      "input_image_sha256": "7a231e329ed220b90d6ad8640d825e1a98e7c43de970d160a3ff266eb8861157",
+      "input_image_dir": "7e9b02b2aa7a6cb77f18aa469c03a898a9c60807dd93dd3ff5d79c7a5e7fe3ad",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 2,
@@ -94,7 +106,13 @@
       ],
       "rtl_cycles": 3897788,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "916941cb2e26280e30be46a82e9769bdd68fa7a44d641171ee16af2da3b34fda",
+      "input_image_sha256": "916941cb2e26280e30be46a82e9769bdd68fa7a44d641171ee16af2da3b34fda",
+      "input_image_dir": "2a03a59d01f154f5ea9e5f37856a8dbc749f8a189269769cf3cdad1f9fd7a084",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 3,
@@ -128,7 +146,13 @@
       ],
       "rtl_cycles": 7628865,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "4db433925cc2ba45974dbe54b5332d55754b96b2740051b0e9b642685c72dd78",
+      "input_image_sha256": "4db433925cc2ba45974dbe54b5332d55754b96b2740051b0e9b642685c72dd78",
+      "input_image_dir": "00d5edad5e9b643c94718c8276efa13960d1b915dd16c4846b4a5b098814b13d",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 4,
@@ -162,7 +186,13 @@
       ],
       "rtl_cycles": 7622859,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "018d6b5a10b135e4237572979d05b74b1e48f5d0da72d6d65de00580571f133f",
+      "input_image_sha256": "018d6b5a10b135e4237572979d05b74b1e48f5d0da72d6d65de00580571f133f",
+      "input_image_dir": "5733ff5d5136d6760024b6a9b3f84f04f8966260f429a2f959512f7451bdc388",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 5,
@@ -196,7 +226,13 @@
       ],
       "rtl_cycles": 7626833,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "949f39d138c41884a55b20aa5aec12eb214d29940ea3bfb3bb59f4439e24a47c",
+      "input_image_sha256": "949f39d138c41884a55b20aa5aec12eb214d29940ea3bfb3bb59f4439e24a47c",
+      "input_image_dir": "9119bd53d6a119a0e11b9c029d99338f6241b8a33526b4f0202ae6b95ef47641",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 6,
@@ -238,7 +274,13 @@
       ],
       "rtl_cycles": 13358295,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "input_image_dir": "033a738341861db6ea1573355c0036d922492593051bde57fa7d69ce89f4a969",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 7,
@@ -280,7 +322,13 @@
       ],
       "rtl_cycles": 12770531,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "2b9df4e33f76f4b72ebf4898ed5fab4bb4f126daa804f4c3ef1a18218100cae4",
+      "input_image_sha256": "2b9df4e33f76f4b72ebf4898ed5fab4bb4f126daa804f4c3ef1a18218100cae4",
+      "input_image_dir": "5b9553d2a7a5376be516cefe85ff9410181bfe0d464ce36db0c3cfb00c935294",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 8,
@@ -322,7 +370,13 @@
       ],
       "rtl_cycles": 12226274,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "69ec337087c32a541cb484ea5469529803adc0754d7403774da493d72767aba2",
+      "input_image_sha256": "69ec337087c32a541cb484ea5469529803adc0754d7403774da493d72767aba2",
+      "input_image_dir": "2f2f9533520b8b140ef05e086debbdf0f7e7dce892067b63c4dd3f4533112bbc",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 9,
@@ -352,7 +406,13 @@
       ],
       "rtl_cycles": 7317501,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "6c51d6680ed34474bfe9a2267ecddeca2c492724faa857044ab1ee9d6067f5f5",
+      "input_image_sha256": "6c51d6680ed34474bfe9a2267ecddeca2c492724faa857044ab1ee9d6067f5f5",
+      "input_image_dir": "8d98ae3be4801741dcb26dc76220f9a18d79310d95da172227d6d0b874cae09e",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 10,
@@ -382,7 +442,13 @@
       ],
       "rtl_cycles": 7333148,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "273538f160b6289b351f70f649d647df4e67690bb5fca590b4476cb5a385657f",
+      "input_image_sha256": "273538f160b6289b351f70f649d647df4e67690bb5fca590b4476cb5a385657f",
+      "input_image_dir": "d9045daae1dfaf956eb837510112447a2c6621166f85eb88d28dc177feff854f",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     },
     {
       "question": 11,
@@ -412,7 +478,18 @@
       ],
       "rtl_cycles": 5968970,
       "engine": "gatesim_fast3_read_before_write_fix",
-      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167"
+      "engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+      "input_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04",
+      "input_image_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04",
+      "input_image_dir": "562e9d6e755f3e31d2179a69781fc42d325796b9f9d50c01f218c65255690e1c",
+      "seed": null,
+      "training_seed": 1,
+      "seed_note": "frozen deterministic inference; no per-run PRNG seed"
     }
-  ]
+  ],
+  "seed_input_binding": {
+    "source": "frozen image.bin SHA-256 per question from inputs/sources/build/student-mini/selected-native-image/<hash>/image.bin",
+    "training_seed": 1,
+    "note": "NanoChat frozen inference has no per-run PRNG seed; seed field is explicitly null with training_seed=1 recorded."
+  }
 }

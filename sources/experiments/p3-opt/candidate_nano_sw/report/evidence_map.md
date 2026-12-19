@@ -17,8 +17,8 @@
 | A3.4 讲清原因 | PASS | `measurements/a3_nano_interpretation.md` | 用 11,344 参数、hidden=16、vocab=256、context=32 解释 |
 | A3.5 真实执行 | **PASS** | `nano12/result.json`；`fullsoc/nanosw10_uarthack_verilator_summary.json`；`fullsoc/nanosw10_uarthack_nano12_routed_summary.json` | RTL 12/12 + v2final routed 12/12 sessions、12,000 records、0 mismatch、tokens exact |
 | A4.1 环境与命令 | 有（一键复现） | `report/one_click_reproduce_cpu.sh`；`report/ONE_CLICK_REPRO.md`；`Dockerfile`；`report/repro_assets/ASSETS.json`；`reproduce_candidate_nano_sw.sh`；`verify_all.py`；`verify_candidate_numbers.py` | 43/43 PASS；一键脚本从安装最小工具到校验证据 + 重编 C.1 host 实验 + 重放 v2 RTL q06 1000 records+Nano（与打包 console 逐字节一致）；`--with-sqrt5` 复现 A3 √5；完整 EDA 物理重建入口另列 |
-| A4.2 种子与输入 | 有 | `measurements/a4_input_seed_manifest.json`；`cpu_records_candidate.jsonl` | seeds 1..10，baseline/candidate input SHA 对齐 |
-| A4.3 原始证据 | 有（主要结论均可追溯） | `evidence_index.json`；`logs/`；`logs/open_q_sqrt5_v2_rtl_console.log`；`power_activity_results.json`；`physical/*.json` | 主要结论有原始记录/日志；√5 v2 RTL 原始日志与 `a3_sqrt5_open_question_rtl.json` 已补；个别仅为摘要/外部 build 路径 |
+| A4.2 种子与输入 | 有 | `measurements/a4_input_seed_manifest.json`；`cpu_records_candidate.jsonl`；`nano12/result.json`；`measurements/d3_ablation_results_v2.json` | 1000 题 seeds 1..10/input SHA 对齐；D.3 五变体 q06 输入镜像 SHA `94d74347…` + seeds 1..10；Nano 12 会话 `input_image_sha256`，seed=null 且注明 training_seed=1/确定性推理 |
+| A4.3 原始证据 | 有（主要结论均可追溯） | `evidence_index.json`；`logs/`；`logs/open_q_sqrt5_v2_rtl_console.log`；`logs/v2final_gds_top.log`；`fullsoc/nano12_routed_v2final/`；`power_activity_results.json`；`physical/*.json` | 主要结论有原始记录/日志；√5 v2 RTL 原始日志已补；v2final GDS merge 原始日志 `logs/v2final_gds_top.log`（SHA `68da4a9f…` = release merge_log_sha256）随包；routed 12 会话原始 console 随包 |
 | B1 模型与仿真对照 | **v2final 当前对象** | `measurements/b1_handcalc.md`；`b1_v2final_summary.json`；`b1_logic_effort_vs_sta_v2final.csv`；`b1_elmore_vs_spef_v2final.csv`；`b1_power_alpha_cv2f_data_v2final.csv`；`logs/nanosw_v2final_6_finish.rpt` | v2final 10ns：11 级逻辑努力 3.84 vs 4.73 ns（-18.8%）；Elmore 0.9213 vs 0.88 ns（+4.7%）；αCV²f 8.891 vs 42.84 mW（20.75%）；SPEF 59202 nets / 1117.7148 pF；动态 168.44 mW |
 | B2.1 先预测 | 补充新实验 | `measurements/b2_prediction_new_experiment.md`；`b2_v2_preregistration.md`；`report/logs/b2_v2_preregistration.sha256` | 原主改动历史预测缺失，不编造；两个真正先预测后实测的预注册实验 |
 | B2.2 再验证 | 有 | `measurements/b2_prediction_new_experiment.md`；`b2_v2_prediction_results.md` | 预测-实测并列表、偏差百分比与交互解释 |
@@ -33,8 +33,8 @@
 | C.2 瓶颈 | 有（含预注册 RTL 预测验证） | `report_sections_b3_c.md`；`results.json`；`physical/top_physical_results.json`；`measurements/c2_experiments/c2_preregistration.md`（提交 `8a398d8`）；`c2_experiment_results.json`；`c2_experiment_summary.md`；`logs/c2_fused_u2_console.log` | P3 占总降幅约 82.9%、访存流量与关键路径；预注册改动 P3 fused-u2：P3 指令 −11.29%、cycles 45,167→41,517（−8.08%）命中瓶颈模型；P1/P2 布局 −3.13%/−4.53%、Nano +0.086% 偏差已数据解释；1000/1000 payload、11/11 tokens 一致 |
 | C.3 实验设计 | 有 | `report_sections_b3_c.md`；`nano-gain/README.md`；`d3_ablation_results_v2.json`；`routed_gate_cycle_comparison.json` | 同输入/seed/时钟；五变体+2×2 消融；负结果；测量边界与周期口径披露 |
 | C.4 反思与迁移 | 有 | `report_sections_b3_c.md`；`measurements/b1_handcalc.md` | 手算失效点有数据；3 条可验证迁移预测 |
-| D.1 算子变快 | PASS | `results.json`；`cpu_records_candidate.jsonl`；`measurements/d1_cpu_per_case_summary.json` | 几何平均 1.2851×（+28.51%），逐题 1.2769×；RTL 1000 题无变慢 |
-| D.2 有效晋升 | **PASS** | `release-entry.json`；`promotion.json`；`a2_four_place_summary.json`；`top_physical_results.json`；`bank_physical_results.json`；`routed_gate_cycle_comparison.json` | 四格 PASS + v2final 签核 PASS + PROMOTE；同条件 100 MHz；RTL 1.2851×；routed raw cycle 整体几何 1.1858×（P1/P2/P3 1.0386/1.0268/1.5703×，latency-changed 仅披露）；签核 setup +0.759638 / hold +0.254039 / DRC 0 / antenna 0 |
+| D.1 算子变快 | PASS | `results.json`、`cpu_records_candidate.jsonl`、`measurements/d1_cpu_per_case_summary.json` | 清单 D.1 逐题比值几何平均 **1.2769×（+27.69%）**；三算子均值比几何平均 1.2851×（+28.51%）为辅助口径；RTL 1000 题无变慢 |
+| D.2 有效晋升 | **PASS** | `release-entry.json`；`promotion.json`；`a2_four_place_summary.json`；`top_physical_results.json`；`bank_physical_results.json`；`routed_gate_cycle_comparison.json` | 四格 PASS + v2final 签核 PASS + PROMOTE；同条件 100 MHz；RTL 逐题几何 1.2769×（辅助口径三算子均值比 1.2851×）；routed raw cycle 整体几何 1.1858×（P1/P2/P3 1.0386/1.0268/1.5703×，latency-changed 仅披露）；签核 setup +0.759638 / hold +0.254039 / DRC 0 / antenna 0 |
 | D.3 说清原因 | PASS | `measurements/d3_ablation.md`；`d3_ablation_results_v2.json`；`report/logs/ablation_v2_*` | 五变体 v2 全部 1000/1000、11/11 tokens；对照支持因果 |
 | D.4 小模型变快 | PASS | `results.json`；`nano12/result.json` | P3 full session E2E −24.25%；三个时间均列出 |
 | D.5 代价报全 | PASS | `results.json`；`d5_canonical_nanosw_top.json`；`power_activity_results.json`；`measurements/routed_gate_cycle_comparison.json` | 面积/功耗/能量/流量齐全；RTL 无变慢；routed 330/1000 变慢（21 条 >5%，最大 +9.15%）已披露且为 latency-changed |
@@ -44,7 +44,7 @@
 - top：setup +0.759638 ns，hold +0.254039 ns，Fmax 108.22 MHz，DRC 0，antenna 0，PSM clean；GDS 400,808,406 bytes SHA `b1597800...`；netlist SHA `bf20c2f4...`
 - 25 banks：DRC 0 / antenna 0，min setup +1.861 ns / min hold +3.129 ns；12,800 words sweep 0 mismatch
 - RTL：1000/1000 records（12 sessions，12,000 checks，0 mismatch），12/12 Nano token-exact
-- 算子几何平均：1.2851×（P1 1.1101×，P2 1.1125×，P3 1.7185×）；逐题 1.2769×
+- 清单 D.1 逐题比值几何平均：**1.2769×（+27.69%）**；三算子均值比几何平均 1.2851×（P1 1.1101× / P2 1.1125× / P3 1.7185×）为辅助口径
 - Nano：12,581,881 → 9,530,424 cycles（−24.25%）
 - v2final routed gate：weather 1000/1000 records、11/11 tokens；q00..q11 12/12 sessions、12,000 records、0 mismatch、tokens exact
 - D.5 v2final：P1/P2/P3 184.662 / 186.218 / 177.363 mW；能量 23.23 / 23.46 / 58.80 uJ；annotation min 98.6267%

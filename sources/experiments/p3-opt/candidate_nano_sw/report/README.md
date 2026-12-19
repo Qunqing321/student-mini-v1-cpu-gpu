@@ -13,7 +13,7 @@
 - RTL：1000/1000 records（v2 BIOS，12 sessions、12,000 checks、0 mismatch），12/12 Nano token-exact。
 - A2 四格：baseline RTL / candidate RTL / baseline routed / candidate routed 各 1000/1000、payload 0 mismatch（`measurements/a2_four_place_summary.json`）。
 - Routed gate：weather 1000/1000 records、0 payload mismatch、11/11 tokens；q00..q11 12/12 sessions、12,000 records、0 mismatch、tokens exact（`fullsoc/nanosw10_uarthack_verilator_summary.json`、`fullsoc/nanosw10_uarthack_nano12_routed_summary.json`）。routed raw cycles 因 canonical latency cuts 与 RTL 不等价，只做 latency-aware 功能比较；其 per-case 周期披露见 `measurements/routed_gate_cycle_comparison.json`。
-- 算子几何平均：**1.2851×（+28.51%）**；逐题几何平均 1.2769×（+27.69%）；RTL 1000 题无变慢题（最小 1.0238×）。
+- 清单 D.1 逐题比值几何平均：**1.2769×（+27.69%）**；三算子均值比几何平均 1.2851×（+28.51%）为辅助口径；RTL 1000 题无变慢题（最小 1.0238×）。
 - Nano E2E（P3 full session）：12,581,881 → **9,530,424 cycles（−24.25%）**；P1 first token −23.72%，P2 decode −19.75%。
 - D.5 v2final：P1/P2/P3 平均功耗 184.662 / 186.218 / 177.363 mW（相对旧 baseline +2.42% / +3.00% / −3.62%）；能量 −24.59% / −24.49% / −40.46%；面积 top +0.27%、bank −2.67%；流量 cycles −27.14%、ibus −47.17%、dbus −7.51%；annotation min 98.6267%。
 
@@ -47,7 +47,8 @@ python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candid
 ## 仍未完成 / 如实披露
 
 - **A3.2**：冻结模型的 √5 开放问题回答“我无法获知实时天气”，答非所问，按 0/1 披露；v2 RTL 原始运行日志现随包提供（`logs/open_q_sqrt5_v2_rtl_console.log`、`measurements/a3_sqrt5_open_question_rtl.json`），answer tokens 仍为天气模板 `67,69,84,97,90,56,71,51,82,8,4`，A3.2 仍为 0/1。
-- **A4.1**：已提供一键复现脚本 `report/one_click_reproduce_cpu.sh` 与根 `Dockerfile`（安装最小 python3/gcc/libc6-dev/libstdc++6 后一次跑完证据校验、C.1 host 实验、v2 RTL 1000 records+Nano 重放，`--with-sqrt5` 可复现 A3 √5 日志）；已实跑并保存日志 `report/logs/one_click_repro.log`（`ALL CHECKS PASSED`）；完整 bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX EDA 环境（`reproduce_candidate_nano_sw.sh rebuild-info` 列出入口）。
+- **A4.1**：已提供一键复现脚本 `report/one_click_reproduce_cpu.sh` 与根 `Dockerfile`（现运行根 `reproduce_latest.sh`：安装最小 python3/gcc/libc6-dev/libstdc++6 后一次跑完 CPU 证据校验、C.1 host 实验、v2 RTL 1000 records+Nano 重放，并接着运行 GPU staged 一键校验；`--with-sqrt5` 可复现 A3 √5 日志）；已实跑并保存日志 `report/logs/one_click_repro.log`（含 `--with-sqrt5`，`ALL CHECKS PASSED`）；根 `reproduce_latest.sh` 完整串联实跑日志 `report/logs/reproduce_latest_20261219.log`（CPU 重放 byte-identical + GPU staged 83/83，`EXIT=0`）；单独 CPU 一键复跑日志 `report/logs/cpu_one_click_rerun_20261219.log`（`EXIT=0`）；完整 CPU bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX EDA 环境（`reproduce_candidate_nano_sw.sh rebuild-info` 列出入口），GPU 完整 EDA official 链仍需原始 workspace/final views（见 `GPU_REPORT.md` §1.3）。
+- **A4.2/A4.3 已补强**：`measurements/a4_input_seed_manifest.json` 覆盖 1000 题 + D.3 消融 + Nano 12 题 seed/输入 SHA；`nano12/result.json` 每会话含 `input_sha256`/`input_image_sha256`/`seed=null`/`training_seed=1`；v2final GDS merge 原始日志 `report/logs/v2final_gds_top.log`（SHA `68da4a9f…`）随包提供。
 - **B2.1**：原主改动历史事前预测记录缺失，不编造；已用两个真正的预注册实验补充（`baseline_flags_on` 与 v2 消融/功耗实验）。
 - **routed gate 周期口径**：raw cycles latency-changed、`performance_eligible=false`；不做 D.1 性能收益声明，只用 RTL 周期计算收益。
 

@@ -53,7 +53,7 @@
 - 新增 candidate RTL 逐题记录：`cpu_records_candidate.jsonl`（1000 条，来自
   `nano12/q00-console.log`，payload 0 mismatch）和
   `cpu_records_candidate_summary.json` / `report/measurements/d1_cpu_per_case_summary.json`；
-  算子均值几何平均 1.2851×，逐题几何平均 1.2768×（+27.68%）。
+  清单 D.1 逐题比值几何平均 **1.2769×（+27.69%）**；三算子均值比几何平均 1.2851×（+28.51%）为辅助口径；
   **仍缺** baseline-routed 与 candidate-routed 的逐题记录（candidate-routed 回放
   完成后可从 `fullsoc/routed10_trace_1000.log` 生成）。
 - 新增 `report/measurements/a1_cpu_case_coverage.json`：baseline RTL 1000 条
@@ -298,7 +298,7 @@
   12,000 checks 0 mismatch，tokens 全一致；weather 1000/1000 records、0 mismatch、
   11/11 tokens。payload/status/selected/primitive 与 v1 一致，cycle 仅小幅变化：
   - 算子均值 P1 24,506.2→22,074.7、P2 40,836.5→36,707.9、P3 77,619.5→45,167.4，
-    几何平均 **1.2851× (+28.51%)**，逐题几何 1.2769× (+27.69%)；
+    清单 D.1 逐题比值几何平均 **1.2769×（+27.69%）**；三算子均值比几何平均 1.2851×（+28.51%）为辅助口径；
   - weather Nano E2E 12,581,881→**9,530,424** cycles（−24.25%）；same-session
     12,077,850→9,530,424（−21.09%）；P1 first token 4,088,885→3,118,971（−23.72%）；
     P2 decode 798,872.2→641,119.9（−19.75%）。

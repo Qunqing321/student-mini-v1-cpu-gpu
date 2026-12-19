@@ -38,5 +38,7 @@
   "evidence": {
     "jsonl": "cpu_records_candidate.jsonl",
     "console": "nano12/q00-console.log"
-  }
+  },
+  "checklist_d1_metric": "geometric_mean_per_case_speedup",
+  "metric_note": "geometric_mean_operator_means_speedup is the geometric mean of operator mean-cycle ratios (1.28510); checklist D.1 uses geometric_mean_per_case_speedup (1.276881) as the headline speedup."
 }

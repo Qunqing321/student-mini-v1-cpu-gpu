@@ -308,8 +308,8 @@
   "evidence_bindings": {
     "evidence_index": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\evidence.json",
-      "bytes": 235902,
-      "sha256": "9990bff7355437cd1355cb5911479510b85d156471f56a7953aab0384bffa4a7"
+      "bytes": 235846,
+      "sha256": "169e24d716bb20229ce1ec387c33354136590c4586f358891962b767f3d5b6d4"
     },
     "gate_power_evidence": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\gate_power_evidence.json",
@@ -318,13 +318,13 @@
     },
     "full_gate_replay_verified": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\gate\\replay_full_verified_summary.json",
-      "bytes": 1131150,
-      "sha256": "f7dffb3d0c3b912bc718811d4e38df6945890a18d191282ff78bb6c809364bfe"
+      "bytes": 1345581,
+      "sha256": "70623b29498f6d173eabae65d78a26db9aff5500ad617f4b58d7ac8458b37a67"
     },
     "nano_gate_replay_verified": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\nano\\nano_verified_summary.json",
-      "bytes": 10921,
-      "sha256": "d6b0f09366091923cc809fc3136b86f32af9b230a15b441977cb46f4780bcf13"
+      "bytes": 16036,
+      "sha256": "1f1654679dd1f9f6683c560101f8c595339fd2d07f69676cd34e59f45fc2bc1a"
     },
     "fullchip_power_summary": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\power\\power_fullchip_summary.json",

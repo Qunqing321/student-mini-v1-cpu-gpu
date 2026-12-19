@@ -165,8 +165,8 @@
     },
     "a4_input_seed_manifest": {
       "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a4_input_seed_manifest.json",
-      "bytes": 893,
-      "sha256": "9e666ebe86ea982cb834f3e15055e850aaf68a8a8d3b7847b25b38385eba88ee"
+      "bytes": 4422,
+      "sha256": "92759a5f604a4480edcd037064a4680caebcc366ce7f311a5d2791badf939aa5"
     },
     "model_card": {
       "path": "D:/student-mini-v1-cpu-gpu/data/nano/model-card.json",
@@ -222,6 +222,12 @@
       "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/power_activity_results.json",
       "bytes": 100012,
       "sha256": "c21f5a0e75c1ac6fc4dff4588316fd4ebcb2085d5fa8cb24dffbbec6f63af947"
+    },
+    "v2final_gds_merge_log": {
+      "path": "D:/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/logs/v2final_gds_top.log",
+      "bytes": 3132,
+      "sha256": "68da4a9fcea1ad1b4a9251d9372afa0159b4c767185d2fe6c9a22626724fefad",
+      "note": "packaged copy of original /mnt/e/v2_closure/gds/logs/top.log; SHA equals release-entry top.gds.merge_log_sha256"
     }
   },
   "candidate_sources": {

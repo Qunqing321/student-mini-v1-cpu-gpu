@@ -11,7 +11,7 @@ docker build -t cpu-candidate-repro .
 docker run --rm cpu-candidate-repro
 ```
 
-预期最后一行：`ALL CHECKS PASSED (one-click CPU reproduction).`
+预期最后一行：`ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`（CPU 阶段末行另有 `ALL CHECKS PASSED (one-click CPU reproduction).`）。GPU 完整 EDA official 链（需原始 workspace/final views 与 ORFS/OpenROAD/Vortex）仍为显式手工步骤：`GPU_WORKSPACE=<path> bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh`，见 `GPU_REPORT.md` §1.3。
 
 ## 方式 B：Linux / WSL 直接运行
 
@@ -21,7 +21,7 @@ bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu
 bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh --with-sqrt5
 ```
 
-脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libc6-dev libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。本仓库中的一次实测记录见 `logs/one_click_repro.log`（含 `--with-sqrt5`，最终输出 `ALL CHECKS PASSED`）。
+脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libc6-dev libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。本仓库中的一次实测记录见 `logs/one_click_repro.log`（含 `--with-sqrt5`，最终输出 `ALL CHECKS PASSED`）；根 `reproduce_latest.sh` 完整串联实跑日志见 `logs/reproduce_latest_20261219.log`（CPU 重放 byte-identical + GPU staged 83/83，`ALL LATEST CPU+GPU CHECKS PASSED`，`EXIT=0`），单独 CPU 复跑日志见 `logs/cpu_one_click_rerun_20261219.log`（`EXIT=0`）。
 
 ## 一次运行完成的 5 步
 

@@ -21,12 +21,12 @@
       "bytes": 2975
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_gpu_optimization.py": {
-      "sha256": "01ffbb22bd3188fc5573c6626dd1e7e45bb73dbc66df049a3e3082d124e9cab4",
-      "bytes": 7197
+      "sha256": "6601b902f046623e9b48364476fcc5ff413e9ee15e5059088057b1faf5bbdea6",
+      "bytes": 7335
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/summarize_gpu_ablation.py": {
-      "sha256": "e71dc9a1a6c7c4129b3cea469d5c7f1a0522f891d62c15b54eb2083a28341505",
-      "bytes": 5096
+      "sha256": "8a05a50b823ca6e7bd7d773b8169810756ed2419b798baca4070ea02f90779b6",
+      "bytes": 5746
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/host_verify_candidate.py": {
       "sha256": "657feeebc3e3417bab3ab843825c83cea3bd1cd10284644a8e3c2d48e97566f4",
@@ -633,8 +633,8 @@
       "bytes": 378
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/analyze_format_config_transfer.py": {
-      "sha256": "9dd081aa63b218c688e25495b6904cb2e878b1e29c5bd9fa24d7bb64ccb4c3e9",
-      "bytes": 10307
+      "sha256": "b72865ae5130c419acff7912c19b4cee25c43031bdc815637c117eebc034381c",
+      "bytes": 10319
     },
     "/mnt/d/student-mini-v1-gpu-resign/scripts/analyze_c2_bottleneck.py": {
       "sha256": "eebc386055bedc7fb98b289183702db5482a98fdaa30e894d4e2b51245437d87",
@@ -1277,7 +1277,7 @@
     "rows": [
       {
         "index": 0,
-        "question": "\u4f60\u597d\u5440",
+        "question": "你好呀",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1305,7 +1305,7 @@
       },
       {
         "index": 1,
-        "question": "\u65e9\u4e0a\u597d",
+        "question": "早上好",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1333,7 +1333,7 @@
       },
       {
         "index": 2,
-        "question": "\u55e8",
+        "question": "嗨",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1361,7 +1361,7 @@
       },
       {
         "index": 3,
-        "question": "\u4f60\u53eb\u4ec0\u4e48",
+        "question": "你叫什么",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1392,7 +1392,7 @@
       },
       {
         "index": 4,
-        "question": "\u4f60\u662f\u8c01\u5440",
+        "question": "你是谁呀",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1423,7 +1423,7 @@
       },
       {
         "index": 5,
-        "question": "\u4ecb\u7ecd\u81ea\u5df1",
+        "question": "介绍自己",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1454,7 +1454,7 @@
       },
       {
         "index": 6,
-        "question": "\u4eca\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
+        "question": "今天天气怎么样？",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1489,7 +1489,7 @@
       },
       {
         "index": 7,
-        "question": "\u4eca\u5929\u4f1a\u4e0b\u96e8\u5417\uff1f",
+        "question": "今天会下雨吗？",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1524,7 +1524,7 @@
       },
       {
         "index": 8,
-        "question": "\u73b0\u5728\u51b7\u4e0d\u51b7\uff1f",
+        "question": "现在冷不冷？",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1559,7 +1559,7 @@
       },
       {
         "index": 9,
-        "question": "\u4e00\u52a0\u4e00\u7b49\u4e8e\u51e0\uff1f",
+        "question": "一加一等于几？",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1588,7 +1588,7 @@
       },
       {
         "index": 10,
-        "question": "1+1\u662f\u591a\u5c11\uff1f",
+        "question": "1+1是多少？",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -1617,7 +1617,7 @@
       },
       {
         "index": 11,
-        "question": "\u4e00\u52a0\u4e00\uff1f",
+        "question": "一加一？",
         "baseline_driver": "simx",
         "candidate_driver": "simx",
         "tokens": [
@@ -4700,7 +4700,7 @@
     "nano_rtl_q00": "PASS exact q00; full-session +40.31%, first-token +50.68%, per-token +30.90%",
     "physical_hardware_change": "NONE (software-only kernel; baseline/candidate share the official latency-2 final routed netlist/DEF/SPEF views)",
     "official_latency2_physical_signoff": "PASS: top+q0..q3 PLATFORM_PHYSICAL_ROUTE_STAGE_PASS, DRC 0, antenna 0; full-chip 10 ns STA setup +0.020 ns / hold +0.055 ns, TNS 0",
-    "open_question_gpu_rtl": "PASS: non-frozen open question \u6839\u53f75 executed on candidate GPU RTL; complete=true, tokens [67,69,84,97,90,56,71,51,82,8,4], decoded text \u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002 ; open question \u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f executed: complete=true, tokens [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4], decoded text \u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002"
+    "open_question_gpu_rtl": "PASS: non-frozen open question 根号5 executed on candidate GPU RTL; complete=true, tokens [67,69,84,97,90,56,71,51,82,8,4], decoded text 我无法获知实时天气。 ; open question 明天天气怎么样？ executed: complete=true, tokens [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4], decoded text 我无法获知实时天气。"
   },
   "holds": [
     "Old latency-3 reconstruction, top-netlist-defect and old-ECO-view results in this file are historical diagnostic records, superseded by the official latency-2 re-signoff results."
@@ -5189,7 +5189,7 @@
   "open_questions": {
     "root5": {
       "kind": "open-question-gpu-rtl",
-      "question": "\u6839\u53f75",
+      "question": "根号5",
       "prompt_tokens": [
         1,
         2,
@@ -5211,7 +5211,7 @@
         8,
         4
       ],
-      "text": "\u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002",
+      "text": "我无法获知实时天气。",
       "token_lines_count": 11,
       "token_line_sha256": "48eff49bf4569d99a7ec44bfbbb6e8428b709e932282f635854d8f37a9cf6bcc",
       "output_complete": true,
@@ -5236,7 +5236,7 @@
     },
     "tomorrow_weather": {
       "kind": "open-question-gpu-rtl",
-      "question": "\u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
+      "question": "明天天气怎么样？",
       "prompt_tokens": [
         1,
         2,
@@ -5263,7 +5263,7 @@
         8,
         4
       ],
-      "text": "\u6211\u65e0\u6cd5\u83b7\u77e5\u5b9e\u65f6\u5929\u6c14\u3002",
+      "text": "我无法获知实时天气。",
       "token_lines_count": 11,
       "token_line_sha256": "fe95edf12503f8449a137642ac5b68f213802f7a3d9adb0415ddf19bd5ae5ae8",
       "output_complete": true,
@@ -5304,7 +5304,7 @@
     "rows": [
       {
         "name": "root5",
-        "question": "\u6839\u53f75",
+        "question": "根号5",
         "exact": true,
         "cycles": 10548674,
         "checked_cycles": 10548666,
@@ -5329,7 +5329,7 @@
       },
       {
         "name": "tomorrow_weather",
-        "question": "\u660e\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
+        "question": "明天天气怎么样？",
         "exact": true,
         "cycles": 13361364,
         "checked_cycles": 13361356,
@@ -5353,5 +5353,17 @@
         "replay_record": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/tomorrow_weather/gate_replay/replay_record.json"
       }
     ]
+  },
+  "staged_raw_gate_replay": {
+    "root": "evidence/raw/gate_full_replay",
+    "traces": 2000,
+    "per_trace_files": [
+      "replay_record.json",
+      "gatesim.json",
+      "gatesim.log"
+    ],
+    "nano_root": "evidence/raw/nano_gate_full",
+    "nano_questions": 12,
+    "indexed_in": "evidence_manifest.json"
   }
 }

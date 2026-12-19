@@ -65,7 +65,7 @@
    only cycle counters and BIOS CRC banner differ slightly. v2 metrics:
    - operator mean cycles: P1 24,506.2 -> 22,074.7 (1.1101x), P2 40,836.5 ->
      36,707.9 (1.1125x), P3 77,619.5 -> 45,167.4 (1.7185x); geometric mean
-     **1.2851x (+28.51%)**; per-case geometric mean 1.2769x (+27.69%);
+     checklist D.1 per-case geometric mean **1.2769x (+27.69%)**; three-operator mean-ratio geometric 1.2851x (+28.51%) is auxiliary;
    - weather Nano E2E: 12,581,881 -> **9,530,424 cycles (-24.25%)**
      (same-session baseline 12,077,850 -> 9,530,424, -21.09%);
      P1 first token 4,088,885 -> 3,118,971 (-23.72%); P2 decode mean

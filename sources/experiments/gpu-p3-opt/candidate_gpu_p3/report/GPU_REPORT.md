@@ -180,6 +180,30 @@ latency-2 raw-boundary + GPU fault wrapper.  Heavy scratch artifacts are written
 workspace under `/mnt/e/planA_gate_lat2_full` (override `GPU_LAT2_BASE`) and
 `/mnt/e/planA_nano_traces`.
 
+**Staged evidence path mapping (包内证据路径映射).** In this staged package, references in this report to
+`work/optimization/...` map to `evidence/...` (for example
+`work/optimization/official_latency2_evidence/gate/replay_full_verified_summary.json` ->
+`evidence/official_latency2_evidence/gate/replay_full_verified_summary.json`;
+`work/optimization/board_baseline/records/*.json` -> `evidence/raw/board_baseline/records/*.json`);
+`work/runs/<run-id>/completion.json` physical records map to
+`evidence/official_latency2_evidence/completions/{top,q0,q1,q2,q3,fullchip_sta}.json` (the heavy
+final netlist/SPEF/SDC views remain in the original workspace and are bound by SHA-256 in
+`version_binding.json`). Raw per-record gate replay evidence is packaged under
+`evidence/raw/gate_full_replay/{base,cand}-XXXX/{replay_record.json,gatesim.json,gatesim.log}`
+(2000 traces) and `evidence/raw/nano_gate_full/q00..q11/...` (12 questions); raw RTL board/Nano
+records and logs are under `evidence/raw/board_*` and `evidence/raw/nano_*`.
+
+**Repository-root one-click entry.** `reproduce_latest.sh` runs the CPU one-click reproduction
+(`sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh`) followed by this
+staged GPU one-click (`one_click_reproduce_gpu.sh`: manifest hash check, seed/input binding checks,
+raw per-record evidence checks, 83-check deliverable verifier and official log check). The root
+`Dockerfile` executes the same entry in a clean Ubuntu 24.04 container (installing the minimal
+python3/gcc/libc6-dev/libstdc++6/ca-certificates set) so `docker build` + `docker run` reproduces
+the CPU RTL/host results and verifies the GPU evidence in one pass. Full GPU official EDA chain
+(full-chip STA, final-view gate compile, 1000x2 gate replay, 30+3 power) still requires the original
+workspace/final views and OpenROAD/ORFS/Vortex toolchain; opt in explicitly with
+`GPU_WORKSPACE=<workspace> bash one_click_reproduce_gpu.sh` or `scripts/reproduce_gpu_optimization.sh official`. The staged one-click run log is packaged at `evidence/logs/one_click_reproduce_gpu_20261219.log` (`ALL GPU STAGED CHECKS PASSED`, 83/83 checks, raw board=2000/nano=48/gate_traces=2000/nano_gate=12/ablation_rows=4000).
+
 **One-command entry and pinned clean-room bootstrap.**  `scripts/cleanroom_bootstrap.sh`
 (`check|bootstrap|all`, options `--install-system`, `--rebuild-physical`) validates or installs the pinned
 dependencies (ORFS `aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5`, OpenROAD `26Q2-1164-g08f67ee5ec`,
@@ -305,10 +329,14 @@ with `scripts/build_activity_rtl.sh` against the frozen boundary and device sour
 non-frozen open-question runs are reproducible with
 `python3 scripts/run_open_question_gpu.py --question 根号5 --name root5 --out work/optimization/nano_open_questions/root5`
 and `python3 scripts/run_open_question_gpu.py --question '明天天气怎么样？' --name tomorrow_weather --out work/optimization/nano_open_questions/tomorrow_weather`.
-Every per-record record JSON stores ordinal, input SHA-256, counter class, status/output
-bits/selected/primitive, instructions, cycles, raw log SHA-256 and gzip log SHA-256; Nano records
-store image/binary/log SHA-256 and token-state SHA-256; all measured hashes are indexed in
-`work/optimization/evidence.json`.
+Every per-record board record JSON stores ordinal, case_id, operator, seed, input_sha256,
+counter class, status/output bits/selected/primitive, instructions, cycles, raw log SHA-256 and
+gzip log SHA-256; Nano records store seed=null with training_seed=1 and a seed_note,
+input_sha256/input_image_sha256, binary/log SHA-256 and token-state SHA-256;
+`evidence/ablation_full_summary/ablation.jsonl` and `evidence/raw/ablation_summary/ablation.jsonl`
+rows store seed and input_sha256; `evidence/official_latency2_evidence/gate/replay_full_verified_summary.json`
+rows store seed and input_sha256. All measured hashes are indexed in `work/optimization/evidence.json`
+(staged copy `evidence/evidence.json`) and in `evidence_manifest.json`.
 
 ## 2. Correctness: RTL and Nano evidence (A2, A3)
 
@@ -890,7 +918,10 @@ By checklist category (all exact):
 | protocol 31+ | 100 | 100 | 100 | 1.29839 | +29.84% |
 
 Overall geomean instruction ratio is 1.27420 (+27.42%); geomean of all
-per-record cycle ratios is 1.25741 (+25.74%).  No record regresses more than
+per-record cycle ratios is 1.25741 (+25.74%).  The staged `results.json` summary exposes this checklist D.1 headline as
+`summary.geometric_mean_speedup = 1.2574100119` and the secondary arithmetic mean of per-record
+ratios as `summary.arithmetic_mean_speedup = 1.4032589035`; the old ambiguous `mean_speedup` key
+was removed.  No record regresses more than
 5%: 20 records are slightly slower (all 10 seeds of P1-MINI-18 and all 10
 seeds of P2-MINI-18, scale-max rows, 0.19%-0.66% slower, max +0.661%):
 candidate max speedup 12.06x, min speedup 0.99343x (P2-MINI-18 seed 10).
@@ -1189,8 +1220,8 @@ design/process transfer predictions are stated with testable checks in §4.7.
 | A3.4 explain why | PASS in this report | section 2.2 architecture/training explanation and open-question fallback explanation |
 | A3.5 real execution RTL + post-route netlist | PASS | RTL 12/12 exact + gate-level Nano 12/12 exact on official latency-2 final views (`gatesim_fast3`); open questions `root5`/`tomorrow_weather` also RTL + post-route gate replay exact; §2.2/§3.5; `official_latency2_evidence/nano/`, `nano_open_questions/open_question_gate_summary.json` |
 | A4.1 environment/commands | PASS | section 1.3; `scripts/cleanroom_bootstrap.sh` (`check|bootstrap|all` pinned ORFS/OpenROAD/OpenSTA/Yosys/OpenRAM/PDK/Vortex), `scripts/reproduce_gpu_optimization.sh` (`verify`/`full`/`official`/`env`), `scripts/verify_gpu_deliverables.py`; actual run logs `evidence/logs/cleanroom_check.log` (environment check PASS) and `evidence/logs/reproduce_verify.log` (83 checks PASS + host 1000/1000 + rebuild); `SIGNOFF.md`/`STATUS.md` |
-| A4.2 seeds/input hashes | PASS | golden `gpu.jsonl` seeds/input_sha256; every board record JSON; Nano session hashes; open question image/log hashes |
-| A4.3 raw evidence | PASS | raw logs + record JSON + SHA-256 in `board_*/`, `nano_*`, `nano_open_questions/root5/`, `official_latency2_evidence/`, `evidence.json` |
+| A4.2 seeds/input hashes | PASS | golden `gpu.jsonl` seeds/input_sha256; every raw board record JSON (`evidence/raw/board_{baseline,candidate_p3fast}/records/*.json`) stores ordinal, seed and input_sha256; `evidence/raw/summary_full/records.json` 1000 rows store seed/input_sha256; Nano records and `nano_verified_summary.json` store input_sha256/input_image_sha256 plus explicit seed=null/training_seed=1 note; `evidence/official_latency2_evidence/gate/replay_full_verified_summary.json` 2000 rows and `evidence/ablation_full_summary/ablation.jsonl` rows store seed and input_sha256; open-question records store input_sha256/image_sha256 and log hashes |
+| A4.3 raw evidence | PASS | per-record raw logs/records in `evidence/raw/board_*/records+logs` (2000+2000), `evidence/raw/nano_*/records+logs` (4x12), per-trace gate replay raw outputs `evidence/raw/gate_full_replay/{base,cand}-XXXX/{replay_record.json,gatesim.json,gatesim.log}` (2000 dirs), Nano gate raw outputs `evidence/raw/nano_gate_full/q00..q11/...` (12 dirs), open-question raw logs/records + gate replay records, power records, fullchip STA report/log, and SHA-256 in `evidence_manifest.json`/`evidence.json` |
 | B1.1 logical effort vs STA | PASS | section 3.1 q2 current official 24-stage table + q1 historical method check; `scripts/gpu_handcalc_q2.py`, `handcalc_q2.json`, `fullchip.rpt`; §3.4 current q2 STA equations |
 | B1.2 Elmore vs extracted | PASS | section 3.2 current q2 `net43212` +0.30% and q1 `macro_rdata[27]` -3.42% two-net validation; `scripts/gpu_elmore_q2.py`, `elmore_q2_net43212.json`, `q2_net_endpoint_fields.rpt` |
 | B1.3 alphaCV2f power | PASS with deviation explained; official latency-2 SAIF full-chip power measured | sections 3.3/3.5; `power_handcalc.json` (official views), `official_latency2_evidence/power/` |

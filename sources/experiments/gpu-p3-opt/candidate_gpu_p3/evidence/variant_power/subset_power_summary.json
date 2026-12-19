@@ -97,7 +97,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": 0.0,
       "energy_delta_vs_base_percent": 0.0,
-      "cycle_delta_vs_base_percent": 0.0
+      "cycle_delta_vs_base_percent": 0.0,
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "variant": "cand",
@@ -113,7 +115,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": 0.1257269107070691,
       "energy_delta_vs_base_percent": -48.18936270142673,
-      "cycle_delta_vs_base_percent": -49.08435457411302
+      "cycle_delta_vs_base_percent": -49.08435457411302,
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "variant": "q22_only",
@@ -129,7 +133,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": 0.06434769461651779,
       "energy_delta_vs_base_percent": -19.48627548700478,
-      "cycle_delta_vs_base_percent": -19.879868142944567
+      "cycle_delta_vs_base_percent": -19.879868142944567,
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "variant": "runtime_inline",
@@ -145,7 +151,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": 0.005903294963838235,
       "energy_delta_vs_base_percent": -0.23726877316520012,
-      "cycle_delta_vs_base_percent": -0.25147464940113995
+      "cycle_delta_vs_base_percent": -0.25147464940113995,
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "variant": "scale_only",
@@ -161,7 +169,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": 0.026445798521312902,
       "energy_delta_vs_base_percent": -29.218852912405502,
-      "cycle_delta_vs_base_percent": -29.7470339876474
+      "cycle_delta_vs_base_percent": -29.7470339876474,
+      "seed": 1,
+      "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315"
     },
     {
       "variant": "base",
@@ -177,7 +187,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": 0.0,
       "energy_delta_vs_base_percent": 0.0,
-      "cycle_delta_vs_base_percent": 0.0
+      "cycle_delta_vs_base_percent": 0.0,
+      "seed": 1,
+      "input_sha256": "cf23ecc40d18ffd060f91a962e3ed59a0db31a010bd89799aa64da7344c9e93a"
     },
     {
       "variant": "cand",
@@ -193,7 +205,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": -0.3062857154580545,
       "energy_delta_vs_base_percent": -90.84179548881191,
-      "cycle_delta_vs_base_percent": -91.70645994832041
+      "cycle_delta_vs_base_percent": -91.70645994832041,
+      "seed": 1,
+      "input_sha256": "cf23ecc40d18ffd060f91a962e3ed59a0db31a010bd89799aa64da7344c9e93a"
     },
     {
       "variant": "route_only",
@@ -209,7 +223,9 @@
       "output_matches_golden": true,
       "power_delta_vs_base_percent": -0.3008218600010881,
       "energy_delta_vs_base_percent": -90.79668947061685,
-      "cycle_delta_vs_base_percent": -91.66127722406792
+      "cycle_delta_vs_base_percent": -91.66127722406792,
+      "seed": 1,
+      "input_sha256": "cf23ecc40d18ffd060f91a962e3ed59a0db31a010bd89799aa64da7344c9e93a"
     }
   ]
 }

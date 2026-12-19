@@ -67,5 +67,8 @@
     "sim_mem_4_sha256": "9bf5f321bd2a2e549ae3319f747f6a24de6fc8baaddd42b752ec356284e495a4",
     "sim_mem_3_construction": "q06 sim_mem_3.init with 5 question-specific 128-bit lines (30312,30313,30316,30317,30318) from D:/student-mini-v1-cpu-gpu-build/sqrt8-bios/soc/gateware/sim_mem_3.init; all other lines identical; same 46852 lines",
     "note": "v2 RTL binary run in isolated /mnt/e/sram_uarthack/rtl_v2/run_sqrt5_v2 dir; existing nano12/ artifacts untouched"
-  }
+  },
+  "seed": null,
+  "training_seed": 1,
+  "seed_note": "frozen deterministic inference; no per-run PRNG seed"
 }

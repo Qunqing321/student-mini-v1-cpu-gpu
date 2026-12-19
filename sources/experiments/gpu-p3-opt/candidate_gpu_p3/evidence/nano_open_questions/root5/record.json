@@ -43,5 +43,10 @@
   "candidate_checkpoint": "/mnt/d/student-mini-v1-gpu-resign/inputs/sources/build/student-mini/native-nano-rebuilt/756670c7799f8f72adb13ccd82d2c9123888d375b23f67207496b206fb5b90a2/ptq.npz",
   "candidate_checkpoint_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
   "log": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/nano_open_questions/root5/run.log",
-  "log_sha256": "f9f6db6d3fe31c8a7d78622b2e582a7ee8a668b779d5b9c3cd185dc0e76feca2"
+  "log_sha256": "f9f6db6d3fe31c8a7d78622b2e582a7ee8a668b779d5b9c3cd185dc0e76feca2",
+  "input_sha256": "ba953cd286ce0d9001a50a4b30e2f9564b6298384f962e17e5926e161ce3e656",
+  "input_image_sha256": "ba953cd286ce0d9001a50a4b30e2f9564b6298384f962e17e5926e161ce3e656",
+  "seed": null,
+  "training_seed": 1,
+  "seed_note": "frozen deterministic inference; no per-run PRNG seed"
 }

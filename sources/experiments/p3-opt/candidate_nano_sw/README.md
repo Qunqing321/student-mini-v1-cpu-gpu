@@ -28,7 +28,7 @@ top 用新 bank abstracts 重新布局布线/antenna repair/finish/GDS merge/签
 | P1 operator | 24,506.2 -> 22,074.7 cycles (1.1101x) |
 | P2 operator | 40,836.5 -> 36,707.9 cycles (1.1125x) |
 | P3 operator | 77,619.5 -> 45,167.4 cycles (1.7185x) |
-| three-operator geometric | **1.2851x (+28.51%)**；per-case geometric 1.2769x (+27.69%) |
+| per-case geometric (checklist D.1) | **1.2769x (+27.69%)**（逐题比值几何平均）；three-operator mean-ratio geometric 1.2851x (+28.51%) 为辅助口径 |
 | weather Nano E2E (RTL) | 12,581,881 -> **9,530,424 cycles (-24.25%)**；125.819 -> 95.304 ms @100 MHz |
 | Nano P1 first token | 4,088,885 -> 3,118,971 cycles (-23.72%) |
 | Nano P2 decode mean | 798,872 -> 641,120 cycles/token (-19.75%) |

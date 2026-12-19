@@ -30,7 +30,8 @@
     "attribution_points": 2,
     "promotion_points": 2,
     "side_effects_points": 1,
-    "total": 10
+    "total": 10,
+    "operator_per_case_gain_percent": 27.68813003173476
   },
   "evidence": {
     "results": "results.json",
@@ -85,5 +86,6 @@
   },
   "limitations": [
     "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline."
-  ]
+  ],
+  "metric_note": "operator_gain_percent 28.51 is the operator-mean-ratio geometric mean; checklist D.1 per-record ratio geometric mean gain is 27.69%."
 }
