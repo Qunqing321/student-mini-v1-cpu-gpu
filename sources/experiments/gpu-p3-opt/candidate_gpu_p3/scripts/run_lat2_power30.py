@@ -7,7 +7,10 @@ from pathlib import Path
 
 R = Path('/mnt/d/student-mini-v1-gpu-resign')
 sys.path.insert(0, str(R))
-from scripts.student_mini_gate_power import power, sanitize_macro_libs, config_libs  # noqa: E402
+from scripts.student_mini_gate_power import (  # noqa: E402
+    power, sanitize_macro_libs, config_libs,
+    parse_activity_annotation, parse_power_json,
+)
 
 ORDINALS = list(range(10)) + list(range(330, 340)) + list(range(660, 670))
 BLOCKS_ORDER = ['q0', 'q1', 'q2', 'q3']
@@ -122,23 +125,44 @@ def main():
         rows = []
         for which in args.whiches:
             items = []
+            cached_rows = []
             for o in ordinals:
                 saif = out / 'saif' / which / f'{o:04d}' / f'{block}.saif.gz'
                 d = out / 'power' / which / block / f'{o:04d}'
                 d.mkdir(parents=True, exist_ok=True)
-                items.append((saif, d))
+                if (d / 'power.json').is_file() and (d / 'annotation.rpt').is_file():
+                    annotation = (d / 'annotation.rpt').read_text()
+                    annotated, total, coverage = parse_activity_annotation(annotation, 'SAIF')
+                    dynamic_mw, leakage_mw, total_mw = parse_power_json(d / 'power.json')
+                    unannotated = [line.strip() for line in
+                                   annotation.split('Unannotated pins:', 1)[-1].splitlines() if line.strip()]
+                    cached_rows.append(dict(
+                        which=which, ordinal=o, workload=workload_name(o), block=block,
+                        annotated_pins=annotated, total_pins=total, annotation_percent=coverage,
+                        unannotated_pins=total - annotated, unannotated_percent=100.0 - coverage,
+                        unannotated_examples=unannotated[:20], dynamic_mw=dynamic_mw,
+                        leakage_mw=leakage_mw, total_mw=total_mw))
+                else:
+                    items.append((saif, d, o))
             log = out / 'power' / which / f'openroad-{block}.log'
             log.parent.mkdir(parents=True, exist_ok=True)
-            if log.exists():
-                log.unlink()
-            scope = f'vortex_physical_top_{block}'
-            res = RESULTS[block]
-            results = power(res / '6_final.odb', res / '6_final.sdc', res / '6_final.spef',
-                            libs_clean[block], scope, items, log)
-            for o, r in zip(ordinals, results):
-                rows.append(dict(which=which, ordinal=o, workload=workload_name(o), block=block, **r))
-            print(which, block, 'done', len(results), 'annot%',
-                  round(min(r['annotation_percent'] for r in results), 3), flush=True)
+            results = []
+            if items:
+                if log.exists():
+                    log.unlink()
+                scope = f'vortex_physical_top_{block}'
+                res = RESULTS[block]
+                results = power(res / '6_final.odb', res / '6_final.sdc', res / '6_final.spef',
+                                libs_clean[block], scope, [(saif, d) for saif, d, _ in items], log)
+                for (_, _, o), r in zip(items, results):
+                    rows.append(dict(which=which, ordinal=o, workload=workload_name(o), block=block, **r))
+            rows.extend(cached_rows)
+            done_count = len(results) + len(cached_rows)
+            if done_count:
+                annots = [r['annotation_percent'] for r in rows if r['which'] == which and r['block'] == block]
+                print(which, block, 'done', done_count, 'annot%',
+                      round(min(annots), 3) if annots else None, flush=True)
+        rows.sort(key=lambda r: (r['which'], r['ordinal']))
         (out / f'records-{block}.json').write_text(json.dumps(rows, indent=2) + '\n')
         return rows
 

@@ -11,7 +11,7 @@ docker build -t cpu-candidate-repro .
 docker run --rm cpu-candidate-repro
 ```
 
-预期最后一行：`ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`（CPU 阶段末行另有 `ALL CHECKS PASSED (one-click CPU reproduction).`）。需要完整 EDA 链时使用 `--full-check`（快速环境/工具/视图检查）或 `--full`（执行完整 official 链）。GPU 完整 EDA official 链（需原始 workspace/final views 与 ORFS/OpenROAD/Vortex）现为显式一键模式：在具备 full workspace 的机器上运行 `bash reproduce_latest.sh --full-check`（跑 CPU+GPU staged 校验 + cleanroom 工具/输入/final views 环境检查）或 `bash reproduce_latest.sh --full`（再自动执行 cleanroom check/bootstrap 与 `reproduce_gpu_optimization.sh official` 全链路）；或 `GPU_WORKSPACE=<path> bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh --full`，见 `GPU_REPORT.md` §1.3。
+预期最后一行：`ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`（CPU 阶段末行另有 `ALL CHECKS PASSED (one-click CPU reproduction).`）。需要完整 EDA 链时使用 `--full-check`（快速环境/工具/视图检查）或 `--full`（执行完整 official 链）。GPU 完整 EDA official 链（需原始 workspace/final views 与 ORFS/OpenROAD/Vortex）现为显式一键模式：在具备 full workspace 的机器上运行 `bash reproduce_latest.sh --full-check`（跑 CPU+GPU staged 校验 + cleanroom 工具/输入/final views 环境检查）或 `bash reproduce_latest.sh --full`（再自动执行 cleanroom check/bootstrap 与 `reproduce_gpu_optimization.sh official` 全链路）；或 `GPU_WORKSPACE=<path> bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh --full`，见 `GPU_REPORT.md` §1.3。已实际执行 `bash reproduce_latest.sh --full` 完整链（CPU 复现 + cleanroom 环境检查 PASS + GPU official 1/9–9/9 + 83/83 项校验，末行 `ALL LATEST CPU+GPU CHECKS PASSED`、`EXIT=0`），完整日志存于 `logs/reproduce_latest_full_20261220.log`。
 
 ## 方式 B：Linux / WSL 直接运行
 
@@ -21,7 +21,7 @@ bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu
 bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh --with-sqrt5
 ```
 
-脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libc6-dev libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。本仓库中的一次实测记录见 `logs/one_click_repro.log`（含 `--with-sqrt5`，最终输出 `ALL CHECKS PASSED`）；根 `reproduce_latest.sh` 完整串联实跑日志见 `logs/reproduce_latest_20261219.log`（CPU 重放 byte-identical + GPU staged 83/83，`ALL LATEST CPU+GPU CHECKS PASSED`，`EXIT=0`），单独 CPU 复跑日志见 `logs/cpu_one_click_rerun_20261219.log`（`EXIT=0`）。
+脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libc6-dev libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。本仓库中的一次实测记录见 `logs/one_click_repro.log`（含 `--with-sqrt5`，最终输出 `ALL CHECKS PASSED`）；根 `reproduce_latest.sh` 完整串联实跑日志见 `logs/reproduce_latest_20261219.log`（CPU 重放 byte-identical + GPU staged 83/83，`ALL LATEST CPU+GPU CHECKS PASSED`，`EXIT=0`），单独 CPU 复跑日志见 `logs/cpu_one_click_rerun_20261219.log`（`EXIT=0`）；根 `reproduce_latest.sh --full` 完整 GPU official 链实跑日志见 `logs/reproduce_latest_full_20261220.log`（`EXIT=0`）。
 
 ## 一次运行完成的 5 步
 

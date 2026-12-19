@@ -22,8 +22,8 @@
     },
     "README.md": {
       "source": "staged:README.md",
-      "sha256": "fc90a6341e43d9fa023c6d72b40a6316ff35b6eea125268d4fad5181a362b8a9",
-      "bytes": 9445
+      "sha256": "c0ef620cfaad648dc8d29eb5bb61406c07db450bc53d3a396815d6330f1d4d6a",
+      "bytes": 10084
     },
     "evidence/ablation_full_summary/ablation.csv": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_full_summary/ablation.csv",
@@ -51257,8 +51257,8 @@
     },
     "report/GPU_REPORT.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/report/GPU_REPORT.md",
-      "sha256": "b5fa5018899cd4424a429735988887bde8931ae7018c4cdb2e7d953467366f03",
-      "bytes": 115195
+      "sha256": "6404c7083cbfa8abd413025fe55e4bc6d30927b52d1146e48985bccaf0df516f",
+      "bytes": 115963
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
@@ -53137,8 +53137,8 @@
     },
     "scripts/reproduce_gpu_optimization.sh": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/reproduce_gpu_optimization.sh",
-      "sha256": "65a6889a6f91e438b3e2d2fbb1f7c44e0c7ffb05cf35e17b1d685ee5553ede68",
-      "bytes": 12159
+      "sha256": "c885f026566cfc844f071f9b8c1d4e81da8d7fdae8fd383d1ddeb8efc41671f3",
+      "bytes": 12151
     },
     "scripts/restore_baseline_classes.py": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/restore_baseline_classes.py",
@@ -53302,8 +53302,8 @@
     },
     "scripts/run_lat2_power30.py": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/run_lat2_power30.py",
-      "sha256": "ef40914f579a1e952766aac8f83be8613c6ac8b0046cfe0479e4b184c15cf84f",
-      "bytes": 10442
+      "sha256": "58b95c056619d58b7502d8d81b17571e740f9b6e7177129498d6ddaef80af5f1",
+      "bytes": 11947
     },
     "scripts/run_lat2_top_power.py": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/run_lat2_top_power.py",
@@ -53757,7 +53757,7 @@
     },
     "scripts/student_mini_gate_power.py": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/student_mini_gate_power.py",
-      "sha256": "0f73fc724339c174ba5127fff96807af118abba18f11706ac1c23fd40d6cbceb",
+      "sha256": "f092b20e0afc1034f0fa5144712a7c3717c34ae76cb1bd49637f8de068b539f3",
       "bytes": 11597
     },
     "scripts/summarize_gpu_ablation.py": {

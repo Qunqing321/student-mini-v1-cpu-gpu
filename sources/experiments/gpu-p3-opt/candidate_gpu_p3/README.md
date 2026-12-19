@@ -126,3 +126,10 @@ bash one_click_reproduce_gpu.sh --full       # + full official EDA chain from GP
 - `evidence/raw/` ? raw per-record RTL board/Nano records and logs (4123 files);
   `scripts/` ? full helper script archive; `one_click_reproduce_gpu.sh` and repository-root
   `reproduce_latest.sh` ? staged one-click verification entries.
+- **Full one-click chain run (2026-12-20):** repository-root `bash reproduce_latest.sh --full`
+  completed CPU reproduction + cleanroom environment check + GPU official latency-2 1/9–9/9
+  + 83/83 checks with `ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`, `EXIT=0`;
+  log `sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_full_20261220.log`.
+  Reproducibility fixes: `reproduce_gpu_optimization.sh` passes `--out "$LAT2_BASE"` to
+  `compile_planA_gate_sim.py`, `student_mini_gate_power.py` overwrites `compile.log`,
+  and `run_lat2_power30.py` reuses completed `power.json + annotation.rpt` results.

@@ -97,7 +97,7 @@ if [ "$MODE" = "official" ]; then
 
   echo "[official 2/9] compile official latency-2 final-view gate program"
   python3 scripts/compile_planA_gate_sim.py --top "$TOP_RUN" \
-    --blocks "$Q0_RUN" "$Q1_RUN" "$Q2_RUN" "$Q3_RUN" --out "$LAT2_BASE/program"
+    --blocks "$Q0_RUN" "$Q1_RUN" "$Q2_RUN" "$Q3_RUN" --out "$LAT2_BASE"
 
   echo "[official 3/9] build validated compact replay engines (gatesim_fast2 / gatesim_fast3)"
   CXX="$(command -v g++ 2>/dev/null || echo /home/qunqing/cc-bin/g++)"

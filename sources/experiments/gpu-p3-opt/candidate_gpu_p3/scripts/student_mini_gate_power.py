@@ -63,7 +63,7 @@ def compile_netlist(work: Path, netlist: Path, top: str, macro_models: list[Path
         command += ['--macro-model', str(model)]
     for module in modules:
         command += ['--module-netlist', module]
-    with log.open('x') as stream:
+    with log.open('w') as stream:
         subprocess.run(command, check=True, stdout=stream, stderr=subprocess.STDOUT, timeout=3600)
     summary = json.loads((out / 'summary.json').read_text())
     if summary['undriven_nets']:
