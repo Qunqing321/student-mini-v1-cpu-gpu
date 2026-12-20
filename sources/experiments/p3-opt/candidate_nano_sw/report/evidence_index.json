@@ -6283,8 +6283,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\verify_preregistration_chronology.py",
       "rel": "scripts/verify_preregistration_chronology.py",
       "exists": true,
-      "bytes": 6173,
-      "sha256": "456a6cd42c5b62e333424f8d25f41441365d31d560bfb8a140f7405ec506a480"
+      "bytes": 9827,
+      "sha256": "5ba6b82cc0f69519367b3b79dd395779a2f1e2665f003b4e8cb4e8b54c3f732d"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\verify_sqrt5_routed.py",
@@ -6299,6 +6299,20 @@
       "exists": true,
       "bytes": 26882,
       "sha256": "4f7403e0fcb17dd9469c4c1e73b735286e0643a82551b20d3d4b258a24cad6ff"
+    },
+    {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\next_revision_prereg_20261220.md",
+      "rel": "measurements/next_revision_prereg_20261220.md",
+      "exists": true,
+      "bytes": 3209,
+      "sha256": "a37322e334b56d6495dcb37d304808fd96b57e6b8cb6c2a6648a1d120244dfdd"
+    },
+    {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\next_revision_prereg_20261220.json",
+      "rel": "measurements/next_revision_prereg_20261220.json",
+      "exists": true,
+      "bytes": 4686,
+      "sha256": "f449bc8a85e877343a844515660f44198699e8acd4a8214b286e6abac8c8fe4e"
     }
   ]
 }

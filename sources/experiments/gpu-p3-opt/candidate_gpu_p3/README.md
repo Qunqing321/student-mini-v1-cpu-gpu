@@ -15,7 +15,7 @@ are intentionally left untouched.
 - **Measured SAIF power trade-off subset:** ordinal 660 (base/scale_only/q22_only/
   runtime_inline/cand) and route-zero 710 (base/route_only/cand), q0..q3 blocks,
   8/8 exact: `evidence/variant_power/subset_power_summary.json`.
-- **Official 1000?2 gate replay:** baseline 1000/1000 + candidate 1000/1000 = 2000/2000 exact.
+- **Official 1000×2 gate replay:** baseline 1000/1000 + candidate 1000/1000 = 2000/2000 exact.
 - **A2.4 protocol MINI-31/32/33 (90 records):** baseline RTL / candidate RTL / baseline routed / candidate routed each **90/90 PASS**; routed traces replayed cycle-exact on official latency-2 routed program (`report/measurements/a24_gpu_protocol_qualification.json`, `report/logs/gpu_protocol_a24/`, 0 mismatches/0 races).
 - **Nano gate replay:** 12/12 exact; RTL 12/12 exact (+39.68% geo cycles).
 - **Full-chip STA:** setup +0.020 ns / hold +0.055 ns, TNS 0, DRC 0, antenna 0.
@@ -25,9 +25,8 @@ are intentionally left untouched.
   power logs, `activity_lat2_traces_complete_summary.json` 2000/2000);
   **scripts:** `scripts/` (532 files); one-click: `one_click_reproduce_gpu.sh`
   and repository-root `reproduce_latest.sh`.
-- **A3.2 disclosure:** `root5` returned the weather template ???????????? for
-  ?5 ? answer is off-topic; per checklist A3.2 = **0/1** (A3.3/A3.4 remain supported).
-- **Verify:** `python verify_staging.py` (11,342 files) and
+- **A3.2 disclosure:** `root5` returned the weather template `我无法获知实时天气。` for `根号5` — answer is off-topic; per checklist A3.2 = **0/1** (A3.3/A3.4 remain supported).
+- **Verify:** `python verify_staging.py` (11,366 files) and
   `python scripts/verify_gpu_deliverables_staged.py` (83/83 checks).
 - **Offline full-chain bundle:** `scripts/gpu_offline_bundle.py` (`pack|verify|hydrate`) and
   `evidence/offline_bundle/workspace_bundle_manifest.json`; `bash one_click_reproduce_gpu.sh --full --bundle <tar.gz>`
@@ -40,6 +39,10 @@ are intentionally left untouched.
   and `B2_PREDICTION_CHRONOLOGY.md` document a new committed-before-run prediction for
   `FAST_SCALE + P3_ROUTE_ZERO` (5 RTL records, 5/5 golden exact, sample geomean 1.912305x vs predicted
   1.920185x; strict ranges 2/5 inside, 3/5 falsified with data-supported layout explanation).
+
+## Path convention
+
+All evidence citations point to staged package paths (`evidence/...`, `report/...`). Paths under `work/...` appear only in the offline-bundle/hydration instructions and denote paths inside the hydrated official workspace; see `report/GPU_REPORT.md` §1.3 and `evidence/offline_bundle/README.md`.
 
 ## Contents
 
@@ -122,21 +125,21 @@ bash one_click_reproduce_gpu.sh --full       # + full official EDA chain from GP
 
 ## Added 2026-12-19 closure evidence
 
-- `evidence/ablation_full_summary/{summary.json,ablation.jsonl,ablation.csv}` ? full
+- `evidence/ablation_full_summary/{summary.json,ablation.jsonl,ablation.csv}` — full
   1000-record single-define ablation for `scale_only` / `q22_only` / `route_only` /
   `runtime_inline` plus final candidate; every variant **1000/1000 exact**; all-1000
   geometric gains +13.165% / +6.384% / +2.415% / +0.128%, final candidate +25.741%.
-- `evidence/variant_power/subset_power_summary.json` ? measured reference-gatesim SAIF
+- `evidence/variant_power/subset_power_summary.json` — measured reference-gatesim SAIF
   block power/energy on q0..q3 final views for representative workloads: ordinal 660
   (base, scale_only, q22_only, runtime_inline, cand) and ordinal 710 route-zero
   (base, route_only, cand); 0 mismatches/0 races; OpenRAM internal_power excluded.
-- `evidence/logs/` ? `official_reproduce_20261219.log` (`EXIT=0`, 83 checks),
+- `evidence/logs/` — `official_reproduce_20261219.log` (`EXIT=0`, 83 checks),
   original from-scratch `production_full_replay.log` (2000/2000 exact),
   `production_nano_full.log` (12/12 exact, skipped=0), production power logs and
   `activity_lat2_traces_complete_summary.json` (2000/2000 complete/golden-matched).
-- `evidence/raw/` ? raw per-record RTL board/Nano records and logs (4123 files);
-  `scripts/` ? full helper script archive; `one_click_reproduce_gpu.sh` and repository-root
-  `reproduce_latest.sh` ? staged one-click verification entries.
+- `evidence/raw/` — raw per-record RTL board/Nano records and logs (4123 files);
+  `scripts/` — full helper script archive; `one_click_reproduce_gpu.sh` and repository-root
+  `reproduce_latest.sh` — staged one-click verification entries.
 - **Full one-click chain run (2026-12-20):** repository-root `bash reproduce_latest.sh --full`
   completed CPU reproduction + cleanroom environment check + GPU official latency-2 1/9–9/9
   + 83/83 checks with `ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`, `EXIT=0`;

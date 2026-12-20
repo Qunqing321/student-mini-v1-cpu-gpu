@@ -22,8 +22,8 @@
     },
     "README.md": {
       "source": "staged:README.md",
-      "sha256": "cf3b47ec2fdd5236e9f813acbcca3101150f06fa896a72c2ea66d18cc1293e2b",
-      "bytes": 11358
+      "sha256": "7bf799b7e52e28758981b9bb21c73a2e7122906da48b737b902b4fd664aac0cd",
+      "bytes": 11718
     },
     "evidence/ablation_full_summary/ablation.csv": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_full_summary/ablation.csv",
@@ -51257,13 +51257,13 @@
     },
     "report/GPU_REPORT.md": {
       "source": "staged:report/GPU_REPORT.md",
-      "sha256": "82f69b3f69470548ee183d3399ec12b92f241ebcc67ae54571102b60e63b969c",
-      "bytes": 125466
+      "sha256": "413686b4f84e38f52233abe7ea745609ce9226cd9bd3472b7d745b651c9fb2f6",
+      "bytes": 125817
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
-      "sha256": "bb292f5d447e27350efe6728dea08832de848513c5f96cd8f5e6985520ce24ee",
-      "bytes": 16685
+      "sha256": "928e48d08008ef1f9aec34e531f8d8f916cc8c4edf99ef56a6f029cfa163b8f8",
+      "bytes": 16551
     },
     "report/SIGNOFF_HISTORY.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF_HISTORY.md",
@@ -51272,8 +51272,8 @@
     },
     "report/STATUS.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS.md",
-      "sha256": "14e5658a3e63d84f22e45228c49653487c583ab874948155a01e3ce2732c31e4",
-      "bytes": 14291
+      "sha256": "32355314249a626309c59c9b03bf450e9e569416b9e81e1afbcc68b7a622356c",
+      "bytes": 14099
     },
     "report/STATUS_HISTORY.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/STATUS_HISTORY.md",
@@ -56824,6 +56824,16 @@
       "source": "staged:evidence/b2_preregistration/primary_metric_prospective_20261220.md",
       "sha256": "9263a332432fd7e99f60047ae40f88a30f3e7f77ad545e3c869c3a70ca733c45",
       "bytes": 2430
+    },
+    "evidence/b2_preregistration/next_revision_prereg_20261220.md": {
+      "source": "staged:evidence/b2_preregistration/next_revision_prereg_20261220.md",
+      "sha256": "252faa3f13ee005dab69e61ad0bf110bda9ce16081c2cbef70a2eb9e2b00ba06",
+      "bytes": 3620
+    },
+    "evidence/b2_preregistration/next_revision_prereg_20261220.json": {
+      "source": "staged:evidence/b2_preregistration/next_revision_prereg_20261220.json",
+      "sha256": "5a169dc3790055b7b48379dde81cc36fd40c4099bc10e54150e26e3195be92fc",
+      "bytes": 5208
     }
   },
   "staged_raw_evidence_note": "evidence/raw/gate_full_replay (2000 traces x replay_record.json/gatesim.json/gatesim.log) and evidence/raw/nano_gate_full (12 questions x same files) are staged copies of the original latency-2 gate replay raw outputs; board/Nano raw records additionally carry seed/input_sha256 binding fields."

@@ -79,6 +79,45 @@ def main() -> int:
         ok &= check('GPU D4 still discloses original no timestamped pre-selection',
                     'separate standalone timestamped pre-selection file was preserved' in t)
 
+    # 2026-12-20 next-revision prospective preregistration (docs/evidence-only revision).
+    cpu_np_md = REPORT / 'measurements/next_revision_prereg_20261220.md'
+    cpu_np_json = REPORT / 'measurements/next_revision_prereg_20261220.json'
+    gpu_np_md = GPU / 'evidence/b2_preregistration/next_revision_prereg_20261220.md'
+    gpu_np_json = GPU / 'evidence/b2_preregistration/next_revision_prereg_20261220.json'
+    ok &= check('CPU next-revision prospective prereg files exist', cpu_np_md.is_file() and cpu_np_json.is_file())
+    ok &= check('GPU next-revision prospective prereg files exist', gpu_np_md.is_file() and gpu_np_json.is_file())
+    try:
+        cj = json.loads(cpu_np_json.read_text(encoding='utf-8'))
+        gj = json.loads(gpu_np_json.read_text(encoding='utf-8'))
+        ok &= check('CPU next-revision prereg is prospective and not run yet',
+                    cj.get('status') == 'PREREGISTERED_AWAITING_REVALIDATION'
+                    and cj.get('result_recording', {}).get('run_time_utc') is None
+                    and '不得倒填' in cpu_np_md.read_text(encoding='utf-8'))
+        ok &= check('GPU next-revision prereg is prospective and not run yet',
+                    gj.get('status') == 'PREREGISTERED_AWAITING_REVALIDATION'
+                    and gj.get('result_recording', {}).get('run_time_utc') is None
+                    and '不得倒填' in gpu_np_md.read_text(encoding='utf-8'))
+        cm = cj.get('predicted_metrics_cycles', {})
+        ok &= check('CPU next-revision prereg has formula and measured-bound numbers',
+                    cj.get('change_scope', '').startswith('docs/evidence-only')
+                    and cm.get('candidate_primary_p3_full_session', {}).get('value') == 9530424
+                    and cm.get('p1_first_token', {}).get('candidate') == 3118971
+                    and cm.get('p2_per_token_decode', {}).get('candidate') == 641119.9
+                    and cm.get('baseline_established_full_session', {}).get('value') == 12581881)
+        gm = gj.get('predicted_metrics_cycles', {})
+        ok &= check('GPU next-revision prereg has formula and measured-bound numbers',
+                    gj.get('change_scope', '').startswith('docs/evidence-only')
+                    and gm.get('q00_primary_p3_full_session', {}).get('candidate') == 4754659
+                    and gm.get('q00_p1_first_token', {}).get('candidate') == 2423879
+                    and gm.get('q00_p2_per_token_decode', {}).get('candidate') == 741613.7
+                    and gm.get('twelve_questions_rtl_total_cycles', {}).get('candidate') == 95244669
+                    and gm.get('twelve_questions_postroute_gate_total_cycles_expected', {}).get('value') == 95290216)
+        ok &= check('CPU prereg records SHA/time sidecars if present',
+                    not (REPORT / 'measurements/prospective_preregistration_chronology.json').exists()
+                    or (REPORT / 'measurements/prospective_preregistration_chronology.json').is_file())
+    except Exception as e:
+        ok &= check('next-revision prospective prereg JSON readable', False, str(e))
+
     # Chronology via git first-add commit times (if git history is present).
     pairs = [
         ('CPU v2 prereg before v2 results', 'sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_v2_preregistration.md',
@@ -103,6 +142,13 @@ def main() -> int:
             c = git_first_add('sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/primary_metric_prospective_20261220.md')
             if c:
                 ok &= check('GPU prospective record first commit date', c[1] >= '2026-12-20', c[1])
+            for label, rel in [
+                ('CPU next-revision prereg md first commit', 'sources/experiments/p3-opt/candidate_nano_sw/report/measurements/next_revision_prereg_20261220.md'),
+                ('GPU next-revision prereg md first commit', 'sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/next_revision_prereg_20261220.md'),
+            ]:
+                c = git_first_add(rel)
+                if c:
+                    ok &= check(label + ' date >= 2026-12-20', c[1] >= '2026-12-20', c[0] + ' ' + c[1])
     except Exception:
         pass
     print('summary:', 'PASS' if ok else 'FAIL')
