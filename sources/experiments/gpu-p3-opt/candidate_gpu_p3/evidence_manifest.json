@@ -12,8 +12,8 @@
     },
     "D4_PRIMARY_METRIC.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/D4_PRIMARY_METRIC.md",
-      "sha256": "08a85cb44c90d3513e0cd892ee619c6514fdd83d06c46b18bdb8fb920e8735aa",
-      "bytes": 2711
+      "sha256": "492c55af16c295c0eadeec26f6859fe3f1c9e2fce570d7f8f05605f7374bd28b",
+      "bytes": 2825
     },
     "INTEGRATION_PLAN.md": {
       "source": "staged:INTEGRATION_PLAN.md",
@@ -51257,8 +51257,8 @@
     },
     "report/GPU_REPORT.md": {
       "source": "staged:report/GPU_REPORT.md",
-      "sha256": "0b88aa2f144de6a0c195af8103f2dbd6c3e444893ade43bfc43645b18a89aba8",
-      "bytes": 125280
+      "sha256": "82f69b3f69470548ee183d3399ec12b92f241ebcc67ae54571102b60e63b969c",
+      "bytes": 125466
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",

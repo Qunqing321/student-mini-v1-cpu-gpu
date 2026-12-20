@@ -1,4 +1,4 @@
-[setup] python=python3 gcc=gcc work=/tmp/cpu-oneclick.3fAcYV
+[setup] python=python3 gcc=gcc work=/tmp/cpu-oneclick.iu8wNx
 [1/5] verify packaged baseline + candidate evidence
 {
   "release_status": "PARTIAL_NOT_RELEASED",
@@ -95,11 +95,12 @@ PASS final status historical markers consistent
 PASS version_binding d5 hash current 
 PASS evidence_index binds routed disclosure and current d5 
 PASS C1 host format/config experiment matches current sources 
+PASS A3 sqrt5 routed-gate replay verified (when present) 
 PASS A3 sqrt5 v2 RTL open-question log verified 
 PASS B1 v2final handcalc matches packaged v2final report 
 PASS C2 pre-registered fused-u2 RTL experiment verified 
 PASS one-click replay assets match ASSETS.json 
-summary: 43/43 checks passed
+summary: 44/44 checks passed
 --- ablation results ---
 PASS ablation full_check (45167.45, 9530424)
 PASS ablation p3_only (52400.78, 10575856)
@@ -116,9 +117,25 @@ p3_only vs full_check mismatched record payloads: 0 tokens equal: True
 nano_only vs full_check mismatched record payloads: 0 tokens equal: True
 flags_off vs full_check mismatched record payloads: 0 tokens equal: True
 baseline_flags_on vs full_check mismatched record payloads: 0 tokens equal: True
+--- preregistration chronology / prospective metric record ---
+PASS CPU provenance disclosure doc exists /mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_chronology_and_provenance.md
+PASS CPU doc states original main prediction missing / no backdating 
+PASS v2 prereg SHA-256 b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0
+PASS C2 prereg SHA-256 e2d7bc46aaf7f6a714fdabbd6e8299ddf7e8d11db36531f0284dba73aa7af0fa
+PASS v2 prereg SHA matches results JSON 
+PASS C2 prereg SHA matches results JSON 
+PASS GPU prereg SHA-256 
+PASS GPU prospective primary-metric record exists /mnt/d/student-mini-v1-cpu-gpu/sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/primary_metric_prospective_20261220.md
+PASS GPU prospective record explicitly not backdated 
+PASS GPU D4 still discloses original no timestamped pre-selection 
+PASS CPU v2 prereg before v2 results pre=2026-12-17T09:09:38+08:00 result=2026-12-17T11:07:07+08:00
+PASS CPU C2 prereg before C2 results pre=2026-12-18T12:28:49+08:00 result=2026-12-18T12:32:39+08:00
+PASS GPU prereg before verification pre=2026-12-20T03:14:00+08:00 result=2026-12-20T03:40:48+08:00
+PASS GPU prospective record first commit date 2026-12-20T11:47:44+08:00
+summary: PASS
 --- evidence index ---
 index keys: ['build_artifacts', 'candidate', 'core_files', 'kind', 'referenced_hints', 'repo', 'report_workspace_files', 'schema_version']
-work files indexed: 306
+work files indexed: 741
 summary: PASS
 PASS release status PROMOTE PROMOTE
 PASS release gates all true 
@@ -159,11 +176,12 @@ PASS final status historical markers consistent
 PASS version_binding d5 hash current 
 PASS evidence_index binds routed disclosure and current d5 
 PASS C1 host format/config experiment matches current sources 
+PASS A3 sqrt5 routed-gate replay verified (when present) 
 PASS A3 sqrt5 v2 RTL open-question log verified 
 PASS B1 v2final handcalc matches packaged v2final report 
 PASS C2 pre-registered fused-u2 RTL experiment verified 
 PASS one-click replay assets match ASSETS.json 
-summary: 43/43 checks passed
+summary: 44/44 checks passed
 [2/5] rebuild and run C.1 host format/config experiment
 PASS C1 host experiment: baseline 1000/1000; bf16_trunc 543/3248; bf16_half_up 196/592; tie tests matched
 [3/5] verify pinned replay assets
@@ -172,4 +190,4 @@ PASS replay asset SHA-256 manifest: 4 assets
 PASS q06 weather RTL replay byte-identical to packaged console: 225323 bytes 0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263
 [5/5] replay A3 sqrt5 open-question RTL console
 PASS sqrt5 open-question RTL replay byte-identical to packaged console: 225322 bytes
-ALL CHECKS PASSED (one-click CPU reproduction). Work dir: /tmp/cpu-oneclick.3fAcYV
+ALL CHECKS PASSED (one-click CPU reproduction). Work dir: /tmp/cpu-oneclick.iu8wNx

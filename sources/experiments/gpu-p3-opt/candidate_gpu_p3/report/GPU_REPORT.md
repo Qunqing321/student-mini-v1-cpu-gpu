@@ -917,9 +917,12 @@ of the preserved 2026-12-15 builds/logs, and the explicit no-timestamped-prereg 
 The original 2026-12-15 build still has no standalone pre-build primary-metric file (disclosed in
 `D4_PRIMARY_METRIC.md`); a new commit-timestamped prospective selection for any future GPU Nano
 rebuild/revalidation is stored at `evidence/b2_preregistration/primary_metric_prospective_20261220.md`
-(P3 full-session time as primary metric, all three times required, explicitly not backdated). Git
-first-add chronology and SHA-256 bindings for the CPU supplemental preregs + GPU supplemental prereg
-are verified by `sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py`.
+(P3 full-session time as primary metric, all three times required, explicitly not backdated). The
+matching CPU-side prospective record is
+`sources/experiments/p3-opt/candidate_nano_sw/report/measurements/primary_metric_prospective_20261220.md`
+(also explicitly not backdated). Git first-add chronology and SHA-256 bindings for the CPU supplemental
+preregs + GPU supplemental prereg are verified by
+`sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py`.
 
 **2026-12-20 supplementary prospective preregistration (new combination, not a retroactive fix).**
 The original 2026-12-15 main-change disclosure is unchanged. A new combination

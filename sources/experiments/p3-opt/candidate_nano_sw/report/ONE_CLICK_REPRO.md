@@ -38,11 +38,13 @@ bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu
 bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh --with-sqrt5
 ```
 
-脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libc6-dev libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。本仓库中的一次实测记录见 `logs/one_click_repro.log`（含 `--with-sqrt5`，最终输出 `ALL CHECKS PASSED`）；根 `reproduce_latest.sh` 完整串联实跑日志见 `logs/reproduce_latest_20261219.log`（CPU 重放 byte-identical + GPU staged 83/83，`ALL LATEST CPU+GPU CHECKS PASSED`，`EXIT=0`），单独 CPU 复跑日志见 `logs/cpu_one_click_rerun_20261219.log`（`EXIT=0`）；根 `reproduce_latest.sh --full` 完整 GPU official 链实跑日志见 `logs/reproduce_latest_full_20261220.log`（`EXIT=0`）。
+脚本在工具缺失时会自动执行 `apt-get update && apt-get install -y python3 gcc libc6-dev libstdc++6 ca-certificates`（需 root 或 sudo）；也可用 `CC=... PYTHON=... SKIP_INSTALL=1` 指定既有工具。完整运行约 2~4 分钟。本仓库中的一次实测记录见 `logs/one_click_repro.log`（2026-12-20 在全新 HOME + 最小环境下重跑 `--with-sqrt5`，`44/44 checks passed`，最终输出 `ALL CHECKS PASSED`）；根 `reproduce_latest.sh` 完整串联实跑日志见 `logs/reproduce_latest_20261219.log`（CPU 重放 byte-identical + GPU staged 83/83，`ALL LATEST CPU+GPU CHECKS PASSED`，`EXIT=0`），单独 CPU 复跑日志见 `logs/cpu_one_click_rerun_20261219.log`（`EXIT=0`）；根 `reproduce_latest.sh --full` 完整 GPU official 链实跑日志见 `logs/reproduce_latest_full_20261220.log`（`EXIT=0`）。
+
+**干净环境完整链复跑（2026-12-20，item 4）**：将工作区（排除 `.git`）复制为全新快照，设置全新空 `HOME`/`TMPDIR` 且用 `env -i` 最小环境变量，执行 `bash reproduce_latest.sh --full`，一次完成 CPU 一键复现（`44/44 checks passed`）→ GPU staged 校验（`files_checked=11364 PASS`）→ `cleanroom_bootstrap.sh check`（环境/工具/输入/final views PASS）→ GPU official latency-2 1/9–9/9（STA、gate program、1000×2 replay、Nano 12/12、30+3 power）→ 83/83 校验，最后 `ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`，包装脚本记录 `EXIT=0`。原始日志 `logs/reproduce_latest_cleanroom_full_20261220.log`（1,187,465 bytes，SHA-256 `759d26d9...488c7`），环境与结果元数据 `logs/reproduce_latest_cleanroom_full_20261220.meta.txt`。说明：本次为干净仓库快照 + 全新 HOME/最小环境；基础工具与 pinned EDA 工具已位于文档路径并由 `cleanroom_bootstrap.sh check` 核验，未在本次重新下载安装（空机从网络安装仍需按 `GPU_REPORT.md` §1.3 提供 `OPENROAD_DEB_URL`/网络）。
 
 ## 一次运行完成的 5 步
 
-1. **校验打包证据**：根 `verify_release.py`（baseline 包完整性，`problem_count=0`）+ `verify_all.py` + `verify_candidate_numbers.py`（候选全部 43 项检查）。
+1. **校验打包证据**：根 `verify_release.py`（baseline 包完整性，`problem_count=0`）+ `verify_all.py` + `verify_candidate_numbers.py`（候选全部 44 项检查，实际输出 `44/44 checks passed`）。
 2. **重新编译并运行 C.1 host 实验**：`report/measurements/c1_experiments/run_c1_experiment.py` 用本地 gcc 从冻结 `vpath` 源码重新编译 baseline + 格式变体，重跑 1000 条输入；验证 BF16 截断 543/3248、BF16 half-up 196/592、5 条 tie 单元测试命中。
 3. **校验固定运行时资产**：`report/repro_assets/ASSETS.json` 绑定 `vcpu_boundary_replay`（SHA `3d2cba9f...`）、v2 `sim_rom.init`（SHA `937f6ca0...`）、q06 SDRAM init 包（gzip tar）与 sqrt5 bank3 覆盖文件。
 4. **重放 v2final CPU RTL q06 weather**：用固定 RTL 边界回放二进制 + v2 sim_rom + q06 内存输入，在临时目录重跑 1000 records + 11 weather tokens；输出与打包的 `nano12/q06-console.log` **逐字节一致**（SHA `0a328b14...`），即重现已发布 A2/D.1/D.4/Nano 的 RTL 结果。

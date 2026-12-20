@@ -24,4 +24,6 @@
 
 - 候选主要改 P3，按清单规则主指标取 **P3 完整会话时间（P3 full session E2E）**；同时报告 P1 首个 token、P2 每 token 与 P3 完整会话三个时间。
 - `results.json`、`c2` 结果与 `report/candidate_nano_sw_report.md` §2.3 均列出三个时间；原始证据见 `nano12/result.json`、`fullsoc/nanosw10_uarthack_verilator_summary.json`。
-- 原始主改动同样没有独立的主指标预选文件；本文件不补造，只明确上述选择口径与现有实测出处。后续任何重跑/新候选必须在构建前提交新的指标选定记录（见 `verify_preregistration_chronology.py` 检查）。
+- 原始主改动同样没有独立的主指标预选文件；本文件不补造、不倒填，只明确上述选择口径与现有实测出处。后续任何重跑/新候选必须在构建前提交新的指标选定记录（见 `verify_preregistration_chronology.py` 检查）。
+- **2026-12-20 新增的仅面向未来重验的提前记录**：`measurements/primary_metric_prospective_20261220.md`，明确对 2026-12-20 之后的任何 CPU Nano 重建/重验固定主指标为 P3 完整会话时间并要求同时报告三个时间；该文件不倒填 2026-12-16 原始构建，原始缺失继续按本节披露。
+- **B2.1 计分证据说明**：本文件 §1–§2 所核验的两项补充实验（`b2_v2_preregistration.md`、`c2_experiments/c2_preregistration.md`）均有“实测前提交的算式与预计数值 + 随后实测结果 + 偏差解释”，作为报告 B2.1/B2.2 的实际先预测证据；原主改动历史预测缺失只作为披露，不冒充历史记录。
