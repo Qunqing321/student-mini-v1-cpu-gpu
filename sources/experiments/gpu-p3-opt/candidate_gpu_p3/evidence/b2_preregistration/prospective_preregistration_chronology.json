@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-nano-prospective-preregistration-chronology",
+  "created_local_date": "2026-12-20",
+  "purpose": "Record first-add commit SHA/time for prospective GPU Nano preregistrations and the verification run time; does not backdate historical records.",
+  "preregistrations": [
+    {
+      "path": "evidence/b2_preregistration/primary_metric_prospective_20261220.md",
+      "sha256": "9263a332432fd7e99f60047ae40f88a30f3e7f77ad545e3c869c3a70ca733c45",
+      "scope": "future GPU Nano revalidation primary-metric selection",
+      "first_commit_sha": "53dfbab913d253853584e0816e3585730d799665",
+      "first_commit_time": "2026-12-20T12:28:06+08:00",
+      "result_run_time_utc": null,
+      "status": "ACTIVE"
+    },
+    {
+      "path": "evidence/b2_preregistration/next_revision_prereg_20261220.md",
+      "sha256": "252faa3f13ee005dab69e61ad0bf110bda9ce16081c2cbef70a2eb9e2b00ba06",
+      "scope": "docs/evidence-only next revision revalidation prediction (GPU Nano primary metric + three times)",
+      "first_commit_sha": "100b7c33463a7070055d18c14aec57f1850fa35b",
+      "first_commit_time": "2026-12-20T12:40:48+08:00",
+      "result_run_time_utc": null,
+      "status": "PREREGISTERED_AWAITING_REVALIDATION",
+      "json_path": "evidence/b2_preregistration/next_revision_prereg_20261220.json",
+      "json_sha256": "5a169dc3790055b7b48379dde81cc36fd40c4099bc10e54150e26e3195be92fc"
+    }
+  ],
+  "future_change_rule": "Any future GPU Nano code/define change must commit a new preregistration (Markdown + JSON with formula and numeric predictions) under evidence/b2_preregistration/ before build/run, and record its commit SHA and UTC run time here.",
+  "verification": {
+    "command": "python3 sources/experiments/gpu-p3-opt/candidate_gpu_p3/scripts/verify_gpu_deliverables_staged.py && python3 sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py",
+    "run_at_utc": "2026-12-20T04:41:08Z",
+    "runtime_seconds": 1.033,
+    "result": "PASS",
+    "output_tail": "summary: PASS"
+  }
+}

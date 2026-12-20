@@ -6283,8 +6283,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\verify_preregistration_chronology.py",
       "rel": "scripts/verify_preregistration_chronology.py",
       "exists": true,
-      "bytes": 9827,
-      "sha256": "5ba6b82cc0f69519367b3b79dd395779a2f1e2665f003b4e8cb4e8b54c3f732d"
+      "bytes": 10939,
+      "sha256": "127ccc9935fc6813ccf6e8c0a301aa396d9793d57144655a105e46539289cddb"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\verify_sqrt5_routed.py",
@@ -6313,6 +6313,13 @@
       "exists": true,
       "bytes": 4686,
       "sha256": "f449bc8a85e877343a844515660f44198699e8acd4a8214b286e6abac8c8fe4e"
+    },
+    {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\prospective_preregistration_chronology.json",
+      "rel": "measurements/prospective_preregistration_chronology.json",
+      "exists": true,
+      "bytes": 1947,
+      "sha256": "67dbe2d60b8fd3dba6825a75e403128142bdc23b07536b9c536ac74376bc66c1"
     }
   ]
 }

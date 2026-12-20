@@ -112,9 +112,24 @@ def main() -> int:
                     and gm.get('q00_p2_per_token_decode', {}).get('candidate') == 741613.7
                     and gm.get('twelve_questions_rtl_total_cycles', {}).get('candidate') == 95244669
                     and gm.get('twelve_questions_postroute_gate_total_cycles_expected', {}).get('value') == 95290216)
-        ok &= check('CPU prereg records SHA/time sidecars if present',
-                    not (REPORT / 'measurements/prospective_preregistration_chronology.json').exists()
-                    or (REPORT / 'measurements/prospective_preregistration_chronology.json').is_file())
+        cpu_chron = REPORT / 'measurements/prospective_preregistration_chronology.json'
+        gpu_chron = GPU / 'evidence/b2_preregistration/prospective_preregistration_chronology.json'
+        ok &= check('CPU prereg SHA/time chronology record exists', cpu_chron.is_file())
+        ok &= check('GPU prereg SHA/time chronology record exists', gpu_chron.is_file())
+        if cpu_chron.is_file() and gpu_chron.is_file():
+            cc = json.loads(cpu_chron.read_text(encoding='utf-8'))
+            gc = json.loads(gpu_chron.read_text(encoding='utf-8'))
+            for label, doc in [('CPU', cc), ('GPU', gc)]:
+                recs = doc.get('preregistrations', [])
+                ok &= check(label + ' chronology records commit SHA/time and pending run time',
+                            bool(recs)
+                            and all(len(str(r.get('first_commit_sha', ''))) == 40
+                                    and bool(r.get('first_commit_time'))
+                                    and r.get('result_run_time_utc') is None
+                                    and r.get('status') in ('ACTIVE', 'PREREGISTERED_AWAITING_REVALIDATION')
+                                    for r in recs)
+                            and doc.get('verification', {}).get('result') == 'PASS'
+                            and isinstance(doc.get('verification', {}).get('runtime_seconds'), (int, float)))
     except Exception as e:
         ok &= check('next-revision prospective prereg JSON readable', False, str(e))
 

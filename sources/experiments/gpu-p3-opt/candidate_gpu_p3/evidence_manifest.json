@@ -22,7 +22,7 @@
     },
     "README.md": {
       "source": "staged:README.md",
-      "sha256": "7bf799b7e52e28758981b9bb21c73a2e7122906da48b737b902b4fd664aac0cd",
+      "sha256": "ebd9708dd4f031f2c01986c4f8e109b41bf5fa2176ed5b1834adc731c563e574",
       "bytes": 11718
     },
     "evidence/ablation_full_summary/ablation.csv": {
@@ -56834,6 +56834,11 @@
       "source": "staged:evidence/b2_preregistration/next_revision_prereg_20261220.json",
       "sha256": "5a169dc3790055b7b48379dde81cc36fd40c4099bc10e54150e26e3195be92fc",
       "bytes": 5208
+    },
+    "evidence/b2_preregistration/prospective_preregistration_chronology.json": {
+      "source": "staged:evidence/b2_preregistration/prospective_preregistration_chronology.json",
+      "sha256": "c4d5fa8f26b4a15417d997a2973e7a1525250a25cd12be7e7cfd9f20d0e6002d",
+      "bytes": 2066
     }
   },
   "staged_raw_evidence_note": "evidence/raw/gate_full_replay (2000 traces x replay_record.json/gatesim.json/gatesim.log) and evidence/raw/nano_gate_full (12 questions x same files) are staged copies of the original latency-2 gate replay raw outputs; board/Nano raw records additionally carry seed/input_sha256 binding fields."

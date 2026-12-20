@@ -26,7 +26,7 @@ are intentionally left untouched.
   **scripts:** `scripts/` (532 files); one-click: `one_click_reproduce_gpu.sh`
   and repository-root `reproduce_latest.sh`.
 - **A3.2 disclosure:** `root5` returned the weather template `我无法获知实时天气。` for `根号5` — answer is off-topic; per checklist A3.2 = **0/1** (A3.3/A3.4 remain supported).
-- **Verify:** `python verify_staging.py` (11,366 files) and
+- **Verify:** `python verify_staging.py` (11,367 files) and
   `python scripts/verify_gpu_deliverables_staged.py` (83/83 checks).
 - **Offline full-chain bundle:** `scripts/gpu_offline_bundle.py` (`pack|verify|hydrate`) and
   `evidence/offline_bundle/workspace_bundle_manifest.json`; `bash one_click_reproduce_gpu.sh --full --bundle <tar.gz>`
