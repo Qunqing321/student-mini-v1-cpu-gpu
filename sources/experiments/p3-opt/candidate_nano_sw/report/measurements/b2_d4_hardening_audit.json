@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "cpu-b2.1-d4-hardening-audit",
-  "generated_at_utc": "2026-12-20T05:00:50.722805+00:00",
+  "generated_at_utc": "2026-12-20T05:16:28.436600+00:00",
   "candidate": "cpu-p3-nano-sw",
   "no_backdating": true,
   "historical_original_main_change": {
@@ -124,8 +124,8 @@
       "results_json": {
         "path": "sources/experiments/p3-opt/candidate_nano_sw/results.json",
         "exists": true,
-        "bytes": 19139,
-        "sha256": "b0ba4cec65945cfd874c487b5131cda2cc2f1bc9e230ee29fb04cc186b69e6c0"
+        "bytes": 19839,
+        "sha256": "b18339aa5fa7464d4237aee48a6664da013e8cdd15618f13f9f8ff50ba743610"
       },
       "nano12_result_json": {
         "path": "sources/experiments/p3-opt/candidate_nano_sw/nano12/result.json",
@@ -158,8 +158,8 @@
     "script": {
       "path": "sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py",
       "exists": true,
-      "bytes": 10939,
-      "sha256": "127ccc9935fc6813ccf6e8c0a301aa396d9793d57144655a105e46539289cddb"
+      "bytes": 12701,
+      "sha256": "bb91c78b5fc146aa893cd380032a6047b23b5585810b5028ce7456905f3ead86"
     },
     "log": "report/logs/preregistration_chronology_verify.log"
   },

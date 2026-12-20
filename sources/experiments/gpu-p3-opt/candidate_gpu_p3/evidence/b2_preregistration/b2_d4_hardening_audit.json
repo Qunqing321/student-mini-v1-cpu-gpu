@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "gpu-b2.1-d4-hardening-audit",
-  "generated_at_utc": "2026-12-20T05:00:50.722805+00:00",
+  "generated_at_utc": "2026-12-20T05:16:28.436600+00:00",
   "candidate": "GPU-P3-A1-fast-rne-route-zero",
   "no_backdating": true,
   "historical_original_main_change": {
@@ -153,8 +153,8 @@
     "script": {
       "path": "sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py",
       "exists": true,
-      "bytes": 10939,
-      "sha256": "127ccc9935fc6813ccf6e8c0a301aa396d9793d57144655a105e46539289cddb"
+      "bytes": 12701,
+      "sha256": "bb91c78b5fc146aa893cd380032a6047b23b5585810b5028ce7456905f3ead86"
     },
     "log": "sources/experiments/p3-opt/candidate_nano_sw/report/logs/preregistration_chronology_verify.log"
   },

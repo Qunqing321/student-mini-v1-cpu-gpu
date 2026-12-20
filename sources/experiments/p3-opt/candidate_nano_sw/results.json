@@ -10,6 +10,9 @@
   "core": "delivered VexRiscv_Full_4k (no CPU core RTL/ISA change)",
   "firmware": "candidate P3 + full Nano expert (-O2) + --gc-sections; 12,428 ROM words (v2 UART-IRQ workaround BIOS)",
   "hardware_changed": false,
+  "core_isa_rtl_changed": false,
+  "physical_implementation_rebuilt": true,
+  "hardware_change_scope": "CPU core RTL/ISA/cache (VexRiscv_Full_4k) unchanged; 25 ROM banks re-hardened and top-level physical implementation rebuilt/rerouted and re-signed off for v2final. hardware_changed=false refers only to the core RTL/ISA contract, not to the physical implementation.",
   "rom": {
     "words": 12428,
     "capacity_words": 12800,
@@ -52,6 +55,7 @@
   },
   "nano": {
     "primary_metric": "P3 full session E2E",
+    "baseline_definition_note": "established_baseline_cycles=12,581,881 is the established Nano baseline (gate-level baseline basis used by the accepted CPU evidence); same_session_baseline_cycles=12,077,850 is the same-session RTL baseline. Both reductions (-24.25% vs -21.09%) are reported; neither is a new measurement.",
     "established_baseline_cycles": 12581881,
     "established_candidate_cycles": 9530424,
     "established_reduction_percent": 24.25,

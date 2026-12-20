@@ -133,6 +133,29 @@ def main() -> int:
     except Exception as e:
         ok &= check('next-revision prospective prereg JSON readable', False, str(e))
 
+    # Future-change preregistration templates (B2.1 prediction + D.4 three-time primary metric).
+    cpu_tpl_md = REPORT / 'measurements/preregistration_template.md'
+    cpu_tpl_json = REPORT / 'measurements/preregistration_template.json'
+    gpu_tpl_md = GPU / 'evidence/b2_preregistration/preregistration_template.md'
+    gpu_tpl_json = GPU / 'evidence/b2_preregistration/preregistration_template.json'
+    ok &= check('CPU preregistration template files exist', cpu_tpl_md.is_file() and cpu_tpl_json.is_file())
+    ok &= check('GPU preregistration template files exist', gpu_tpl_md.is_file() and gpu_tpl_json.is_file())
+    try:
+        for label, tpl_json, tpl_md in [('CPU', cpu_tpl_json, cpu_tpl_md), ('GPU', gpu_tpl_json, gpu_tpl_md)]:
+            tj = json.loads(tpl_json.read_text(encoding='utf-8'))
+            tm = tpl_md.read_text(encoding='utf-8')
+            ok &= check(label + ' preregistration template is explicitly a template (not a preregistration)',
+                        tj.get('status') == 'TEMPLATE_NOT_A_PREREGISTRATION'
+                        and tj.get('result_recording', {}).get('run_status') == 'TEMPLATE_NOT_RUN'
+                        and '模板' in tm and '不得倒填' in tm)
+            ok &= check(label + ' preregistration template requires P3 full-session primary metric + three times + formula',
+                        tj.get('primary_metric', {}).get('field') == 'full_session_cycles'
+                        and len(tj.get('three_times_required', [])) == 3
+                        and bool(tj.get('prediction_formula', {}).get('formula'))
+                        and bool(tj.get('predicted_metrics_cycles')))
+    except Exception as e:
+        ok &= check('preregistration template JSON readable', False, str(e))
+
     # Chronology via git first-add commit times (if git history is present).
     pairs = [
         ('CPU v2 prereg before v2 results', 'sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_v2_preregistration.md',

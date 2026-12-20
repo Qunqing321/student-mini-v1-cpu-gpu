@@ -22,8 +22,8 @@
     },
     "README.md": {
       "source": "staged:README.md",
-      "sha256": "ebd9708dd4f031f2c01986c4f8e109b41bf5fa2176ed5b1834adc731c563e574",
-      "bytes": 11718
+      "sha256": "f95b309ce899819da1b557c95a56f783a99b0f77cc7703da9567f46d1b8752e0",
+      "bytes": 12642
     },
     "evidence/ablation_full_summary/ablation.csv": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/ablation_full_summary/ablation.csv",
@@ -56842,7 +56842,7 @@
     },
     "evidence/b2_preregistration/b2_d4_hardening_audit.json": {
       "source": "staged:evidence/b2_preregistration/b2_d4_hardening_audit.json",
-      "sha256": "218ba8c9bc2c35ad264aeddf0bf3d1a932151f0a89462f815f98ea0fc3ad4c35",
+      "sha256": "aeb56dadcbd450fea0313862485882d399f28f29af07e27af7be5a4d96f83304",
       "bytes": 7327
     },
     "evidence/official_latency2_evidence/gate/memory_request_counters_full1000.json": {
@@ -56859,6 +56859,16 @@
       "source": "staged:scripts/build_gpu_full1000_addendum.py",
       "sha256": "cbf1ecec634fd2d7238a8076c29a84049d8ecd81202646b3db27f0645ec3ef31",
       "bytes": 18843
+    },
+    "evidence/b2_preregistration/preregistration_template.md": {
+      "source": "staged:evidence/b2_preregistration/preregistration_template.md",
+      "sha256": "55dabcda4d872a47427cd30cacf1d0a138772457469d38b941954b49c0d869b3",
+      "bytes": 3350
+    },
+    "evidence/b2_preregistration/preregistration_template.json": {
+      "source": "staged:evidence/b2_preregistration/preregistration_template.json",
+      "sha256": "78bb5ba51847254cc17107154026e7fe22afd01c59f330ca40cdea34acf01c79",
+      "bytes": 4048
     }
   },
   "staged_raw_evidence_note": "evidence/raw/gate_full_replay (2000 traces x replay_record.json/gatesim.json/gatesim.log) and evidence/raw/nano_gate_full (12 questions x same files) are staged copies of the original latency-2 gate replay raw outputs; board/Nano raw records additionally carry seed/input_sha256 binding fields."

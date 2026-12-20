@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "cpu-nano-change-preregistration-template",
+  "status": "TEMPLATE_NOT_A_PREREGISTRATION",
+  "usage": "复制为 report/measurements/prereg_<change_id>_<date>.json 并补齐所有占位符，先在 build/run 前 git commit；本模板不是预注册，也不得倒填历史。",
+  "change_id": "<unique-change-id>",
+  "base_commit": "<40-hex-git-commit>",
+  "created_local_date": "<YYYY-MM-DD>",
+  "change_description": "<what changes; affected sources/firmware/ROM/physical objects; invariants>",
+  "no_backdating_disclosure": "New prospective record; it does not backdate or replace the missing pre-build prediction/primary-metric record of the original 2026-12-16/17 main change.",
+  "primary_metric": {
+    "name": "P3 full session E2E hardware cycles",
+    "field": "full_session_cycles",
+    "rule": "P3-primary candidate => primary metric is full-session hardware cycles; P1-primary => first-token cycles; P2-primary => per-token cycles; all three times must still be reported.",
+    "definition": "Cycles from session start through generation of the last output token on the frozen Nano input image; wall-clock and SimX functional cycles are not primary metrics."
+  },
+  "three_times_required": [
+    "p1_first_token_cycles",
+    "p2_per_token_cycles",
+    "p3_full_session_cycles"
+  ],
+  "prediction_formula": {
+    "formula": "<write formula in words/symbols, e.g. expected_cycles = baseline_cycles - removed_instructions * observed_cycles_per_instruction>",
+    "worked_example": "<substitute measured constants and show arithmetic>",
+    "baseline_full_session_cycles": null,
+    "predicted_candidate_full_session_cycles": null,
+    "expected_reduction_percent": null
+  },
+  "predicted_metrics_cycles": {
+    "p1_first_token": {
+      "baseline": null,
+      "predicted_candidate": null,
+      "predicted_range": [null, null],
+      "expected_speedup_or_reduction": null
+    },
+    "p2_per_token_decode": {
+      "baseline": null,
+      "predicted_candidate": null,
+      "predicted_range": [null, null],
+      "expected_speedup_or_reduction": null
+    },
+    "p3_full_session_primary": {
+      "baseline": null,
+      "predicted_candidate": null,
+      "predicted_range": [null, null],
+      "expected_speedup_or_reduction": null
+    }
+  },
+  "predicted_correctness": {
+    "frozen_sessions_token_exact": "12/12",
+    "records_exact": "1000/1000",
+    "rtl_and_routed_tokens_identical": true,
+    "record_mismatches": 0
+  },
+  "comparison_conditions": {
+    "simulator_or_replay_boundary": "<pinned replicator and SHA>",
+    "input_image_or_bin_sha256": "<SHA-256>",
+    "clock_reset_counter_boundary": "identical for baseline and candidate",
+    "nano_model": "NanoChat 11,344 frozen parameters, training_seed=1, deterministic inference (seed=null per run)",
+    "measurement_boundary": "<instrumentation, annotation, power/energy estimate scope>"
+  },
+  "result_recording": {
+    "result_files_expected": [
+      "nano12/result.json",
+      "fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+      "report/measurements/a2_four_place_summary.json"
+    ],
+    "run_time_utc": null,
+    "result_commit": null,
+    "run_status": "TEMPLATE_NOT_RUN",
+    "rule": "Before committing any revalidation result, record its UTC run time and result commit; verify_preregistration_chronology.py must show this prereg first-add commit time earlier than result commit."
+  },
+  "reference_examples": {
+    "completed_prospective_record": "report/measurements/next_revision_prereg_20261220.md",
+    "primary_metric_selection": "report/measurements/primary_metric_prospective_20261220.md",
+    "verifier": "report/scripts/verify_preregistration_chronology.py"
+  }
+}
