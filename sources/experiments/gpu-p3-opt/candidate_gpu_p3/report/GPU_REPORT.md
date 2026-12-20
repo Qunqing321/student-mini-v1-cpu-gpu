@@ -204,34 +204,42 @@ the CPU RTL/host results and verifies the GPU evidence in one pass. Full GPU off
 workspace/final views and OpenROAD/ORFS/Vortex toolchain; opt in explicitly with
 `GPU_WORKSPACE=<workspace> bash one_click_reproduce_gpu.sh` or `scripts/reproduce_gpu_optimization.sh official`. The staged one-click run log is packaged at `evidence/logs/one_click_reproduce_gpu_20261219.log` (`ALL GPU STAGED CHECKS PASSED`, 83/83 checks, raw board=2000/nano=48/gate_traces=2000/nano_gate=12/ablation_rows=4000).
 
-The same entry auto-detects the canonical full workspace (`/mnt/d/student-mini-v1-gpu-resign`) or `GPU_WORKSPACE=<path>`: `bash reproduce_latest.sh --full` runs `cleanroom_bootstrap.sh check` (or `bootstrap --install-system` when `GPU_BOOTSTRAP=1`) followed by `reproduce_gpu_optimization.sh official` (full-chip 10 ns STA, final-view gate compile, 1000x2 gate replay, Nano 12/12, 30+3 power) in one pass; `bash reproduce_latest.sh --full-check` runs the CPU/GPU staged checks plus the fast cleanroom tools/inputs/final-view check. The cleanroom check was re-run on 2026-12-19 with EXIT=0 (log `evidence/logs/cleanroom_check_20261219.log`). The full `bash reproduce_latest.sh --full` one-click chain was actually executed end-to-end on 2026-12-20 in the canonical full workspace: CPU reproduction PASS, cleanroom environment check PASS, GPU official 1/9–9/9 PASS (full-chip 10 ns STA, final-view gate program, 1000×2 gate replay 2000/2000 exact, Nano 12/12 gate exact, 30+3 power, 83/83 deliverable checks), `ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`, `EXIT=0`; complete log at `sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_full_20261220.log`. The `--full` rerun path is idempotent: compile writes to `$LAT2_BASE/program` (`--out $LAT2_BASE`), `compile.log` is overwritten, and power30/paired3 reuse completed per-workload `power.json + annotation.rpt` outputs.
+The same entry auto-detects the canonical full workspace (`/mnt/d/student-mini-v1-gpu-resign`), `GPU_WORKSPACE=<path>`, or the in-tree offline bundle: `bash reproduce_latest.sh --full` verifies/hydrates the bundle when the workspace is absent, then runs `cleanroom_bootstrap.sh check` (automatically falling back to `bootstrap --install-system` when pinned tools are missing, unless `GPU_BOOTSTRAP=0`) followed by `reproduce_gpu_optimization.sh official` (full-chip 10 ns STA, final-view gate compile, 1000x2 gate replay, Nano 12/12, 30+3 power) in one pass; `bash reproduce_latest.sh --full-check` runs the CPU/GPU staged checks plus the fast cleanroom tools/inputs/final-view check. The cleanroom check was re-run on 2026-12-19 with EXIT=0 (log `evidence/logs/cleanroom_check_20261219.log`). The full `bash reproduce_latest.sh --full` one-click chain was actually executed end-to-end on 2026-12-20 in the canonical full workspace: CPU reproduction PASS, cleanroom environment check PASS, GPU official 1/9–9/9 PASS (full-chip 10 ns STA, final-view gate program, 1000×2 gate replay 2000/2000 exact, Nano 12/12 gate exact, 30+3 power, 83/83 deliverable checks), `ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`, `EXIT=0`; complete log at `sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_full_20261220.log`. The `--full` rerun path is idempotent: compile writes to `$LAT2_BASE/program` (`--out $LAT2_BASE`), `compile.log` is overwritten, and power30/paired3 reuse completed per-workload `power.json + annotation.rpt` outputs.
 
-**Offline minimal final-view / workspace bundle (A4.1 boundary closure).** The staged package now ships
-`scripts/gpu_offline_bundle.py` (`pack|verify|hydrate`, Python 3 standard library only) plus the packed
-manifest `evidence/offline_bundle/workspace_bundle_manifest.json`.  The bundle contains only the minimal
-overlay needed by the official latency-2 chain: the five final views (`top` + `q0..q3` `6_final.{v,sdc,spef,odb}`
-and block abstract `_typ.lib`/`.lef`), the five guarded `completion.json`, macro models/liberty files,
-`planA_flat` config files, frozen `inputs.bin`, Nano questions/images and minimal activity/native runtime
-libraries, `scripts/`/`integration/student-mini/`/`inputs/sources/scripts/`, and the small evidence summaries used
-by the post-run builders.  Because the full-size final views/ODBs exceed the package size budget, the packed
-archive itself is kept outside the git tree; its exact size/SHA-256 and per-member hashes are recorded in
-`evidence/offline_bundle/workspace_bundle_manifest.json` (packed archive in this workspace:
-`/mnt/e/planA_gate_lat2_full/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz`,
-**759,102,796 bytes**, SHA-256 **`a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166`**,
-14,197 file members + 14 symlink members, 4,015,628,056 bytes uncompressed; `gpu_offline_bundle.py verify`
-against the packaged manifest returned `status: PASS`).  On a clean machine:
+**Offline minimal final-view / workspace bundle (A4.1 boundary closure).** The staged package ships both
+`scripts/gpu_offline_bundle.py` (`pack|verify|hydrate`, Python 3 standard library only) and the packed
+archive itself transported as nine git-tracked parts under
+`evidence/offline_bundle/parts/gpu_official_latency2_workspace_bundle.tar.gz.part00..08`
+(each <= 90,000,000 bytes; reassembled automatically by `gpu_offline_bundle.py ensure`/one-click to
+`evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz`,
+**759,102,796 bytes**, SHA-256
+**`a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166`**), together with
+`evidence/offline_bundle/workspace_bundle_manifest.json` (14,197 file members + 14 symlink members,
+4,015,628,056 bytes uncompressed; `gpu_offline_bundle.py verify` returned `status: PASS`). The bundle
+contains only the minimal overlay needed by the official latency-2 chain: the five final views (`top` +
+`q0..q3` `6_final.{v,sdc,spef,odb}` and block abstract `_typ.lib`/`.lef`), the five guarded
+`completion.json`, macro models/liberty files, `planA_flat` config files, frozen `inputs.bin`, Nano
+questions/images and minimal activity/native runtime libraries, `scripts/`/`integration/student-mini/`/
+`inputs/sources/scripts/`, and the small evidence summaries used by the post-run builders.
+`one_click_reproduce_gpu.sh --full` and root `reproduce_latest.sh --full` auto-detect the in-tree archive,
+verify its size/SHA-256/members, hydrate it to `/mnt/d/student-mini-v1-gpu-resign` when absent, and run
+the cleanroom check (auto-running `cleanroom_bootstrap.sh bootstrap --install-system` if pinned tools are
+missing, unless `GPU_BOOTSTRAP=0`) plus the full official chain. On a clean machine:
 
 ```bash
+# in-tree archive auto-detected: verify+hydrate if workspace absent, then cleanroom check/bootstrap + full official chain
+bash one_click_reproduce_gpu.sh --full
+# or from repo root (CPU + GPU): bash reproduce_latest.sh --full
+# optional explicit override of the archive path:
+GPU_FINAL_VIEW_BUNDLE=/path/gpu_official_latency2_workspace_bundle.tar.gz bash reproduce_latest.sh --full
+# verify the in-tree archive against the packaged manifest (no need to extract)
+python3 scripts/gpu_offline_bundle.py verify \
+  --bundle evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz \
+  --manifest evidence/offline_bundle/workspace_bundle_manifest.json
 # optional: rebuild the archive from a full workspace (WSL/Linux)
 python3 scripts/gpu_offline_bundle.py pack --workspace /mnt/d/student-mini-v1-gpu-resign \
   --out /path/gpu_official_latency2_workspace_bundle.tar.gz \
   --manifest-out evidence/offline_bundle/workspace_bundle_manifest.json
-# verify the archive against the packaged manifest
-python3 scripts/gpu_offline_bundle.py verify --bundle /path/gpu_official_latency2_workspace_bundle.tar.gz \
-  --manifest evidence/offline_bundle/workspace_bundle_manifest.json
-# one-click: if the canonical workspace is absent, verify+hydrate the bundle, then run cleanroom check + full official chain
-bash one_click_reproduce_gpu.sh --full --bundle /path/gpu_official_latency2_workspace_bundle.tar.gz
-# or from repo root: bash reproduce_latest.sh --full --bundle /path/gpu_official_latency2_workspace_bundle.tar.gz
 ```
 
 `one_click_reproduce_gpu.sh --full/--full-check` accepts `--bundle <tar.gz>` or
@@ -904,6 +912,14 @@ vs measured 28,084 cycles because the row still performs descriptor/validation,
 
 See `B2_PREDICTION_CHRONOLOGY.md` for the full chronology, available filesystem timestamps
 of the preserved 2026-12-15 builds/logs, and the explicit no-timestamped-prereg disclosure.
+
+**2026-12-20 prospective primary-metric selection and chronology check (no backdating).**
+The original 2026-12-15 build still has no standalone pre-build primary-metric file (disclosed in
+`D4_PRIMARY_METRIC.md`); a new commit-timestamped prospective selection for any future GPU Nano
+rebuild/revalidation is stored at `evidence/b2_preregistration/primary_metric_prospective_20261220.md`
+(P3 full-session time as primary metric, all three times required, explicitly not backdated). Git
+first-add chronology and SHA-256 bindings for the CPU supplemental preregs + GPU supplemental prereg
+are verified by `sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py`.
 
 **2026-12-20 supplementary prospective preregistration (new combination, not a retroactive fix).**
 The original 2026-12-15 main-change disclosure is unchanged. A new combination

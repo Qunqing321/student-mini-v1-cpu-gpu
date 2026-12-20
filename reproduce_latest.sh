@@ -7,10 +7,16 @@
 # q06 1000-record + Nano console from SHA-pinned packaged assets; GPU one-click
 # verifies manifest/seed/input/raw evidence, the 83-check deliverable verifier
 # and official log, and in `auto` mode automatically detects the full GPU
-# workspace/offline bundle and runs the complete official latency-2 EDA chain
-# (cleanroom check + full-chip STA, final-view gate compile, 1000x2 gate replay,
-# Nano 12/12, 30+3 SAIF power) in the same invocation. Set GPU_FULL_CHAIN=0 to
-# restrict to staged verification, or pass --full to require the full chain.
+# workspace or the IN-TREE offline bundle
+# (sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/
+#  gpu_official_latency2_workspace_bundle.tar.gz, 759,102,796 bytes,
+#  SHA-256 a8b8524c...d2166), hydrates it to /mnt/d/student-mini-v1-gpu-resign
+# if absent, runs cleanroom check (auto-bootstrap missing pinned tools unless
+# GPU_BOOTSTRAP=0) and executes the complete official latency-2 EDA chain
+# (cleanroom check/bootstrap + full-chip STA, final-view gate compile,
+# 1000x2 gate replay, Nano 12/12, 30+3 SAIF power) in the same invocation.
+# Set GPU_FULL_CHAIN=0 to restrict to staged verification, or pass --full to
+# require the full chain.
 #
 #   bash reproduce_latest.sh
 #       One command from tool check/install to full CPU+GPU results when the

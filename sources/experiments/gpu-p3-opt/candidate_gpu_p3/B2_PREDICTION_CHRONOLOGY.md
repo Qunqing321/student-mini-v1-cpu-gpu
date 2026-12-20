@@ -91,3 +91,12 @@ was **written and committed before building/running** a new combination
   and `evidence/b2_preregistration/raw/` (5 enriched board records with
   case_id/operator/seed/input_sha256, gzipped RTL logs, board/build summaries).
   Runner: `scripts/run_b2_prereg_scale_route.py` (`build` then `verify`).
+
+## 2026-12-20 prospective primary-metric record (no backdating)
+
+`evidence/b2_preregistration/primary_metric_prospective_20261220.md` was
+written and committed on 2026-12-20 as an advance selection of P3 full-session
+time for **future** GPU Nano rebuild/revalidation runs. It explicitly does NOT
+backdate the 2026-12-15 main build; the original missing standalone
+pre-selection record remains disclosed in `D4_PRIMARY_METRIC.md`. Checked by
+`sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py`.

@@ -107,8 +107,9 @@ except Exception as e:
 # chronological disclosures and actual run logs
 try:
     for rel, needles in [
-        ('B2_PREDICTION_CHRONOLOGY.md', ['97,452.6', '98,238', 'no standalone timestamped pre-file']),
-        ('D4_PRIMARY_METRIC.md', ['P3 full-session time', '6,671,159', '4,754,659', 'first-token', 'inter-token']),
+        ('B2_PREDICTION_CHRONOLOGY.md', ['97,452.6', '98,238', 'no standalone timestamped pre-file', 'primary_metric_prospective_20261220.md']),
+        ('D4_PRIMARY_METRIC.md', ['P3 full-session time', '6,671,159', '4,754,659', 'first-token', 'inter-token', 'no backdating']),
+        ('evidence/b2_preregistration/primary_metric_prospective_20261220.md', ['不得倒填', '不是', '2026-12-15', 'P3 完整会话时间']),
         ('evidence/logs/cleanroom_check.log', ['[cleanroom] environment check PASS']),
         ('evidence/logs/reproduce_verify.log', ['"checks": 83', '"ok": true', 'GPU optimization evidence verification complete.']),
     ]:

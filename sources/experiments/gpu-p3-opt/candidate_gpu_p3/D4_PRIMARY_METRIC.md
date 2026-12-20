@@ -35,3 +35,15 @@ Gate-level Nano 12/12 exact (official latency-2 final views), 95,290,216 cycles 
 0 mismatched cycles/races. Evidence: `work/optimization/nano_rtl_summary.json`,
 `work/optimization/nano_rtl_q00_summary.json`,
 `work/optimization/official_latency2_evidence/nano/nano_verified_summary.json`.
+
+## 2026-12-20 prospective re-selection record (no backdating)
+
+`evidence/b2_preregistration/primary_metric_prospective_20261220.md` is a new,
+commit-timestamped prospective selection of the same P3 full-session primary
+metric (with first-token, per-token and full-session reporting requirements)
+for **any GPU Nano rebuild/revalidation from 2026-12-20 onward**. It explicitly
+discloses that it does NOT backdate the original 2026-12-15 build and that
+`D4_PRIMARY_METRIC.md` itself first entered git on 2026-12-19; the original
+build's missing standalone pre-selection record remains disclosed unchanged.
+The CPU/GPU pre-registration chronology and SHA-256 bindings are checked by
+`sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py`.

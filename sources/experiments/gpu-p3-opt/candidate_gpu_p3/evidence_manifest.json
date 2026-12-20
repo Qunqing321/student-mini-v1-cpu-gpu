@@ -7,13 +7,13 @@
   "files": {
     "B2_PREDICTION_CHRONOLOGY.md": {
       "source": "staged:B2_PREDICTION_CHRONOLOGY.md",
-      "sha256": "4929233f9b51dce21c2dadf3854339b0d28a91db140d7988c9a2f384097c4bb4",
-      "bytes": 5799
+      "sha256": "bfaf130f2076429422993e9b4841a230dfa45f75286c34a2632f5757713285d5",
+      "bytes": 6341
     },
     "D4_PRIMARY_METRIC.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/D4_PRIMARY_METRIC.md",
-      "sha256": "1d07ba5b9e3ceec1af88e087a640560660085bf9cff977439ee44ec27be5f510",
-      "bytes": 1930
+      "sha256": "08a85cb44c90d3513e0cd892ee619c6514fdd83d06c46b18bdb8fb920e8735aa",
+      "bytes": 2711
     },
     "INTEGRATION_PLAN.md": {
       "source": "staged:INTEGRATION_PLAN.md",
@@ -51247,8 +51247,8 @@
     },
     "one_click_reproduce_gpu.sh": {
       "source": "staged:one_click_reproduce_gpu.sh",
-      "sha256": "b8a2eba08595ed03215103222e36262f4191983957a78c908bc15a5cffceee3d",
-      "bytes": 7435
+      "sha256": "395a3d48994cf733579798b4b1e35bc8e101e7ec6cf13ce600de1bd2fa6fd796",
+      "bytes": 8850
     },
     "release-entry.json": {
       "source": "generated: latest latency-2 GPU promotion record",
@@ -51257,8 +51257,8 @@
     },
     "report/GPU_REPORT.md": {
       "source": "staged:report/GPU_REPORT.md",
-      "sha256": "56891f75473de06a7d19f7746cd4270b773fe383462e570cb7653190c2c3ba9f",
-      "bytes": 124009
+      "sha256": "0b88aa2f144de6a0c195af8103f2dbd6c3e444893ade43bfc43645b18a89aba8",
+      "bytes": 125280
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
@@ -53982,8 +53982,8 @@
     },
     "verify_staging.py": {
       "source": "staged:verify_staging.py",
-      "sha256": "d6a7f61b27d7b636b7fdf5aa7ede5e7b3f5675dc6d00a941c329b405137b5cbd",
-      "bytes": 14470
+      "sha256": "b915c3edf3f6b6c7ffcdc3e68f517b7d62389f53c8bb9cf0f24149334e98530d",
+      "bytes": 14676
     },
     "version_binding.json": {
       "source": "staged:version_binding.json",
@@ -56722,8 +56722,8 @@
     },
     "scripts/gpu_offline_bundle.py": {
       "source": "staged:scripts/gpu_offline_bundle.py",
-      "sha256": "5e0f687e0bcbfaf86076363412ab2c2b68e3a89c1d6108f0bd33e4e8f0e1e6df",
-      "bytes": 15492
+      "sha256": "a58ff1fb7ac76e8e31d00e05cf88650a45b86b865a2cfc07a56d32a062836680",
+      "bytes": 17038
     },
     "evidence/b2_preregistration/prereg_scale_route_20261220.md": {
       "source": "staged:evidence/b2_preregistration/prereg_scale_route_20261220.md",
@@ -56742,8 +56742,8 @@
     },
     "evidence/offline_bundle/README.md": {
       "source": "staged:evidence/offline_bundle/README.md",
-      "sha256": "ba4cc9b4b279a8e20663e3bb4efb162f25bf3518f6277570c201d90174e07fd6",
-      "bytes": 1698
+      "sha256": "cb685dfcdb70dada034971220eb02b1d9705cf8fba1d372625b727f8c849f7ba",
+      "bytes": 3516
     },
     "evidence/offline_bundle/workspace_bundle_manifest.json": {
       "source": "staged:evidence/offline_bundle/workspace_bundle_manifest.json",
@@ -56819,6 +56819,11 @@
       "sha256": "b424b50217c66eff8a0a92337a9bf77eeb3b8f7dd22acfe8802f17194a8684e0",
       "bytes": 5171,
       "source": "staged:scripts/verify_gate_status.py"
+    },
+    "evidence/b2_preregistration/primary_metric_prospective_20261220.md": {
+      "source": "staged:evidence/b2_preregistration/primary_metric_prospective_20261220.md",
+      "sha256": "9263a332432fd7e99f60047ae40f88a30f3e7f77ad545e3c869c3a70ca733c45",
+      "bytes": 2430
     }
   },
   "staged_raw_evidence_note": "evidence/raw/gate_full_replay (2000 traces x replay_record.json/gatesim.json/gatesim.log) and evidence/raw/nano_gate_full (12 questions x same files) are staged copies of the original latency-2 gate replay raw outputs; board/Nano raw records additionally carry seed/input_sha256 binding fields."

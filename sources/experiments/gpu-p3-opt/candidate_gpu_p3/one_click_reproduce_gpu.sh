@@ -3,10 +3,13 @@
 # Verifies manifest/promotion/version-binding/key numbers, runs the staged-layout
 # 83-check deliverable verifier, checks the official run log, and verifies raw
 # per-record evidence completeness plus seed/input bindings.
-# Full clean-room STA/replay/power rerun requires the complete workspace
-# (work/, candidate/, mounted final views, OpenROAD/ORFS/toolchain) described
-# in report/GPU_REPORT.md section 1.3; opt in with
-# GPU_WORKSPACE=<workspace> bash one_click_reproduce_gpu.sh .
+# Full clean-room STA/replay/power rerun uses the in-tree offline workspace
+# bundle (evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz,
+# 759,102,796 bytes, SHA-256 a8b8524c...d2166): --full/auto verifies and hydrates
+# it into the canonical workspace path, then runs the pinned cleanroom bootstrap
+# if tools are missing (GPU_BOOTSTRAP=auto default; set 0 to require preinstalled
+# tools) and executes scripts/reproduce_gpu_optimization.sh official.
+# GPU_WORKSPACE=<workspace> can still override the hydrated workspace.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY="${PYTHON:-python3}"
@@ -29,6 +32,10 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+if [ ! -f "$DEFAULT_BUNDLE" ] && [ -d "$HERE/evidence/offline_bundle/parts" ]; then
+  echo "[GPU setup] reassembling in-tree split bundle from evidence/offline_bundle/parts"
+  "$PY" "$HERE/scripts/gpu_offline_bundle.py" ensure --bundle "$DEFAULT_BUNDLE" >/dev/null
+fi
 if [ -z "$BUNDLE" ] && [ -f "$DEFAULT_BUNDLE" ]; then BUNDLE="$DEFAULT_BUNDLE"; fi
 FULL_WS="${GPU_WORKSPACE:-/mnt/d/student-mini-v1-gpu-resign}"
 if [ -z "$BUNDLE" ] && [ -f "$CANONICAL_BUNDLE" ]; then BUNDLE="$CANONICAL_BUNDLE"; fi
@@ -91,6 +98,22 @@ assert len(ab) == 4000 and all('seed' in r and 'input_sha256' in r for r in ab)
 print(f'PASS raw evidence: board={board_count} nano={nano_count} gate_traces=2000 nano_gate=12 ablation_rows={len(ab)}; seed/input_sha256 bound')
 PY
 echo "[GPU 5/5] check optional full workspace / full official chain (mode=$FULL_MODE)"
+if [ -f "$DEFAULT_BUNDLE" ]; then
+  "$PY" - "$DEFAULT_BUNDLE" "$HERE/evidence/offline_bundle/workspace_bundle_manifest.json" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+bundle, manifest = Path(sys.argv[1]), Path(sys.argv[2])
+m = json.loads(manifest.read_text(encoding='utf-8'))
+exp = m['bundle']
+n = bundle.stat().st_size
+h = hashlib.sha256()
+with bundle.open('rb') as f:
+    for chunk in iter(lambda: f.read(1 << 20), b''):
+        h.update(chunk)
+assert n == exp['bytes'] and h.hexdigest() == exp['sha256'], (n, h.hexdigest(), exp)
+print('PASS in-tree GPU offline workspace bundle:', n, 'bytes', h.hexdigest())
+PY
+fi
 if [ "$FULL_MODE" != "0" ]; then
   if [ ! -f "$FULL_WS/work/optimization/inputs.bin" ] && [ -n "$BUNDLE" ] && [ -f "$BUNDLE" ]; then
     echo "[GPU full] hydrating minimal workspace bundle into $FULL_WS"
@@ -118,10 +141,13 @@ if [ "$FULL_MODE" != "0" ]; then
     bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check
     echo "[GPU full-check] cleanroom tools/inputs/final views check PASS"
   else
-    if [ "${GPU_BOOTSTRAP:-0}" = "1" ]; then
-      bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" bootstrap --install-system
-    else
+    if [ "${GPU_BOOTSTRAP:-auto}" = "0" ]; then
       bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check
+    else
+      if ! bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check; then
+        echo "[GPU full] cleanroom check found missing pinned tools; running bootstrap --install-system (set GPU_BOOTSTRAP=0 to disable auto-install)"
+        bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" bootstrap --install-system
+      fi
     fi
     echo "[GPU full] running full official latency-2 chain (STA/final-view gate compile/1000x2 replay/Nano 12/12/power)"
     bash "$FULL_WS/scripts/reproduce_gpu_optimization.sh" official
@@ -130,6 +156,6 @@ if [ "$FULL_MODE" != "0" ]; then
 elif [ -f "$FULL_WS/work/optimization/inputs.bin" ] && [ -f "$FULL_WS/scripts/reproduce_gpu_optimization.sh" ]; then
   echo "[GPU full] full workspace detected at $FULL_WS; use --full (or --full-check) to run cleanroom bootstrap/check + official chain"
 else
-  echo "[GPU full] heavy workspace/final views not present (expected for a clean staged checkout); staged checks are complete; set GPU_WORKSPACE=<path> or provide GPU_FINAL_VIEW_BUNDLE/--bundle and use --full for the heavy official chain"
+  echo "[GPU full] staged checks are complete. The in-tree offline workspace bundle is present; run with --full (or reproduce_latest.sh --full) to verify/hydrate it and run the heavy EDA chain (set GPU_FULL_CHAIN=0 to force staged-only)."
 fi
 echo "ALL GPU STAGED CHECKS PASSED (one-click GPU reproduction)."

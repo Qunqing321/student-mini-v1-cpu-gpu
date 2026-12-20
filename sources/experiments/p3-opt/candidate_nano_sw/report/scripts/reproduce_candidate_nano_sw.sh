@@ -7,6 +7,7 @@
 #   reproduce_candidate_nano_sw.sh all           # verify + host-c1 + open-q-sqrt5 when available
 #   reproduce_candidate_nano_sw.sh one-click     # full one-click verify + host-c1 + packaged q06 RTL replay
 #   reproduce_candidate_nano_sw.sh rebuild-info  # print full hardware rebuild entry points
+#   reproduce_candidate_nano_sw.sh rebuild-physical [check|bootstrap|rebuild|all]  # one-click physical rebuild entry
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPORT_ROOT="$(cd "$HERE/.." && pwd)"
@@ -34,7 +35,11 @@ run_host_c1() {
 
 print_rebuild() {
   cat <<'EOF'
-Full hardware rebuild entry points (run in order when toolchain is available):
+One-click v2final CPU physical rebuild (packaged 25 bank sources + top netlist/config + ORFS/antenna/GDS scripts):
+  bash sources/experiments/p3-opt/candidate_nano_sw/report/scripts/rebuild_candidate_nano_sw_physical.sh check
+  bash sources/experiments/p3-opt/candidate_nano_sw/report/scripts/rebuild_candidate_nano_sw_physical.sh bootstrap
+  bash sources/experiments/p3-opt/candidate_nano_sw/report/scripts/rebuild_candidate_nano_sw_physical.sh all
+Full software/ROM/rebuild entry points (run in order when toolchain is available):
   python sources/experiments/p3-opt/candidate_nano_sw/build_candidate.py --image-dir <selected-native-image> --baseline-input-dir <regenerated-inputs> --output <work>
   bash /mnt/d/student-mini-v1-cpu-gpu-build/run_nanosw_banks.sh
   python sources/experiments/p3-opt/candidate_nano_sw/nanosw_boundary_ref_trace_build.py
@@ -45,7 +50,7 @@ Full hardware rebuild entry points (run in order when toolchain is available):
   python sources/experiments/p3-opt/candidate_nano_sw/verify_routed10_1000.py
   python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/extract_candidate_cpu_records.py
 EOF
-  echo "note: v2final closure is PROMOTE (v2final routed weather 1000 + q00..q11 12/12 PASS); full rebuild requires external LiteX/VexRiscv/ORFS/OpenRAM environment."
+  echo "note: v2final closure is PROMOTE (v2final routed weather 1000 + q00..q11 12/12 PASS); the physical one-click script bootstraps apt base packages and checks/hints pinned ORFS/OpenROAD/Yosys/OpenRAM/PDK/KLayout dependencies."
 }
 
 case "$MODE" in
@@ -74,8 +79,11 @@ case "$MODE" in
   rebuild-info|--rebuild-info)
     print_rebuild
     ;;
+  rebuild-physical|--rebuild-physical)
+    bash "$HERE/rebuild_candidate_nano_sw_physical.sh" "${2:-check}"
+    ;;
   *)
-    echo "usage: $0 [verify|host-c1|open-q-sqrt5|all|one-click|rebuild-info]" >&2
+    echo "usage: $0 [verify|host-c1|open-q-sqrt5|all|one-click|rebuild-info|rebuild-physical [check|bootstrap|rebuild|all]]" >&2
     exit 2
     ;;
 esac

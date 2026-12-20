@@ -241,8 +241,46 @@ def read_manifest_from_bundle(bundle: Path):
         return json.loads(tar.extractfile(m).read().decode('utf-8'))
 
 
+def ensure_bundle_file(path: Path) -> Path:
+    """Reassemble a split in-tree bundle (parts/<name>.partNN) when absent."""
+    path = Path(path).resolve()
+    if path.is_file() and path.stat().st_size > 0:
+        return path
+    parts_dir = path.parent / 'parts'
+    parts = sorted(parts_dir.glob(path.name + '.part*')) if parts_dir.is_dir() else []
+    if not parts:
+        return path
+    tmp = path.with_name(path.name + '.assembling')
+    h = hashlib.sha256()
+    size = 0
+    with tmp.open('wb') as out:
+        for p in parts:
+            with p.open('rb') as src:
+                while True:
+                    chunk = src.read(1 << 20)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+                    h.update(chunk)
+                    size += len(chunk)
+    tmp.replace(path)
+    print(json.dumps({'status': 'REASSEMBLED', 'bundle': str(path), 'parts': len(parts),
+                      'bytes': size, 'sha256': h.hexdigest()}, indent=2), file=sys.stderr)
+    return path
+
+
+def ensure(args):
+    bundle = ensure_bundle_file(Path(args.bundle))
+    if not bundle.is_file():
+        print(json.dumps({'status': 'MISSING', 'bundle': str(bundle)}, indent=2))
+        return 1
+    print(json.dumps({'status': 'PRESENT', 'bundle': str(bundle), 'bytes': bundle.stat().st_size,
+                      'sha256': sha_file(bundle)}, indent=2))
+    return 0
+
+
 def verify(args):
-    bundle = Path(args.bundle).resolve()
+    bundle = ensure_bundle_file(Path(args.bundle))
     manifest_path = Path(args.manifest) if args.manifest else None
     expected = None
     if manifest_path and manifest_path.is_file():
@@ -287,7 +325,7 @@ def verify(args):
 
 
 def hydrate(args):
-    bundle = Path(args.bundle).resolve()
+    bundle = ensure_bundle_file(Path(args.bundle))
     dest = Path(args.dest).resolve()
     dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(bundle, 'r:gz') as tar:
@@ -323,6 +361,9 @@ def main():
     p.add_argument('--out', required=True)
     p.add_argument('--manifest-out')
     p.set_defaults(func=pack)
+    e = sub.add_parser('ensure')
+    e.add_argument('--bundle', required=True)
+    e.set_defaults(func=ensure)
     v = sub.add_parser('verify')
     v.add_argument('--bundle', required=True)
     v.add_argument('--manifest')

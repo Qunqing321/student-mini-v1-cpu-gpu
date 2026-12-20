@@ -38,7 +38,7 @@ python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_all.py
 python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candidate_numbers.py
 ```
 
-当前 `verify_all.py` / `verify_candidate_numbers.py` 为 43/43 PASS；统一入口：
+当前 `verify_all.py` / `verify_candidate_numbers.py` 为 44/44 PASS；统一入口：
 - **一键复现（A4.1）**：`report/one_click_reproduce_cpu.sh`（或仓库根 `Dockerfile`；详见 `report/ONE_CLICK_REPRO.md`）——从安装最小工具到得到结果一次跑完，约 2~4 分钟；完整实跑日志见 `report/logs/one_click_repro.log`（含 `--with-sqrt5`，`ALL CHECKS PASSED`）；
 - `report/scripts/reproduce_candidate_nano_sw.sh verify`：校验候选 + 根 baseline 包；
 - `... host-c1`：重跑 C.1 host 格式/配置实验（需要 gcc）；

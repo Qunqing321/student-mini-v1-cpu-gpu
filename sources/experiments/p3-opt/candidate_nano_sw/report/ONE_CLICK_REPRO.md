@@ -17,6 +17,19 @@ docker run --rm cpu-candidate-repro
 
 预期最后一行：`ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).`（CPU 阶段末行另有 `ALL CHECKS PASSED (one-click CPU reproduction).`）。需要完整 EDA 链时使用 `--full-check`（快速环境/工具/视图检查）或 `--full`（执行完整 official 链）。GPU 完整 EDA official 链（需原始 workspace/final views 与 ORFS/OpenROAD/Vortex）现为显式一键模式：在具备 full workspace 的机器上运行 `bash reproduce_latest.sh --full-check`（跑 CPU+GPU staged 校验 + cleanroom 工具/输入/final views 环境检查）或 `bash reproduce_latest.sh --full`（再自动执行 cleanroom check/bootstrap 与 `reproduce_gpu_optimization.sh official` 全链路）；或 `GPU_WORKSPACE=<path> bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh --full`，见 `GPU_REPORT.md` §1.3。已实际执行 `bash reproduce_latest.sh --full` 完整链（CPU 复现 + cleanroom 环境检查 PASS + GPU official 1/9–9/9 + 83/83 项校验，末行 `ALL LATEST CPU+GPU CHECKS PASSED`、`EXIT=0`），完整日志存于 `logs/reproduce_latest_full_20261220.log`。
 
+## GPU 离线 workspace bundle 已随包交付（A4.1 修复）
+
+- 打包文件：`sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/parts/` 下 9 个 <100MB 分片（`gpu_offline_bundle.py ensure`/`one_click_reproduce_gpu.sh` 自动重组成 `gpu_official_latency2_workspace_bundle.tar.gz`），759,102,796 bytes，SHA-256 `a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166`；manifest `workspace_bundle_manifest.json` 逐文件绑定。
+- `bash reproduce_latest.sh --full` / `one_click_reproduce_gpu.sh --full` 自动检测该 in-tree bundle，若 canonical `/mnt/d/student-mini-v1-gpu-resign` 不存在则先 `verify`（大小/SHA/成员）再 `hydrate`，随后 `cleanroom_bootstrap.sh check`；若缺失 pinned 工具则自动执行 `bootstrap --install-system`（可用 `GPU_BOOTSTRAP=0` 禁止），然后跑完整 official latency-2 链。
+- 根 `Dockerfile` 默认 `GPU_FULL_CHAIN=0`（最小工具 CPU 重放 + GPU staged 校验 + in-tree bundle 哈希校验，离线可跑）；需要容器内跑完整 EDA 链时 `docker build --build-arg GPU_FULL_CHAIN=auto`（按 `GPU_REPORT.md` §1.3 提供工具/网络与 `OPENROAD_DEB_URL`）。
+- 实测/校验日志：`GPU/evidence/logs/offline_bundle_verify_20261220.log`（已放入；本机 `gpu_offline_bundle.py verify` 对 in-tree archive 返回 PASS）。
+
+## CPU 25 bank/top 物理重建一键入口（A4.1 修复）
+
+- 入口：`bash sources/experiments/p3-opt/candidate_nano_sw/report/scripts/rebuild_candidate_nano_sw_physical.sh check|bootstrap|rebuild|all`。
+- 输入（随包）：`report/scripts/cpu_physical_rebuild/inputs/`：25 个 v2 registered ROM bank 行为源、top `top_final.v`/`macro-blackbox.v`/`macro-placement.tcl`、bank 约束/SDC、KLayout tech、GDS audit 脚本；脚本包含 bank ORFS flow、25-bank functional sweep、top flow、8 轮 antenna repair、finish、GDS merge、物理指标收集。
+- 依赖：OpenROAD 26Q2、Yosys 0.71+185、ORFS aabf2a39、OpenRAM locked、sky130A PDK、KLayout 和 OpenRAM `vortex_sp_32x1024_w4` 宏视图（均可通过环境变量覆盖：`ORFS_FLOW/OPENROAD/YOSYS/ORFS_DIR/OPENRAM_DIR/CIEL_PDK/ORAM_MACRO_DIR/CPU_PHYS_WORK`）；`bootstrap` 会 apt 安装基础包、clone/checkout pinned ORFS/OpenRAM，缺失的 OpenROAD/Yosys/PDK 给出 GPU cleanroom bootstrap 自动安装入口。`check` 已验证输入/环境/现有 v2final 物理与 A2/D5 证据全部 PASS。
+
 ## 方式 B：Linux / WSL 直接运行
 
 ```bash
@@ -39,5 +52,6 @@ bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu
 
 ## 边界说明
 
-- 一键流程覆盖 **CPU 候选的可评分结果**：打包证据校验、C.1 host 数值格式实验、v2 RTL 1000 records + Nano 会话、A3 √5 日志重放；`reproduce_candidate_nano_sw.sh rebuild-info` 另列出从源码重新跑 25 bank/top 物理与功耗所需的 ORFS/OpenRAM/LiteX 外部 EDA 环境入口。
+- 一键流程覆盖 **CPU 候选的可评分结果**：打包证据校验、C.1 host 数值格式实验、v2 RTL 1000 records + Nano 会话、A3 √5 日志重放；`reproduce_candidate_nano_sw.sh rebuild-physical` 调用 `rebuild_candidate_nano_sw_physical.sh` 一键入口从源码重建 25 bank/top 物理（依赖 pinned ORFS/OpenROAD/OpenRAM/PDK/KLayout，`bootstrap` 自动安装基础包并在缺失时提示自动安装入口）。
+- CPU √5 开放问题布线后门级 replay 入口：`bash report/scripts/run_open_q_sqrt5_routed.sh`（`--prepare-only`/`--smoke`/`--finalize-only`，打包 v2final routed harness 与 sqrt5 SDRAM 输入准备+校验脚本；完整约 150M 周期单核需数小时，完成后写 `measurements/a3_sqrt5_open_question_routed.json`）。
 - 复现运行时使用 `report/repro_assets/` 中 SHA 固定的 v2 RTL 回放二进制与 `sim_rom`，因此不要求接收方各自安装 Verilator/LiteX/RISC-V GCC/OpenROAD 才能得到 CPU 结果；这些资产 SHA 已写入 `ASSETS.json` 与 `evidence_index.json`。

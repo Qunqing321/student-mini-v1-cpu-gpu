@@ -124,6 +124,16 @@ chk("C1 host format/config experiment matches current sources",
     and c1["sources"]["vpath_operator_scalar_sha256"] == sha(CAND / "vpath/operator_scalar.c")
     and c1["sources"]["vpath_student_mini_scalar_sha256"] == sha(CAND / "vpath/student_mini_scalar.c")
     and c1["sources"]["inputs_sha256"] == sha(CAND / "rtl_inputs/inputs.bin"))
+routed_sq_path = CAND / "report/measurements/a3_sqrt5_open_question_routed.json"
+if routed_sq_path.is_file():
+    rq = json.loads(routed_sq_path.read_text(encoding="utf-8"))
+    rq_console = CAND / "fullsoc/sqrt5_routed_v2final_console.log"
+    chk("A3 sqrt5 routed-gate replay verified (when present)",
+        rq.get("status") == "PASS" and rq.get("is_routed_gate") is True
+        and rq.get("routed_tokens") == [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+        and rq.get("token_match_rtl") is True and rq.get("cpu_records_seen") == 1000
+        and rq.get("cpu_record_payload_mismatches") == 0
+        and rq_console.is_file() and rq.get("routed_console_sha256") == sha(rq_console))
 sq = json.loads((CAND / "report/measurements/a3_sqrt5_open_question_rtl.json").read_text(encoding="utf-8"))
 chk("A3 sqrt5 v2 RTL open-question log verified",
     sq.get("status") == "PASS" and sq.get("is_routed_gate") is False and sq.get("rtl_evidence") is True

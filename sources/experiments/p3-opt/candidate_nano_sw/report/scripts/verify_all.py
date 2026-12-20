@@ -83,6 +83,12 @@ print(r.stdout.strip())
 if r.returncode:
     fail += 1
 
+print("--- preregistration chronology / prospective metric record ---")
+r = subprocess.run([sys.executable, str(SCRIPTS / "verify_preregistration_chronology.py")], capture_output=True, text=True)
+print(r.stdout.strip())
+if r.returncode:
+    fail += 1
+
 print("--- evidence index ---")
 idx = json.loads((BASE / "evidence_index.json").read_text(encoding="utf-8"))
 print("index keys:", sorted(idx.keys()))

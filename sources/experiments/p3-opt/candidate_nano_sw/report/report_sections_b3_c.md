@@ -41,7 +41,7 @@
 
 - 引用/来源：baseline 包 `student-mini-v1-cpu-gpu`、candidate `sources/experiments/p3-opt/candidate_nano_sw`、旧候选 `candidate`/`candidate_cfu`/`nano-gain`；外部工具：OpenROAD/ORFS、OpenSTA、Verilator、KLayout、OpenRAM。
 - 哪些是包自带、哪些新改：baseline 数据/物理/功耗/释放文件不改；`candidate_nano_sw` 新增固件/ROM、25 bank 重硬化、top 重布线、RTL/power/物理证据；本补充目录新增手算/消融/报告。
-- 未完成（最终）：A3.2 √5 开放问题答非所问（0/1；v2 RTL 原始日志已随包提供于 `logs/open_q_sqrt5_v2_rtl_console.log`、`measurements/a3_sqrt5_open_question_rtl.json`，回答仍为天气模板 tokens）；A4.1 一键复现脚本/Docker 可一次完成证据校验、C.1 host 实验与 v2 RTL 重放（实测日志 `logs/one_click_repro.log`），但完整 25 bank/top 物理与功耗从源码重建仍需外部 ORFS/OpenRAM/LiteX 环境；B2.1 原主改动历史事前预测缺失（已用两个预注册补充实验补证）。v2final routed gate、10 ns top 签核、D.5 30-window v2final power 均已完成；routed raw cycles 为 latency-changed，非性能口径。
+- 未完成（最终）：A3.2 √5 开放问题答非所问（0/1；v2 RTL 原始日志已随包提供于 `logs/open_q_sqrt5_v2_rtl_console.log`、`measurements/a3_sqrt5_open_question_rtl.json`，回答仍为天气模板 tokens）；A4.1 一键复现脚本/Docker 可一次完成证据校验、C.1 host 实验与 v2 RTL 重放（实测日志 `logs/one_click_repro.log`）；CPU 25 bank/top 物理重建另提供一键入口 `scripts/rebuild_candidate_nano_sw_physical.sh`（`check`/`bootstrap`/`rebuild`/`all`，打包 25 bank 源与 top 配置/脚本，`check` 已实跑 PASS，完整重建仍需 pinned ORFS/OpenROAD/OpenRAM/PDK/KLayout 外部工具，由 `bootstrap` 提示/安装依赖）；GPU 离线 workspace bundle 已随包交付并接入 `reproduce_latest.sh --full`；B2.1 原主改动历史事前预测缺失（已用两个预注册补充实验补证；时间线/来源/不倒填披露与 git 提交先后校验见 `measurements/b2_chronology_and_provenance.md`、`scripts/verify_preregistration_chronology.py`）。v2final routed gate、10 ns top 签核、D.5 30-window v2final power 均已完成；routed raw cycles 为 latency-changed，非性能口径。
 
 ## C1 原理理解
 
