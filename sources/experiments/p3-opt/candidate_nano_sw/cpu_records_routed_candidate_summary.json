@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-cpu-routed-per-case-records-v2final",
+  "status": "PASS",
+  "source_console": "fullsoc/nanosw10_uarthack_verilator_console.log",
+  "source_console_sha256": "d1b3cfa903aa6a09db2921ecea5be3b38826ebc51016b6eb5fcf6208178484e9",
+  "records": 1000,
+  "record_mismatches": 0,
+  "mismatch_examples": [],
+  "nano_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_tokens_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_match": true,
+  "cycle_equivalence": false,
+  "note": "v2final full physical closure routed-gate weather console: payload exact for all 1000 records; raw counters latency-changed and retained separately."
+}

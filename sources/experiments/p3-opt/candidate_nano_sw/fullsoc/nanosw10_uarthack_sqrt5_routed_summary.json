@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nanosw-cpu-a3-sqrt5-routed-gate-replay",
+  "status": "PASS",
+  "is_routed_gate": true,
+  "rtl_evidence": false,
+  "target_execution": true,
+  "question": "根号5=?",
+  "routed_harness": "v2final top + 25 v2final routed banks Verilator gate model (independent SDRAM model)",
+  "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+  "harness_binary": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/cpu_physical_rebuild/harness/Vcpu_boundary_replay",
+  "harness_binary_sha256": "0a4cf6cb28d10d35e6b0027a11194a061ce6c9856bc2939bdfd420443cd7acfa",
+  "routed_console_sha256": "11e83dfb17c10ec9c2f692752284d74383de4a32d534242d8ef8f5ac9b29fa75",
+  "rtl_console_sha256": "7a66fbbbcefada3cd48be2c44f7d7228be234059b92a95fe1efe05320e7f7df3",
+  "stdout": "cycles=148733116 uart_bytes=226325 uart_lines=1050 cpu_complete=1 native_complete=1",
+  "exit_code": 0,
+  "cpu_records_seen": 1000,
+  "cpu_record_payload_mismatches": 0,
+  "mismatch_examples": [],
+  "cpu_complete": true,
+  "native_complete": true,
+  "expected_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "rtl_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "routed_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "token_match_rtl": true,
+  "inputs": {
+    "sim_mem.init": {
+      "bytes": 51,
+      "sha256": "f39497a4ac818a49482bc685ccf171c32d6b92b85eede0b075ec3c443682bbca"
+    },
+    "sim_mem_1.init": {
+      "bytes": 1601536,
+      "sha256": "442dd416ff5e06b5e9a5cabf6ce8f9e17effb166f9f386fb9b9af522d7bebb7c"
+    },
+    "sim_mem_2.init": {
+      "bytes": 1601536,
+      "sha256": "ee490fa28fbc7333f06f801290a52cc56abf9b148db9a4cc54af08bd0f22ba84"
+    },
+    "sim_mem_3.init": {
+      "bytes": 1592968,
+      "sha256": "31b31b9e8dd03ab134d0d034c16fd1c19b0a00bb7525cc54f2efd64bab3f74b8"
+    },
+    "sim_mem_4.init": {
+      "bytes": 1584128,
+      "sha256": "9bf5f321bd2a2e549ae3319f747f6a24de6fc8baaddd42b752ec356284e495a4"
+    },
+    "sim_sram.init": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sim_rom.init": {
+      "bytes": 115200,
+      "sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed"
+    }
+  },
+  "rtl_summary": "report/measurements/a3_sqrt5_open_question_rtl.json",
+  "note": "Routed-gate replay of the non-frozen sqrt5 open question on the v2final top+25 routed ROM banks; outputs are latency-aware (routed raw cycle counters differ from RTL due to canonical latency cuts), payload/status/primitive/selected and tokens are compared. The tokens are still the weather-template fallback, so A3.2 remains 0/1."
+}

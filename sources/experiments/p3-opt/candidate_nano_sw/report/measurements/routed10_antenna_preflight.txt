@@ -1,0 +1,5 @@
+input=/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb (1458604335 bytes)
+workdir=/mnt/e/routed10_eco_antenna tcl=/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/report/scripts/routed10_antenna_round.tcl
+mem_total=28065 MB mem_available=13518 MB min_required=24000 MB
+modes=['default', 'jumper', 'diode', 'upsize', 'split'] max_rounds=8 threads=2 max_layer=met5
+PREFLIGHT_WARN: MemAvailable below threshold; do not launch now (protect background replays)

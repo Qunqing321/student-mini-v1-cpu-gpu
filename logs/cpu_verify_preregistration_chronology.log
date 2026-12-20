@@ -1,0 +1,30 @@
+﻿PASS CPU provenance disclosure doc exists E:\student-mini-v1-final-package\sources\experiments\p3-opt\candidate_nano_sw\report\measurements\b2_chronology_and_provenance.md
+PASS CPU doc states original main prediction missing / no backdating 
+PASS v2 prereg SHA-256 b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0
+PASS C2 prereg SHA-256 e2d7bc46aaf7f6a714fdabbd6e8299ddf7e8d11db36531f0284dba73aa7af0fa
+PASS v2 prereg SHA matches results JSON 
+PASS C2 prereg SHA matches results JSON 
+PASS GPU prereg SHA-256 
+PASS GPU prospective primary-metric record exists E:\student-mini-v1-final-package\sources\experiments\gpu-p3-opt\candidate_gpu_p3\evidence\b2_preregistration\primary_metric_prospective_20261220.md
+PASS GPU prospective record explicitly not backdated 
+PASS GPU D4 still discloses original no timestamped pre-selection 
+PASS CPU next-revision prospective prereg files exist 
+PASS GPU next-revision prospective prereg files exist 
+PASS CPU next-revision prereg is prospective and not run yet 
+PASS GPU next-revision prereg is prospective and not run yet 
+PASS CPU next-revision prereg has formula and measured-bound numbers 
+PASS GPU next-revision prereg has formula and measured-bound numbers 
+PASS CPU prereg SHA/time chronology record exists 
+PASS GPU prereg SHA/time chronology record exists 
+PASS CPU chronology records commit SHA/time and pending run time 
+PASS GPU chronology records commit SHA/time and pending run time 
+PASS CPU preregistration template files exist 
+PASS GPU preregistration template files exist 
+PASS CPU preregistration template is explicitly a template (not a preregistration) 
+PASS CPU preregistration template requires P3 full-session primary metric + three times + formula 
+PASS GPU preregistration template is explicitly a template (not a preregistration) 
+PASS GPU preregistration template requires P3 full-session primary metric + three times + formula 
+PASS CPU v2 prereg before v2 results (git history unavailable; checked disclosure only) skipped time comparison
+PASS CPU C2 prereg before C2 results (git history unavailable; checked disclosure only) skipped time comparison
+PASS GPU prereg before verification (git history unavailable; checked disclosure only) skipped time comparison
+summary: PASS

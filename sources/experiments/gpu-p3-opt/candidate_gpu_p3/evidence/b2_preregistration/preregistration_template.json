@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-nano-change-preregistration-template",
+  "status": "TEMPLATE_NOT_A_PREREGISTRATION",
+  "usage": "Copy to evidence/b2_preregistration/prereg_<change_id>_<date>.json, fill every placeholder, and commit before build/run; this template is not a preregistration and must not be backdated.",
+  "change_id": "<unique-change-id>",
+  "base_commit": "<40-hex-git-commit>",
+  "created_local_date": "<YYYY-MM-DD>",
+  "candidate": "<candidate id / view binding>",
+  "change_description": "<what changes; affected device source/defines/layout/views; invariants>",
+  "no_backdating_disclosure": "New prospective record; it does not backdate or replace the missing standalone pre-build prediction/primary-metric record of the original 2026-12-15 main change.",
+  "primary_metric": {
+    "name": "P3 full session E2E hardware cycles",
+    "field": "full_session_cycles",
+    "rule": "P3-primary candidate => primary metric is full-session hardware cycles; P1-primary => first-token cycles; P2-primary => per-token cycles; all three times must still be reported.",
+    "definition": "Cycles from session start through generation of the last output token on the frozen Nano input image, using the pinned RTL or post-route gate replay boundary; wall-clock and SimX cycles are not primary metrics."
+  },
+  "three_times_required": [
+    "p1_first_token_cycles",
+    "p2_per_token_cycles",
+    "p3_full_session_cycles"
+  ],
+  "prediction_formula": {
+    "formula": "<write formula in words/symbols, e.g. expected_cycles = baseline_cycles - removed_instructions * observed_cycles_per_instruction>",
+    "worked_example": "<substitute measured constants and show arithmetic>",
+    "baseline_full_session_cycles": null,
+    "predicted_candidate_full_session_cycles": null,
+    "expected_speedup": null
+  },
+  "predicted_metrics_cycles": {
+    "p1_first_token": {
+      "baseline": null,
+      "predicted_candidate": null,
+      "predicted_range": [null, null],
+      "expected_speedup_or_reduction": null
+    },
+    "p2_per_token_decode": {
+      "baseline": null,
+      "predicted_candidate": null,
+      "predicted_range": [null, null],
+      "expected_speedup_or_reduction": null
+    },
+    "p3_full_session_primary": {
+      "baseline": null,
+      "predicted_candidate": null,
+      "predicted_range": [null, null],
+      "expected_speedup_or_reduction": null
+    }
+  },
+  "predicted_correctness": {
+    "frozen_sessions_token_exact": "12/12",
+    "records_exact": "1000/1000",
+    "postroute_gate_exact_questions": 12,
+    "gate_mismatched_cycles": 0,
+    "gate_races": 0
+  },
+  "comparison_conditions": {
+    "simulator_or_replay_boundary": "<pinned board/gatesim engine and SHA>",
+    "input_images": "<frozen q00..q11 images; per-question SHA-256 recorded in result>",
+    "official_final_views": "<top + q0..q3 final view SHA-256 binding in version_binding.json>",
+    "clock_boundary": "same clock, reset and counter boundary for baseline and candidate",
+    "nano_model": "NanoChat 11,344 frozen parameters, training_seed=1, deterministic inference (seed=null per run)",
+    "measurement_boundary": "<instrumentation, SAIF/annotation, power/energy estimate scope>"
+  },
+  "result_recording": {
+    "result_files_expected": [
+      "evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+      "D4_PRIMARY_METRIC.md",
+      "report/GPU_REPORT.md"
+    ],
+    "run_time_utc": null,
+    "result_commit": null,
+    "run_status": "TEMPLATE_NOT_RUN",
+    "rule": "Before committing any revalidation result, record its UTC run time and result commit; verify_preregistration_chronology.py must show this prereg first-add commit time earlier than result commit."
+  },
+  "reference_examples": {
+    "completed_prospective_record": "evidence/b2_preregistration/next_revision_prereg_20261220.md",
+    "primary_metric_selection": "evidence/b2_preregistration/primary_metric_prospective_20261220.md",
+    "verifier": "sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py"
+  }
+}

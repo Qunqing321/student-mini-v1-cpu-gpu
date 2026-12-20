@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nanosw-d5-canonical-top-cost-evidence",
+  "status": "PASS",
+  "signoff_object": {
+    "name": "v2final ORFS nanosw 10 ns CPU top (VexRiscv_Full_4k, 12 SRAM macros, 25 v2final registered ROM banks)",
+    "routed_netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/v2final/6_final.v",
+    "routed_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+    "spef_sha256": "1c9aeabf9ca72f3d5b549559efe547aa81b806005f50f981ef485abd2a531bef",
+    "sdc_sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f",
+    "def_sha256": "0eada6ab3edcb55868e6a5900046b6ac9148f8a30b3cde4745db76269703fb3d",
+    "gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+    "gds_bytes": 400808406,
+    "clock_ns": 10,
+    "clock_hz": 100000000,
+    "corner": {
+      "process": "sky130hd tt",
+      "voltage_v": 1.8,
+      "temperature_c": 25,
+      "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
+    },
+    "bank_physical_closure": "25 v2final 300x300/met4 registered banks, min setup +1.86128 ns min hold +3.12926 ns"
+  },
+  "area": {
+    "top_instance_area_um2": 8939200.0,
+    "baseline_top_instance_area_um2": 8915120.0,
+    "top_area_delta_percent": 0.27010292626459315,
+    "bank_total_area_um2": 370861.73,
+    "baseline_bank_total_area_um2": 381043.16,
+    "bank_area_delta_percent": -2.671988653463821,
+    "stdcells": 270258
+  },
+  "power": {
+    "status": "PASS",
+    "kind": "candidate-nanosw-cpu-gate-activity-power",
+    "frequency_hz": 100000000,
+    "seeds_per_operator": 10,
+    "records": 30,
+    "window_instrumentation_cycles": [
+      93,
+      94,
+      96
+    ],
+    "trace": "/mnt/e/trace_v2/weather/port-trace-inputs.txt",
+    "console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q06-console.log",
+    "physical_variant": "v2final",
+    "annotation_percent_min": 98.62674977499474,
+    "unannotated_percent_max": 1.3732502250052647,
+    "summary_mean_mw": {
+      "p1": 184.66234966035807,
+      "p2": 186.21837964803544,
+      "p3": 177.3626742874699
+    },
+    "baseline_mean_mw": {
+      "p1": 180.29675245740847,
+      "p2": 180.78779445909186,
+      "p3": 184.02566716287117
+    },
+    "delta_vs_baseline_percent": {
+      "p1": 2.4213398984992183,
+      "p2": 3.003845035662736,
+      "p3": -3.6206867107859564
+    },
+    "mean_energy_j": {
+      "p1": 2.323440324214287e-05,
+      "p2": 2.3455201612006395e-05,
+      "p3": 5.8801225697062454e-05
+    },
+    "baseline_mean_energy_j": {
+      "p1": 3.080990096890817e-05,
+      "p2": 3.106428011180126e-05,
+      "p3": 9.875284760294614e-05
+    },
+    "energy_delta_percent": {
+      "p1": -24.587867823431562,
+      "p2": -24.494623639786813,
+      "p3": -40.456172025050336
+    },
+    "nano_energy_estimate": {
+      "basis": "P3 mean routed-gate power over the full-session E2E time; estimate, not a separate Nano SAIF window",
+      "baseline_ms": 125.819,
+      "candidate_ms": 95.304,
+      "baseline_mj": 23.153925416765286,
+      "candidate_mj": 16.90337231029303,
+      "reduction_percent": 26.99565189903548
+    },
+    "macro_power": {
+      "internal_power_groups_removed": {
+        "vortex_sp_32x1024_w4_TT_1p8V_25C.lib": 4
+      },
+      "note": "OpenRAM analytical internal power excluded; pin switching and leakage retained."
+    },
+    "vectorless_report": {
+      "status": "PASS",
+      "source": "report/logs/nanosw_v2final_6_finish.rpt finish report_power table (lines 1082-1091)",
+      "source_report_sha256": "90d4cb812bdf9bd94771490739b9e539b728880a4e219f302c54a3fc14225354",
+      "groups": {
+        "Sequential": {
+          "internal_w": 0.076,
+          "switching_w": 0.000815,
+          "leakage_w": 1.55e-07,
+          "total_w": 0.0768
+        },
+        "Combinational": {
+          "internal_w": 0.00221,
+          "switching_w": 0.00433,
+          "leakage_w": 1.22e-07,
+          "total_w": 0.00654
+        },
+        "Clock": {
+          "internal_w": 0.0473,
+          "switching_w": 0.0377,
+          "leakage_w": 3.45e-08,
+          "total_w": 0.0851
+        },
+        "Macro": {
+          "internal_w": 969000000.0,
+          "switching_w": 0.0,
+          "leakage_w": 0.000422,
+          "total_w": 969000000.0
+        },
+        "Pad": {
+          "internal_w": 0.0,
+          "switching_w": 0.0,
+          "leakage_w": 0.0,
+          "total_w": 0.0
+        },
+        "Total": {
+          "internal_w": 969000000.0,
+          "switching_w": 0.0429,
+          "leakage_w": 0.000422,
+          "total_w": 969000000.0
+        }
+      },
+      "stdcell_clock_total_mw": 168.44,
+      "switching_total_mw": 42.84,
+      "macro_internal_note": "OpenRAM analytical internal power is uncharacterised (9.69e8 W in the report); excluded from stdcell total.",
+      "note": "Synced to the packaged v2final finish report_power table; previous 168.24/43.3/6.74/84.7 values came from a different capture and are superseded."
+    },
+    "per_seed_records_file": "power_activity_results.json",
+    "per_seed_netlist_sha256_all_match": true,
+    "per_seed_spef_sha256_all_match": true,
+    "per_seed_output_mismatches_total": 0
+  },
+  "traffic": {
+    "records": {
+      "baseline": {
+        "cycles": 47585882,
+        "instructions": 23006955,
+        "ibus_bytes": 15287872,
+        "dbus_bytes": 7344766,
+        "dma_bytes": 480
+      },
+      "candidate": {
+        "cycles": 34670586,
+        "instructions": 19473310,
+        "ibus_bytes": 8076832,
+        "dbus_bytes": 6793190,
+        "dma_bytes": 480
+      },
+      "cycles_delta_percent": -27.14,
+      "ibus_delta_percent": -47.17,
+      "dbus_delta_percent": -7.51
+    },
+    "nano": {
+      "baseline": {
+        "cycles": 12077850,
+        "instructions": 7845041,
+        "ibus_bytes": 1979712,
+        "dbus_bytes": 1916236,
+        "dma_bytes": 0
+      },
+      "candidate": {
+        "cycles": 9530424,
+        "instructions": 6218094,
+        "ibus_bytes": 1536896,
+        "dbus_bytes": 1371584,
+        "dma_bytes": 0
+      }
+    }
+  },
+  "evidence_sha256": {
+    "power_activity_results.json": "c21f5a0e75c1ac6fc4dff4588316fd4ebcb2085d5fa8cb24dffbbec6f63af947",
+    "results.json": "d59b6d320211e5cbd1ad4beb4ca50b70ad2322c3f1897fed95cf848fdca09a42",
+    "physical/top_physical_results.json": "f400d89f3c156757bb40b4e70a47729d9f782370de5c326eb600a0866abce6b0",
+    "physical/bank_physical_results.json": "5972d65cf1a181759c22fb7545c7f08a26d23454d77fcdf80179d27930b3ffab"
+  },
+  "note": "D.5 cost evidence on exact v2final canonical 10ns routed top and v2final bank physical ODBs (300x300/met4). No legacy bank ODB power reuse. OpenRAM macro internal power excluded as before; Nano energy estimate from P3 power over full-session time. D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline."
+}

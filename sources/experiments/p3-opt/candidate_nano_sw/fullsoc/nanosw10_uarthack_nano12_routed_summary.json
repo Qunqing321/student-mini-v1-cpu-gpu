@@ -1,0 +1,1400 @@
+{
+  "is_routed_gate": true,
+  "cycle_equivalence": false,
+  "performance_eligible": false,
+  "top_netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/v2final/6_final.v",
+  "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+  "top_gds": "/mnt/e/v2_closure/gds/top/cpu_student_mini_physical_top_asic.gds",
+  "top_gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+  "bank_physical_variant": "v2final",
+  "bank_physical_root": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_XX/v2final",
+  "bank_physical_results": "/mnt/e/v2_closure/bank_physical_results_v2final.json",
+  "bank_physical_results_sha256": "db5fd250dd95c878d86840b0569d845f95ce364f8ea5cc60f82c4f49b5b7a100",
+  "top_physical_results": "/mnt/e/v2_closure/top_physical_results_v2final.json",
+  "top_physical_results_sha256": "bfcc5e8aefaffc8ffddac3f20ff294b4fea05a8f9f3499a65cf09def5248d3fc",
+  "bank_functional_sweep": "/mnt/e/v2_closure/bank_functional_sweep_v2final.json",
+  "bank_functional_sweep_sha256": "7d75ac4cf41c65252ed3d59e47f463de3ad6c68f3a0e9cc622bdebdc2b7041f9",
+  "harness_binary_sha256": "0a4cf6cb28d10d35e6b0027a11194a061ce6c9856bc2939bdfd420443cd7acfa",
+  "harness_wrapper_sha256": "95dd03cf8c6c8359eba927aa0697bc9ed8c32dc6741d97298b1ec187a1ab79fb",
+  "harness_driver_sha256": "1e622547770a1624351ec83bfbfaa7c4aaebf367b264ef73ad4b9f08b00bfd43",
+  "cell_function_library_sha256": "73f8488052c26ebd34fab2bd2e811fbd1ffe364e5bce13426675bc5e7d27e08d",
+  "firmware_v2_bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+  "note": "Full v2 physical closure: v2final top netlist/GDS + 25 v2final registered bank physical implementations (300x300/met4/density0.25) + v2final bank gate netlists + independent SDRAM model. Latency-aware compare: CPU payload/status/selection/primitive and Nano tokens exact; raw counters/banner CRC differ due canonical latency cuts/BIOS v2.",
+  "schema_version": 1,
+  "kind": "nanosw-v2final-routed-gate-nano12-sessions",
+  "status": "PASS",
+  "summary": {
+    "sessions_expected": 12,
+    "sessions_pass": 12,
+    "sessions_token_exact": 12,
+    "payload_mismatches": 0,
+    "records_checked": 12000
+  },
+  "sessions": [
+    {
+      "index": 0,
+      "question": "\u4f60\u597d\u5440",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "c59dd5cef5992d8119690fe597913f4fbb5af690b2f16cdb58496f32721f9b6f",
+      "reference_console_sha256": "36ddbf8595d7a134c5d366301f38980563f62ec91a6a07f213de21ef4c9d9f55",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q00-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 3344544,
+            "instructions": 2174727,
+            "ibus_bytes": 535424,
+            "dbus_bytes": 491010,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              1801977,
+              2300573,
+              2813983,
+              3344290
+            ],
+            "operator_cycles": {
+              "1": 138869,
+              "2": 107486,
+              "3": 239927
+            }
+          },
+          "actual": {
+            "cycles": 3484061,
+            "instructions": 2174727,
+            "ibus_bytes": 535424,
+            "dbus_bytes": 491010,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              1882243,
+              2399897,
+              2932994,
+              3483751
+            ],
+            "operator_cycles": {
+              "1": 148077,
+              "2": 117074,
+              "3": 247880
+            }
+          },
+          "delta": {
+            "cycles": 139517,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 3484061,
+        "instructions": 2174727,
+        "ibus_bytes": 535424,
+        "dbus_bytes": 491010,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          1882243,
+          2399897,
+          2932994,
+          3483751
+        ],
+        "operator_cycles": {
+          "1": 148077,
+          "2": 117074,
+          "3": 247880
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q00/stdout.log",
+      "stdout_text": "cycles=135930845 uart_bytes=216262 uart_lines=1043 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q00-console.log"
+    },
+    {
+      "index": 1,
+      "question": "\u65e9\u4e0a\u597d",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "4805f268eebde72ea10cf57ff71dd3f861bca0c9367fbebde5b47580b512e32c",
+      "reference_console_sha256": "58427f8c8800490c2935168f34bd23737658831f84c0d303cf8cc734b20e18c3",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q01-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 3335304,
+            "instructions": 2167467,
+            "ibus_bytes": 536544,
+            "dbus_bytes": 489906,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              1794154,
+              2293188,
+              2806461,
+              3335050
+            ],
+            "operator_cycles": {
+              "1": 135808,
+              "2": 107209,
+              "3": 238468
+            }
+          },
+          "actual": {
+            "cycles": 3474926,
+            "instructions": 2167467,
+            "ibus_bytes": 536544,
+            "dbus_bytes": 489906,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              1874449,
+              2392587,
+              2925630,
+              3474616
+            ],
+            "operator_cycles": {
+              "1": 145080,
+              "2": 116810,
+              "3": 246380
+            }
+          },
+          "delta": {
+            "cycles": 139622,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 3474926,
+        "instructions": 2167467,
+        "ibus_bytes": 536544,
+        "dbus_bytes": 489906,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          1874449,
+          2392587,
+          2925630,
+          3474616
+        ],
+        "operator_cycles": {
+          "1": 145080,
+          "2": 116810,
+          "3": 246380
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q01/stdout.log",
+      "stdout_text": "cycles=135920195 uart_bytes=216262 uart_lines=1043 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q01-console.log"
+    },
+    {
+      "index": 2,
+      "question": "\u55e8",
+      "expected_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "bb03674d153fc6f89d308323880df376814ccee35bc43422d072a8d97ff2f8cd",
+      "reference_console_sha256": "9ca428ebfcddb4408e66b6d14a7eb89760fc079e410559835b333b57baf8288e",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q02-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 2725301,
+            "instructions": 1770744,
+            "ibus_bytes": 419680,
+            "dbus_bytes": 406160,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              1276844,
+              1744127,
+              2226633,
+              2725047
+            ],
+            "operator_cycles": {
+              "1": 82969,
+              "2": 91783,
+              "3": 187329
+            }
+          },
+          "actual": {
+            "cycles": 2835141,
+            "instructions": 1770744,
+            "ibus_bytes": 419680,
+            "dbus_bytes": 406160,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              1331162,
+              1816244,
+              2317299,
+              2834831
+            ],
+            "operator_cycles": {
+              "1": 88457,
+              "2": 99633,
+              "3": 193632
+            }
+          },
+          "delta": {
+            "cycles": 109840,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 2835141,
+        "instructions": 1770744,
+        "ibus_bytes": 419680,
+        "dbus_bytes": 406160,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          1331162,
+          1816244,
+          2317299,
+          2834831
+        ],
+        "operator_cycles": {
+          "1": 88457,
+          "2": 99633,
+          "3": 193632
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q02/stdout.log",
+      "stdout_text": "cycles=135280683 uart_bytes=216260 uart_lines=1043 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q02-console.log"
+    },
+    {
+      "index": 3,
+      "question": "\u4f60\u53eb\u4ec0\u4e48",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "a26a606d83f53b2c7ff2a7e1fca60ed7516fa175dc4c24f5df84e29a3f7b2465",
+      "reference_console_sha256": "1f9ee2b60bad798739dedc75c935fca453646873dc5945f0894729f8f99c2a8a",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q03-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 5375110,
+            "instructions": 3497612,
+            "ibus_bytes": 852256,
+            "dbus_bytes": 786092,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2062540,
+              2575747,
+              3107577,
+              3651578,
+              4212580,
+              4787104,
+              5374856
+            ],
+            "operator_cycles": {
+              "1": 164398,
+              "2": 239046,
+              "3": 347078
+            }
+          },
+          "actual": {
+            "cycles": 5595880,
+            "instructions": 3497612,
+            "ibus_bytes": 852256,
+            "dbus_bytes": 786092,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2155576,
+              2688588,
+              3240828,
+              3805759,
+              4388278,
+              4985030,
+              5595570
+            ],
+            "operator_cycles": {
+              "1": 175686,
+              "2": 262532,
+              "3": 358753
+            }
+          },
+          "delta": {
+            "cycles": 220770,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 5595880,
+        "instructions": 3497612,
+        "ibus_bytes": 852256,
+        "dbus_bytes": 786092,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2155576,
+          2688588,
+          3240828,
+          3805759,
+          4388278,
+          4985030,
+          5595570
+        ],
+        "operator_cycles": {
+          "1": 175686,
+          "2": 262532,
+          "3": 358753
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q03/stdout.log",
+      "stdout_text": "cycles=141322016 uart_bytes=220571 uart_lines=1046 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q03-console.log"
+    },
+    {
+      "index": 4,
+      "question": "\u4f60\u662f\u8c01\u5440",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "78cb8c963d090d7dbcc9737227c9374835b80b1d028cd57bb6f66d125ae7da6e",
+      "reference_console_sha256": "eb298544ed1095ef6779f70ed75b5f67141ab4bb622fdf39fa4a028334208013",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q04-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 5378773,
+            "instructions": 3501765,
+            "ibus_bytes": 851968,
+            "dbus_bytes": 786636,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2068034,
+              2580061,
+              3108987,
+              3653027,
+              4215423,
+              4791415,
+              5378519
+            ],
+            "operator_cycles": {
+              "1": 162501,
+              "2": 241228,
+              "3": 347125
+            }
+          },
+          "actual": {
+            "cycles": 5599476,
+            "instructions": 3501765,
+            "ibus_bytes": 851968,
+            "dbus_bytes": 786636,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2161080,
+              2692843,
+              3242039,
+              3807028,
+              4391029,
+              4989210,
+              5599166
+            ],
+            "operator_cycles": {
+              "1": 173749,
+              "2": 264664,
+              "3": 358810
+            }
+          },
+          "delta": {
+            "cycles": 220703,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 5599476,
+        "instructions": 3501765,
+        "ibus_bytes": 851968,
+        "dbus_bytes": 786636,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2161080,
+          2692843,
+          3242039,
+          3807028,
+          4391029,
+          4989210,
+          5599166
+        ],
+        "operator_cycles": {
+          "1": 173749,
+          "2": 264664,
+          "3": 358810
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q04/stdout.log",
+      "stdout_text": "cycles=141325594 uart_bytes=220571 uart_lines=1046 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q04-console.log"
+    },
+    {
+      "index": 5,
+      "question": "\u4ecb\u7ecd\u81ea\u5df1",
+      "expected_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "7157f897608a17a66e9a5ee2ed66d414aa94d7b324051534fa1f4ae44fb62f70",
+      "reference_console_sha256": "21c4a81302e3c9f478af82a874fafe792a2c33f078840ce43ed1da6a11a1b920",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q05-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 5379811,
+            "instructions": 3501802,
+            "ibus_bytes": 852096,
+            "dbus_bytes": 787128,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2065304,
+              2576953,
+              3108465,
+              3653520,
+              4214926,
+              4791352,
+              5379557
+            ],
+            "operator_cycles": {
+              "1": 162576,
+              "2": 242076,
+              "3": 347482
+            }
+          },
+          "actual": {
+            "cycles": 5601052,
+            "instructions": 3501802,
+            "ibus_bytes": 852096,
+            "dbus_bytes": 787128,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2158521,
+              2689884,
+              3241771,
+              3807830,
+              4390916,
+              4989600,
+              5600742
+            ],
+            "operator_cycles": {
+              "1": 173896,
+              "2": 265550,
+              "3": 359290
+            }
+          },
+          "delta": {
+            "cycles": 221241,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 5601052,
+        "instructions": 3501802,
+        "ibus_bytes": 852096,
+        "dbus_bytes": 787128,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2158521,
+          2689884,
+          3241771,
+          3807830,
+          4390916,
+          4989600,
+          5600742
+        ],
+        "operator_cycles": {
+          "1": 173896,
+          "2": 265550,
+          "3": 359290
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q05/stdout.log",
+      "stdout_text": "cycles=141327172 uart_bytes=220571 uart_lines=1046 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q05-console.log"
+    },
+    {
+      "index": 6,
+      "question": "\u4eca\u5929\u5929\u6c14\u600e\u4e48\u6837\uff1f",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "d1b3cfa903aa6a09db2921ecea5be3b38826ebc51016b6eb5fcf6208178484e9",
+      "reference_console_sha256": "0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q06-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 9530424,
+            "instructions": 6218094,
+            "ibus_bytes": 1536896,
+            "dbus_bytes": 1371584,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              3118971,
+              3694362,
+              4283746,
+              4886250,
+              5502572,
+              6137436,
+              6786666,
+              7448117,
+              8129226,
+              8821136,
+              9530170
+            ],
+            "operator_cycles": {
+              "1": 280452,
+              "2": 518736,
+              "3": 557507
+            }
+          },
+          "actual": {
+            "cycles": 9927585,
+            "instructions": 6218094,
+            "ibus_bytes": 1536896,
+            "dbus_bytes": 1371584,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              3265438,
+              3863061,
+              4475315,
+              5101288,
+              5741798,
+              6401239,
+              7075819,
+              7763352,
+              8471114,
+              9190202,
+              9927275
+            ],
+            "operator_cycles": {
+              "1": 300853,
+              "2": 574936,
+              "3": 576195
+            }
+          },
+          "delta": {
+            "cycles": 397161,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 9927585,
+        "instructions": 6218094,
+        "ibus_bytes": 1536896,
+        "dbus_bytes": 1371584,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          3265438,
+          3863061,
+          4475315,
+          5101288,
+          5741798,
+          6401239,
+          7075819,
+          7763352,
+          8471114,
+          9190202,
+          9927275
+        ],
+        "operator_cycles": {
+          "1": 300853,
+          "2": 574936,
+          "3": 576195
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q06/stdout.log",
+      "stdout_text": "cycles=150024723 uart_bytes=226326 uart_lines=1050 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q06-console.log"
+    },
+    {
+      "index": 7,
+      "question": "\u4eca\u5929\u4f1a\u4e0b\u96e8\u5417\uff1f",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "bf89fb650c00ddbf16790f897b945f070537471d1929ae8b73c626e26579f60b",
+      "reference_console_sha256": "4d987670458c5b3f6b76c36b9c469762a3dcadca7b59afc84c3dea33375b27d8",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q07-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 9103580,
+            "instructions": 5930187,
+            "ibus_bytes": 1459840,
+            "dbus_bytes": 1313806,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2848068,
+              3405543,
+              3977727,
+              4565880,
+              5166326,
+              5785395,
+              6417799,
+              7067268,
+              7731770,
+              8408315,
+              9103326
+            ],
+            "operator_cycles": {
+              "1": 245495,
+              "2": 496475,
+              "3": 531670
+            }
+          },
+          "actual": {
+            "cycles": 9481078,
+            "instructions": 5930187,
+            "ibus_bytes": 1459840,
+            "dbus_bytes": 1313806,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2981178,
+              3560274,
+              4154703,
+              4765709,
+              5389744,
+              6032830,
+              6689885,
+              7364752,
+              8055204,
+              8758398,
+              9480768
+            ],
+            "operator_cycles": {
+              "1": 263480,
+              "2": 549818,
+              "3": 549500
+            }
+          },
+          "delta": {
+            "cycles": 377498,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 9481078,
+        "instructions": 5930187,
+        "ibus_bytes": 1459840,
+        "dbus_bytes": 1313806,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2981178,
+          3560274,
+          4154703,
+          4765709,
+          5389744,
+          6032830,
+          6689885,
+          7364752,
+          8055204,
+          8758398,
+          9480768
+        ],
+        "operator_cycles": {
+          "1": 263480,
+          "2": 549818,
+          "3": 549500
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q07/stdout.log",
+      "stdout_text": "cycles=149579740 uart_bytes=226326 uart_lines=1050 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q07-console.log"
+    },
+    {
+      "index": 8,
+      "question": "\u73b0\u5728\u51b7\u4e0d\u51b7\uff1f",
+      "expected_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "6b4d70176651ca053436a9dcde4ee158d475fb58ae32035cd557e0de15389e50",
+      "reference_console_sha256": "faf33faad4b7efa1cf446925d45a7fdda3b4ae10ddbf7168183a971cb6ffd969",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q08-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 8671742,
+            "instructions": 5645293,
+            "ibus_bytes": 1383328,
+            "dbus_bytes": 1256306,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2582548,
+              3125046,
+              3679519,
+              4248700,
+              4833722,
+              5436637,
+              6052281,
+              6684654,
+              7333783,
+              7994418,
+              8671488
+            ],
+            "operator_cycles": {
+              "1": 217830,
+              "2": 475650,
+              "3": 506306
+            }
+          },
+          "actual": {
+            "cycles": 9029681,
+            "instructions": 5645293,
+            "ibus_bytes": 1383328,
+            "dbus_bytes": 1256306,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2702185,
+              3265713,
+              3841851,
+              4433322,
+              5041253,
+              5667577,
+              6307323,
+              6964321,
+              7638894,
+              8325562,
+              9029371
+            ],
+            "operator_cycles": {
+              "1": 233520,
+              "2": 526121,
+              "3": 523393
+            }
+          },
+          "delta": {
+            "cycles": 357939,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 9029681,
+        "instructions": 5645293,
+        "ibus_bytes": 1383328,
+        "dbus_bytes": 1256306,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2702185,
+          3265713,
+          3841851,
+          4433322,
+          5041253,
+          5667577,
+          6307323,
+          6964321,
+          7638894,
+          8325562,
+          9029371
+        ],
+        "operator_cycles": {
+          "1": 233520,
+          "2": 526121,
+          "3": 523393
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q08/stdout.log",
+      "stdout_text": "cycles=149127667 uart_bytes=226325 uart_lines=1050 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q08-console.log"
+    },
+    {
+      "index": 9,
+      "question": "\u4e00\u52a0\u4e00\u7b49\u4e8e\u51e0\uff1f",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "5bf0bcb78ed1f996f0a0c6007e1ee7d1444e00292c0ed916cb335677820f336e",
+      "reference_console_sha256": "5f4a6923e84013ed94dbe4a4959fae1e99f73252fad7e8e0320c63b547a8a730",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q09-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 5168691,
+            "instructions": 3360291,
+            "ibus_bytes": 863328,
+            "dbus_bytes": 746562,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2847463,
+              3402963,
+              3979016,
+              4568183,
+              5168437
+            ],
+            "operator_cycles": {
+              "1": 249679,
+              "2": 173192,
+              "3": 368835
+            }
+          },
+          "actual": {
+            "cycles": 5392028,
+            "instructions": 3360291,
+            "ibus_bytes": 863328,
+            "dbus_bytes": 746562,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2980399,
+              3557468,
+              4155870,
+              4767945,
+              5391718
+            ],
+            "operator_cycles": {
+              "1": 267672,
+              "2": 191131,
+              "3": 380913
+            }
+          },
+          "delta": {
+            "cycles": 223337,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 5392028,
+        "instructions": 3360291,
+        "ibus_bytes": 863328,
+        "dbus_bytes": 746562,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2980399,
+          3557468,
+          4155870,
+          4767945,
+          5391718
+        ],
+        "operator_cycles": {
+          "1": 267672,
+          "2": 191131,
+          "3": 380913
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q09/stdout.log",
+      "stdout_text": "cycles=138929502 uart_bytes=217698 uart_lines=1044 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q09-console.log"
+    },
+    {
+      "index": 10,
+      "question": "1+1\u662f\u591a\u5c11\uff1f",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "4818260269ea157df23d36f4e0798834237c84178df9ab789adc02818a76b378",
+      "reference_console_sha256": "f63e440634765552207e23f5c39e2596a75cc07c8443c093d287acacbde98515",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q10-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 5169526,
+            "instructions": 3361024,
+            "ibus_bytes": 863904,
+            "dbus_bytes": 747446,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2845300,
+              3403820,
+              3978594,
+              4567152,
+              5169272
+            ],
+            "operator_cycles": {
+              "1": 251122,
+              "2": 175172,
+              "3": 369261
+            }
+          },
+          "actual": {
+            "cycles": 5392971,
+            "instructions": 3361024,
+            "ibus_bytes": 863904,
+            "dbus_bytes": 747446,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2978415,
+              3558588,
+              4155638,
+              4766993,
+              5392661
+            ],
+            "operator_cycles": {
+              "1": 269099,
+              "2": 193114,
+              "3": 381281
+            }
+          },
+          "delta": {
+            "cycles": 223445,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 5392971,
+        "instructions": 3361024,
+        "ibus_bytes": 863904,
+        "dbus_bytes": 747446,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2978415,
+          3558588,
+          4155638,
+          4766993,
+          5392661
+        ],
+        "operator_cycles": {
+          "1": 269099,
+          "2": 193114,
+          "3": 381281
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q10/stdout.log",
+      "stdout_text": "cycles=138930434 uart_bytes=217698 uart_lines=1044 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q10-console.log"
+    },
+    {
+      "index": 11,
+      "question": "\u4e00\u52a0\u4e00\uff1f",
+      "expected_tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "status": "PASS",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "tokens_actual": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "token_match": true,
+      "cpu_complete": true,
+      "native_complete": true,
+      "routed_console_sha256": "b1fa517f3d9fd10b1c785ea97d2ea134dfed3c431be40b232a6c2638dca179ea",
+      "reference_console_sha256": "ed28d0011b6dc3d7eb712d423f07f40ded4c6e004dbfa816a1f224b2b142e3ed",
+      "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q11-console.log",
+      "joined_result": {
+        "baseline_records": 1000,
+        "native_completion": true,
+        "cycle_equivalence": false,
+        "independent_external_memory": true,
+        "performance_eligible": false,
+        "native_counter_comparison": {
+          "reference": {
+            "cycles": 4195828,
+            "instructions": 2727690,
+            "ibus_bytes": 677664,
+            "dbus_bytes": 614516,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2058733,
+              2568559,
+              3095736,
+              3639136,
+              4195574
+            ],
+            "operator_cycles": {
+              "1": 163483,
+              "2": 146455,
+              "3": 292347
+            }
+          },
+          "actual": {
+            "cycles": 4371696,
+            "instructions": 2727690,
+            "ibus_bytes": 677664,
+            "dbus_bytes": 614516,
+            "dma_bytes": 0,
+            "token_elapsed_cycles": [
+              2151988,
+              2681536,
+              3229130,
+              3793378,
+              4371386
+            ],
+            "operator_cycles": {
+              "1": 174787,
+              "2": 160967,
+              "3": 302022
+            }
+          },
+          "delta": {
+            "cycles": 175868,
+            "instructions": 0,
+            "ibus_bytes": 0,
+            "dbus_bytes": 0,
+            "dma_bytes": 0
+          }
+        }
+      },
+      "actual_native": {
+        "cycles": 4371696,
+        "instructions": 2727690,
+        "ibus_bytes": 677664,
+        "dbus_bytes": 614516,
+        "dma_bytes": 0,
+        "token_elapsed_cycles": [
+          2151988,
+          2681536,
+          3229130,
+          3793378,
+          4371386
+        ],
+        "operator_cycles": {
+          "1": 174787,
+          "2": 160967,
+          "3": 302022
+        }
+      },
+      "stdout": "/mnt/e/v2_closure/run_nano12/q11/stdout.log",
+      "stdout_text": "cycles=137908484 uart_bytes=217697 uart_lines=1044 cpu_complete=1 native_complete=1",
+      "exit_code": "0",
+      "packaged_console": "fullsoc/nano12_routed_v2final/q11-console.log"
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
-  "description": "Four-layer candidate structure retained (task.md section 1); promotion is not run in student-mini-v1: no candidate executed, no performance improvement claimed, no PROMOTE.",
+  "description": "Latest integrated candidate status: baseline layer slots remain NOT_RUN; CPU P3 (candidate_nano_sw v2final) and GPU P3 (candidate_gpu_p3 official latency-2) are PROMOTE. Historical baseline-only table is at history/baseline/data-candidates.json.",
   "layers": [
     "runtime",
     "algorithm",
     "microarchitecture",
     "physical"
   ],
-  "promote": false,
+  "promote": true,
   "candidates": [
     {
       "platform": "cpu",
@@ -223,6 +223,32 @@
       "promote": false,
       "parent": "baseline:gpu/p3",
       "parent_implementation": "gpu"
+    },
+    {
+      "platform": "cpu",
+      "operator": "p3",
+      "layer": "algorithm+runtime",
+      "id": "cpu-p3-nano-sw",
+      "status": "PROMOTE",
+      "promote": true,
+      "parent": "baseline:cpu/p3",
+      "parent_implementation": "cpu",
+      "release_entry": "sources/experiments/p3-opt/candidate_nano_sw/release-entry.json",
+      "results": "sources/experiments/p3-opt/candidate_nano_sw/results.json",
+      "report": "sources/experiments/p3-opt/candidate_nano_sw/report/candidate_nano_sw_report.md"
+    },
+    {
+      "platform": "gpu",
+      "operator": "p3",
+      "layer": "algorithm+runtime",
+      "id": "GPU-P3-A1-fast-rne-route-zero",
+      "status": "PROMOTE",
+      "promote": true,
+      "parent": "baseline:gpu/p3",
+      "parent_implementation": "gpu",
+      "release_entry": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/release-entry.json",
+      "results": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/results.json",
+      "report": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
     }
   ]
 }

@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "kind": "nanosw-v2final-top-gds-bank-frame-audit",
+  "status": "PASS",
+  "top_gds": "/mnt/e/v2_closure/gds/top/cpu_student_mini_physical_top_asic.gds",
+  "top_gds_bytes": 400808406,
+  "top_gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+  "merge_log": "/mnt/e/v2_closure/gds/logs/top.log",
+  "merge_log_sha256": "68da4a9fcea1ad1b4a9251d9372afa0159b4c767185d2fe6c9a22626724fefad",
+  "klayout_meta": {
+    "cells": 424,
+    "top": "cpu_student_mini_physical_top_asic",
+    "top_bbox_dbu": "(0,0;5200000,4600000)",
+    "top_shapes": 982404,
+    "top_insts": 2754253
+  },
+  "bank_cells": [
+    {
+      "name": "student_mini_cpu_rom_bank_00",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 30945,
+      "insts": 41198,
+      "placement": "400200,1481000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_01",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 32221,
+      "insts": 42053,
+      "placement": "790280,1481000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_02",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 34098,
+      "insts": 42802,
+      "placement": "1180360,1481000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_03",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 36261,
+      "insts": 45097,
+      "placement": "1570440,1481000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_04",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 33222,
+      "insts": 42881,
+      "placement": "1960060,1481000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_05",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 35108,
+      "insts": 44038,
+      "placement": "400200,1871000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_06",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 32246,
+      "insts": 41705,
+      "placement": "790280,1871000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_07",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 32440,
+      "insts": 42126,
+      "placement": "1180360,1871000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_08",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 31020,
+      "insts": 41010,
+      "placement": "1570440,1871000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_09",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 34460,
+      "insts": 43574,
+      "placement": "1960060,1871000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_10",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 32212,
+      "insts": 42007,
+      "placement": "400200,2261000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_11",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 34477,
+      "insts": 43485,
+      "placement": "790280,2261000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_12",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 34070,
+      "insts": 43006,
+      "placement": "1180360,2261000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_13",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 38669,
+      "insts": 46461,
+      "placement": "1570440,2261000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_14",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 34438,
+      "insts": 43432,
+      "placement": "1960060,2261000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_15",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 30725,
+      "insts": 40466,
+      "placement": "400200,2651000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_16",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 35694,
+      "insts": 44508,
+      "placement": "790280,2651000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_17",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 33829,
+      "insts": 42928,
+      "placement": "1180360,2651000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_18",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 34843,
+      "insts": 44291,
+      "placement": "1570440,2651000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_19",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 25005,
+      "insts": 35720,
+      "placement": "1960060,2651000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_20",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 13817,
+      "insts": 25246,
+      "placement": "400200,3041000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_21",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 7696,
+      "insts": 19446,
+      "placement": "790280,3041000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_22",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 15388,
+      "insts": 26698,
+      "placement": "1180360,3041000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_23",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 6200,
+      "insts": 17967,
+      "placement": "1570440,3041000,0"
+    },
+    {
+      "name": "student_mini_cpu_rom_bank_24",
+      "bbox_dbu": "(0,0;300000,300000)",
+      "shapes": 7032,
+      "insts": 18659,
+      "placement": "1960060,3041000,0"
+    }
+  ],
+  "bank_cells_with_shapes": 25,
+  "bank_cells_placed": 25,
+  "bank_instances": 25,
+  "note": "KLayout audit of fully rebuilt v2final top GDS confirms all 25 v2final bank cell definitions are populated and placed; all LEF cells matched GDS/OAS, no orphan cells."
+}

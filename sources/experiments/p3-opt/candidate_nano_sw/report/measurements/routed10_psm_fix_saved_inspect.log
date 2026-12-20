@@ -1,0 +1,12 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+HOLD orient=MX loc=5025040 7934240 bbox=(5025040,7934240)-(5028720,7936960)
+HOLD_IT VPWR bbox=(5025040,7934000)-(5028720,7934480)
+HOLD_IT VGND bbox=(5025040,7936720)-(5028720,7937200)
+HOLD_IT A bbox=(5025125,7935345)-(5025815,7935905)
+HOLD_IT X bbox=(5028250,7934495)-(5028635,7936705)
+NET VDD total_sboxes=3140377 met5_box=25 m4m5_techvia=425
+NET VSS total_sboxes=3151883 met5_box=25 m4m5_techvia=450
+SAVED_INSPECT_DONE

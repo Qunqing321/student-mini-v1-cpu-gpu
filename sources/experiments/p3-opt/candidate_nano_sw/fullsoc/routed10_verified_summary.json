@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-routed10-1000-record-uart-check",
+  "status": "PASS",
+  "is_routed_gate": true,
+  "console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/fullsoc/routed10_trace_1000.log",
+  "console_sha256": "0d563ff93a9aa863e55c99f32ca5347c5d41dde1548c3ac18f3dad83f0f563b3",
+  "netlist": "boundary-10/6_final.v",
+  "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
+  "records_seen": 1000,
+  "record_mismatches": 0,
+  "mismatch_examples": [],
+  "cpu_complete": true,
+  "native_complete": true,
+  "nano_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_actual": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_match": true,
+  "per_case_records": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/cpu_records_routed_candidate.jsonl",
+  "note": "Cycle-accurate routed gate-netlist replay on boundary-10/6_final.v with functional sky130 cell models; final physical signoff (hold/antenna/PSM/6_final.sdc) remains separately tracked.",
+  "watcher_summary": {
+    "status": "DONE",
+    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
+    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
+    "sim_cell_library": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/sky130_clean_lib.v",
+    "records": 1000,
+    "tokens": 11,
+    "operators": 3,
+    "mismatch_lines": 0,
+    "run_tail": [
+      "PROGRESS 132000000 checked=132000000 mismatches=0",
+      "PROGRESS 133000000 checked=133000000 mismatches=0",
+      "PROGRESS 134000000 checked=134000000 mismatches=0",
+      "complete at cycle 134101816 checked=134101816 mismatches=0",
+      "DONE checked=134101816 mismatches=0 first=-1 cpu=1 native=1",
+      "WALL 122632.94 CPU 122573.38 RSS 90656"
+    ],
+    "log_sha256": "0d563ff93a9aa863e55c99f32ca5347c5d41dde1548c3ac18f3dad83f0f563b3"
+  }
+}

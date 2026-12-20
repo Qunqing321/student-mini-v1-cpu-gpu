@@ -1,0 +1,84 @@
+﻿PASS fullchip STA status: GPU_FULLCHIP_SIGNOFF_PASS
+PASS fullchip STA setup WNS: setup 0.02 TNS 0.0
+PASS fullchip STA hold WNS: hold 0.055 TNS 0.0
+PASS fullchip STA binding count: 24 bindings
+PASS STA report worst setup slack +0.020
+PASS STA report worst hold slack +0.055
+PASS STA report setup critical endpoint
+PASS STA report hold critical path
+PASS official gate program undriven nets 0: 0
+PASS official gate program inventory
+PASS gatesim_fast2 canonical 33/33 validation: validated=33 failures={}
+PASS gatesim_fast2 canonical 33/33 validation engine SHA-256
+PASS gatesim_fast3 canonical 33/33 validation: validated=33 failures={}
+PASS gatesim_fast3 canonical 33/33 validation engine SHA-256
+PASS full replay all_exact: errors=0
+PASS full replay 2000/2000 exact: exact=2000/2000
+PASS full replay zero mismatches/races
+PASS full replay cycles/checked
+PASS full replay source trace checks
+PASS full replay engine SHA-256
+PASS Nano gate all_exact
+PASS Nano gate 12/12 exact
+PASS Nano gate cycles/checked
+PASS Nano gate tokens match RTL 12/12
+PASS Nano gate engine SHA-256
+PASS power30 candidate average block power
+PASS power30 candidate total block energy
+PASS fullchip power all_exact
+PASS fullchip candidate 30 avg power: 1005.4376863185774
+PASS fullchip candidate 30 total energy
+PASS fullchip blocks/top split
+PASS paired3 fullchip power/energy deltas
+PASS top unannotated pins all antenna diodes
+PASS power handcalc official clock cap total
+PASS power handcalc hand wire switching
+PASS power handcalc OpenROAD clock breakdown
+PASS power handcalc ratio/effective cap
+PASS power handcalc labels official view
+PASS cost tradeoff has 5 options: ['final_candidate', 'q22_only', 'route_only', 'runtime_inline', 'scale_only']
+PASS cost tradeoff 52-record subset
+PASS cost tradeoff final geomean speedup
+PASS cost tradeoff area 0 for all
+PASS cleanroom bootstrap pinned commits/versions
+PASS cleanroom manifests present
+PASS q2 logical-effort handcalc stages/totals: stages=24 sta=4.755 est=4.1833892360164615
+PASS q2 logical-effort table complete cells
+PASS q2 Elmore net43212 vs OpenSTA +0.30%: hand=73.82019625160217 sta=73.599999999999 err%=0.2991796896782306
+PASS format/config scale-exponent prediction verified
+PASS format/config route-zero and split predictions verified
+PASS q22-only ablation P3 positive / P1 P2 near noise
+PASS new-format RTL experiment complete and bit-exact
+PASS new-format q22 non-power-of-two prediction verified
+PASS new-format non-pow2 gate scale and P1/P2 scale predictions verified
+PASS C2 bottleneck closure totals/predictions
+PASS q2 OpenSTA endpoint fields report present
+PASS evidence.json official section present
+PASS evidence.json all official all_exact
+PASS evidence.json status post-route 1000 PASS
+PASS evidence.json status Nano gate PASS
+PASS evidence.json holds only historical note
+PASS evidence.json open-question gate replay all_exact
+PASS gate_power_evidence official section and historical holds
+PASS open question root5 complete: complete=True output_complete=True rc=-11
+PASS open question root5 tokens: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+PASS open question root5 non-empty decoded text: 我无法获知实时天气。
+PASS open question root5 teardown disclosed if signal
+PASS open question root5 log/image hashes
+PASS open question tomorrow_weather complete: complete=True output_complete=True rc=-11
+PASS open question tomorrow_weather tokens: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+PASS open question tomorrow_weather non-empty decoded text: 我无法获知实时天气。
+PASS open question tomorrow_weather teardown disclosed if signal
+PASS open question tomorrow_weather log/image hashes
+PASS open-question post-route gate replay all exact: {'root5': (True, 10548674, 10548666), 'tomorrow_weather': (True, 13361364, 13361356)}
+PASS open-question gate replay record root5
+PASS open-question gate replay record tomorrow_weather
+PASS GPU_REPORT.md contains current official numbers: missing=[]
+PASS GPU_REPORT.md no stale 1,344-parameter typo
+PASS SIGNOFF.md contains current official numbers: missing=[]
+PASS SIGNOFF.md no stale 1,344-parameter typo
+PASS SIGNOFF.md no current HOLD section
+PASS STATUS.md contains current official numbers: missing=[]
+PASS STATUS.md no stale 1,344-parameter typo
+PASS STATUS.md no current HOLD section
+{"checks": 83, "errors": [], "ok": true}

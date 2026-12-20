@@ -1,0 +1,21 @@
+Clean-room full-chain run metadata (item 4, 2026-12-20)
+=======================================================
+Raw log: reproduce_latest_cleanroom_full_20261220.log
+Raw log bytes: 1187465
+Raw log SHA-256: 759d26d94bb4a6ef1d4762af5b0c419d45109daba9ea0c1b6703f6bf188488c7
+
+Host environment:
+- WSL2 Ubuntu 24.04 (kernel 6.18.58.1-microsoft-standard-WSL2), x86_64
+- Clean repository snapshot copied excluding .git to:
+  /home/qunqing/cleanroom_item4_repo_20261220
+- Fresh empty HOME: /home/qunqing/cleanroom_item4_home_20261220
+- Fresh empty TMPDIR: /home/qunqing/cleanroom_item4_tmp_20261220
+- Minimal env: env -i HOME=... PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TMPDIR=... LANG=C.UTF-8 LC_ALL=C.UTF-8
+- CPU base tools python3/gcc present; pinned EDA tools (ORFS/OpenROAD/OpenSTA/Yosys/OpenRAM/PDK/Vortex) pre-provisioned at the documented paths and verified by cleanroom_bootstrap.sh check (not re-downloaded in this run)
+- Command (cwd = clean snapshot): bash reproduce_latest.sh --full
+- Wrapper captured exit code: EXIT=0
+
+Key results in raw log:
+- CPU one-click reproduction: verify_candidate_numbers.py 44/44 checks passed; C.1 host experiment PASS; q06 RTL replay byte-identical (225323 bytes, SHA-256 0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263); line 193 ALL CHECKS PASSED (one-click CPU reproduction).
+- GPU staged verification: files_checked 11364, status PASS; 83/83 deliverable checks; line 2915 Official latency-2 GPU reproduction complete.; line 2918 ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).
+- Log size: 1,187,465 bytes (2,918 lines).

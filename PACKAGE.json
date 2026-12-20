@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "package_id": "student-mini-v1-cpu-gpu-final-package",
+  "generated_at": "2026-12-20",
+  "status": "INTEGRATED_LATEST_PROMOTE",
+  "course": {
+    "id": "cpu-gpu",
+    "name": "CPU + GPU",
+    "spec_route": "B",
+    "platforms": ["cpu", "gpu"],
+    "excluded_platforms": ["accelerator"]
+  },
+  "authoritative_documents": {
+    "entry": "README.md",
+    "report": "REPORT.md",
+    "release": "release.json",
+    "checklist_evidence": "checklist-evidence.json",
+    "manifest": "MANIFEST.sha256",
+    "verification": "verify_package.py"
+  },
+  "components": {
+    "baseline": {
+      "status": "SIX_BASELINES_PASS_EVIDENCE_PRESERVED",
+      "historical_descriptor": "history/baseline/release.json",
+      "historical_status": "PARTIAL_NOT_RELEASED",
+      "evidence_roots": ["data/", "physical/cpu/", "physical/gpu/", "power/"],
+      "baseline_release_checks": {
+        "cpu_p1": "PASS", "cpu_p2": "PASS", "cpu_p3": "PASS",
+        "gpu_p1": "PASS", "gpu_p2": "PASS", "gpu_p3": "PASS"
+      }
+    },
+    "cpu_candidate": {
+      "id": "cpu-p3-nano-sw",
+      "version": "v2final",
+      "status": "PROMOTE",
+      "path": "sources/experiments/p3-opt/candidate_nano_sw",
+      "release_entry": "sources/experiments/p3-opt/candidate_nano_sw/release-entry.json",
+      "results": "sources/experiments/p3-opt/candidate_nano_sw/results.json",
+      "version_binding": "sources/experiments/p3-opt/candidate_nano_sw/version_binding.json",
+      "report": "sources/experiments/p3-opt/candidate_nano_sw/report/candidate_nano_sw_report.md",
+      "supplementary_report": "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+      "packaged_physical_artifacts": {
+        "path": "physical/cpu-v2final",
+        "contents": "top and 25 banks: 6_final.v.gz, 6_final.spef.gz, 6_final.def.gz, 6_final.sdc",
+        "verified_bindings": 79,
+        "index": "physical/cpu-v2final/SHA256SUMS.json",
+        "not_packaged": "GDS (400,808,406 bytes) and ODB; SHA-256 recorded in candidate physical JSON files"
+      },
+      "headline": {
+        "rtl_records": "1000/1000",
+        "a2_four_place_each": "1000/1000",
+        "d1_per_case_geomean_speedup": 1.2768813003173476,
+        "d1_gain_percent": 27.68813003173476,
+        "aux_operator_mean_ratio_geomean": 1.2851,
+        "v2final_setup_ws_ns": 0.759638,
+        "v2final_hold_ws_ns": 0.254039,
+        "v2final_drc": 0,
+        "v2final_antenna": 0,
+        "nano_p3_full_session_established_reduction_percent": 24.25,
+        "nano_p3_full_session_same_session_reduction_percent": 21.09
+      }
+    },
+    "gpu_candidate": {
+      "id": "GPU-P3-A1-fast-rne-route-zero",
+      "version": "official-latency-2-2026-12-19",
+      "status": "PROMOTE",
+      "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3",
+      "release_entry": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/release-entry.json",
+      "results": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/results.json",
+      "version_binding": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/version_binding.json",
+      "report": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+      "headline": {
+        "rtl_records": "baseline 1000/1000; candidate 1000/1000",
+        "official_latency2_gate_replay": "2000/2000 exact",
+        "nano_rtl_and_gate": "12/12 exact each",
+        "d1_geomean_speedup": 1.2574100119615692,
+        "d1_gain_percent": 25.741001196156923,
+        "p3_geomean_speedup": 1.8626902170667043,
+        "aux_arithmetic_mean_speedup": 1.4032589035100003,
+        "fullchip_sta_setup_wns_ns": 0.02,
+        "fullchip_sta_hold_wns_ns": 0.055,
+        "drc": 0,
+        "antenna": 0,
+        "nano_rtl_geomean_speedup": 1.3968249843113167,
+        "fullchip_power_30_avg_mw": 1005.4376863185774,
+        "fullchip_energy_30_total_mj": 30.64838237472062,
+        "paired3_power_delta_percent": 0.029433251404253902,
+        "paired3_total_energy_delta_percent": -24.498299554103475
+      },
+      "offline_bundle": {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/parts",
+        "parts": 9,
+        "archive_bytes": 759102796,
+        "archive_sha256": "a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166"
+      }
+    }
+  },
+  "checklist_map": {
+    "report": "REPORT.md",
+    "machine_readable": "checklist-evidence.json",
+    "rows": 48,
+    "max_score": 100,
+    "known_disclosed_deductions": [
+      {"id": "A3.2", "platform": "cpu", "max": 1, "actual": 0, "reason": "sqrt5 weather-template off-topic answer disclosed"},
+      {"id": "A3.2", "platform": "gpu", "max": 1, "actual": 0, "reason": "root5 weather-template off-topic answer disclosed"}
+    ]
+  },
+  "disclosures": [
+    "A3.2 CPU and GPU open-question sqrt5/root5 return a weather template (off-topic); disclosed, not claimed as reasonable.",
+    "B2.1/D.4 original main optimization has no separate timestamped pre-change prediction/primary-metric file; genuine committed-before-run prospective experiments supplied without backdating.",
+    "CPU D.1 headline per-record geomean 1.276881x (+27.69%); 1.2851x is auxiliary operator-mean-ratio geomean.",
+    "GPU D.1 headline per-record geomean 1.257410x (+25.74%); 1.403259x arithmetic mean is secondary; official latency-2 supersedes latency-3.",
+    "CPU v2final GDS/ODB not packaged; SHA-256 recorded. v2final netlist/SPEF/DEF/SDC packaged in physical/cpu-v2final.",
+    "GPU power excludes uncharacterized OpenRAM SRAM internal_power; scope q0..q3 blocks + top/glue, 30 candidate + 3 paired workloads.",
+    "Historical baseline root documents archived under history/baseline/; old latency-3/v1canonical/HISTORY sections are not current results."
+  ],
+  "verification": {
+    "commands": [
+      "python verify_package.py",
+      "python verify_release.py",
+      "python physical/cpu-v2final/verify_v2final_artifacts.py",
+      "python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_all.py",
+      "python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candidate_numbers.py",
+      "python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py",
+      "python sources/experiments/gpu-p3-opt/candidate_gpu_p3/verify_staging.py",
+      "python sources/experiments/gpu-p3-opt/candidate_gpu_p3/scripts/verify_gpu_deliverables_staged.py",
+      "GPU_FULL_CHAIN=0 bash reproduce_latest.sh"
+    ]
+  }
+}

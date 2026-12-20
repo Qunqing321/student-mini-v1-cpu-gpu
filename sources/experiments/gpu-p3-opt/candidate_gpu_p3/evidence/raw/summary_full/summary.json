@@ -1,0 +1,114 @@
+{
+  "baseline_records": 1000,
+  "candidate_records": 1000,
+  "joined": 1000,
+  "verify": {
+    "baseline_pass": 1000,
+    "candidate_pass": 1000,
+    "baseline_fail": [],
+    "candidate_fail": []
+  },
+  "per_operator": {
+    "p1": {
+      "n": 330,
+      "geomean_ratio": 1.0251303875321387,
+      "gain_percent": 2.51303875321387,
+      "geomean_ratio_ok": 1.0302853723132621,
+      "gain_percent_ok": 3.0285372313262116,
+      "geomean_instr_ratio": 1.0249261099235036,
+      "geomean_instr_gain_percent": 2.4926109923503637,
+      "total_baseline_cycles": 33787103,
+      "total_candidate_cycles": 32806772,
+      "total_cycle_ratio": 1.0298819707101936,
+      "max_slowdown_percent": 0.20896898821729515,
+      "min_speedup": 0.9979146678153943,
+      "max_speedup": 1.059520681375436,
+      "regressions_over_5_percent": 0
+    },
+    "p2": {
+      "n": 340,
+      "geomean_ratio": 1.0469399283317395,
+      "gain_percent": 4.693992833173954,
+      "geomean_ratio_ok": 1.0600651694498342,
+      "gain_percent_ok": 6.00651694498342,
+      "geomean_instr_ratio": 1.047667117258074,
+      "geomean_instr_gain_percent": 4.766711725807404,
+      "total_baseline_cycles": 40234833,
+      "total_candidate_cycles": 37999018,
+      "total_cycle_ratio": 1.0588387573594664,
+      "max_slowdown_percent": 0.6609062843760061,
+      "min_speedup": 0.9934343300813439,
+      "max_speedup": 1.1043822154755722,
+      "regressions_over_5_percent": 0
+    },
+    "p3": {
+      "n": 330,
+      "geomean_ratio": 1.8626902170667043,
+      "gain_percent": 86.26902170667043,
+      "geomean_ratio_ok": 2.2680099880133495,
+      "gain_percent_ok": 126.80099880133496,
+      "geomean_instr_ratio": 1.938089154097178,
+      "geomean_instr_gain_percent": 93.80891540971781,
+      "total_baseline_cycles": 90352037,
+      "total_candidate_cycles": 42409320,
+      "total_cycle_ratio": 2.1304759661319728,
+      "max_slowdown_percent": -0.6328860404566372,
+      "min_speedup": 1.006369169992341,
+      "max_speedup": 12.057577268195415,
+      "regressions_over_5_percent": 0
+    },
+    "all": {
+      "n": 1000,
+      "geomean_ratio": 1.2574100119615692,
+      "gain_percent": 25.741001196156923,
+      "geomean_ratio_ok": 1.3439969034503392,
+      "gain_percent_ok": 34.39969034503392,
+      "geomean_instr_ratio": 1.2742006083941,
+      "geomean_instr_gain_percent": 27.42006083941,
+      "total_baseline_cycles": 164373973,
+      "total_candidate_cycles": 113215110,
+      "total_cycle_ratio": 1.451873102450724,
+      "max_slowdown_percent": 0.6609062843760061,
+      "min_speedup": 0.9934343300813439,
+      "max_speedup": 12.057577268195415,
+      "regressions_over_5_percent": 0
+    }
+  },
+  "per_category": {
+    "basic_01_12": {
+      "n": 360,
+      "geomean_ratio": 1.3237733445923237,
+      "gain_percent": 32.377334459232365,
+      "baseline_pass": 360,
+      "candidate_pass": 360
+    },
+    "numeric_13_24": {
+      "n": 360,
+      "geomean_ratio": 1.3234006744074183,
+      "gain_percent": 32.34006744074183,
+      "baseline_pass": 360,
+      "candidate_pass": 360
+    },
+    "layout_illegal_25_30": {
+      "n": 180,
+      "geomean_ratio": 1.0060876647015493,
+      "gain_percent": 0.6087664701549311,
+      "baseline_pass": 180,
+      "candidate_pass": 180
+    },
+    "protocol_31_plus": {
+      "n": 100,
+      "geomean_ratio": 1.298394645812403,
+      "gain_percent": 29.839464581240293,
+      "baseline_pass": 100,
+      "candidate_pass": 100
+    }
+  },
+  "regressions_over_5_percent": [],
+  "geometric_mean_speedup": 1.2574100119615692,
+  "arithmetic_mean_speedup": 1.4032589035100003,
+  "speedup_metric_note": "geometric_mean_speedup 1.257410 is the checklist D.1 geometric mean of per-record ratios (+25.74%); arithmetic_mean_speedup 1.403259 is the secondary arithmetic mean of per-record ratios.",
+  "max_slowdown_percent": 0.6609062843760061,
+  "min_speedup": 0.9934343300813439,
+  "max_speedup": 12.057577268195415
+}

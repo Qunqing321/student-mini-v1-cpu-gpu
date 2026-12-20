@@ -1,0 +1,45 @@
+﻿PASS release status PROMOTE PROMOTE
+PASS release gates all true 
+PASS promotion PROMOTE 
+PASS results PROMOTE and CPU score 10 
+PASS RTL records 1000/1000 
+PASS Nano 12/12 
+PASS Nano record checks 12000, 0 mismatch 
+PASS operator geomean 1.2851 
+PASS candidate RTL per-case geo 1.2769 1.2768813003173476
+PASS Nano E2E reduction 24.25 
+PASS v2 BIOS/sim_rom hashes 
+PASS baseline 12558 / candidate 12428 / headroom 372 
+PASS v2final top netlist sha bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15
+PASS v2final top GDS sha/bytes 
+PASS v2final top timing/DRC/antenna/PSM 
+PASS v2final bank phys 25/25 DRC/antenna 0 
+PASS bank functional sweep 12800 words 0 mismatch 
+PASS GDS bank frame audit PASS 25 populated/placed 
+PASS v2final closure manifest PASS and hashes 
+PASS routed weather summary PASS 1000/0 tokens 
+PASS routed weather packaged console sha matches 
+PASS routed q12 12/12 12000 records 0 mismatch 
+PASS A2 four places PASS 
+PASS routed_gate block PASS 
+PASS D5 v2final power 30-record PASS 
+PASS D5 records bound to v2final top netlist/spef 
+PASS D5 summary matches results/d5/release 
+PASS D5 annotation and output mismatches 
+PASS D5 constraints within promotion limits 
+PASS D5 area consistency 
+PASS v2 rebind manifest PASS 
+PASS candidate RTL records from v2 q00 console 
+PASS mapped5_fixed mapped gate replay PASS 134101816 cycles/1000 records 
+PASS old fullsoc correction retained 
+PASS routed cycle disclosure matches records 
+PASS final status historical markers consistent 
+PASS version_binding d5 hash current 
+PASS evidence_index binds routed disclosure and current d5 
+PASS C1 host format/config experiment matches current sources 
+PASS A3 sqrt5 routed-gate replay verified (when present) 
+PASS A3 sqrt5 v2 RTL open-question log verified 
+PASS B1 v2final handcalc matches packaged v2final report 
+PASS C2 pre-registered fused-u2 RTL experiment verified 
+PASS one-click replay assets match ASSETS.json 
+summary: 44/44 checks passed

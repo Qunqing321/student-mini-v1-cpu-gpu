@@ -1,0 +1,31 @@
+{
+  "source": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/newroute_power.rpt",
+  "constraint": {
+    "clock_ns": 1000.0,
+    "frequency_hz": 1000000.0,
+    "corner": "sky130hd tt 25C 1.8V",
+    "voltage_v": 1.8,
+    "mode": "vectorless"
+  },
+  "reported_power_mw": {
+    "total": 18.2,
+    "sequential": 9.99,
+    "combinational": 0.123,
+    "clock": 8.08,
+    "macro": 0.0
+  },
+  "reported_power_w": {
+    "total": 0.0182,
+    "sequential": 0.00999,
+    "combinational": 0.000123,
+    "clock": 0.00808,
+    "macro": 0.0
+  },
+  "spef_total_cap_pf": 14093.621947392023,
+  "alpha_cv2f_full_cap_mw_per_alpha": 45.663335,
+  "alpha_for_reported_total_if_uniform": 0.398569,
+  "alpha_0p1_estimate_mw": 4.5663,
+  "note": "vectorless report_power summary; macro internal power 0/not modeled; not a 30-seed workload SAIF measurement; alpha sensitivity uses total SPEF cap as a uniform upper-bound style check.",
+  "historical_only": true,
+  "historical_note": "Pre-v2final historical working status/measurement; superseded by 2026-12-18 v2final closure (PROMOTE: v2final top/25 bank signoff, routed-gate weather 1000/1000 + q00..q11 12/12 PASS, D.3 v2 and D.5 v2final power PASS). See candidate_nano_sw_report.md."
+}

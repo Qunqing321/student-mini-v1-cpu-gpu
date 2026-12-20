@@ -1,0 +1,21 @@
+VORTEX_BUILD := /mnt/d/student-mini-v1-gpu-resign/inputs/sources/build/student-mini/gpu-platform-rtl/bab05b8d5d89bc7f2799d4a9a6d29a3c4fc0c233e86a7fbab13aa0faa6cfc21f/vortex-build
+include $(VORTEX_BUILD)/config.mk
+ROOT_DIR := $(VORTEX_BUILD)
+VORTEX_RT_SRC := $(VORTEX_BUILD)/sw/runtime
+VORTEX_RT_LIB := $(VORTEX_BUILD)/sw/runtime
+VORTEX_KN_PATH := $(CURDIR)/kernel_compat
+PROJECT := student_mini
+SRCS := $(CURDIR)/student_mini.cu
+HIPCC := $(TOOLDIR)/chipstar/bin/cucc
+CONFIGS := -DVX_CFG_FPU_TYPE=STD -DVX_CFG_NUM_CORES=1 -DVX_CFG_NUM_WARPS=2 -DVX_CFG_NUM_THREADS=4
+HIPCC_FLAGS += -DCOURSE_PROMOTION_GPU_FAST_SCALE=1 -DCOURSE_PROMOTION_P3_ROUTE_ZERO=1 -DCOURSE_PROMOTION_CANDIDATE_ID=\"B2_PREREG_SCALE_ROUTE_20261220\" -O2 -ffp-contract=off -fno-builtin -fno-builtin-abs -fno-builtin-labs
+VX_CFLAGS += -O2 -ffp-contract=off -I$(VORTEX_BUILD)/sw
+VX_LDFLAGS += $(CURDIR)/device_compat.o
+include $(VORTEX_HOME)/tests/hip/common.mk
+device_compat.o: device_compat.cc
+	$(RISCV_TOOLCHAIN_PATH)/bin/$(RISCV_PREFIX)-g++ -march=rv32imaf -mabi=ilp32f -O2 -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -c $< -o $@
+$(CURDIR)/kernel_compat/libvortex2.a: $(VORTEX_BUILD)/sw/kernel/libvortex2.a device_compat.o
+	mkdir -p $(CURDIR)/kernel_compat
+	cp $< $@
+	$(RISCV_TOOLCHAIN_PATH)/bin/$(RISCV_PREFIX)-gcc-ar rcs $@ device_compat.o
+$(PROJECT): device_compat.o

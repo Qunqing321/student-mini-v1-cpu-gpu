@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-nano-next-revision-prospective-preregistration",
+  "status": "PREREGISTERED_AWAITING_REVALIDATION",
+  "created_local_date": "2026-12-20",
+  "candidate": "GPU-P3-A1-fast-rne-route-zero (official latency-2 final views)",
+  "base_commit": "53dfbab913d253853584e0816e3585730d799665",
+  "change_scope": "docs/evidence-only revision after base_commit: GPU report/README/SIGNOFF/STATUS path and encoding cleanup, GPU B3.1 equation display clarification, and prospective preregistration/chronology records; GPU source/defines/frozen inputs and official latency-2 final submitted views are unchanged.",
+  "no_backdating_disclosure": "This file is a new prospective record created on 2026-12-20. It does not backdate or replace the missing standalone pre-build prediction/primary-metric record of the 2026-12-15 main change; those historical disclosures remain in B2_PREDICTION_CHRONOLOGY.md and D4_PRIMARY_METRIC.md. First-add commit time is recorded by git.",
+  "primary_metric": {
+    "name": "P3 full session E2E hardware cycles",
+    "field": "full_session_cycles",
+    "definition": "Cycles from session start through generation of the last output token on the frozen Nano input image, using the pinned RTL or post-route gate replay boundary; wall-clock and SimX functional cycles are not primary metrics."
+  },
+  "comparison_conditions": {
+    "simulator": "pinned official latency-2 RTL board (gatesim_fast3 for gate replay validation)",
+    "input_images": "frozen Nano q00..q11 images; per-question input_sha256/input_image_sha256 recorded in nano_verified_summary.json",
+    "official_final_views": "unchanged official latency-2 top + q0..q3 final routed views bound by SHA-256 in version_binding.json",
+    "clock_boundary": "same 10 ns clock, reset and counter boundary for baseline and candidate",
+    "nano_model": "NanoChat 11,344 frozen parameters, training_seed=1, deterministic inference (seed=null per run)",
+    "correctness_precondition": "12/12 frozen Nano sessions token-exact on RTL and post-route gate replay; any bit/token mismatch fails before speed scoring"
+  },
+  "prediction_formula": {
+    "expected_change_to_cycles": 0,
+    "formula": "For a docs/evidence-only revision, candidate_full_session_cycles(revision) = candidate_full_session_cycles(base) * (1 + 0) and 12-question totals equal current frozen RTL/gate values because device source, defines, inputs and bound final views are byte-identical.",
+    "tolerance_note": "Deterministic RTL/gate replay should match exactly; a +/-0.1% numerical guard is allowed only for logging/rounding, not for changed defines or views."
+  },
+  "predicted_metrics_cycles": {
+    "q00_primary_p3_full_session": {
+      "baseline": 6671159,
+      "candidate": 4754659,
+      "predicted_range": [4750221, 4759097],
+      "expected_speedup": 1.4031,
+      "expected_reduction_percent": 40.31
+    },
+    "q00_p1_first_token": {
+      "baseline": 3652275,
+      "candidate": 2423879,
+      "predicted_range": [2421341, 2426417],
+      "expected_speedup": 1.5068,
+      "expected_reduction_percent": 50.68
+    },
+    "q00_p2_per_token_decode": {
+      "baseline": 970739.3,
+      "candidate": 741613.7,
+      "predicted_range": [740872.1, 742355.3],
+      "expected_speedup": 1.3090,
+      "expected_reduction_percent": 30.90
+    },
+    "twelve_questions_rtl_total_cycles": {
+      "baseline": 132751799,
+      "candidate": 95244669,
+      "predicted_range": [95149424, 95347414],
+      "expected_geomean_speedup": 1.396825,
+      "expected_gain_percent": 39.68
+    },
+    "twelve_questions_postroute_gate_total_cycles_expected": {
+      "value": 95290216,
+      "expected_exact_questions": 12
+    }
+  },
+  "predicted_correctness": {
+    "frozen_sessions_token_exact": "12/12",
+    "postroute_gate_exact_questions": 12,
+    "gate_mismatched_cycles": 0,
+    "gate_races": 0,
+    "open_questions": {
+      "root5_tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+      "root5_a3_2_expected_score": 0,
+      "tomorrow_weather_tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+    }
+  },
+  "result_recording": {
+    "result_files_expected": [
+      "evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+      "D4_PRIMARY_METRIC.md",
+      "report/GPU_REPORT.md"
+    ],
+    "run_time_utc": null,
+    "run_status": "NOT_RUN_YET",
+    "rule": "Before committing any future revalidation result for this revision, record its UTC run time and result commit; verify_preregistration_chronology.py must show this prereg first-add commit time earlier than the result commit."
+  },
+  "future_code_change_requirements": {
+    "required_fields": [
+      "change_id",
+      "base_commit",
+      "change_description",
+      "prediction_formula",
+      "primary_metric (P3 full session)",
+      "three_times (first token, per-token, full session)",
+      "predicted_cycles_and_tolerance",
+      "comparison_conditions",
+      "correctness_predicate"
+    ],
+    "rule": "Any future GPU Nano code/define change must add a new committed preregistration file under evidence/b2_preregistration/ with concrete formula and numeric predictions before its first build/run, and record commit SHA and UTC run time."
+  }
+}

@@ -1,0 +1,13 @@
+--- original D:/student-mini-v1-cpu-gpu-build/nanosw-fullsoc/mapped5_merged.v
++++ diagnostic E:/sram_routed_trace_replay/mapped5_fixed.v (LF-normalized)
+--- SHA256 4f4885dc442c6ac2da5747abc8bc7391d21c4979cd38bc90f83fdd664e3086c1
++++ SHA256 e33c586fbeb3cf64d12db4596d0a0943efd5dff2376a81f5dd9e0dfc483e7e50
+@@ line 5243 @@
+-assign \sram_wrap.wdata  = build_soc_coursesimsoc_ram_we[0] ? { 24'h000000, \boundary_litex_wishbone_csr_bridge.wb_dat_w_i [7:0] } : 32'hxxxxxxxx;
++assign \sram_wrap.wdata  = build_soc_coursesimsoc_coursesimsoc_ram_bus_dat_w;
+@@ line 10485 @@
+-.read_address(sram_adr0[9:0]),
++.read_address(build_soc_coursesimsoc_coursesimsoc_ram_bus_adr[9:0]),
+@@ line 10494 @@
+-.read_address(sram_adr0[9:0]),
++.read_address(build_soc_coursesimsoc_coursesimsoc_ram_bus_adr[9:0]),

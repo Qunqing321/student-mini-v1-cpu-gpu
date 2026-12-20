@@ -1,0 +1,16 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+ITERMS it1Q=_a8b797e93e560000_p_odb__dbITerm it1A=_b0f281073f560000_p_odb__dbITerm it2X=_08f381073f560000_p_odb__dbITerm it2D=_e89098e93e560000_p_odb__dbITerm
+NET boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read\[1\]
+  TERM hold1970/A
+  TERM boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read\[1\]$_DFFE_PP_/Q
+  OK wire=_e81827513f560000_p_odb__dbWire
+ENCODE1=1
+NET net1969
+  TERM boundary_VexRiscv.dataCache_1.stageB_dataMux\[1\]$_DFFE_PN_/D
+  TERM hold1970/X
+  OK wire=_a84ef1573f560000_p_odb__dbWire
+ENCODE2=1
+WRITE_DONE

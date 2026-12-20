@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "cpu-nano-prospective-preregistration-chronology",
+  "created_local_date": "2026-12-20",
+  "purpose": "Record first-add commit SHA/time for prospective CPU Nano preregistrations and the verification run time; does not backdate historical records.",
+  "preregistrations": [
+    {
+      "path": "report/measurements/primary_metric_prospective_20261220.md",
+      "sha256": "c424afad047a6020628976dc1c507c1edbfa5b0eb275d3bb53b4fdff01874ac0",
+      "scope": "future CPU Nano rebuild/revalidation primary-metric selection",
+      "first_commit_sha": "53dfbab913d253853584e0816e3585730d799665",
+      "first_commit_time": "2026-12-20T12:28:06+08:00",
+      "result_run_time_utc": null,
+      "status": "ACTIVE"
+    },
+    {
+      "path": "report/measurements/next_revision_prereg_20261220.md",
+      "sha256": "a37322e334b56d6495dcb37d304808fd96b57e6b8cb6c2a6648a1d120244dfdd",
+      "scope": "docs/evidence-only next revision revalidation prediction (CPU Nano primary metric + three times)",
+      "first_commit_sha": "100b7c33463a7070055d18c14aec57f1850fa35b",
+      "first_commit_time": "2026-12-20T12:40:48+08:00",
+      "result_run_time_utc": null,
+      "status": "PREREGISTERED_AWAITING_REVALIDATION",
+      "json_path": "report/measurements/next_revision_prereg_20261220.json",
+      "json_sha256": "f449bc8a85e877343a844515660f44198699e8acd4a8214b286e6abac8c8fe4e"
+    }
+  ],
+  "future_change_rule": "Any future CPU Nano code/firmware/ROM change must commit a new preregistration (Markdown + JSON with formula and numeric predictions) under report/measurements/ before build/run, and record its commit SHA and UTC run time here.",
+  "verification": {
+    "command": "python3 sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py",
+    "run_at_utc": "2026-12-20T04:41:08Z",
+    "runtime_seconds": 1.033,
+    "result": "PASS",
+    "output_tail": "summary: PASS"
+  }
+}

@@ -1,0 +1,183 @@
+��bash : wsl: �~Km0R localhost T�tM�a��FO*g\�fP0R WSL0NAT !j_NIR WSL 
+@b(WMOn L�:1 W[&{: 1
++ bash -lc 'cd /mnt/d/student-mini-v1-cpu-gpu && SKIP_INSTALL=1 bash so ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (wsl: �~Km0R..._NIR WSL :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+N/ec localhost T�t0
+
+[setup] python=python3 gcc=gcc work=/tmp/cpu-oneclick.0B3kFY
+[1/5] verify packaged baseline + candidate evidence
+{
+  "release_status": "PARTIAL_NOT_RELEASED",
+  "record_status": {
+    "cpu": {
+      "PASS": 1000
+    },
+    "gpu": {
+      "PASS": 1000
+    }
+  },
+  "evidence": {
+    "files": 2572,
+    "aliases": 1145,
+    "power_bindings_checked": 480,
+    "power_bindings_without_packaged_view": 0,
+    "missing_at_packaging": [],
+    "omitted_files": 0,
+    "omitted_bytes": 0
+  },
+  "problems": [],
+  "problem_count": 0,
+  "course": "cpu-gpu",
+  "platforms": [
+    "cpu",
+    "gpu"
+  ],
+  "candidates": 24
+}
+PASS exists README.md
+PASS exists candidate_nano_sw_report.md
+PASS exists report_sections_b3_c.md
+PASS exists evidence_index.json
+PASS exists evidence_map.md
+PASS exists measurements/b1_handcalc.md
+PASS exists measurements/b1_logic_effort_vs_sta.csv
+PASS exists measurements/b1_elmore_vs_spef.csv
+PASS exists measurements/b1_power_alpha_cv2f_data.csv
+PASS exists measurements/routed10_b1_handcalc.md
+PASS exists measurements/routed10_b3_timing_equations.md
+PASS exists measurements/routed10_eco_status.md
+PASS exists measurements/routed10_hold_after.rpt
+PASS exists measurements/routed10_hold_eco.log
+PASS exists measurements/routed10_spef_stats.json
+PASS exists measurements/routed10_power_summary.json
+PASS exists measurements/routed10_logic_effort_vs_sta.csv
+PASS exists measurements/routed10_elmore_vs_spef.csv
+PASS exists measurements/b2_tradeoffs.md
+PASS exists measurements/b2_predictions.md
+PASS exists measurements/b2_prediction_new_experiment.md
+PASS exists measurements/b3_timing_equations.md
+PASS exists measurements/d3_ablation.md
+PASS exists measurements/d3_ablation_results.json
+PASS exists measurements/d3_ablation_results.csv
+PASS exists scripts/verify_candidate_numbers.py
+PASS exists scripts/reproduce_candidate_nano_sw.sh
+--- candidate numbers ---
+PASS release status PROMOTE PROMOTE
+PASS release gates all true 
+PASS promotion PROMOTE 
+PASS results PROMOTE and CPU score 10 
+PASS RTL records 1000/1000 
+PASS Nano 12/12 
+PASS Nano record checks 12000, 0 mismatch 
+PASS operator geomean 1.2851 
+PASS candidate RTL per-case geo 1.2769 1.2768813003173476
+PASS Nano E2E reduction 24.25 
+PASS v2 BIOS/sim_rom hashes 
+PASS baseline 12558 / candidate 12428 / headroom 372 
+PASS v2final top netlist sha bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15
+PASS v2final top GDS sha/bytes 
+PASS v2final top timing/DRC/antenna/PSM 
+PASS v2final bank phys 25/25 DRC/antenna 0 
+PASS bank functional sweep 12800 words 0 mismatch 
+PASS GDS bank frame audit PASS 25 populated/placed 
+PASS v2final closure manifest PASS and hashes 
+PASS routed weather summary PASS 1000/0 tokens 
+PASS routed weather packaged console sha matches 
+PASS routed q12 12/12 12000 records 0 mismatch 
+PASS A2 four places PASS 
+PASS routed_gate block PASS 
+PASS D5 v2final power 30-record PASS 
+PASS D5 records bound to v2final top netlist/spef 
+PASS D5 summary matches results/d5/release 
+PASS D5 annotation and output mismatches 
+PASS D5 constraints within promotion limits 
+PASS D5 area consistency 
+PASS v2 rebind manifest PASS 
+PASS candidate RTL records from v2 q00 console 
+PASS mapped5_fixed mapped gate replay PASS 134101816 cycles/1000 records 
+PASS old fullsoc correction retained 
+PASS routed cycle disclosure matches records 
+PASS final status historical markers consistent 
+PASS version_binding d5 hash current 
+PASS evidence_index binds routed disclosure and current d5 
+PASS C1 host format/config experiment matches current sources 
+PASS A3 sqrt5 v2 RTL open-question log verified 
+PASS B1 v2final handcalc matches packaged v2final report 
+PASS C2 pre-registered fused-u2 RTL experiment verified 
+PASS one-click replay assets match ASSETS.json 
+summary: 43/43 checks passed
+--- ablation results ---
+PASS ablation full_check (45167.45, 9530424)
+PASS ablation p3_only (52400.78, 10575856)
+PASS ablation nano_only (79956.12, 9218161)
+PASS ablation flags_off (58320.28, 13057905)
+PASS ablation baseline_flags_on (89366.72, 10911729)
+--- ablation correctness ---
+full_check records 1000 tokens 11
+p3_only records 1000 tokens 11
+nano_only records 1000 tokens 11
+flags_off records 1000 tokens 11
+baseline_flags_on records 1000 tokens 11
+p3_only vs full_check mismatched record payloads: 0 tokens equal: True
+nano_only vs full_check mismatched record payloads: 0 tokens equal: True
+flags_off vs full_check mismatched record payloads: 0 tokens equal: True
+baseline_flags_on vs full_check mismatched record payloads: 0 tokens equal: True
+--- evidence index ---
+index keys: ['build_artifacts', 'candidate', 'core_files', 'kind', 'referenced_hints', 'repo', 'report_workspace_files', 'schema_version']
+work files indexed: 308
+summary: PASS
+PASS release status PROMOTE PROMOTE
+PASS release gates all true 
+PASS promotion PROMOTE 
+PASS results PROMOTE and CPU score 10 
+PASS RTL records 1000/1000 
+PASS Nano 12/12 
+PASS Nano record checks 12000, 0 mismatch 
+PASS operator geomean 1.2851 
+PASS candidate RTL per-case geo 1.2769 1.2768813003173476
+PASS Nano E2E reduction 24.25 
+PASS v2 BIOS/sim_rom hashes 
+PASS baseline 12558 / candidate 12428 / headroom 372 
+PASS v2final top netlist sha bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15
+PASS v2final top GDS sha/bytes 
+PASS v2final top timing/DRC/antenna/PSM 
+PASS v2final bank phys 25/25 DRC/antenna 0 
+PASS bank functional sweep 12800 words 0 mismatch 
+PASS GDS bank frame audit PASS 25 populated/placed 
+PASS v2final closure manifest PASS and hashes 
+PASS routed weather summary PASS 1000/0 tokens 
+PASS routed weather packaged console sha matches 
+PASS routed q12 12/12 12000 records 0 mismatch 
+PASS A2 four places PASS 
+PASS routed_gate block PASS 
+PASS D5 v2final power 30-record PASS 
+PASS D5 records bound to v2final top netlist/spef 
+PASS D5 summary matches results/d5/release 
+PASS D5 annotation and output mismatches 
+PASS D5 constraints within promotion limits 
+PASS D5 area consistency 
+PASS v2 rebind manifest PASS 
+PASS candidate RTL records from v2 q00 console 
+PASS mapped5_fixed mapped gate replay PASS 134101816 cycles/1000 records 
+PASS old fullsoc correction retained 
+PASS routed cycle disclosure matches records 
+PASS final status historical markers consistent 
+PASS version_binding d5 hash current 
+PASS evidence_index binds routed disclosure and current d5 
+PASS C1 host format/config experiment matches current sources 
+PASS A3 sqrt5 v2 RTL open-question log verified 
+PASS B1 v2final handcalc matches packaged v2final report 
+PASS C2 pre-registered fused-u2 RTL experiment verified 
+PASS one-click replay assets match ASSETS.json 
+summary: 43/43 checks passed
+[2/5] rebuild and run C.1 host format/config experiment
+PASS C1 host experiment: baseline 1000/1000; bf16_trunc 543/3248; bf16_half_up 196/592; tie tests matched
+[3/5] verify pinned replay assets
+PASS replay asset SHA-256 manifest: 4 assets
+[4/5] replay v2final q06 weather (1000 records + Nano) on packaged RTL assets
+PASS q06 weather RTL replay byte-identical to packaged console: 225323 bytes 0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263
+[5/5] skipped A3 sqrt5 replay (pass --with-sqrt5 to run it too)
+ALL CHECKS PASSED (one-click CPU reproduction). Work dir: /tmp/cpu-oneclick.0B3kFY

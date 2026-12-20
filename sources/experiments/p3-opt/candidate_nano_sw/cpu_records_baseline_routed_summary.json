@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "baseline-cpu-routed-per-case-records",
+  "status": "PASS",
+  "source_log": "/mnt/d/student-mini-v1-cpu-gpu-build/baseline-gatesim/baseline-timing-live-sdram-ext/run.log",
+  "source_log_sha256": "c577d669fe483a3fcc25f08420eecca8a29d2494174fdbf95527b5d8891efd93",
+  "records": 1000,
+  "expected_records": 1000,
+  "record_mismatches": 0,
+  "mismatch_examples": [],
+  "tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "nano_expected": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "cpu_complete": true,
+  "native_complete": true,
+  "provenance": "physical/cpu/top/6_final.v.gz SHA 61fae782... + 25 delivered routed banks; validated live SDRAM model; see candidate/qa_response_results.json baseline section",
+  "note": "Baseline-routed place of A2; extracted from preserved baseline-timing-live-sdram-ext/run.log."
+}

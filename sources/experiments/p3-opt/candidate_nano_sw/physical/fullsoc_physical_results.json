@@ -2,6 +2,27 @@
   "schema_version": 1,
   "kind": "candidate-nanosw-full-soc-routed-physical-results",
   "status": "PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL",
+  "correction_2026_12_17": {
+    "file": "report/measurements/mapped5_fixed_gate_replay.md",
+    "summary": "fullsoc/mapped5_fixed_replay_summary.json",
+    "root_cause": "two ad-hoc sram_wrap wiring bugs in full_soc_banked5.v/mapped5_merged.v (truncated wdata; registered read address), not inherent synchronous SRAM macro failure",
+    "mapped_gate_full_replay": {
+      "status": "PASS",
+      "is_routed_gate": false,
+      "checked_cycles": 134101816,
+      "records_seen": 1000,
+      "record_mismatches": 0,
+      "nano_tokens_match": true,
+      "netlist_sha256": "e33c586fbeb3cf64d12db4596d0a0943efd5dff2376a81f5dd9e0dfc483e7e50",
+      "console_sha256": "0d563ff93a9aa863e55c99f32ca5347c5d41dde1548c3ac18f3dad83f0f563b3"
+    },
+    "canonical_nanosw_10ns_top": {
+      "top_final_sha256": "61fae7826ea8a187a77044acdb06fa795c14851279d8ad6025fdc05ecaeeb32a",
+      "routed_netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
+      "physical_status": "physical/top_physical_results.json PASS (setup +0.290046 ns, hold +0.202292 ns, DRC 0, antenna 0)",
+      "routed_gate_replay": "in progress; not yet PASS"
+    }
+  },
   "design": "cpu_student_mini_physical_top_asic",
   "flow_variant": "fullsoc",
   "constraint": {
@@ -58,13 +79,13 @@
     "observed_uart_bytes": 0,
     "cycles_simulated": 9000000,
     "gatesim_port_mismatches": "95851 of 100000 checked cycles at 100k (two-state gate netlist vs RTL trace)",
-    "root_cause": "The storage mapping is structural only. student_mini_cpu_sram_32x1024 is explicitly marked PROVISIONAL, whole_core_equivalence=false and physical_flow_ready=false in map_student_mini_cpu_storage.py. The CPU caches and register file read asynchronously in RTL, while the mapped OpenRAM macro registers dout1 on negedge clk1; the wrapper does not add the matching read pipeline, so the gate netlist does not boot and emits no UART.",
-    "consequence": "No routed or mapped gate netlist 1000-record UART log exists. The only 1000-record console is the RTL boundary replay (nanosw-boundary-ref-trace/console.log). The earlier gate_1000_results.json claim is corrected accordingly."
+    "root_cause": "CORRECTED 2026-12-17: the failure was caused by two ad-hoc wiring bugs in the provisional sram_wrap of full_soc_banked5.v/mapped5_merged.v, not by synchronous SRAM macros being inherently non-gate-functional: (1) sram_wrap.wdata truncated four 32-bit shifted values to the low byte; (2) both SRAM instances read from the already-registered sram_adr0[9:0], adding one extra cycle. See report/measurements/mapped5_fixed_gate_replay.md.",
+    "consequence": "The old fullsoc mapped/routed netlist remains FAIL and has no 1000-record UART log. However, after fixing only those two sram_wrap bugs, the corrected generic mapped netlist /mnt/e/sram_routed_trace_replay/mapped5_fixed.v passed the full 134,101,816-cycle trace with 1000/1000 STUDENT_CPU records, 0 mismatches and 11/11 weather Nano tokens exact (see fullsoc/mapped5_fixed_replay_summary.json). That is mapping-level gate evidence, not a routed signoff; the canonical 10 ns nanosw routed top replay is separate and still in progress."
   },
   "honesty": {
     "claimed_before": "gate 1000/1000 on a full-SoC mapped gate netlist",
     "actual_before": "RTL boundary replay; the gate netlist was not functionally replayed",
-    "claimed_now": "RTL 1000/1000 + 12/12 Nano; full-SoC SRAM physical route/GDS clean but not gate-functional; async-bank + flop-cache gate netlist boots but reproduces 10 BAD_LENGTH records (110-119); flop-cache global route OOMs at 29.8 GB (30 iterations) and gives a congested guide at 5 iterations; DRT rejects the guide; no routed 1000-record UART log."
+    "claimed_now": "RTL 1000/1000 + 12/12 Nano; old full-SoC routed object is not gate-functional and remains FAIL; correction (2026-12-17): its failure came from two ad-hoc sram_wrap wiring bugs (byte-truncated wdata and extra registered SRAM read address), not from synchronous SRAM macros inherently failing. The corrected generic mapped netlist passed the full 134,101,816-cycle trace with 1000/1000 records and 0 mismatches (mapping-level gate evidence). Canonical 10 ns nanosw routed top physical signoff is PASS, routed gate replay is still in progress; release stays HOLD."
   },
   "boundary_flopmap_attempt": {
     "status": "FAIL",
@@ -105,7 +126,7 @@
       "gpl_iterations": 2810,
       "note": "The flop-mapped cache/ROM read muxes create high-fanout local congestion; global placement does not converge."
     },
-    "consequence": "Neither the SRAM-mapped full SoC (read latency) nor the flop-mapped boundary (memory init + congestion) can produce a valid routed 1000-record UART log. A proper synchronous-memory RTL adaptation with explicit pipeline/init semantics and re-measured cycles is required."
+    "consequence": "The flop-mapped boundary attempt remains invalid (memory initialization loss + placement congestion). The SRAM-mapped fullsoc failure was later corrected as two ad-hoc sram_wrap wiring bugs, not a read-latency limitation; the corrected generic mapped netlist passed the full 134,101,816-cycle trace (fullsoc/mapped5_fixed_replay_summary.json), while the canonical 10 ns routed top replay is still in progress."
   },
   "boundary_banked_attempt": {
     "status": "FAIL",
@@ -175,5 +196,523 @@
     "verilator_peak_rss_gb": 22.55,
     "machine_memory_gb": 23,
     "note": "Verilator elaboration of the mapped 380k-cell netlist + 25 banks reaches 22.55 GB and thrashes/OOMs on the 23 GB machine. The generic boundary_banked flopmap builds in ~7 GB but runs at ~1.9k cycles/s (about 20 h for the full 134M-cycle trace). The trace-driven methodology is implemented; the mapped build needs a >=32 GB machine."
-  }
+  },
+  "routed10_attempt": {
+    "status": "ROUTED_GATE_REPLAY_IN_PROGRESS_AND_FINAL_SIGNOFF_OPEN",
+    "flow_variant": "boundary-10",
+    "die_um": [
+      10000,
+      10000
+    ],
+    "clock_ns": 1000.0,
+    "netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v",
+    "netlist_sha256": "c551967d4158a99c0e8bc4f5f1196a748f11b0f4a41313050b5166772fbb3966",
+    "stdcells": 483829,
+    "gds": {
+      "path": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.gds",
+      "bytes": 2161245606,
+      "sha256": "4cb82713243dc0d23b8fd891a80296003830d6faf2cbb851fc6e40ad8092e5c0"
+    },
+    "drc_errors": 0,
+    "antenna_violating_pins": 36768,
+    "sta": {
+      "setup_ws_ns": 344.74,
+      "hold_ws_ns": 0.0,
+      "hold_status": "VIOLATED",
+      "setup_report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/sta_setup.rpt",
+      "hold_report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/sta_hold.rpt"
+    },
+    "final_report": {
+      "status": "FAIL_PSM",
+      "error": "PSM-0069 Check connectivity failed on VDD",
+      "sdc_generated": false,
+      "psm_0038_unconnected_vdd_shapes_met4": 400,
+      "psm_0039_unconnected_bank_vdd_instances": 25,
+      "unconnected_bank_instances": [
+        "bank_00/VDD",
+        "bank_01/VDD",
+        "bank_02/VDD",
+        "bank_03/VDD",
+        "bank_04/VDD",
+        "bank_05/VDD",
+        "bank_06/VDD",
+        "bank_07/VDD",
+        "bank_08/VDD",
+        "bank_09/VDD",
+        "bank_10/VDD",
+        "bank_11/VDD",
+        "bank_12/VDD",
+        "bank_13/VDD",
+        "bank_14/VDD",
+        "bank_15/VDD",
+        "bank_16/VDD",
+        "bank_17/VDD",
+        "bank_18/VDD",
+        "bank_19/VDD",
+        "bank_20/VDD",
+        "bank_21/VDD",
+        "bank_22/VDD",
+        "bank_23/VDD",
+        "bank_24/VDD"
+      ]
+    },
+    "replay": {
+      "status": "IN_PROGRESS",
+      "log": "fullsoc/routed10_trace_1000.log",
+      "summary": "fullsoc/routed10_replay_summary.json",
+      "note": "not complete; do not claim routed gate 1000 PASS yet"
+    },
+    "evidence": "report/measurements/routed10_physical_status.md",
+    "vectorless_power": {
+      "report": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/newroute_power.rpt",
+      "clock_ns": 1000.0,
+      "corner": "sky130hd tt 25C 1.8V",
+      "total_mw": 18.2,
+      "sequential_mw": 9.99,
+      "clock_mw": 8.08,
+      "combinational_mw": 0.123,
+      "macro_mw": 0.0,
+      "note": "vectorless, not 30-seed workload SAIF; macro internal excluded/zero"
+    },
+    "b1_b3_handcalc": {
+      "status": "NEW_10X10_ROUTE_HANDCALC_AND_INDEPENDENT_STA_EVIDENCE",
+      "handcalc_md": "report/measurements/routed10_b1_handcalc.md",
+      "timing_equations_md": "report/measurements/routed10_b3_timing_equations.md",
+      "spef": {
+        "nets": 464318,
+        "total_cap_pf": 14093.621947392023,
+        "max_net_cap_pf": 11.5483,
+        "max_net": "boundary_VexRiscv.dBusWishbone_DAT_MOSI[17]"
+      },
+      "setup_slack_ns": 344.74,
+      "setup_status": "MET",
+      "hold_slack_ns": 0.0,
+      "hold_status": "VIOLATED",
+      "logic_effort": {
+        "tau_ns": 0.10466,
+        "nand2_1_pred_ns": 4.565,
+        "nand2_1_sta_arc_ns": 74.1,
+        "nand2_1_err_pct": -93.8,
+        "o21ai_0_pred_ns": 522.355,
+        "o21ai_0_sta_arc_ns": 452.82,
+        "o21ai_0_err_pct": 15.4,
+        "note": "STA condensed arcs include preceding wire+cell; model does not capture large-fanout slew/RC"
+      },
+      "elmore": {
+        "dat_w115_tree_ns": 20.899222,
+        "dat_w115_sta_net_ns": 35.01,
+        "dat_w115_err_pct": -40.3,
+        "mosi19_tree_ns": 20.374641,
+        "mosi19_naive_RsumCtot_over2_ns": 659.1521,
+        "mosi19_sinks": 2054
+      },
+      "vectorless_power": {
+        "already_in": "vectorless_power",
+        "total_mw": 18.2,
+        "clock_mw": 8.08,
+        "sequential_mw": 9.99,
+        "combinational_mw": 0.123,
+        "alpha_cv2f_mw_per_alpha": 45.6633
+      },
+      "nano_cv2f_note": "new route vectorless only; no 30-seed workload SAIF yet"
+    },
+    "eco_pre_research": {
+      "status": "HOLD_FIXED_IN_ODB_COPY_NOT_FINAL_SIGNOFF",
+      "evidence": "report/measurements/routed10_eco_status.md",
+      "hold_before": {
+        "data_arrival_ns": 6.85,
+        "data_required_ns": 6.85,
+        "slack_ns": 0.0,
+        "status": "VIOLATED"
+      },
+      "worst_endpoint_before": "boundary_VexRiscv.dataCache_1.stageB_dataMux[1]$_DFFE_PN_/D",
+      "repair_timing_hold": {
+        "attempts": 2,
+        "first_attempt": "stopped at ~13.9 GB RSS to protect background replay; no DB produced",
+        "second_attempt_completed": true,
+        "endpoints_with_hold_violations_before": 1,
+        "wns_before_ns": -0.001,
+        "tns_before_ns": -0.001,
+        "hold_buffers_inserted": 1,
+        "final_wns_ns": 0.078,
+        "final_tns_ns": 0.0,
+        "hold_after_slack_ns": 0.08,
+        "hold_after_status": "MET",
+        "hold_after_worst_startpoint": "boundary_VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[28]$_DFFE_PN_",
+        "hold_after_worst_endpoint": "boundary_VexRiscv.dataCache_1_io_cpu_writeBack_storeData[28]$_DFFE_PN_/D",
+        "output_odb": "/home/qunqing/routed10_eco/5_2_route_hold.odb",
+        "output_odb_bytes": 1455658341,
+        "output_odb_sha256": "966d622c9731fc9ea119cfe5e08a37eac6c8a67f3d129e2c1d211101fae2ef93",
+        "log_copy": "report/measurements/routed10_hold_eco.log",
+        "report_copy": "report/measurements/routed10_hold_after.rpt",
+        "note": "ECO copy only; detailed route, SPEF extraction, GDS, and 6_report not rerun; original 6_final still hold 0.00 VIOLATED; not final signoff"
+      },
+      "background_replay_unaffected": true,
+      "manual_route": {
+        "status": "ECO_COPY_FULL_ARTIFACTS_PRODUCED_STA_HOLD_MET_SIGNOFF_OPEN",
+        "odb": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/test_enc_full.odb",
+        "odb_bytes": 1458570371,
+        "odb_sha256": "710dffbc91041e15b43b39ca9472ac9ec0a249fb95964553693bb048224ee508",
+        "nets": [
+          "boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1]",
+          "net1969"
+        ],
+        "design_is_routed": true,
+        "extraction_sta_gds_complete": "extraction_and_sta_complete_gds_and_signoff_pending",
+        "script": "report/scripts/manual_route_routed10_eco.tcl",
+        "log": "report/measurements/routed10_manual_route.log",
+        "check_log": "report/measurements/routed10_manual_route_check.log",
+        "note": "wire geometry manually encoded via dbWireEncoder after incremental GRT; RCX/SPEF, post-route STA, DRC/antenna/PSM/6_final/GDS not completed; background replay untouched",
+        "extracted_spef": {
+          "path": "/mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/manual_6_final.spef",
+          "bytes_human": "836M",
+          "sha256": "944e00c3d7a0af130103baa2a8a2dc123b67d2935126b9482fd7e5432a8bc58e",
+          "nets": 464469,
+          "rsegs": 3760295,
+          "caps": 3760295,
+          "ccs": 6937204
+        },
+        "post_extraction_sta": {
+          "setup_slack_ns": 344.74,
+          "setup_status": "MET",
+          "hold_slack_ns": 0.08,
+          "hold_status": "MET",
+          "hold_worst_startpoint": "boundary_VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[28]$_DFFE_PN_",
+          "hold_worst_endpoint": "boundary_VexRiscv.dataCache_1_io_cpu_writeBack_storeData[28]$_DFFE_PN_/D",
+          "hold_report": "report/measurements/routed10_manual_hold.rpt",
+          "setup_report": "report/measurements/routed10_manual_setup.rpt",
+          "extraction_log": "report/measurements/routed10_manual_extract_sta.log"
+        },
+        "final_artifacts": {
+          "dir": "/mnt/e/routed10_eco_final",
+          "odb_fill": "6_1_fill_eco.odb",
+          "def": {
+            "file": "6_final_eco.def",
+            "bytes": 2225730528,
+            "sha256": "944914110C5E05C479504E75546185047BFFF0741710C4A38763F698DA2B59D3"
+          },
+          "verilog": {
+            "file": "6_final_eco.v",
+            "bytes": 100267951,
+            "sha256": "9C3AF930D3BA55CCDF6F9560F468EB77A672D84616E17912B5FD35ADAB2C98DB"
+          },
+          "sdc": {
+            "file": "6_final_eco.sdc",
+            "bytes": 39745
+          },
+          "spef": {
+            "file": "6_final_eco.spef",
+            "bytes": 875716426,
+            "sha256": "944E00C3D7A0AF130103BAA2A8A2DC123B67D2935126B9482FD7E5432A8BC58E"
+          },
+          "gds": {
+            "file": "6_final_eco.gds",
+            "bytes": 2161245960,
+            "sha256": "583CCDAF15149FF3AA1321F68AD7DDBFDFA58C1D7ED6D02849010407293E5C33"
+          },
+          "filler_instances": 10354237,
+          "fill_cell_note": "one fewer filler than original because hold1970 occupies slot",
+          "netlist_diff_lines": 28,
+          "netlist_diff": "report/measurements/routed10_eco_vs_orig_verilog.diff",
+          "gds_merge_log": "report/measurements/routed10_eco_gds_merge.log",
+          "verilog_log": "report/measurements/routed10_eco_write_verilog.log"
+        },
+        "signoff_gaps_remaining": [
+          "ECO netlist not re-run through full 6_report/antenna/PSM",
+          "ECO netlist not replayed for routed gate 1000 records",
+          "original signoff object still antenna 36,768 pins + PSM-0039 25 bank VDD"
+        ],
+        "eco_replay": {
+          "status": "IN_PROGRESS",
+          "netlist": "/mnt/e/routed10_eco_final/6_final_eco.v",
+          "netlist_sha256": "9C3AF930D3BA55CCDF6F9560F468EB77A672D84616E17912B5FD35ADAB2C98DB",
+          "binary": "/mnt/e/routed10_eco_replay/obj_clean_ni/Vtrace_dut",
+          "binary_sha256": "39d351f509f4cc3199b65e608a04c5765f5e7818a7a41b83b94db49123587e41",
+          "prefix_test": {
+            "cycles": 20000,
+            "mismatches": 0,
+            "log": "report/measurements/routed10_eco_test20k.log"
+          },
+          "out_dir": "/mnt/e/routed10_eco_replay/out-eco-full",
+          "watcher": "report/scripts/eco_replay_finalize.sh",
+          "expected_cycles": 134101816,
+          "note": "full 1000-record routed gate replay on ECO netlist started; not yet complete"
+        }
+      },
+      "environment_blocker": {
+        "status": "RESOLVED_AFTER_WSL_RESTART_AND_C_cleanup",
+        "note": "root ext4 recovered rw; background routed replay restarted from cycle 0 and is running"
+      },
+      "psm_fix": {
+        "status": "PSM_CONNECTIVITY_FIXED_ON_ECO_COPY_FULL_6_REPORT_AND_ANTENNA_OPEN",
+        "evidence": "report/measurements/routed10_psm_fix_status.md",
+        "root_causes": [
+          "boundary-10 custom pdn_met4.tcl omitted macro PDN grid, leaving 25 ROM bank VDD/VSS met4 pin stripes disconnected (400 PSM-0038 VDD shapes + 25 PSM-0039 bank VDD instances on original 6_report; VSS same class)",
+          "ECO hold buffer hold1970 was placed R0/N in an MX/FS row, swapping VPWR/VGND onto opposite met1 followpin rails"
+        ],
+        "fix": {
+          "met5_straps_vdd": 25,
+          "met5_straps_vss": 25,
+          "strap_width_um": 1.6,
+          "m4m5_vias_vdd": 425,
+          "m4m5_vias_vss": 450,
+          "hold1970_orientation": "MX (DEF FS)",
+          "hold1970_location_dbu": [
+            5025040,
+            7934240
+          ],
+          "hold1970_bbox_dbu": [
+            5025040,
+            7934240,
+            5028720,
+            7936960
+          ],
+          "strap_plan": "report/measurements/routed10_psm_strap_plan.json"
+        },
+        "verification": {
+          "prefill_check_power_grid_vdd": "PSM-0040 All shapes on net VDD are connected / CHECK_VDD_OK=1",
+          "prefill_check_power_grid_vss": "PSM-0040 All shapes on net VSS are connected / CHECK_VSS_OK=1",
+          "prefill_log": "report/measurements/routed10_psm_fix_prefill_check.log",
+          "prefill_script": "report/scripts/routed10_psm_check_prefill.tcl",
+          "saved_inspect": {
+            "log": "report/measurements/routed10_psm_fix_saved_inspect.log",
+            "hold1970_orient": "MX",
+            "vdd_met5_boxes": 25,
+            "vdd_m4m5_techvias": 425,
+            "vss_met5_boxes": 25,
+            "vss_m4m5_techvias": 450
+          },
+          "gds_merge_log": "report/measurements/routed10_psm_fix_gds_merge.log",
+          "apply_log": "report/measurements/routed10_psm_fix_apply.log",
+          "post_fix_extraction_sta": {
+            "status": "EXTRACTED_AND_STA_MET_AFTER_PSM_ORIENTATION_FIX",
+            "input_odb": "/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb",
+            "input_odb_bytes": 1458604335,
+            "input_odb_sha256": "db2898467c55369b26c82254a2c395fd239d5b721fe136f8cb2a126a952b3df3",
+            "rcx_nets": 464469,
+            "rcx_rsegs": 3760295,
+            "rcx_caps": 3760295,
+            "rcx_ccs": 6937202,
+            "spef": {
+              "file": "6_final_eco_psm.spef",
+              "bytes": 875716267,
+              "sha256": "4abf03854a18526a646ab2c2d3a8f1d9a5de347d175a0042f106084a0dbf5f7a"
+            },
+            "setup_slack_ns": 344.74,
+            "setup_status": "MET",
+            "hold_slack_ns": 0.08,
+            "hold_status": "MET",
+            "hold_worst_startpoint": "boundary_VexRiscv.execute_to_memory_MEMORY_STORE_DATA_RF[28]$_DFFE_PN_",
+            "hold_worst_endpoint": "boundary_VexRiscv.dataCache_1_io_cpu_writeBack_storeData[28]$_DFFE_PN_/D",
+            "hold_report": "report/measurements/routed10_psm_hold.rpt",
+            "setup_report": "report/measurements/routed10_psm_setup.rpt",
+            "extraction_sta_log": "report/measurements/routed10_psm_extract_sta.log",
+            "script": "report/scripts/routed10_psm_extract_sta.tcl",
+            "note": "re-extracted after PSM met5 straps/vias and hold1970 orientation fix; setup/hold values match pre-fix 2-decimal reports"
+          }
+        },
+        "artifacts": {
+          "dir": "/mnt/e/routed10_eco_psm",
+          "odb": {
+            "file": "6_1_fill_eco_psm.odb",
+            "bytes": 4695743242,
+            "sha256": "42d2d192e3f84741488f07d1ec26f1487a40660eb1ae77c75b6d0642d3477255"
+          },
+          "def": {
+            "file": "6_final_eco_psm.def",
+            "bytes": 2225786389,
+            "sha256": "66045277c776eea274dab215a4360c3c2300d84391a0f9ed4d731ec4fc9005b8"
+          },
+          "gds": {
+            "file": "6_final_eco_psm.gds",
+            "bytes": 2161280866,
+            "sha256": "b75fde92c06f797de48f11a98d27c1be90de9c1b59fa71f429eaabf3c1d63361"
+          },
+          "verilog": {
+            "file": "6_final_eco_psm.v",
+            "bytes": 100267951,
+            "sha256": "9c3af930d3ba55ccdf6f9560f468eb77a672d84616e17912b5fd35adab2c98db"
+          },
+          "sdc": {
+            "file": "6_final_eco_psm.sdc",
+            "bytes": 39745,
+            "sha256": "487c2a23780a50f32f7c053186a45dacd5d2c40d9ff621a52146db91416a9d19"
+          },
+          "spef": {
+            "file": "6_final_eco_psm.spef",
+            "bytes": 875716267,
+            "sha256": "4abf03854a18526a646ab2c2d3a8f1d9a5de347d175a0042f106084a0dbf5f7a"
+          },
+          "prefill_odb": {
+            "file": "6_1_prefill_eco_psm.odb",
+            "bytes": 1458604335,
+            "sha256": "db2898467c55369b26c82254a2c395fd239d5b721fe136f8cb2a126a952b3df3"
+          }
+        },
+        "background_replay_unaffected": true,
+        "remaining_gaps": [
+          "full 6_report (RCX extract + analyze_power_grid/IR drop + 6_final.sdc) not rerun on new fill ODB",
+          "antenna still open (original 36,768 pin violations / 11,025 nets)",
+          "ECO routed gate 1000-record replay still in progress",
+          "original boundary-10 6_final.* signoff object unchanged; overall HOLD"
+        ],
+        "note": "PSM connectivity fixed and checked on equivalent pre-fill ECO copy; final fill ODB readback confirms 50 met5 straps and 875 M4M5 vias; no final signoff or PROMOTE claim"
+      },
+      "antenna_prep": {
+        "status": "JUMPER_ROUND1_ABORTED_BY_HARD_MEMORY_GUARD_WAITING_FOR_MEMORY",
+        "evidence": "report/measurements/routed10_antenna_prep.md",
+        "original_report": {
+          "path": "/home/qunqing/OpenROAD-flow-scripts/flow/reports/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/drt_antennas.log",
+          "bytes": 547443479,
+          "lines": 16467075
+        },
+        "original_counts": {
+          "net_blocks": 11025,
+          "pin_blocks_printed": 268046,
+          "violating_nets": 11025,
+          "violating_pins": 36768,
+          "violating_layer_pin_entries": 44898,
+          "violation_types": {
+            "Side area": 44896,
+            "Gate area": 2
+          },
+          "max_partial_over_required": 110.1579,
+          "by_layer": {
+            "met3": {
+              "entries": 20826,
+              "pins": 20826,
+              "max_ratio": 58.885,
+              "mean_ratio": 3.985
+            },
+            "met2": {
+              "entries": 14581,
+              "pins": 14581,
+              "max_ratio": 50.357,
+              "mean_ratio": 2.329
+            },
+            "met4": {
+              "entries": 5629,
+              "pins": 5629,
+              "max_ratio": 110.158,
+              "mean_ratio": 3.348
+            },
+            "met1": {
+              "entries": 3383,
+              "pins": 3383,
+              "max_ratio": 14.793,
+              "mean_ratio": 1.564
+            },
+            "met5": {
+              "entries": 477,
+              "pins": 477,
+              "max_ratio": 47.449,
+              "mean_ratio": 4.658
+            },
+            "via4": {
+              "entries": 2,
+              "pins": 2,
+              "max_ratio": 2.54,
+              "mean_ratio": 1.917
+            }
+          },
+          "top_masters": {
+            "sky130_fd_sc_hd__nor2_1": 17942,
+            "sky130_fd_sc_hd__clkbuf_1": 5272,
+            "sky130_fd_sc_hd__edfxtp_1": 4045,
+            "sky130_fd_sc_hd__mux4_2": 3321
+          },
+          "single_violating_pin_nets": 5730
+        },
+        "resource_baseline": {
+          "detailed_route_seconds": 27388,
+          "drt_peak_memory_mb": 26253.51,
+          "stage_peak_memory_kb": 26883596,
+          "note": "original boundary-10 detailed_route took ~7.6h at 2 threads; antenna repair not run; launch only with memory guard after other OpenROAD jobs exit"
+        },
+        "prepared": {
+          "workdir": "/mnt/e/routed10_eco_antenna",
+          "input_odb": "/mnt/e/routed10_eco_psm/6_1_prefill_eco_psm.odb",
+          "runner": "report/scripts/routed10_antenna_runner.py",
+          "round_tcl": "report/scripts/routed10_antenna_round.tcl",
+          "analyzer": "report/scripts/routed10_analyze_antenna_log.py",
+          "summary_md": "report/measurements/routed10_antenna_original_summary.md",
+          "summary_json": "report/measurements/routed10_antenna_original_summary.json",
+          "preflight_txt": "report/measurements/routed10_antenna_preflight.txt"
+        },
+        "preflight": {
+          "mem_total_mb": 28065,
+          "mem_available_mb_at_preflight": 13518,
+          "min_available_mb_guard": 24000,
+          "result": "PREFLIGHT_WARN_WAIT_FOR_MEMORY"
+        },
+        "workflow": {
+          "modes_order": [
+            "default",
+            "jumper",
+            "diode",
+            "upsize",
+            "split"
+          ],
+          "acceptance": "DRC==0 and antenna violations strictly decrease",
+          "max_layer": "met5",
+          "logical_netlist_note": "default/jumper/diode preserve logic; antenna diode cells are CORE_ANTENNACELL physical-only and removed from exported Verilog like fullsoc; upsize/split are fallback and alter cells/buffers",
+          "old_fullsoc_reference": "default rounds 1-7 reduced 930->1; final upsize round reached 0; old fullsoc peak ~8GB vs boundary-10 original DRT peak ~26GB"
+        },
+        "background_replay_unaffected": true,
+        "note": "Preparation only; antenna repair not started; overall HOLD",
+        "launch": {
+          "started": "2026-12-16T18:15:08",
+          "runner_log": "/mnt/e/routed10_eco_antenna/runner.log",
+          "state": "/mnt/e/routed10_eco_antenna/antenna_run_state.json",
+          "workdir": "/mnt/e/routed10_eco_antenna",
+          "mode_sequence": "default/jumper/diode/upsize/split; round 1 default started",
+          "safety": {
+            "child_nice": 5,
+            "child_oom_score_adj": 1000,
+            "min_available_mb_before_round": 24000,
+            "hard_abort_memavailable_mb": 2500,
+            "threads": 2,
+            "max_rounds": 8,
+            "note": "antenna OpenROAD child is designed to be killed before any routed replay; background routed PIDs 938/6841 remain running"
+          },
+          "jumper_retry": {
+            "started": "2026-12-16T19:59:43",
+            "modes": [
+              "jumper"
+            ],
+            "log": "/mnt/e/routed10_eco_antenna/runner_jumper.log",
+            "safety": "same oom_score_adj=1000, nice=5, hard memory guard 2500 MB; background replays PID 938/6841 unaffected",
+            "status": "ABORTED_HARD_MEMORY_GUARD_WAITING_FOR_MEMORY"
+          }
+        },
+        "round1_default_failure": {
+          "started": "2026-12-16T18:15:08",
+          "ended": "2026-12-16T19:57:44",
+          "seconds": 6155.6,
+          "before_net_violations": 11025,
+          "diodes_inserted": 78060,
+          "legalized_cells": 1836,
+          "returncode": 1,
+          "error": "GRT-0183 Net _0943571_: heap underflow during 3D maze routing",
+          "log": "report/measurements/routed10_antenna_round1_default_failed.log",
+          "replays_affected": false,
+          "note": "failure occurred inside repair_antennas before detailed_route; no output ODB produced; rerouted replays continued with mismatches=0"
+        },
+        "round1_jumper_memory_abort": {
+          "started": "2026-12-16T19:59:43",
+          "seconds": 6372.1,
+          "before_net_violations": 11025,
+          "returncode": -15,
+          "reason": "HARD MEMORY GUARD: MemAvailable=2467 MB < 2500 MB; antenna OpenROAD terminated; rc=-15",
+          "stage": "detailed_route track assignment (DRT init memory 19,409 MB, peak 19,481 MB before termination)",
+          "log": "report/measurements/routed10_antenna_round1_jumper_guard.log",
+          "replays_affected": false,
+          "note": "memory pressure from an unrelated global_place OpenROAD job (~5.5 GB); guard protected routed replays; no output ODB; retry only after memory window opens"
+        }
+      }
+    }
+  },
+  "historical_only": true,
+  "superseded_by": "v2final full physical closure (physical/top_physical_results.json, physical/bank_physical_results.json) + routed_gate v2final PASS (fullsoc/nanosw10_uarthack_*_summary.json)",
+  "superseded_note": "Old 12 ns fullsoc SRAM-macro physical object / old flopmap attempts are historical only; status PHYSICAL_PASS_ROUTED_GATE_FUNCTIONAL_FAIL describes the old object, not the current v2final delivery."
 }

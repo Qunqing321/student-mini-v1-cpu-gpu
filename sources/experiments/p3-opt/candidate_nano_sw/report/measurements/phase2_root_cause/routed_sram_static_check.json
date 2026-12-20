@@ -1,0 +1,326 @@
+{
+  "schema": "candidate-nano-sw-routed-sram-mapping-check-v1",
+  "netlist": "E:\\sram_routed_trace_replay\\fullsoc_6_final.v",
+  "netlist_bytes": 10406784,
+  "netlist_sha256": "55bfeb338fab46facf3dac36f4906fb5b8bb708cf16e1ecb75e83c5e666321df",
+  "macros": {
+    "sram.0.0": {
+      "instance_found": true,
+      "din0_bits_31_8": [
+        "net92",
+        "net91",
+        "net90",
+        "net89",
+        "net88",
+        "net87",
+        "net86",
+        "net85",
+        "net84",
+        "net83",
+        "net82",
+        "net81",
+        "net80",
+        "net79",
+        "net78",
+        "net77",
+        "net76",
+        "net75",
+        "net74",
+        "net73",
+        "net72",
+        "net71",
+        "net94",
+        "net93"
+      ],
+      "din0_bits_7_0": [
+        "net27055",
+        "net27059",
+        "net27063",
+        "net27067",
+        "net27071",
+        "net27078",
+        "net27097",
+        "net27119"
+      ],
+      "addr1": [
+        {
+          "macro_net": "net25562",
+          "source_net": "\\mini_rom_bank_q[0]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_4",
+          "source_cell_name": "\\sram_adr0[9]$_DFF_P_",
+          "buffer_chain": [
+            "net25562",
+            "net25564",
+            "\\mini_rom_bank_q[0]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25566",
+          "source_net": "\\sram.0.0.read_address[8]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[8]$_DFF_P_",
+          "buffer_chain": [
+            "net25566",
+            "\\sram.0.0.read_address[8]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25568",
+          "source_net": "\\sram.0.0.read_address[7]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[7]$_DFF_P_",
+          "buffer_chain": [
+            "net25568",
+            "\\sram.0.0.read_address[7]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25570",
+          "source_net": "\\sram.0.0.read_address[6]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_2",
+          "source_cell_name": "\\sram_adr0[6]$_DFF_P_",
+          "buffer_chain": [
+            "net25570",
+            "\\sram.0.0.read_address[6]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25572",
+          "source_net": "\\sram.0.0.read_address[5]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_2",
+          "source_cell_name": "\\sram_adr0[5]$_DFF_P_",
+          "buffer_chain": [
+            "net25572",
+            "\\sram.0.0.read_address[5]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25573",
+          "source_net": "\\sram.0.0.read_address[4]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[4]$_DFF_P_",
+          "buffer_chain": [
+            "net25573",
+            "\\sram.0.0.read_address[4]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25574",
+          "source_net": "\\sram.0.0.read_address[3]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[3]$_DFF_P_",
+          "buffer_chain": [
+            "net25574",
+            "\\sram.0.0.read_address[3]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "\\sram.0.0.read_address[2]",
+          "source_net": "\\sram.0.0.read_address[2]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[2]$_DFF_P_",
+          "buffer_chain": [
+            "\\sram.0.0.read_address[2]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25577",
+          "source_net": "\\sram.0.0.read_address[1]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[1]$_DFF_P_",
+          "buffer_chain": [
+            "net25577",
+            "\\sram.0.0.read_address[1]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25578",
+          "source_net": "\\sram.0.0.read_address[0]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[0]$_DFF_P_",
+          "buffer_chain": [
+            "net25578",
+            "\\sram.0.0.read_address[0]"
+          ],
+          "is_sram_adr0_dff": true
+        }
+      ],
+      "din0_upper_tied_low_count": 24,
+      "din0_upper_all_tied_low": true,
+      "din0_lower_tied_low_count": 0,
+      "addr1_all_from_sram_adr0_dff": true
+    },
+    "sram.0.1": {
+      "instance_found": true,
+      "din0_bits_31_8": [
+        "net117",
+        "net116",
+        "net115",
+        "net114",
+        "net113",
+        "net112",
+        "net111",
+        "net110",
+        "net109",
+        "net108",
+        "net107",
+        "net106",
+        "net105",
+        "net104",
+        "net103",
+        "net102",
+        "net101",
+        "net100",
+        "net99",
+        "net98",
+        "net97",
+        "net96",
+        "net119",
+        "net118"
+      ],
+      "din0_bits_7_0": [
+        "net27056",
+        "net27060",
+        "net27064",
+        "net27068",
+        "net27072",
+        "net27079",
+        "net27098",
+        "net27120"
+      ],
+      "addr1": [
+        {
+          "macro_net": "net25563",
+          "source_net": "\\mini_rom_bank_q[0]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_4",
+          "source_cell_name": "\\sram_adr0[9]$_DFF_P_",
+          "buffer_chain": [
+            "net25563",
+            "net25564",
+            "\\mini_rom_bank_q[0]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25565",
+          "source_net": "\\sram.0.0.read_address[8]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[8]$_DFF_P_",
+          "buffer_chain": [
+            "net25565",
+            "net25566",
+            "\\sram.0.0.read_address[8]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25567",
+          "source_net": "\\sram.0.0.read_address[7]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[7]$_DFF_P_",
+          "buffer_chain": [
+            "net25567",
+            "net25568",
+            "\\sram.0.0.read_address[7]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25569",
+          "source_net": "\\sram.0.0.read_address[6]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_2",
+          "source_cell_name": "\\sram_adr0[6]$_DFF_P_",
+          "buffer_chain": [
+            "net25569",
+            "net25570",
+            "\\sram.0.0.read_address[6]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25571",
+          "source_net": "\\sram.0.0.read_address[5]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_2",
+          "source_cell_name": "\\sram_adr0[5]$_DFF_P_",
+          "buffer_chain": [
+            "net25571",
+            "net25572",
+            "\\sram.0.0.read_address[5]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25573",
+          "source_net": "\\sram.0.0.read_address[4]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[4]$_DFF_P_",
+          "buffer_chain": [
+            "net25573",
+            "\\sram.0.0.read_address[4]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25574",
+          "source_net": "\\sram.0.0.read_address[3]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[3]$_DFF_P_",
+          "buffer_chain": [
+            "net25574",
+            "\\sram.0.0.read_address[3]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25575",
+          "source_net": "\\sram.0.0.read_address[2]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[2]$_DFF_P_",
+          "buffer_chain": [
+            "net25575",
+            "\\sram.0.0.read_address[2]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25576",
+          "source_net": "\\sram.0.0.read_address[1]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[1]$_DFF_P_",
+          "buffer_chain": [
+            "net25576",
+            "net25577",
+            "\\sram.0.0.read_address[1]"
+          ],
+          "is_sram_adr0_dff": true
+        },
+        {
+          "macro_net": "net25578",
+          "source_net": "\\sram.0.0.read_address[0]",
+          "source_cell_type": "sky130_fd_sc_hd__dfxtp_1",
+          "source_cell_name": "\\sram_adr0[0]$_DFF_P_",
+          "buffer_chain": [
+            "net25578",
+            "\\sram.0.0.read_address[0]"
+          ],
+          "is_sram_adr0_dff": true
+        }
+      ],
+      "din0_upper_tied_low_count": 24,
+      "din0_upper_all_tied_low": true,
+      "din0_lower_tied_low_count": 0,
+      "addr1_all_from_sram_adr0_dff": true
+    }
+  },
+  "pass_wdata_upper_tied_low": true,
+  "pass_addr1_from_sram_adr0_dff": true
+}

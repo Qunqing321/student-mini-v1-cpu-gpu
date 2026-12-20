@@ -1,0 +1,11 @@
+from pathlib import Path
+p = Path(r'E:/candidate_nano_sw_report/ablations/flags_off/bios/Makefile')
+s = p.read_text(encoding='utf-8')
+s = s.replace('$(CC) -c $(CFLAGS) -O2 $< -o $@', '$(CC) -c $(CFLAGS) $< -o $@')
+s = s.replace('CFLAGS += -ffunction-sections -fdata-sections', '# removed for flags_off ablation')
+s = s.replace('LDFLAGS += -Wl,--gc-sections', '# removed for flags_off ablation')
+p.write_text(s, encoding='utf-8')
+bp = Path(r'E:/candidate_nano_sw_report/ablations/flags_off/build_candidate.py')
+bs = bp.read_text(encoding='utf-8').replace('SOURCE_ROOT = HERE.parents[2]', "SOURCE_ROOT = Path('/mnt/d/student-mini-v1-cpu-gpu/sources')")
+bp.write_text(bs, encoding='utf-8')
+print('patched flags_off')

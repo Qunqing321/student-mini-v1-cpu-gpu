@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-b2.1-d4-hardening-audit",
+  "generated_at_utc": "2026-12-20T05:16:28.436600+00:00",
+  "candidate": "GPU-P3-A1-fast-rne-route-zero",
+  "no_backdating": true,
+  "historical_original_main_change": {
+    "prediction_preserved_before_build": false,
+    "primary_metric_preselection_preserved_before_build": false,
+    "disclosure_files": [
+      {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/B2_PREDICTION_CHRONOLOGY.md",
+        "exists": true,
+        "bytes": 8166,
+        "sha256": "62e650d1e753f10d60e7ad5a41cccd4aa2b8430ac37ebf86c22f3b4eeb02de70"
+      },
+      {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/D4_PRIMARY_METRIC.md",
+        "exists": true,
+        "bytes": 4420,
+        "sha256": "06c578ea1d804b7c0e684b6b501abb7f56e694019ff74dfcbb138499061a5c61"
+      },
+      {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/primary_metric_prospective_20261220.md",
+        "exists": true,
+        "bytes": 3949,
+        "sha256": "cff25ada5ee0bcc0d83053bdd15f7c5ae0023d9b0a3b14913d96b35d60cb1a0c"
+      }
+    ],
+    "disclosure": "The original 2026-12-15 GPU main change has no standalone timestamped pre-build prediction or primary-metric preselection file. B2_PREDICTION_CHRONOLOGY.md records the report-stated analytical model/formula and numbers (rule: if no date/version record, use what the report states), and the 2026-12-20 supplementary preregistration was committed before its result. No historical record is fabricated or backdated."
+  },
+  "b2_1_preregistrations": [
+    {
+      "id": "GPU-supplemental-scale-route-zero-prereg",
+      "prereg_file": {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/prereg_scale_route_20261220.md",
+        "exists": true,
+        "bytes": 4583,
+        "sha256": "294918492b32aea728371156bfb7503369f596a59c80f34837f50430a6d649f3"
+      },
+      "result_file": {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/verification_scale_route_20261220.json",
+        "exists": true,
+        "bytes": 5369,
+        "sha256": "aebbdb76864d0a163debdd6a15847cae3d247bbd16887477bac7e8145c96bef4"
+      },
+      "prereg_sha256_matches_expected": true,
+      "expected_prereg_sha256": "294918492b32aea728371156bfb7503369f596a59c80f34837f50430a6d649f3",
+      "prereg_first_add": {
+        "commit": "e697dcdf2f07ab01ca1add96f596c509c423714e",
+        "author_time": "2026-12-20T03:14:00+08:00",
+        "subject": "GPU B2.1: pre-register supplemental scale+route-zero prediction before build/run",
+        "available": true
+      },
+      "result_first_add": {
+        "commit": "47c0717e914c02a6c298f26d7e5787553c3727e6",
+        "author_time": "2026-12-20T03:40:48+08:00",
+        "subject": "Do checklist section 5 items 3-5: GPU prereg experiment, offline bundle, numeric consistency",
+        "available": true
+      },
+      "prereg_committed_before_result": true,
+      "status": "PASS"
+    }
+  ],
+  "b2_1_reported_analytical_prediction": {
+    "source": {
+      "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/B2_PREDICTION_CHRONOLOGY.md",
+      "exists": true,
+      "bytes": 8166,
+      "sha256": "62e650d1e753f10d60e7ad5a41cccd4aa2b8430ac37ebf86c22f3b4eeb02de70"
+    },
+    "baseline_cycles": 194453,
+    "baseline_instructions": 18856,
+    "removed_shift_loop_instructions": 9898,
+    "slope_cycles_per_instruction": 9.8,
+    "predicted_fast_rne_cycles": 97452.6,
+    "measured_fast_rne_only_cycles": 98238,
+    "prediction_error_percent": 0.8059302676378222,
+    "note": "No standalone timestamped pre-file preserved; model/numbers are stated in the report and chronology."
+  },
+  "d4_primary_metric": {
+    "primary_metric_selected": "P3 full session E2E",
+    "rule": "candidate primarily changes P3 -> primary metric is full-session hardware cycles",
+    "three_times_reported": true,
+    "all_three_times_q00_instrumented_rtl": {
+      "p1_first_token": {
+        "baseline_cycles": 3652275,
+        "candidate_cycles": 2423879,
+        "speedup": 1.5067893240545422,
+        "gain_percent": 50.678932405454226
+      },
+      "p2_per_token_decode": {
+        "baseline_cycles": 970739.3333333334,
+        "candidate_cycles": 741613.6666666666,
+        "speedup": 1.308955561318764,
+        "gain_percent": 30.8955561318764
+      },
+      "p3_full_session_primary": {
+        "baseline_cycles": 6671159,
+        "candidate_cycles": 4754659,
+        "speedup": 1.4030783280146903,
+        "gain_percent": 40.30783280146903
+      }
+    },
+    "twelve_questions_uninstrumented_rtl": {
+      "exact_pass": 12,
+      "baseline_total_cycles": 132751799,
+      "candidate_total_cycles": 95244669,
+      "geomean_cycle_speedup": 1.3968249843113167,
+      "gain_percent": 39.68249843113168
+    },
+    "sources": {
+      "nano_rtl_q00_summary_json": {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_rtl_q00_summary.json",
+        "exists": true,
+        "bytes": 2644,
+        "sha256": "f61aa6fffbac44a0e4170a4414a30dec12bff63bf44b490c54282c2024360722"
+      },
+      "nano_rtl_summary_json": {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_rtl_summary.json",
+        "exists": true,
+        "bytes": 12118,
+        "sha256": "ea3004a5eba7876c783d3bd6fc349382d99f1ee777455aa321b7fe947b32198d"
+      },
+      "nano_verified_summary_json": {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+        "exists": true,
+        "bytes": 16036,
+        "sha256": "1f1654679dd1f9f6683c560101f8c595339fd2d07f69676cd34e59f45fc2bc1a"
+      },
+      "d4_primary_metric_md": {
+        "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/D4_PRIMARY_METRIC.md",
+        "exists": true,
+        "bytes": 4420,
+        "sha256": "06c578ea1d804b7c0e684b6b501abb7f56e694019ff74dfcbb138499061a5c61"
+      }
+    },
+    "prospective_future_preselection_record": {
+      "path": "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/primary_metric_prospective_20261220.md",
+      "exists": true,
+      "bytes": 3949,
+      "sha256": "cff25ada5ee0bcc0d83053bdd15f7c5ae0023d9b0a3b14913d96b35d60cb1a0c",
+      "git_first_add": {
+        "commit": "3c125ca7d5dca71ea68853d74fa8ca22cbdfa8b8",
+        "author_time": "2026-12-20T11:47:44+08:00",
+        "subject": "Fix checklist items 1/4/5: split in-tree GPU bundle, CPU physical one-click, sqrt5 routed replay PASS, prereg chronology",
+        "available": true
+      },
+      "applies_from": "2026-12-20 onward only; does not backdate 2026-12-15 original build"
+    }
+  },
+  "verification": {
+    "script": {
+      "path": "sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py",
+      "exists": true,
+      "bytes": 12701,
+      "sha256": "bb91c78b5fc146aa893cd380032a6047b23b5585810b5028ce7456905f3ead86"
+    },
+    "log": "sources/experiments/p3-opt/candidate_nano_sw/report/logs/preregistration_chronology_verify.log"
+  },
+  "status": "PASS"
+}

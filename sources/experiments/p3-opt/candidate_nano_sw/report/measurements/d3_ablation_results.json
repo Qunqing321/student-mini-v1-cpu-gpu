@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-d3-ablation-v2",
+  "status": "PASS",
+  "firmware_version": "v2",
+  "bios_bin_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+  "preregistration": "report/measurements/b2_v2_preregistration.md",
+  "preregistration_sha256": "b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0",
+  "variants": [
+    {
+      "variant": "full_check",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "p1_mean_cycles": 22074.71,
+      "p2_mean_cycles": 36707.86,
+      "p3_mean_cycles": 45167.45,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 9530424,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 280452,
+        "2": 518736,
+        "3": 557507
+      },
+      "console_sha256": "0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263",
+      "packaged_console": "report/logs/ablation_v2_full_check_console.log",
+      "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+      "packaged_bios": "report/logs/ablation_v2_full_check_bios.bin",
+      "predicted": {
+        "p1": 22074.71,
+        "p2": 36707.86,
+        "p3": 45167.45,
+        "nano": 9530424
+      },
+      "prediction_error_percent": {
+        "p1": 0.0,
+        "p2": 0.0,
+        "p3": 0.0,
+        "nano": 0.0
+      },
+      "delta_vs_v1": {
+        "p1": -0.54,
+        "p2": 0.59,
+        "p3": -0.12,
+        "nano": -118
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "variant": "p3_only",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "p1_mean_cycles": 23143.29,
+      "p2_mean_cycles": 40372.01,
+      "p3_mean_cycles": 52400.78,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 10575856,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 277645,
+        "2": 504690,
+        "3": 1769898
+      },
+      "console_sha256": "c9a37fa1db8161d4770a4bf0833d792988baf8d641551d38acfafcad81a307ea",
+      "packaged_console": "report/logs/ablation_v2_p3_only_console.log",
+      "bios_sha256": "b726db07aac4a780a1c9b760d0f4bfa1a42cbb2d328935634117ee8331d54609",
+      "packaged_bios": "report/logs/ablation_v2_p3_only_bios.bin",
+      "predicted": {
+        "p1": 23143.5,
+        "p2": 40372.98,
+        "p3": 52396.85,
+        "nano": 10579225
+      },
+      "prediction_error_percent": {
+        "p1": -0.001,
+        "p2": -0.002,
+        "p3": 0.008,
+        "nano": -0.032
+      },
+      "delta_vs_v1": {
+        "p1": -0.75,
+        "p2": -0.38,
+        "p3": 3.81,
+        "nano": -3487
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "variant": "nano_only",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "p1_mean_cycles": 20776.78,
+      "p2_mean_cycles": 32595.24,
+      "p3_mean_cycles": 79956.12,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 9218161,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 269380,
+        "2": 493876,
+        "3": 562391
+      },
+      "console_sha256": "767deb3897b4088d7b950408de7e8d20426d53a552db67cdeb0e2ff2289f8bc7",
+      "packaged_console": "report/logs/ablation_v2_nano_only_console.log",
+      "bios_sha256": "d7b784285c337e46852ba88c9669d1f81aa2b1ae35878f2e0e00912636d59bd3",
+      "packaged_bios": "report/logs/ablation_v2_nano_only_bios.bin",
+      "predicted": {
+        "p1": 20780.32,
+        "p2": 32610.09,
+        "p3": 79816.73,
+        "nano": 9216126
+      },
+      "prediction_error_percent": {
+        "p1": -0.017,
+        "p2": -0.046,
+        "p3": 0.175,
+        "nano": 0.022
+      },
+      "delta_vs_v1": {
+        "p1": -4.08,
+        "p2": -14.26,
+        "p3": 139.27,
+        "nano": 1917
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "variant": "flags_off",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "p1_mean_cycles": 21654.83,
+      "p2_mean_cycles": 36245.99,
+      "p3_mean_cycles": 58320.28,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 13057905,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 369106,
+        "2": 1096010,
+        "3": 914376
+      },
+      "console_sha256": "7c89dae16e93d0a502064be9e7fc34c7e69d41c5e4cc5f42ba3c9146ac00256a",
+      "packaged_console": "report/logs/ablation_v2_flags_off_console.log",
+      "bios_sha256": "be22a4334da6e675c2a5e5bac334d8f2d3e493e482495e9a453f78e50ca515b8",
+      "packaged_bios": "report/logs/ablation_v2_flags_off_bios.bin",
+      "predicted": {
+        "p1": 21664.08,
+        "p2": 36259.89,
+        "p3": 58293.7,
+        "nano": 13057705
+      },
+      "prediction_error_percent": {
+        "p1": -0.043,
+        "p2": -0.038,
+        "p3": 0.046,
+        "nano": 0.002
+      },
+      "delta_vs_v1": {
+        "p1": -9.79,
+        "p2": -13.31,
+        "p3": 26.46,
+        "nano": 82
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "variant": "baseline_flags_on",
+      "record_lines": 1000,
+      "payload_mismatches": 0,
+      "p1_mean_cycles": 19844.4,
+      "p2_mean_cycles": 33804.68,
+      "p3_mean_cycles": 89366.72,
+      "all_record_mismatches": 0,
+      "nano_status": 0,
+      "nano_count": 11,
+      "nano_cycles": 10911729,
+      "nano_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "nano_operator_cycles": {
+        "1": 269445,
+        "2": 488281,
+        "3": 1770806
+      },
+      "console_sha256": "82820c686393b765a7716df4f57d94457db5d0ae3288cf53aad0bb7f17cd9074",
+      "packaged_console": "report/logs/ablation_v2_baseline_flags_on_console.log",
+      "bios_sha256": "5bc430af96497e75cb930e87ac72d769bc35e1330dbdb978a2900176fa6a2cca",
+      "packaged_bios": "report/logs/ablation_v2_baseline_flags_on_bios.bin",
+      "predicted": {
+        "p1": 19845.06,
+        "p2": 33805.36,
+        "p3": 89352.28,
+        "nano": 10911093
+      },
+      "prediction_error_percent": {
+        "p1": -0.003,
+        "p2": -0.002,
+        "p3": 0.016,
+        "nano": 0.006
+      },
+      "delta_vs_v1": {
+        "p1": -1.2,
+        "p2": -0.09,
+        "p3": 14.32,
+        "nano": 518
+      },
+      "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "payload_cross_variant_mismatches": {
+    "full_check": 0,
+    "p3_only": 0,
+    "nano_only": 0,
+    "flags_off": 0,
+    "baseline_flags_on": 0
+  },
+  "validation": "all 5 variants 1000/1000 records, payload exact vs golden, 11/11 tokens exact; full_check console sha equals v2 q06 console",
+  "note": "Current D.3 ablation results rebound to v2 UART-IRQ workaround BIOS (12,428 words). v1-BIOS historical results preserved in d3_ablation_results_v1.json/.csv and report/logs/ablation_* (v1) logs.",
+  "inputs": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "input_image_dir": "7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64",
+    "input_image_sha256": "94d7434739bf16bc8c4e488804e5a92cc6a90a1bbf3dfcb2f57e79c2a7976d96",
+    "rtl_inputs_bin_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "note": "Each variant replayed the same q06 weather input image (1000 records x 10 seeds + 11 tokens); input image SHA-256 is hash of image.bin in selected-native-image/7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64"
+  }
+}

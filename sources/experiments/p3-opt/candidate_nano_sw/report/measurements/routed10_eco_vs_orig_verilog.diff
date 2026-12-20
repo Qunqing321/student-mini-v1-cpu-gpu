@@ -1,0 +1,28 @@
+--- /home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/boundary-10/6_final.v	2026-12-15 09:21:22.590223368 +0800
++++ /mnt/e/routed10_eco_final/6_final_eco.v	2026-12-15 18:52:56.644732900 +0800
+@@ -464196,6 +464196,7 @@
+  wire net1966;
+  wire net1967;
+  wire net1968;
++ wire net1969;
+ 
+  sky130_fd_sc_hd__inv_1 _1047198_ (.A(\boundary_VexRiscv.memory_DivPlugin_rs2[5] ),
+     .Y(_0859578_));
+@@ -1515995,7 +1515996,7 @@
+     .DE(\boundary_VexRiscv._0076_ ),
+     .Q(\boundary_VexRiscv.dataCache_1.stageB_dataMux[19] ),
+     .CLK(clknet_leaf_8393_sys_clk_regs));
+- sky130_fd_sc_hd__edfxtp_1 \boundary_VexRiscv.dataCache_1.stageB_dataMux[1]$_DFFE_PN_  (.D(\boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1] ),
++ sky130_fd_sc_hd__edfxtp_1 \boundary_VexRiscv.dataCache_1.stageB_dataMux[1]$_DFFE_PN_  (.D(net1969),
+     .DE(\boundary_VexRiscv._0076_ ),
+     .Q(\boundary_VexRiscv.dataCache_1.stageB_dataMux[1] ),
+     .CLK(clknet_leaf_8391_sys_clk_regs));
+@@ -2013011,6 +2013012,8 @@
+     .X(net1967));
+  sky130_fd_sc_hd__dlygate4sd3_1 hold1969 (.A(net1960),
+     .X(net1968));
++ sky130_fd_sc_hd__dlygate4sd3_1 hold1970 (.A(\boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read[1] ),
++    .X(net1969));
+  sky130_fd_sc_hd__dlygate4sd3_1 hold334 (.A(net1427),
+     .X(net333));
+  sky130_fd_sc_hd__dlygate4sd3_1 hold335 (.A(net1009),

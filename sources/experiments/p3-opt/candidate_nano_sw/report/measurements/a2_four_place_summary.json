@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-cpu-a2-four-place-summary",
+  "status": "PASS",
+  "places": {
+    "baseline_rtl": {
+      "path": "data/records/cpu.jsonl",
+      "sha256": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6",
+      "records": 1000,
+      "note": "delivered baseline RTL 1000 records"
+    },
+    "candidate_rtl": {
+      "path": "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate.jsonl",
+      "sha256": "8993c421b1bc1cfd8f42b1d6856df2d354b1ae68a27e51441e37e18cda438d70",
+      "records": 1000,
+      "unique_ordinals": 1000,
+      "expected_records": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "status": "PASS"
+    },
+    "baseline_routed": {
+      "path": "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_baseline_routed.jsonl",
+      "sha256": "6b75f50c1252dc9d94d2a7026ce01fb5fcd04ef24b847332523895f1765a6b52",
+      "records": 1000,
+      "unique_ordinals": 1000,
+      "expected_records": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "status": "PASS",
+      "source_log_sha256": "c577d669fe483a3fcc25f08420eecca8a29d2494174fdbf95527b5d8891efd93",
+      "note": "delivered routed baseline top + 25 routed banks live-SDRAM replay"
+    },
+    "candidate_routed": {
+      "path": "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate_routed.jsonl",
+      "sha256": "aef805ffdc9a1b67d064ed2a9398979780900a9e18598954eb7f034b88a2de8b",
+      "records": 1000,
+      "unique_ordinals": 1000,
+      "expected_records": 1000,
+      "payload_mismatches": 0,
+      "mismatch_examples": [],
+      "status": "PASS",
+      "cycle_equivalence": false,
+      "note": "canonical 10 ns nanosw routed top + 25 routed banks independent-memory replay; payload exact, raw counters latency-changed (rom read 2 cycles, DFI output 1 cycle)"
+    }
+  },
+  "note": "All four places required by A2: baseline RTL, candidate RTL, baseline routed, candidate routed. Payload fields status/output bits/selected/primitive compared per ordinal against golden/baseline RTL."
+}

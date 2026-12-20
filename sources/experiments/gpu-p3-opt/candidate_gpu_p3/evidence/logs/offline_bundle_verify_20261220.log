@@ -1,0 +1,13 @@
+== in-tree GPU offline workspace bundle verification ==
+2026-12-20T05:05:23+08:00
+a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166  sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz
+759102796 bytes sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz
+{
+  "status": "PASS",
+  "bundle": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz",
+  "bytes": 759102796,
+  "sha256": "a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166",
+  "file_members_verified": 14197,
+  "uncompressed_bytes": 4015628056
+}
+VERIFY_EXIT=0

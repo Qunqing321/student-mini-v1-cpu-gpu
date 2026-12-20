@@ -1,0 +1,172 @@
+{
+  "nanosw_10ns": {
+    "spef": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/nanosw/6_final.spef",
+    "target_nets": [
+      "data_mem_quad0.0.0._00_[22]",
+      "net19542",
+      "net19541",
+      "net19540",
+      "net19539",
+      "net19538",
+      "_14722_",
+      "_19963_",
+      "_19965_",
+      "net19035",
+      "net15908",
+      "_19987_",
+      "_04060_"
+    ],
+    "found_count": 12,
+    "found": {
+      "_04060_": {
+        "spef_id": "*5790",
+        "total_cap_pf": 0.000587208,
+        "resistor_entries": 1,
+        "res_sum_ohm": 32.717,
+        "cap_entries": 7
+      },
+      "_14722_": {
+        "spef_id": "*14738",
+        "total_cap_pf": 0.166189,
+        "resistor_entries": 14,
+        "res_sum_ohm": 548.906,
+        "cap_entries": 107
+      },
+      "_19963_": {
+        "spef_id": "*19949",
+        "total_cap_pf": 0.00164963,
+        "resistor_entries": 1,
+        "res_sum_ohm": 39.117,
+        "cap_entries": 10
+      },
+      "_19965_": {
+        "spef_id": "*19951",
+        "total_cap_pf": 0.0078427,
+        "resistor_entries": 2,
+        "res_sum_ohm": 77.816,
+        "cap_entries": 14
+      },
+      "_19987_": {
+        "spef_id": "*19973",
+        "total_cap_pf": 0.00435974,
+        "resistor_entries": 2,
+        "res_sum_ohm": 60.302,
+        "cap_entries": 15
+      },
+      "net15908": {
+        "spef_id": "*39208",
+        "total_cap_pf": 0.00284302,
+        "resistor_entries": 1,
+        "res_sum_ohm": 44.628,
+        "cap_entries": 6
+      },
+      "net19035": {
+        "spef_id": "*41989",
+        "total_cap_pf": 0.363116,
+        "resistor_entries": 29,
+        "res_sum_ohm": 2547.902,
+        "cap_entries": 217
+      },
+      "net19538": {
+        "spef_id": "*41404",
+        "total_cap_pf": 0.000818292,
+        "resistor_entries": 1,
+        "res_sum_ohm": 35.037,
+        "cap_entries": 6
+      },
+      "net19539": {
+        "spef_id": "*41403",
+        "total_cap_pf": 0.000697567,
+        "resistor_entries": 1,
+        "res_sum_ohm": 33.898,
+        "cap_entries": 4
+      },
+      "net19540": {
+        "spef_id": "*41402",
+        "total_cap_pf": 0.457188,
+        "resistor_entries": 29,
+        "res_sum_ohm": 3058.849,
+        "cap_entries": 251
+      },
+      "net19541": {
+        "spef_id": "*41401",
+        "total_cap_pf": 0.121744,
+        "resistor_entries": 12,
+        "res_sum_ohm": 535.736,
+        "cap_entries": 121
+      },
+      "net19542": {
+        "spef_id": "*41400",
+        "total_cap_pf": 0.00073537,
+        "resistor_entries": 1,
+        "res_sum_ohm": 26.311,
+        "cap_entries": 3
+      }
+    }
+  },
+  "fullsoc_12ns": {
+    "spef": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/fullsoc/6_final.spef",
+    "target_nets": [
+      "data_mem_quad3.0.0._03_[16]",
+      "net25645",
+      "net25644",
+      "_14943_",
+      "_20634_",
+      "net24481",
+      "net299",
+      "build_soc_coursesimsoc_dfi_p0_wrdata[112]"
+    ],
+    "found_count": 7,
+    "found": {
+      "_14943_": {
+        "spef_id": "*16410",
+        "total_cap_pf": 0.107642,
+        "resistor_entries": 9,
+        "res_sum_ohm": 643.669,
+        "cap_entries": 61
+      },
+      "_20634_": {
+        "spef_id": "*22101",
+        "total_cap_pf": 0.0191873,
+        "resistor_entries": 4,
+        "res_sum_ohm": 165.145,
+        "cap_entries": 35
+      },
+      "build_soc_coursesimsoc_dfi_p0_wrdata[112]": {
+        "spef_id": "*15850",
+        "total_cap_pf": 0.00971087,
+        "resistor_entries": 2,
+        "res_sum_ohm": 76.678,
+        "cap_entries": 16
+      },
+      "net24481": {
+        "spef_id": "*9854",
+        "total_cap_pf": 0.0209615,
+        "resistor_entries": 6,
+        "res_sum_ohm": 202.289,
+        "cap_entries": 48
+      },
+      "net25644": {
+        "spef_id": "*55430",
+        "total_cap_pf": 0.325768,
+        "resistor_entries": 11,
+        "res_sum_ohm": 2029.024,
+        "cap_entries": 34
+      },
+      "net25645": {
+        "spef_id": "*55431",
+        "total_cap_pf": 0.103108,
+        "resistor_entries": 11,
+        "res_sum_ohm": 899.184,
+        "cap_entries": 33
+      },
+      "net299": {
+        "spef_id": "*36894",
+        "total_cap_pf": 0.0264744,
+        "resistor_entries": 5,
+        "res_sum_ohm": 216.642,
+        "cap_entries": 34
+      }
+    }
+  }
+}

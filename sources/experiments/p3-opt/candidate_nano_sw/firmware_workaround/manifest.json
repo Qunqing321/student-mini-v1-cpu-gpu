@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nanosw-uarthack-firmware-and-reconstructed-gate-banks",
+  "reason": "canonical routed top 6_final.v inherits baseline top netlist UART TX-pending simplification (uart_irq = enable[0] & ~tx_fifo_full); original nanosw-bios enables TX IRQ permanently (ev_enable0=3) and hangs in IRQ0 loop; workaround applies same TX-enable gating as baseline-official firmware to installed LiteX uart.c, only uart.o changed + BIOS relink",
+  "bios_bin": "/mnt/e/sram_uarthack/nanosw-bios-uarthack/soc/software/bios/bios.bin",
+  "bios_bin_bytes": 49712,
+  "bios_bin_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+  "bios_elf_sha256": "c4ce4a47a90a8e6afc837cdd4f71b4e7a8ca5c11f19f26ed57039b0294408054",
+  "patched_uart_c_sha256": "48d0384cd685eaf9fdc70f1538ba213ef90392c9ff15ec498b5e90d2beec4e1f",
+  "top_netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/nanosw/6_final.v",
+  "top_netlist_sha256": "e7853cb01295da04e15facc004bf34d1fdd579b207a893190618eb22541aea4a",
+  "source_registered_banks": "/mnt/e/sram_uarthack/banks-uarthack-registered",
+  "gate_banks": [
+    {
+      "bank": 0,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_00.v",
+      "bytes": 202038,
+      "sha256": "aa54110b6a83cd15d1944138f63a46adadf7dcfc59fef1c4ec1bfc1135653b32"
+    },
+    {
+      "bank": 1,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_01.v",
+      "bytes": 205704,
+      "sha256": "ae6884198f9a42693dda0f4d30371c8e57334cd8d487ec0c8bbeb0aa31479336"
+    },
+    {
+      "bank": 2,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_02.v",
+      "bytes": 201704,
+      "sha256": "0990307dd4c945a0af61717459eb48dff4b52b37063cb5e5aa33278ddbdc20e3"
+    },
+    {
+      "bank": 3,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_03.v",
+      "bytes": 216450,
+      "sha256": "2f54237b9b38a064f3a6cc775a2994b05da7ce095d60e0f425abae11b2071516"
+    },
+    {
+      "bank": 4,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_04.v",
+      "bytes": 205766,
+      "sha256": "8c3328991ec883b3308c45ea32dc995d7b8f3d00b24545de69afed7017fc04c4"
+    },
+    {
+      "bank": 5,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_05.v",
+      "bytes": 205905,
+      "sha256": "f19b3b87da06ca1fc7069fd6daf286d755c11050ab0c4de66a9bdd335417a2b8"
+    },
+    {
+      "bank": 6,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_06.v",
+      "bytes": 192619,
+      "sha256": "2213b8432630126d52a2750a763806dac2bea16a739e87ba6350aa44a3654f48"
+    },
+    {
+      "bank": 7,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_07.v",
+      "bytes": 199587,
+      "sha256": "8f61a710344f6396ab3d0c65f506caa656863bf9e8a5fa1a2ad7c52d0fbdfedb"
+    },
+    {
+      "bank": 8,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_08.v",
+      "bytes": 200725,
+      "sha256": "418d86bf827d126b05ad96cddab57b6ace15c6f9c332e0837cbfe4359e1eb588"
+    },
+    {
+      "bank": 9,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_09.v",
+      "bytes": 205627,
+      "sha256": "8dc78ba57bc645d65e1411f0485dde44010e3727c7d58aee2572bfe4777b4ddc"
+    },
+    {
+      "bank": 10,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_10.v",
+      "bytes": 205545,
+      "sha256": "9774bc7abeba7bfcb1ea0e76a38c4e948b80f04b26fb44f4405ab9a959ef1cb8"
+    },
+    {
+      "bank": 11,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_11.v",
+      "bytes": 206493,
+      "sha256": "18ec8b57ac86c6516c726d1e892875f54827991e8a5b98cc5cf1a9b39b95f646"
+    },
+    {
+      "bank": 12,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_12.v",
+      "bytes": 203603,
+      "sha256": "2bedb86469de67418ed5a79adab1015958813c0e7bf7efaf41531db536cc93c7"
+    },
+    {
+      "bank": 13,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_13.v",
+      "bytes": 216354,
+      "sha256": "0876d7a5973317991d09c0b6964675093c9732ededd6601fe3f70793fa824bd8"
+    },
+    {
+      "bank": 14,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_14.v",
+      "bytes": 210056,
+      "sha256": "0af4f047977ca9306f3b5aa08e2ced136f26ad91d57e85d565c7b8948f839b56"
+    },
+    {
+      "bank": 15,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_15.v",
+      "bytes": 192918,
+      "sha256": "b66200de5eaf9e3aec534097e0f4d3e77c4105e771bcbc00ca9b85e2e61e4b73"
+    },
+    {
+      "bank": 16,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_16.v",
+      "bytes": 211091,
+      "sha256": "bb4f2bb3c9aeb82e09f7cfe408e75e7f7e15a1d8012882a34422a7cb7be4f7f4"
+    },
+    {
+      "bank": 17,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_17.v",
+      "bytes": 214564,
+      "sha256": "b13618b48f4cb81607b3ef61475547630708d39344d39982888e19f13dc45277"
+    },
+    {
+      "bank": 18,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_18.v",
+      "bytes": 222062,
+      "sha256": "44143cb720c391fd26b4bfad1f6f172a1f10fc41c8e41353fc58462d9bb1ac4e"
+    },
+    {
+      "bank": 19,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_19.v",
+      "bytes": 174755,
+      "sha256": "cd95e2735c2cfda74a7ff8fe41a3bd47b8e0df375f299765d88c16d0c632d99d"
+    },
+    {
+      "bank": 20,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_20.v",
+      "bytes": 97931,
+      "sha256": "e67b34c7ad4ab68931bc5ba1b7e9b800ce5cc991075a8fe5458791e516ddd274"
+    },
+    {
+      "bank": 21,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_21.v",
+      "bytes": 58825,
+      "sha256": "6dedc468daa27a3cc91f46cc68f184db28fbea0578c740f98f94b73b0a489c32"
+    },
+    {
+      "bank": 22,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_22.v",
+      "bytes": 108112,
+      "sha256": "ef25f3da809df55a1eea2919113f10c81009ff6e1dfd8b3c413a523f23af7ae5"
+    },
+    {
+      "bank": 23,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_23.v",
+      "bytes": 42144,
+      "sha256": "234cb150ddf39380d4b69bae79acca03ccab98e9fa4053742f0800dc02ad9ad1"
+    },
+    {
+      "bank": 24,
+      "path": "/mnt/e/sram_uarthack/reg_banks_uarthack_gate/student_mini_cpu_rom_bank_24.v",
+      "bytes": 46045,
+      "sha256": "d2d6600dc71243f87e782a7e8b5c47f498a48552b34cbb4e7c13b9cec0014e3c"
+    }
+  ]
+}

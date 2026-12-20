@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-nano-sw-cpu-one-click-repro-assets",
+  "note": "Pinned runtime assets for one-click CPU reproduction: v2 RTL boundary-replay binary, v2 sim_rom, q06 weather SDRAM init (gzip tar), and packaged sqrt5 bank3 override (gzip).",
+  "assets": {
+    "vcpu_boundary_replay": {
+      "bytes": 519256,
+      "sha256": "3d2cba9f75cea7425a77b5d251470274e6a7f8e7a964dd74321774ba4585921d"
+    },
+    "sim_rom.init": {
+      "bytes": 115200,
+      "sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed"
+    },
+    "q06_sim_mem.tar.gz": {
+      "bytes": 342852,
+      "sha256": "b7604fbfd00d21e8e8ebcbabb10de674b7fe8a792f0e61f90a37730de30484f7"
+    },
+    "sqrt5_sim_mem_3.init.gz": {
+      "bytes": 78845,
+      "sha256": "913e24045b01665634f4286e3470abdeed21c70bc009d35f98380d52af2f81e9"
+    }
+  },
+  "expected_consoles": {
+    "q06_weather_1000": "sources/experiments/p3-opt/candidate_nano_sw/nano12/q06-console.log",
+    "q06_weather_1000_sha256": "0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263",
+    "sqrt5_open_question": "sources/experiments/p3-opt/candidate_nano_sw/report/logs/open_q_sqrt5_v2_rtl_console.log",
+    "sqrt5_open_question_sha256": "7a66fbbbcefada3cd48be2c44f7d7228be234059b92a95fe1efe05320e7f7df3"
+  }
+}

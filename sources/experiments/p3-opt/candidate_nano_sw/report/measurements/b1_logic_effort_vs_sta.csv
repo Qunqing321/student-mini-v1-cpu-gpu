@@ -1,0 +1,20 @@
+report,path,stage_idx,pin,cell,fanout,cin_pf,cout_pf,h,g,p,stage_effort_f,pred_delay_ns,sta_cell_delay_ns,err_pct
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,0,wire19115/X,sky130_fd_sc_hd__buf_2,1,0.001727,0.0024,1.39,1.0,1.0,1.39,0.021,0.1,-79.0
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,1,wire19114/X,sky130_fd_sc_hd__buf_4,1,0.0024,0.13,54.167,1.0,1.0,54.167,0.4851,0.21,131.0
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,2,wire19113/X,sky130_fd_sc_hd__buf_6,1,0.00462,0.46,99.567,1.0,1.0,99.567,0.8844,0.24,268.5
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,3,wire19112/X,sky130_fd_sc_hd__buf_6,1,0.00462,0.01,2.165,1.0,1.0,2.165,0.0278,0.46,-94.0
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,4,wire19111/X,sky130_fd_sc_hd__buf_6,1,0.00462,0.002266,0.49,1.0,1.0,0.49,0.0131,0.11,-88.1
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,5,_63121_/X,sky130_fd_sc_hd__mux2_2,2,0.002266,0.18,79.447,2.0,2.0,158.894,1.4149,0.57,148.2
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,6,_40428_/Y,sky130_fd_sc_hd__a222oi_1,1,0.002258,0.01,4.429,2.5,2.0,11.072,0.115,0.62,-81.5
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,7,_40430_/Y,sky130_fd_sc_hd__o21ai_4,1,0.00877,0.02,2.281,2.5,2.0,5.701,0.0677,0.11,-38.4
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,8,wire18608/X,sky130_fd_sc_hd__buf_12,1,0.009187,0.37,40.274,1.0,1.0,40.274,0.363,0.2,81.5
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,9,place15481/X,sky130_fd_sc_hd__buf_4,1,0.0024,0.01,4.167,1.0,1.0,4.167,0.0454,0.38,-88.0
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,10,_40455_/Y,sky130_fd_sc_hd__a221oi_1,1,0.002307,0.01,4.335,2.5,2.0,10.838,0.1129,0.5,-77.4
+nanosw_10ns,data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_,11,_40456_/Y,sky130_fd_sc_hd__o21ai_4,1,0.00877,0.00877,1.0,2.5,2.0,2.5,0.0396,0.09,-56.0
+fullsoc_12ns,data_mem_quad3.0.0.storage -> build_soc_coursesimsoc_dfi_p0_wrdata[112],0,place25646/X,sky130_fd_sc_hd__buf_12,1,0.009187,0.12,13.062,1.0,1.0,13.062,0.1774,0.13,36.4
+fullsoc_12ns,data_mem_quad3.0.0.storage -> build_soc_coursesimsoc_dfi_p0_wrdata[112],1,place25645/X,sky130_fd_sc_hd__buf_16,4,0.013639,0.33,24.195,1.0,1.0,24.195,0.3178,0.18,76.6
+fullsoc_12ns,data_mem_quad3.0.0.storage -> build_soc_coursesimsoc_dfi_p0_wrdata[112],2,_63283_/X,sky130_fd_sc_hd__mux2_4,2,0.003231,0.12,37.144,2.0,2.0,74.288,0.9623,0.69,39.5
+fullsoc_12ns,data_mem_quad3.0.0.storage -> build_soc_coursesimsoc_dfi_p0_wrdata[112],3,_41865_/Y,sky130_fd_sc_hd__a221oi_4,1,0.008628,0.02,2.318,2.5,2.0,5.795,0.0983,0.42,-76.6
+fullsoc_12ns,data_mem_quad3.0.0.storage -> build_soc_coursesimsoc_dfi_p0_wrdata[112],4,place24482/X,sky130_fd_sc_hd__buf_6,1,0.00462,0.03,6.494,1.0,1.0,6.494,0.0945,0.19,-50.3
+fullsoc_12ns,data_mem_quad3.0.0.storage -> build_soc_coursesimsoc_dfi_p0_wrdata[112],5,_41866_/Y,sky130_fd_sc_hd__nor2_4,1,0.00871,0.03,3.444,1.5,1.5,5.166,0.0841,0.06,40.1
+fullsoc_12ns,data_mem_quad3.0.0.storage -> build_soc_coursesimsoc_dfi_p0_wrdata[112],6,output300/X,sky130_fd_sc_hd__buf_2,1,0.001727,0.01,5.79,1.0,1.0,5.79,0.0857,0.15,-42.9

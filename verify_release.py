@@ -175,7 +175,9 @@ def main():
     hashes = check_manifest(root, problems)
     evidence = check_evidence(root, hashes, problems)
     golden = [json.loads(l) for l in (root / 'data/golden/vectors.jsonl').read_text(encoding='utf-8').splitlines()]
-    release = json.loads((root / 'release.json').read_text(encoding='utf-8'))
+    # Integrated package: the historical baseline descriptor is archived under history/baseline/;
+    # baseline evidence files remain at their original package-relative paths.
+    release = json.loads((root / 'history/baseline/release.json').read_text(encoding='utf-8'))
     counts = {}
     course = release.get('course')
     platforms = tuple(course['platforms']) if course else ('cpu', 'gpu', 'accelerator')
@@ -183,7 +185,7 @@ def main():
         for excluded in course.get('excluded_platforms') or {}:
             if (root / f'data/records/{excluded}.jsonl').exists() or (root / f'data/arrays/{excluded}.npz').exists():
                 problems.append(f'records of excluded platform {excluded} are shipped in a {course["id"]} package')
-    candidates_path = root / 'data/candidates.json'
+    candidates_path = root / 'history/baseline/data-candidates.json'
     candidate_count = None
     if candidates_path.is_file():
         entries = json.loads(candidates_path.read_text(encoding='utf-8')).get('candidates') or []
@@ -222,7 +224,16 @@ def main():
         if len(rows) != len(golden) or any(sorted(s) != list(range(1, 11)) for s in seen.values()):
             problems.append(f'{platform}: incomplete case/seed coverage')
         counts[platform] = dict(statuses)
-    report = dict(release_status=release['status'], record_status=counts, evidence=evidence,
+    pkg_path = root / 'release.json'
+    integrated_status = None
+    if pkg_path.is_file():
+        try:
+            integrated_status = json.loads(pkg_path.read_text(encoding='utf-8')).get('status')
+        except Exception:
+            pass
+    report = dict(integrated_package_status=integrated_status,
+                  baseline_historical_release_status=release['status'],
+                  record_status=counts, evidence=evidence,
                   problems=problems[:50], problem_count=len(problems))
     if course:
         report.update(course=course.get('id'), platforms=list(platforms), candidates=candidate_count)

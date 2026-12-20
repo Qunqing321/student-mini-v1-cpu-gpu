@@ -1,0 +1,44 @@
+��bash : wsl: �~Km0R localhost T�tM�a��FO*g\�fP0R WSL0NAT !j_NIR WSL 
+@b(WMOn L�:1 W[&{: 1
++ bash -lc 'cd /mnt/d/student-mini-v1-gpu-resign && bash scripts/cleanr ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (wsl: �~Km0R..._NIR WSL :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+N/ec localhost T�t0
+
+[cleanroom] ORFS OK @ aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5
+[cleanroom] OpenRAM OK @ b2b069ce119d1488cbe6883b2240bceb5c7ce29a
+[cleanroom] OpenROAD/OpenSTA present under /home/qunqing/openroad-deb (OpenROAD sha256 pinned f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3)
+Yosys 0.71+185 (git sha1 0511be530, Release, Clang /usr/bin/clang++ 21.1.8)
+[cleanroom] Yosys OK (oss-cad-suite 20261202)
+[cleanroom] sky130A PDK OK (120b0bd69c745825a0b8b76f364043a1cd08bb6a)
+[cleanroom] verifying Vortex v3.0.1 toolchain split parts (SHA-1 manifest)
+OK chipstar/ubuntu/focal/chipstar.tar.bz2
+OK libc32/libc32.tar.bz2
+OK libcrt32/libcrt32.tar.bz2
+OK llvm-vortex/ubuntu/focal/llvm-vortex.tar.bz2.partaa
+OK llvm-vortex/ubuntu/focal/llvm-vortex.tar.bz2.partab
+OK llvm-vortex/ubuntu/focal/llvm-vortex.tar.bz2.partac
+OK mesa-vortex/ubuntu/focal/mesa-vortex.tar.bz2
+OK pocl/ubuntu/focal/pocl.tar.bz2
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partaa
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partab
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partac
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partad
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partae
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partaf
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partag
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partah
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partai
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partaj
+OK riscv32-gnu-toolchain/ubuntu/focal/riscv32-gnu-toolchain.tar.bz2.partak
+OK sv2v/ubuntu/focal/sv2v.tar.bz2
+OK verilator/ubuntu/focal/verilator.tar.bz2.partaa
+OK verilator/ubuntu/focal/verilator.tar.bz2.partab
+OK verilator/ubuntu/focal/verilator.tar.bz2.partac
+[cleanroom] Vortex v3.0.1 toolchain OK
+[cleanroom] frozen task inputs and Nano manifest OK
+[cleanroom] official latency-2 final views and macro views OK
+[cleanroom] official latency-2 final views and macro views OK
+[cleanroom] environment check PASS

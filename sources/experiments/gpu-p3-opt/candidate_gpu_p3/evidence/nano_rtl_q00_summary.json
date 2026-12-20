@@ -1,0 +1,111 @@
+{
+  "baseline_log": "work/optimization/nano_timing/baseline_q00_rtl.log",
+  "candidate_log": "work/optimization/nano_timing/candidate_q00_rtl.log",
+  "exact_tokens": true,
+  "exact_token_state": true,
+  "exact_complete": true,
+  "baseline": {
+    "token_lines": 4,
+    "token_line_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+    "tokens": [
+      [
+        0,
+        23
+      ],
+      [
+        1,
+        52
+      ],
+      [
+        2,
+        109
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18",
+    "complete_ok": true,
+    "timing_line": "STUDENT_NATIVE_TIMING start=105789 end=6670782 steps=3758064,4705425,5676940,6670282",
+    "instructions": 670027,
+    "cycles": 6671159,
+    "ipc": 0.1,
+    "kernel_start_cycle": 105789,
+    "kernel_end_cycle": 6670782,
+    "kernel_cycles": 6564993,
+    "step_cycles": [
+      3758064,
+      4705425,
+      5676940,
+      6670282
+    ],
+    "first_token_latency_cycles": 3652275,
+    "inter_token_cycles": [
+      947361,
+      971515,
+      993342
+    ],
+    "mean_inter_token_cycles": 970739.3333333334,
+    "last_step_to_end": 500
+  },
+  "candidate": {
+    "token_lines": 4,
+    "token_line_sha256": "9f09f7b7c623629536085b3cd47ce6d306ead860a2f0931cd1977b75a7ca05ac",
+    "tokens": [
+      [
+        0,
+        23
+      ],
+      [
+        1,
+        52
+      ],
+      [
+        2,
+        109
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=18",
+    "complete_ok": true,
+    "timing_line": "STUDENT_NATIVE_TIMING start=105365 end=4754425 steps=2529244,3251704,3993788,4754085",
+    "instructions": 475703,
+    "cycles": 4754659,
+    "ipc": 0.1,
+    "kernel_start_cycle": 105365,
+    "kernel_end_cycle": 4754425,
+    "kernel_cycles": 4649060,
+    "step_cycles": [
+      2529244,
+      3251704,
+      3993788,
+      4754085
+    ],
+    "first_token_latency_cycles": 2423879,
+    "inter_token_cycles": [
+      722460,
+      742084,
+      760297
+    ],
+    "mean_inter_token_cycles": 741613.6666666666,
+    "last_step_to_end": 340
+  },
+  "ratios": {
+    "full_session_cycles": 1.4030783280146903,
+    "kernel_cycles": 1.4121119107948703,
+    "first_token_latency": 1.5067893240545422,
+    "mean_inter_token": 1.308955561318764,
+    "instructions": 1.4084985799963423
+  },
+  "gains_percent": {
+    "full_session_cycles": 40.30783280146903,
+    "kernel_cycles": 41.21119107948703,
+    "first_token_latency": 50.678932405454226,
+    "mean_inter_token": 30.8955561318764,
+    "instructions": 40.84985799963423
+  }
+}

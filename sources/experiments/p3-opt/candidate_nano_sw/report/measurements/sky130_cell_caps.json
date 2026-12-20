@@ -1,0 +1,449 @@
+{
+  "sky130_fd_sc_hd__buf_2": {
+    "area": 5.0048,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.001727,
+        "fall_capacitance": 0.001647,
+        "rise_capacitance": 0.001807
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 0.315867
+      }
+    }
+  },
+  "sky130_fd_sc_hd__buf_4": {
+    "area": 7.5072,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.0024,
+        "fall_capacitance": 0.002276,
+        "rise_capacitance": 0.002524
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 0.561228
+      }
+    }
+  },
+  "sky130_fd_sc_hd__buf_6": {
+    "area": 11.2608,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.00462,
+        "fall_capacitance": 0.00438,
+        "rise_capacitance": 0.004859
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 0.785532
+      }
+    }
+  },
+  "sky130_fd_sc_hd__buf_12": {
+    "area": 20.0192,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.009187,
+        "fall_capacitance": 0.008751,
+        "rise_capacitance": 0.009623
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 5.0
+      }
+    }
+  },
+  "sky130_fd_sc_hd__buf_16": {
+    "area": 27.5264,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.013639,
+        "fall_capacitance": 0.01297,
+        "rise_capacitance": 0.014308
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 5.0
+      }
+    }
+  },
+  "sky130_fd_sc_hd__clkbuf_16": {
+    "area": 25.024,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.007397,
+        "fall_capacitance": 0.0069,
+        "rise_capacitance": 0.007894
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 1.531687
+      }
+    }
+  },
+  "sky130_fd_sc_hd__mux2_2": {
+    "area": 11.2608,
+    "pins": {
+      "A0": {
+        "direction": "input",
+        "capacitance": 0.001878,
+        "fall_capacitance": 0.00179,
+        "rise_capacitance": 0.001965
+      },
+      "A1": {
+        "direction": "input",
+        "capacitance": 0.001704,
+        "fall_capacitance": 0.001623,
+        "rise_capacitance": 0.001785
+      },
+      "S": {
+        "direction": "input",
+        "capacitance": 0.003215,
+        "fall_capacitance": 0.003078,
+        "rise_capacitance": 0.003352
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 0.297556
+      }
+    }
+  },
+  "sky130_fd_sc_hd__mux2_4": {
+    "area": 15.0144,
+    "pins": {
+      "A0": {
+        "direction": "input",
+        "capacitance": 0.002269,
+        "fall_capacitance": 0.00213,
+        "rise_capacitance": 0.002408
+      },
+      "A1": {
+        "direction": "input",
+        "capacitance": 0.00228,
+        "fall_capacitance": 0.002141,
+        "rise_capacitance": 0.002419
+      },
+      "S": {
+        "direction": "input",
+        "capacitance": 0.005143,
+        "fall_capacitance": 0.004915,
+        "rise_capacitance": 0.005372
+      },
+      "X": {
+        "direction": "output",
+        "capacitance": 0.536509
+      }
+    }
+  },
+  "sky130_fd_sc_hd__a222oi_1": {
+    "area": 10.0096,
+    "pins": {
+      "A1": {
+        "direction": "input",
+        "capacitance": 0.00221,
+        "fall_capacitance": 0.002148,
+        "rise_capacitance": 0.002272
+      },
+      "A2": {
+        "direction": "input",
+        "capacitance": 0.002247,
+        "fall_capacitance": 0.002142,
+        "rise_capacitance": 0.002353
+      },
+      "B1": {
+        "direction": "input",
+        "capacitance": 0.002236,
+        "fall_capacitance": 0.002126,
+        "rise_capacitance": 0.002346
+      },
+      "B2": {
+        "direction": "input",
+        "capacitance": 0.002296,
+        "fall_capacitance": 0.002133,
+        "rise_capacitance": 0.00246
+      },
+      "C1": {
+        "direction": "input",
+        "capacitance": 0.00226,
+        "fall_capacitance": 0.002111,
+        "rise_capacitance": 0.00241
+      },
+      "C2": {
+        "direction": "input",
+        "capacitance": 0.002299,
+        "fall_capacitance": 0.002105,
+        "rise_capacitance": 0.002492
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.065928
+      }
+    }
+  },
+  "sky130_fd_sc_hd__o21ai_4": {
+    "area": 16.2656,
+    "pins": {
+      "A1": {
+        "direction": "input",
+        "capacitance": 0.009144,
+        "fall_capacitance": 0.008678,
+        "rise_capacitance": 0.009611
+      },
+      "A2": {
+        "direction": "input",
+        "capacitance": 0.008474,
+        "fall_capacitance": 0.007883,
+        "rise_capacitance": 0.009064
+      },
+      "B1": {
+        "direction": "input",
+        "capacitance": 0.008692,
+        "fall_capacitance": 0.008391,
+        "rise_capacitance": 0.008993
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.224314
+      }
+    }
+  },
+  "sky130_fd_sc_hd__a221oi_1": {
+    "area": 8.7584,
+    "pins": {
+      "A1": {
+        "direction": "input",
+        "capacitance": 0.002311,
+        "fall_capacitance": 0.00223,
+        "rise_capacitance": 0.002391
+      },
+      "A2": {
+        "direction": "input",
+        "capacitance": 0.002304,
+        "fall_capacitance": 0.002183,
+        "rise_capacitance": 0.002424
+      },
+      "B1": {
+        "direction": "input",
+        "capacitance": 0.002325,
+        "fall_capacitance": 0.002203,
+        "rise_capacitance": 0.002446
+      },
+      "B2": {
+        "direction": "input",
+        "capacitance": 0.002344,
+        "fall_capacitance": 0.002181,
+        "rise_capacitance": 0.002506
+      },
+      "C1": {
+        "direction": "input",
+        "capacitance": 0.002249,
+        "fall_capacitance": 0.002077,
+        "rise_capacitance": 0.002421
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.054942
+      }
+    }
+  },
+  "sky130_fd_sc_hd__dfxtp_4": {
+    "area": 23.7728,
+    "pins": {
+      "CLK": {
+        "direction": "input",
+        "capacitance": 0.001775,
+        "fall_capacitance": 0.001701,
+        "rise_capacitance": 0.001848
+      },
+      "D": {
+        "direction": "input",
+        "capacitance": 0.001553,
+        "fall_capacitance": 0.001509,
+        "rise_capacitance": 0.001597
+      },
+      "Q": {
+        "direction": "output",
+        "capacitance": 0.54658
+      }
+    }
+  },
+  "sky130_fd_sc_hd__dfrtp_1": {
+    "area": 25.024,
+    "pins": {
+      "CLK": {
+        "direction": "input",
+        "capacitance": 0.001788,
+        "fall_capacitance": 0.001706,
+        "rise_capacitance": 0.001871
+      },
+      "D": {
+        "direction": "input",
+        "capacitance": 0.001977,
+        "fall_capacitance": 0.001949,
+        "rise_capacitance": 0.002006
+      },
+      "Q": {
+        "direction": "output",
+        "capacitance": 0.174876
+      },
+      "RESET_B": {
+        "direction": "input",
+        "capacitance": 0.003596,
+        "fall_capacitance": 0.003561,
+        "rise_capacitance": 0.003632
+      }
+    }
+  },
+  "sky130_fd_sc_hd__nand2_1": {
+    "area": 3.7536,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.002315,
+        "fall_capacitance": 0.002254,
+        "rise_capacitance": 0.002375
+      },
+      "B": {
+        "direction": "input",
+        "capacitance": 0.002324,
+        "fall_capacitance": 0.00222,
+        "rise_capacitance": 0.002428
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.166636
+      }
+    }
+  },
+  "sky130_fd_sc_hd__o31ai_1": {
+    "area": 7.5072,
+    "pins": {
+      "A1": {
+        "direction": "input",
+        "capacitance": 0.002304,
+        "fall_capacitance": 0.002208,
+        "rise_capacitance": 0.0024
+      },
+      "A2": {
+        "direction": "input",
+        "capacitance": 0.002525,
+        "fall_capacitance": 0.002378,
+        "rise_capacitance": 0.002672
+      },
+      "A3": {
+        "direction": "input",
+        "capacitance": 0.002479,
+        "fall_capacitance": 0.002294,
+        "rise_capacitance": 0.002665
+      },
+      "B1": {
+        "direction": "input",
+        "capacitance": 0.00233,
+        "fall_capacitance": 0.002266,
+        "rise_capacitance": 0.002394
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.047617
+      }
+    }
+  },
+  "sky130_fd_sc_hd__inv_1": {
+    "area": 3.7536,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.002302,
+        "fall_capacitance": 0.002214,
+        "rise_capacitance": 0.00239
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.181284
+      }
+    }
+  },
+  "sky130_fd_sc_hd__inv_4": {
+    "area": 6.256,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.009004,
+        "fall_capacitance": 0.0086,
+        "rise_capacitance": 0.009408
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.563059
+      }
+    }
+  },
+  "sky130_fd_sc_hd__nor2_4": {
+    "area": 11.2608,
+    "pins": {
+      "A": {
+        "direction": "input",
+        "capacitance": 0.008733,
+        "fall_capacitance": 0.008304,
+        "rise_capacitance": 0.009162
+      },
+      "B": {
+        "direction": "input",
+        "capacitance": 0.008687,
+        "fall_capacitance": 0.008085,
+        "rise_capacitance": 0.009289
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.25178
+      }
+    }
+  },
+  "sky130_fd_sc_hd__a221oi_4": {
+    "area": 26.2752,
+    "pins": {
+      "A1": {
+        "direction": "input",
+        "capacitance": 0.008421,
+        "fall_capacitance": 0.008063,
+        "rise_capacitance": 0.008779
+      },
+      "A2": {
+        "direction": "input",
+        "capacitance": 0.009165,
+        "fall_capacitance": 0.008704,
+        "rise_capacitance": 0.009626
+      },
+      "B1": {
+        "direction": "input",
+        "capacitance": 0.008301,
+        "fall_capacitance": 0.007834,
+        "rise_capacitance": 0.008769
+      },
+      "B2": {
+        "direction": "input",
+        "capacitance": 0.008837,
+        "fall_capacitance": 0.008262,
+        "rise_capacitance": 0.009413
+      },
+      "C1": {
+        "direction": "input",
+        "capacitance": 0.008418,
+        "fall_capacitance": 0.007685,
+        "rise_capacitance": 0.00915
+      },
+      "Y": {
+        "direction": "output",
+        "capacitance": 0.166636
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "ordinal": 0,
+  "case_id": "P1-MINI-01",
+  "operator": "p1",
+  "seed": 1,
+  "input_sha256": "f69a1fa039940ce3e5e329bedb29330f3a636d052db427f4d690ae4a748ff509",
+  "counter_class": 0,
+  "exit_code": 0,
+  "seconds": 13.664891593999997,
+  "log": "logs/0000-c0.log.gz",
+  "log_gzip_sha256": "5e8c24e6e44214a328bae4b79ad8ed0e2135aba4bbb800c5756fdce8a39726a0",
+  "log_raw_sha256": "aecf7c5cc1c57c66ef49c0ab4a430d27106438aaa7126d95d4a93c3cd5d708dc",
+  "complete": true,
+  "output_ordinal": 0,
+  "status_code": 0,
+  "actual_status": "OK",
+  "primitive": 0,
+  "actual_bits": [
+    48256,
+    48384,
+    15744,
+    15680,
+    15744,
+    48544,
+    15808,
+    0
+  ],
+  "selected": [
+    0
+  ],
+  "instructions": 8748,
+  "cycles": 94151,
+  "ipc": 0.093,
+  "perf_line": "PERF: instrs=8748, cycles=94151, IPC=0.093"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "kind": "student-mini-cpu-input-container",
+  "count": 1000,
+  "record_bytes": 1936,
+  "source": "data/golden/vectors.jsonl (delivered golden)",
+  "artifacts": {
+    "inputs.bin": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
+  },
+  "bindings": {}
+}

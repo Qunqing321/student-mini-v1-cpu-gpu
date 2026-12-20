@@ -1,0 +1,12 @@
+{
+  "build": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/build/b2_prereg_scale_route",
+  "build_sha256": "200f682095874c5113ac1da847ac4556cd5c3338f7c25023009e16f06f560cc4",
+  "ordinals": [
+    0,
+    710
+  ],
+  "cls": 0,
+  "workers": 5,
+  "failures": 0,
+  "elapsed_seconds": 22.897744482000007
+}

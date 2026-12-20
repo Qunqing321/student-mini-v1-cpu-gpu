@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "kind": "gpu-p3-candidate-version-binding",
+  "status": "PROMOTE",
+  "updated": "2026-12-20",
+  "candidate_id": "GPU-P3-A1-fast-rne-route-zero",
+  "platform": "gpu",
+  "source_package": "D:\\student-mini-v1-cpu-gpu",
+  "workspace_source": "D:/student-mini-v1-gpu-resign",
+  "hardware": {
+    "hardware_changed": false,
+    "note": "device-software-only candidate; baseline and candidate share the official latency-2 final routed views",
+    "platform": "sky130hd",
+    "process_corner": "tt_025C_1v80",
+    "voltage_v": 1.8,
+    "temperature_c": 25,
+    "clock_period_ns": 10.0,
+    "frequency_hz": 100000000,
+    "official_latency2_final_views": {
+      "top": {
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top/student-mini-gpu-final-0bd83ac5a5f70e13",
+        "run_id": "student-mini-gpu-final-0bd83ac5a5f70e13",
+        "netlist_sha256": "3d5d9212ecd9f04a388c2c381c4f21ea3bda5f12e6d808df651d52b4bdc542cd",
+        "spef_sha256": "7a0495e7827b2043704e988771de636d59389795af81899bfcde1bd05ed8f28a",
+        "sdc_sha256": "ae6966ad5d2482cfc31ccb67631fb65093b60e805bd7ee3fde7da09b87bb7104",
+        "def_sha256": "4db6a63864f9c63cb8961ca2a1f23896f954fcf4b87bbff04e309090daf2d260",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -2.28179,
+          "budget_hold_ws_ns": -3.95949,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 4,
+          "supply_pins_connected": 8,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 16442,
+          "pins_reached_by_route": 16222,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 220,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        }
+      },
+      "q0": {
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q0/student-mini-gpu-block-final-c863e9f38d0713b6",
+        "run_id": "student-mini-gpu-block-final-c863e9f38d0713b6",
+        "netlist_sha256": "28a101e9fbcb8f2957e5f1146fa1f617f0dec9d01516e187e603c0314c27006c",
+        "spef_sha256": "c9569fac51919245c3a80f014b8aa0ae874ba824ec70b75f24145611150e3848",
+        "sdc_sha256": "4f8f3fa3b9350361d1846f22c68ce62c809d36b88c7dded5703159a1e579cfe0",
+        "def_sha256": "7e8c4e54022671f4eddc538bb37fd73b62625b90ad74e140886717ee4fc9b732",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -0.667902,
+          "budget_hold_ws_ns": -1.05872,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 8,
+          "supply_pins_connected": 16,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 1232,
+          "pins_reached_by_route": 1232,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        }
+      },
+      "q1": {
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-final-35f0066d46ff759a",
+        "run_id": "student-mini-gpu-block-final-35f0066d46ff759a",
+        "netlist_sha256": "a7e0e25fc9f6dec4314247385373c9916955bdc8568a1e7f0deda0a33535a1e7",
+        "spef_sha256": "71e16e293d557404dbe9eea3ec2705bcd16833159c88eaf8dc9de332dd6aeedf",
+        "sdc_sha256": "e0f19fad5281bec19f0505e744cc566069f6313a7cfd58eb87e9f6e13ff72f5f",
+        "def_sha256": "7c27216de553c65cdb774de502bf17df90bd5bcac3e58f664f9a7a3b1540e2af",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -0.6017,
+          "budget_hold_ws_ns": 0.107649,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 8,
+          "supply_pins_connected": 16,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 1232,
+          "pins_reached_by_route": 1232,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        }
+      },
+      "q2": {
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q2/student-mini-gpu-block-final-9e4cc74b5dbf4d0a",
+        "run_id": "student-mini-gpu-block-final-9e4cc74b5dbf4d0a",
+        "netlist_sha256": "3fdc45d5a211fcca80555df27999271108378c9fb5c0be8b1ef89a318966ed8b",
+        "spef_sha256": "de626b98e373b1ae4ac38d1ed21cdd05d94e02e139e3b1f0264c82e9e0283ffb",
+        "sdc_sha256": "12a5a862a824381949b60c905b94ceebf481e2090421c008d272bde36034bfcf",
+        "def_sha256": "c59ddabc45eb7c631a068b5ab584db6132a1d775f0d21e75db6636b58ddd3fbc",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -1.03348,
+          "budget_hold_ws_ns": 0.185238,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 17,
+          "supply_pins_connected": 34,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 1524,
+          "pins_reached_by_route": 1524,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        }
+      },
+      "q3": {
+        "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+        "result_directory": "/mnt/d/student-mini-v1-gpu-resign/work/orfs/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-final-267adda3ab6e476a",
+        "run_id": "student-mini-gpu-block-final-267adda3ab6e476a",
+        "netlist_sha256": "acc3af35ed70e34bd9c7c3d5fcf5d0993862bc05a81cc48656f46d5efc9c4a30",
+        "spef_sha256": "3721390d1a8c903f1815bea76e40153b9f252fbcf2e4be32f5c98696a152423c",
+        "sdc_sha256": "570d1a2b8cb69f028768b6b3c57835698dff631ddbf37e61154e02fd00cd6f20",
+        "def_sha256": "1d2b9d8c16b7362d3396aaefb22be7646e3388a2585b54f959f91a16bfb7da56",
+        "route_metrics": {
+          "clock_period_ns": 10,
+          "drc": 0,
+          "antenna_nets": 0,
+          "antenna_pins": 0,
+          "budget_setup_ws_ns": -0.820417,
+          "budget_hold_ws_ns": 0.194083,
+          "timing_signoff": "full-chip STA"
+        },
+        "macro_audit": {
+          "macros": 4,
+          "supply_pins_connected": 8,
+          "supply_pins_bad": 0,
+          "connected_signal_pins": 368,
+          "pins_reached_by_route": 368,
+          "pins_without_access": 0,
+          "unrouted_pins": 0,
+          "floating_output_pins": 0,
+          "power_grid": {
+            "VDD": "PASS",
+            "VSS": "PASS"
+          }
+        }
+      }
+    },
+    "fullchip_sta": {
+      "status": "GPU_FULLCHIP_SIGNOFF_PASS",
+      "setup_wns_ns": 0.02,
+      "setup_tns_ns": 0.0,
+      "hold_wns_ns": 0.055,
+      "hold_tns_ns": 0.0,
+      "clock_period_ns": 10.0,
+      "completion": "evidence/official_latency2_evidence/completions/fullchip_sta.json",
+      "report": "evidence/official_latency2_evidence/fullchip_sta/fullchip.rpt",
+      "log": "evidence/official_latency2_evidence/fullchip_sta/sta.log.gz",
+      "sdc": "evidence/official_latency2_evidence/fullchip_sta/fullchip_fixed.sdc"
+    },
+    "boundary": {
+      "raw_boundary": "inputs/sources/build/student-mini/gpu-macro-boundary/44d8dbca3cea9d0a3d05b3fbfaf75e94a8ce94d40f466d75eb5f850d909b3a47/project-banked.v",
+      "fault_wrapper": "integration/student-mini/gpu_fault_physical_top.sv"
+    }
+  },
+  "candidate_sources": {
+    "student_mini.cu": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\source\\student_mini.cu",
+      "bytes": 19078,
+      "sha256": "d27059868a37f55f276fab1f30d0ff1b84bac04098e45ebc26105233e1fc1a9a"
+    },
+    "platform_full.cu": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\source\\platform_full.cu",
+      "bytes": 18870,
+      "sha256": "268fc62a2f308c78fe877eca8df2f133a94668b29568cc8127754128c31ebba9"
+    },
+    "student_mini_native_nano.c": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\source\\student_mini_native_nano.c",
+      "bytes": 10684,
+      "sha256": "3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6"
+    },
+    "numeric_luts.h": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\source\\numeric_luts.h",
+      "bytes": 17931,
+      "sha256": "e1772efaff856eeccf195157bd7940fb965a9a7ffaac99cac4cb81c2db39da17"
+    },
+    "student_mini_native_nano.h": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\source\\student_mini_native_nano.h",
+      "bytes": 2417,
+      "sha256": "cb75b7dca7032cfafcdd4c3b9c8f5073d1dc168a57595f1cfc569af20536de4e"
+    },
+    "defines": [
+      "COURSE_PROMOTION_GPU_FAST_RNE=1",
+      "COURSE_PROMOTION_P3_ROUTE_ZERO=1"
+    ],
+    "device_binary_fatbin_sha256": "6340f02944c7a7a06e0b9fe48cafbd42cceddca27a6d5babef2ea3d6757b9d5b"
+  },
+  "model": {
+    "model_card": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\data\\nano\\model-card.json",
+      "bytes": 21327,
+      "sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a"
+    },
+    "name": "student-mini-v1 NanoChat INT8 PTQ",
+    "stage": "ptq_exact",
+    "source_checkpoint_sha256": "fe4dbb648631a17404dfc12e0e5dd465805a8ad41f38bc5e0bd1350ba8b982b4",
+    "quantized_fp32_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+    "fp32_checkpoint_sha256": "fe4dbb648631a17404dfc12e0e5dd465805a8ad41f38bc5e0bd1350ba8b982b4",
+    "quantized_file": "ptq.npz",
+    "sessions": 24,
+    "architecture": {
+      "layers": 1,
+      "hidden": 16,
+      "heads": 1,
+      "intermediate": 16,
+      "experts": 2,
+      "active_experts": 1,
+      "shared_experts": 1,
+      "vocab": 256,
+      "context": 32,
+      "max_generated_tokens": 12
+    },
+    "parameters": 11344,
+    "nano_inputs_manifest": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\evidence.json",
+      "bytes": 235902,
+      "sha256": "9990bff7355437cd1355cb5911479510b85d156471f56a7953aab0384bffa4a7"
+    }
+  },
+  "test_vectors": {
+    "spec": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\SPEC.json",
+      "bytes": 57070,
+      "sha256": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20"
+    },
+    "golden_vectors": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\data\\golden\\vectors.jsonl",
+      "bytes": 2902103,
+      "sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
+    },
+    "gpu_golden_records": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\data\\records\\gpu.jsonl",
+      "bytes": 3559139,
+      "sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee"
+    },
+    "nano_sessions": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\data\\nano\\sessions.json",
+      "bytes": 21981,
+      "sha256": "0a815042276436238e49f6ff6631ecdab5908baff1aa94e22266c090072ffc45"
+    }
+  },
+  "toolchain": {
+    "orfs_commit": "aabf2a397059704f68ddafe7e2c8bd1a0e7c65f5",
+    "openroad": "26Q2-1164-g08f67ee5ec",
+    "opensta": "3.1.0",
+    "yosys": "0.71+185 (git 0511be530)",
+    "openram_commit": "b2b069ce119d1488cbe6883b2240bceb5c7ce29a",
+    "sky130_pdk": "120b0bd69c745825a0b8b76f364043a1cd08bb6a",
+    "vortex": "v3.0.1 / v3.0 source+toolchain split parts",
+    "verilator": "5.046",
+    "riscv_gcc": "12.2.0",
+    "llvm_clang": "20.1.8",
+    "chipstar": "pinned rebuilt toolchain",
+    "pocl": "pinned rebuilt toolchain",
+    "mesa": "pinned rebuilt toolchain",
+    "sv2v": "v0.0.13",
+    "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
+  },
+  "gate_replay_engines": {
+    "reference_gatesim": "preserved under work/optimization/official_latency2_evidence/gate/; 33/33 canonical cross-validation",
+    "gatesim_fast2_sha256": "b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f",
+    "gatesim_fast3_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+    "validation": "evidence/official_latency2_evidence/gate/replay_engine_validation.json",
+    "nano_validation": "evidence/official_latency2_evidence/gate/replay_engine_nano_validation.json"
+  },
+  "evidence_bindings": {
+    "evidence_index": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\evidence.json",
+      "bytes": 237426,
+      "sha256": "73471d5d112d50903c8eb71da23076ad73d138750daaa4572d72446ad74abf0d"
+    },
+    "gate_power_evidence": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\gate_power_evidence.json",
+      "bytes": 109756,
+      "sha256": "a5816d3eba5b4baa74b2a419875a0ba3bd8fa7b6482e2a4bf8255efaa09667db"
+    },
+    "full_gate_replay_verified": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\gate\\replay_full_verified_summary.json",
+      "bytes": 1755563,
+      "sha256": "11bcd9bb5dda74f167311a316781928d23c941eae488fd8782ba021e40d47e41"
+    },
+    "nano_gate_replay_verified": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\nano\\nano_verified_summary.json",
+      "bytes": 16036,
+      "sha256": "1f1654679dd1f9f6683c560101f8c595339fd2d07f69676cd34e59f45fc2bc1a"
+    },
+    "fullchip_power_summary": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\official_latency2_evidence\\power\\power_fullchip_summary.json",
+      "bytes": 31436,
+      "sha256": "c954024bcc831615e07f8887ff0ceecfa5ea10d93aa90ee80e613dfdb2ecd6e5"
+    },
+    "open_question_gate_summary": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\nano_open_questions\\open_question_gate_summary.json",
+      "bytes": 1769,
+      "sha256": "a1a6e9065464799002494f81839ddeb6fb1f389358b3a7b7ccfc5abfa189e594"
+    },
+    "handcalc_q2": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\handcalc_q2.json",
+      "bytes": 16027,
+      "sha256": "205d870d45c626c2af9a482486f956ab19d27b340e6ad436f46f3dc205e1e9ab"
+    },
+    "elmore_q2": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\elmore_q2_net43212.json",
+      "bytes": 2358,
+      "sha256": "6ddac2d300b282ff71628bc4f38d0c92cc725d15e43c25b79c5f256b38292505"
+    },
+    "format_config_transfer": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\format_config_transfer.json",
+      "bytes": 37022,
+      "sha256": "35f8d41092aab5a7203a75cb9475d2a1111f660d453fb6d80a8946eacdcd5514"
+    },
+    "c2_bottleneck_closure": {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\c2_bottleneck_closure.json",
+      "bytes": 14872,
+      "sha256": "c50ea4633f4420c6cba01a08e80e3803cea022751854a39b2ef651fad8b2bda5"
+    },
+    "b2_prediction_chronology": {
+      "path": "B2_PREDICTION_CHRONOLOGY.md",
+      "bytes": 5799,
+      "sha256": "4929233f9b51dce21c2dadf3854339b0d28a91db140d7988c9a2f384097c4bb4"
+    },
+    "d4_primary_metric": {
+      "path": "D4_PRIMARY_METRIC.md",
+      "bytes": 1930,
+      "sha256": "1d07ba5b9e3ceec1af88e087a640560660085bf9cff977439ee44ec27be5f510"
+    },
+    "log_cleanroom_check": {
+      "path": "evidence/logs/cleanroom_check.log",
+      "bytes": 2161,
+      "sha256": "7cd963bc84e8ee63d05ab2243e27901255e8249d7953f92cd19587d08febaabb"
+    },
+    "log_reproduce_verify": {
+      "path": "evidence/logs/reproduce_verify.log",
+      "bytes": 25698,
+      "sha256": "4ba9c38bdd62bfaced90b1b8543bdc872e33e6ba3ac3401d992d9aa532148fa8"
+    },
+    "ablation_full_1000_summary": {
+      "path": "evidence/ablation_full_summary/summary.json",
+      "bytes": 1938,
+      "sha256": "f2242c8d7d144bcd04e8ff101063b862f727ffaeb47415fb18c5a059f911ef1e"
+    },
+    "variant_power_subset": {
+      "path": "evidence/variant_power/subset_power_summary.json",
+      "bytes": 8035,
+      "sha256": "cfdda04b96fa209d3dff0b95ae05949e47d62e14142a355d1164d049608a06aa"
+    },
+    "variant_power_replays": {
+      "path": "evidence/variant_power/replay_summary.json",
+      "bytes": 6883,
+      "sha256": "4123a9d64096dce41359f2805cad6fb87ae28a3ecc6efe7255e5e32bc6f23668"
+    },
+    "official_reproduce_log": {
+      "path": "evidence/logs/official_reproduce_20261219.log",
+      "bytes": 1171036,
+      "sha256": "a093450e4c6510ad4f621635370cb0c72ba2a3a225a7f875a95e7ad44aaabd74"
+    },
+    "production_full_replay_log": {
+      "path": "evidence/logs/production_full_replay.log",
+      "bytes": 154890,
+      "sha256": "f93ac28e15ca3b6926dcc890fea6be8ac734ea6215182af8ad8dab604981d599"
+    },
+    "production_nano_full_log": {
+      "path": "evidence/logs/production_nano_full.log",
+      "bytes": 1330,
+      "sha256": "5d0fe7d420dc81df377bde98dbdff8d5cf633db4e2515d9f14b28b658151724a"
+    },
+    "activity_traces_summary": {
+      "path": "evidence/logs/activity_lat2_traces_complete_summary.json",
+      "bytes": 1090,
+      "sha256": "3b414da8dd0de2f894fcfd82f092b7d027577b1b4459b0dd13a70d14487d9af6"
+    },
+    "b2_supplementary_prereg_json": {
+      "path": "evidence/b2_preregistration/prereg_scale_route_20261220.json",
+      "bytes": 2977,
+      "sha256": "f325d2955a0a3847bf7769fd13e90a5ddfc1d0621f0aacc3ad82611143a6f6d9"
+    },
+    "b2_supplementary_prereg_verification": {
+      "path": "evidence/b2_preregistration/verification_scale_route_20261220.json",
+      "bytes": 5369,
+      "sha256": "aebbdb76864d0a163debdd6a15847cae3d247bbd16887477bac7e8145c96bef4"
+    },
+    "offline_bundle_manifest": {
+      "path": "evidence/offline_bundle/workspace_bundle_manifest.json",
+      "bytes": 2852027,
+      "sha256": "2fd6e62e143af4bd7c71b6638bb3bd7e6e48d6d34bb95108f716a2248cd26338"
+    }
+  }
+}

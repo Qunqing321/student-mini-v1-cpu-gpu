@@ -8,7 +8,7 @@
   "parent_core": "VexRiscv_Full_4k",
   "parent_core_sha256": "1ee38dc4b0f3a2ce08de9df1f8e2bb8fceb628a89adb7f624f38ae44cebe9fcc",
   "parent_bios_words": 12558,
-  "candidate_bios_words": 12420,
+  "candidate_bios_words": 12428,
   "layer": "algorithm+runtime",
   "change": "firmware/ROM only; CPU core RTL/ISA unchanged",
   "status": "PROMOTE",
@@ -30,7 +30,8 @@
     "attribution_points": 2,
     "promotion_points": 2,
     "side_effects_points": 1,
-    "total": 10
+    "total": 10,
+    "operator_per_case_gain_percent": 27.68813003173476
   },
   "evidence": {
     "results": "results.json",
@@ -41,5 +42,50 @@
     "power": "power_activity_results.json",
     "gds": "physical/gds_manifest.json"
   },
-  "note": "Direct parent is the delivered baseline CPU package; no intermediate candidate."
+  "note": "Direct parent is the delivered baseline CPU package; no intermediate candidate.",
+  "score_note": "All gates PASS with v2final full physical closure; PROMOTE.",
+  "routed10_replay": {
+    "status": "HISTORICAL_SUPERSEDED",
+    "note": "Old boundary-10 1MHz route historical only; superseded by v2final canonical 10ns routed gate closure."
+  },
+  "firmware_rebind": {
+    "version": "v2",
+    "bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+    "bios_words": 12428,
+    "sim_rom_sha256": "937f6ca002d008a13397f8df6761beacb8cdc680514bcb3d1a4afbce632c22ed",
+    "previous_bios_sha256": "45157020a0654afd12e81598cd0714fdce650c3b52151d4a92a168fc87f540ac",
+    "previous_bios_words": 12420,
+    "scope": "All 12 RTL per-question consoles, nano12/result.json, nano12/verification.json, gate/console.log (1000-record RTL replay), cpu_records_candidate.* regenerated with v2 BIOS; object diff only libbase/uart.o + relinked BIOS.",
+    "manifest": "firmware_workaround/rtl_v2_rebind.json"
+  },
+  "routed_gate_v2final": {
+    "status": "PASS",
+    "physical_closure": "v2final",
+    "weather_summary": "fullsoc/nanosw10_uarthack_verilator_summary.json",
+    "weather_summary_sha256": "860dfc9ff7a4834f360e0ba5a60fbd3b670cc3422dd98abf5224981013d09d10",
+    "nano12_summary": "fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+    "nano12_summary_sha256": "82378f0676d70e348fa25859cf714c89968813822462a974ec91d38b72482cbc",
+    "weather_records": 1000,
+    "weather_payload_mismatches": 0,
+    "weather_tokens_match": true,
+    "nano12_sessions_pass": 12,
+    "nano12_records_checked": 12000,
+    "nano12_payload_mismatches": 0,
+    "nano12_token_exact": 12,
+    "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+    "gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e"
+  },
+  "physical_closure": {
+    "status": "PASS",
+    "variant": "v2final",
+    "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+    "gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+    "bank_physical_results_sha256": "5972d65cf1a181759c22fb7545c7f08a26d23454d77fcdf80179d27930b3ffab",
+    "gds_manifest_sha256": "e435f8aec05fed9d0aea17c7f44f0e3b155dbaa3efe6cbae0638130da6f2f304",
+    "note": "Full v2 physical closure eliminates overwritten v1canonical bank ODB / legacy bank power disclosure; all physical and routed-gate evidence bound to v2final top and 25 v2final bank physical implementations."
+  },
+  "limitations": [
+    "D.5 v2final power disclosure: instantaneous mean total power is P1 184.662 mW (+2.42% vs old baseline), P2 186.218 mW (+3.00%), P3 177.363 mW (-3.62%); all within the 5% promotion regression limit. Energy is lower for all operators (-24.59% / -24.49% / -40.46%). The P1/P2 increase is caused by the fully rebuilt v2final top/bank physical implementation and active v2 BIOS workload activity vs the old v1canonical power baseline."
+  ],
+  "metric_note": "operator_gain_percent 28.51 is the operator-mean-ratio geometric mean; checklist D.1 per-record ratio geometric mean gain is 27.69%."
 }

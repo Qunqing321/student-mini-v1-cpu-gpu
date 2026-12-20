@@ -1,0 +1,17 @@
+{
+  "start_time": 1797676008.1487765,
+  "total": 2000,
+  "completed": 2000,
+  "skipped": 2000,
+  "failed": 0,
+  "lat2_base": 1000,
+  "lat2_cand": 1000,
+  "nano_done": [],
+  "failures": {},
+  "completed_cycles": 284412526,
+  "engine_sha256": "b50d91e17ae3f8b195727ed9c7f44443f98afaf39d9fb929c65d4d8a4092951f",
+  "nano_engine_sha256": "fdb31cb6b50d927e12b8a71e26cdddadbcbdac1b8275be3c6dfe0c8108b8c167",
+  "workers": 16,
+  "elapsed_seconds": 18.570101022720337,
+  "finished": true
+}

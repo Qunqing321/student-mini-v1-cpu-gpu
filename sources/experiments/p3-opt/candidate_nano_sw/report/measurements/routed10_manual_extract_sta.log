@@ -1,0 +1,41 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+START_EXTRACT
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /mnt/d/student-mini-v1-cpu-gpu-build/fullsoc-trace-routed10/eco/rootcopy/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation cpu_student_mini_physical_top_asic (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 3295978 rc segments
+[INFO RCX-0439] Coupling Cap extraction cpu_student_mini_physical_top_asic ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 6% of 8224222 wires extracted
+[INFO RCX-0442] 13% of 8224222 wires extracted
+[INFO RCX-0442] 20% of 8224222 wires extracted
+[INFO RCX-0442] 25% of 8224222 wires extracted
+[INFO RCX-0442] 31% of 8224222 wires extracted
+[INFO RCX-0442] 37% of 8224222 wires extracted
+[INFO RCX-0442] 44% of 8224222 wires extracted
+[INFO RCX-0442] 52% of 8224222 wires extracted
+[INFO RCX-0442] 60% of 8224222 wires extracted
+[INFO RCX-0442] 67% of 8224222 wires extracted
+[INFO RCX-0442] 72% of 8224222 wires extracted
+[INFO RCX-0442] 77% of 8224222 wires extracted
+[INFO RCX-0442] 82% of 8224222 wires extracted
+[INFO RCX-0442] 88% of 8224222 wires extracted
+[INFO RCX-0442] 94% of 8224222 wires extracted
+[INFO RCX-0442] 98% of 8224222 wires extracted
+[INFO RCX-0442] 100% of 8224222 wires extracted
+[INFO RCX-0045] Extract 464469 nets, 3760295 rsegs, 3760295 caps, 6937204 ccs
+EXTRACT_DONE
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0042] 300000 nets finished
+[INFO RCX-0042] 400000 nets finished
+[INFO RCX-0443] 464469 nets finished
+SPEF_WRITTEN
+SPEF_READ
+REPORTS_DONE
+Design area 17243327 um^2 17% utilization.
+ALL_DONE

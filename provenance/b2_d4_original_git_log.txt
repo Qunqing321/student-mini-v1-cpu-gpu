@@ -1,0 +1,13 @@
+# Raw git log from original repository /mnt/d/student-mini-v1-cpu-gpu (collected 2026-12-20)
+PATH sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_v2_preregistration.md
+3afbbf418027ef3b707ee463e31dda08d9f46fa0 2026-12-17T09:09:38+08:00 cpu B2.1: pre-register v2 ablation and power predictions before replay
+PATH sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d3_ablation_results_v2.json
+bb089dd830e781b6c34d1b4ca6a3748eb56c7358 2026-12-17T11:07:07+08:00 cpu evidence: D.3 v2 ablation rerun, weather routed-gate PASS, B2.1 second preregistered prediction results
+PATH sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_preregistration.md
+8a398d874049f0e7aefa1032e0234d29a9e5961e 2026-12-18T12:28:49+08:00 cpu C2: pre-register P3 fused-u2 bottleneck prediction before BIOS build/replay
+PATH sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_experiment_results.json
+4f4befac545ec90ef271e8c3267f3e3543577ba9 2026-12-18T12:32:39+08:00 cpu C2: pre-registered P3 fused-u2 prediction vs RTL replay results, layout/scope analysis, verification
+PATH sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/prereg_scale_route_20261220.md
+e697dcdf2f07ab01ca1add96f596c509c423714e 2026-12-20T03:14:00+08:00 GPU B2.1: pre-register supplemental scale+route-zero prediction before build/run
+PATH sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/verification_scale_route_20261220.json
+47c0717e914c02a6c298f26d7e5787553c3727e6 2026-12-20T03:40:48+08:00 Do checklist section 5 items 3-5: GPU prereg experiment, offline bundle, numeric consistency

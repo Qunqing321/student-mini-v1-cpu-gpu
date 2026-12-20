@@ -1,0 +1,7 @@
+route_only 710: exact checked=31569 mismatched=0 races=0 seconds=177.1
+cand 710: exact checked=31416 mismatched=0 races=0 seconds=178.3
+scale_only 660: exact checked=139978 mismatched=0 races=0 seconds=852.2
+q22_only 660: exact checked=159165 mismatched=0 races=0 seconds=985.3
+runtime_inline 660: exact checked=197333 mismatched=0 races=0 seconds=1198.7
+base 710: exact checked=341986 mismatched=0 races=0 seconds=1941.5
+all exact: 6

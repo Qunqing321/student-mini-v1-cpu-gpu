@@ -1,0 +1,148 @@
+{
+  "is_routed_gate": true,
+  "cycle_equivalence": false,
+  "performance_eligible": false,
+  "top_netlist": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/v2final/6_final.v",
+  "top_netlist_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+  "top_gds": "/mnt/e/v2_closure/gds/top/cpu_student_mini_physical_top_asic.gds",
+  "top_gds_sha256": "b1597800ffb1f673c32d2a146df4e53326165c07b7bc1fab73fc3a38f333e63e",
+  "bank_physical_variant": "v2final",
+  "bank_physical_root": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/student_mini_cpu_rom_bank_XX/v2final",
+  "bank_physical_results": "/mnt/e/v2_closure/bank_physical_results_v2final.json",
+  "bank_physical_results_sha256": "db5fd250dd95c878d86840b0569d845f95ce364f8ea5cc60f82c4f49b5b7a100",
+  "top_physical_results": "/mnt/e/v2_closure/top_physical_results_v2final.json",
+  "top_physical_results_sha256": "bfcc5e8aefaffc8ffddac3f20ff294b4fea05a8f9f3499a65cf09def5248d3fc",
+  "bank_functional_sweep": "/mnt/e/v2_closure/bank_functional_sweep_v2final.json",
+  "bank_functional_sweep_sha256": "7d75ac4cf41c65252ed3d59e47f463de3ad6c68f3a0e9cc622bdebdc2b7041f9",
+  "harness_binary_sha256": "0a4cf6cb28d10d35e6b0027a11194a061ce6c9856bc2939bdfd420443cd7acfa",
+  "harness_wrapper_sha256": "95dd03cf8c6c8359eba927aa0697bc9ed8c32dc6741d97298b1ec187a1ab79fb",
+  "harness_driver_sha256": "1e622547770a1624351ec83bfbfaa7c4aaebf367b264ef73ad4b9f08b00bfd43",
+  "cell_function_library_sha256": "73f8488052c26ebd34fab2bd2e811fbd1ffe364e5bce13426675bc5e7d27e08d",
+  "firmware_v2_bios_sha256": "ef145c322992841fbe628b5b5ee15f4f131975bb32509f415bd96b6583d87502",
+  "note": "Full v2 physical closure: v2final top netlist/GDS + 25 v2final registered bank physical implementations (300x300/met4/density0.25) + v2final bank gate netlists + independent SDRAM model. Latency-aware compare: CPU payload/status/selection/primitive and Nano tokens exact; raw counters/banner CRC differ due canonical latency cuts/BIOS v2.",
+  "schema_version": 1,
+  "kind": "nanosw-v2final-routed-gate-weather-1000",
+  "status": "PASS",
+  "functional": {
+    "status": "PASS",
+    "record_lines": 1000,
+    "payload_mismatches": 0,
+    "mismatch_examples": [],
+    "tokens_actual": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "token_match": true,
+    "cpu_complete": true,
+    "native_complete": true,
+    "routed_console_sha256": "d1b3cfa903aa6a09db2921ecea5be3b38826ebc51016b6eb5fcf6208178484e9",
+    "reference_console_sha256": "0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263",
+    "reference_console": "/mnt/d/student-mini-v1-cpu-gpu/sources/experiments/p3-opt/candidate_nano_sw/nano12/q06-console.log",
+    "joined_result": {
+      "baseline_records": 1000,
+      "native_completion": true,
+      "cycle_equivalence": false,
+      "independent_external_memory": true,
+      "performance_eligible": false,
+      "native_counter_comparison": {
+        "reference": {
+          "cycles": 9530424,
+          "instructions": 6218094,
+          "ibus_bytes": 1536896,
+          "dbus_bytes": 1371584,
+          "dma_bytes": 0,
+          "token_elapsed_cycles": [
+            3118971,
+            3694362,
+            4283746,
+            4886250,
+            5502572,
+            6137436,
+            6786666,
+            7448117,
+            8129226,
+            8821136,
+            9530170
+          ],
+          "operator_cycles": {
+            "1": 280452,
+            "2": 518736,
+            "3": 557507
+          }
+        },
+        "actual": {
+          "cycles": 9927585,
+          "instructions": 6218094,
+          "ibus_bytes": 1536896,
+          "dbus_bytes": 1371584,
+          "dma_bytes": 0,
+          "token_elapsed_cycles": [
+            3265438,
+            3863061,
+            4475315,
+            5101288,
+            5741798,
+            6401239,
+            7075819,
+            7763352,
+            8471114,
+            9190202,
+            9927275
+          ],
+          "operator_cycles": {
+            "1": 300853,
+            "2": 574936,
+            "3": 576195
+          }
+        },
+        "delta": {
+          "cycles": 397161,
+          "instructions": 0,
+          "ibus_bytes": 0,
+          "dbus_bytes": 0,
+          "dma_bytes": 0
+        }
+      }
+    },
+    "actual_native": {
+      "cycles": 9927585,
+      "instructions": 6218094,
+      "ibus_bytes": 1536896,
+      "dbus_bytes": 1371584,
+      "dma_bytes": 0,
+      "token_elapsed_cycles": [
+        3265438,
+        3863061,
+        4475315,
+        5101288,
+        5741798,
+        6401239,
+        7075819,
+        7763352,
+        8471114,
+        9190202,
+        9927275
+      ],
+      "operator_cycles": {
+        "1": 300853,
+        "2": 574936,
+        "3": 576195
+      }
+    }
+  },
+  "routed_console": "/mnt/e/v2_closure/run_weather/console.log",
+  "routed_console_sha256": "d1b3cfa903aa6a09db2921ecea5be3b38826ebc51016b6eb5fcf6208178484e9",
+  "stdout": "/mnt/e/v2_closure/run_weather/stdout.log",
+  "stdout_text": "cycles=150024723 uart_bytes=226326 uart_lines=1050 cpu_complete=1 native_complete=1",
+  "exit_code": "0",
+  "routed_console_packaged": "fullsoc/nanosw10_uarthack_verilator_console.log"
+}

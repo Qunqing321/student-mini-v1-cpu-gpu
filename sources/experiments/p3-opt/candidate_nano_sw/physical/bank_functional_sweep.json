@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "nanosw-v2final-bank-functional-sweep",
+  "status": "PASS",
+  "banks": 25,
+  "words_per_bank": 512,
+  "total_words": 12800,
+  "mismatched_cycles": 0,
+  "races": 0,
+  "rom": "/mnt/e/sram_uarthack/rtl_v2/sim_rom.init",
+  "note": "All 25 v2final routed bank netlists swept over all 512 addresses against v2 BIOS padded ROM; 0 output mismatches."
+}

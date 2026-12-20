@@ -1,0 +1,91 @@
+{
+  "kind": "candidate-nano-sw-b1-v2final-summary",
+  "status": "PASS",
+  "object": "v2final 10ns top (25 v2final registered banks + 12 SRAM macros)",
+  "report_sha256": "90d4cb812bdf9bd94771490739b9e539b728880a4e219f302c54a3fc14225354",
+  "spef": "/home/qunqing/OpenROAD-flow-scripts/flow/results/sky130hd/cpu_student_mini_physical_top_asic/v2final/6_final.spef",
+  "setup": {
+    "path": "data_mem_quad0.0.0.storage -> VexRiscv.dBusWishbone_DAT_MISO_regNext[19]",
+    "slack_ns": 0.759638,
+    "launch_clock_edge_ns": 5.0,
+    "macro_clk_to_out_ns": 0.34,
+    "dout_time_ns": 7.45,
+    "data_arrival_time_ns": 12.18,
+    "data_path_total_ns": 4.73,
+    "sta_cell_delay_sum_ns": 3.84,
+    "sta_wire_delay_sum_ns": 0.88,
+    "logic_effort_stages": 11,
+    "logic_effort_calibrated_total_ns": 3.84,
+    "logic_effort_underestimate_pct": 18.8,
+    "logic_effort_tau_ns": 0.00717,
+    "capture_clock_path_to_clk_ns": 3.02,
+    "library_setup_time_ns": -0.08,
+    "data_required_ns": 12.94
+  },
+  "hold": {
+    "path": "build_soc_coursesimsoc_dfi_p0_rddata_valid -> build_soc_coursesimsoc_sdram_rddata_status[117]$_SDFFE_PP0P_",
+    "slack_ns": 0.254039,
+    "input_external_delay_ns": 0.5,
+    "path_delay_to_d_ns": 2.64,
+    "data_arrival_ns": 3.14,
+    "capture_clock_path_to_clk_ns": 2.94,
+    "library_hold_time_ns": -0.05,
+    "data_required_ns": 2.89
+  },
+  "elmore": {
+    "nonzero_nets": 4,
+    "elmore_sum_ns": 0.9213,
+    "sta_wire_sum_ns": 0.88,
+    "err_pct": 4.7,
+    "spef_nets": 59202,
+    "spef_total_cap_pf": 1117.7148,
+    "found_target_nets": 11
+  },
+  "power": {
+    "p1_seed1_alpha": 0.02455,
+    "p1_seed1_calc_alpha_cv2f_mw": 8.891,
+    "report_power_groups_w": {
+      "Sequential": {
+        "internal_w": 0.076,
+        "switching_w": 0.000815,
+        "leakage_w": 1.55e-07,
+        "total_w": 0.0768
+      },
+      "Combinational": {
+        "internal_w": 0.00221,
+        "switching_w": 0.00433,
+        "leakage_w": 1.22e-07,
+        "total_w": 0.00654
+      },
+      "Clock": {
+        "internal_w": 0.0473,
+        "switching_w": 0.0377,
+        "leakage_w": 3.45e-08,
+        "total_w": 0.0851
+      },
+      "Macro": {
+        "internal_w": 969000000.0,
+        "switching_w": 0.0,
+        "leakage_w": 0.000422,
+        "total_w": 969000000.0
+      },
+      "Pad": {
+        "internal_w": 0.0,
+        "switching_w": 0.0,
+        "leakage_w": 0.0,
+        "total_w": 0.0
+      },
+      "Total": {
+        "internal_w": 969000000.0,
+        "switching_w": 0.0429,
+        "leakage_w": 0.000422,
+        "total_w": 969000000.0
+      }
+    },
+    "dynamic_stdcell_total_mw": 168.44,
+    "switching_total_mw": 42.84,
+    "p1_seed1_workload_total_mw": 180.443,
+    "p1_seed1_workload_top_mw": 171.12708566128282,
+    "p1_seed1_rom_banks_mw": 9.315995017226129
+  }
+}

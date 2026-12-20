@@ -1,0 +1,14 @@
+{
+  "nanosw_10ns": {
+    "nets": 59142,
+    "total_cap_pf": 1120.4702822622032,
+    "max_net_cap_pf": 1.63765,
+    "max_net_id": "*42897"
+  },
+  "fullsoc_12ns": {
+    "nets": 63198,
+    "total_cap_pf": 2025.4845355547936,
+    "max_net_cap_pf": 0.734834,
+    "max_net_id": "*54427"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "cpu-nano-next-revision-prospective-preregistration",
+  "status": "PREREGISTERED_AWAITING_REVALIDATION",
+  "created_local_date": "2026-12-20",
+  "candidate": "cpu-p3-nano-sw/candidate_nano_sw v2final",
+  "base_commit": "53dfbab913d253853584e0816e3585730d799665",
+  "change_scope": "docs/evidence-only revision after base_commit: GPU report/README/SIGNOFF/STATUS path and encoding cleanup, GPU B3.1 equation display clarification, and prospective preregistration/chronology records; CPU vpath/BIOS/ROM/Nano sources, frozen inputs and clocks are unchanged.",
+  "no_backdating_disclosure": "This file is a new prospective record created on 2026-12-20. It does not backdate or replace the missing pre-build prediction/primary-metric record of the original 2026-12-16/17 main change; those historical disclosures remain in b2_chronology_and_provenance.md and candidate_nano_sw_report.md section 7. First-add commit time is recorded by git.",
+  "primary_metric": {
+    "name": "P3 full session E2E hardware cycles",
+    "field": "full_session_cycles",
+    "definition": "Cycles from session start through generation of the last output token on the frozen Nano input image, using the pinned RTL/gate replay boundary; wall-clock time is scheduling metadata only."
+  },
+  "comparison_conditions": {
+    "simulator": "pinned Vcpu_boundary_replay RTL boundary replay (v2final BIOS/ROM binding as in version_binding.json)",
+    "input_image": "frozen Nano q00/session input image; per-question input_sha256 recorded in nano12/result.json",
+    "clock": "same clock/reset and counter boundary for baseline and candidate",
+    "nano_model": "NanoChat 11,344 frozen parameters, training_seed=1, deterministic inference (seed=null per run)",
+    "correctness_precondition": "12/12 frozen Nano sessions token-exact; RTL and routed-gate token records identical"
+  },
+  "prediction_formula": {
+    "expected_change_to_cycles": 0,
+    "formula": "For a docs/evidence-only revision, candidate_full_session_cycles(revision) = candidate_full_session_cycles(v2final) * (1 + 0) and baseline_full_session_cycles(revision) = baseline_full_session_cycles(v2final) because firmware/ROM/BIOS/source/input are byte-identical; expected reduction = 1 - candidate/baseline = 1 - 9,530,424/12,581,881 = 24.25%.",
+    "tolerance_note": "Deterministic replay should match exactly; a +/-0.1% numerical guard is allowed only for measurement logging/rounding, not for a changed source or clock."
+  },
+  "predicted_metrics_cycles": {
+    "baseline_established_full_session": {
+      "value": 12581881,
+      "source": "results.json nano.established_baseline_cycles"
+    },
+    "candidate_primary_p3_full_session": {
+      "value": 9530424,
+      "predicted_range": [9520893, 9539955],
+      "expected_speedup": 1.3202,
+      "expected_reduction_percent": 24.25
+    },
+    "p1_first_token": {
+      "baseline": 4088885,
+      "candidate": 3118971,
+      "predicted_range": [3115852, 3122090],
+      "expected_reduction_percent": 23.72
+    },
+    "p2_per_token_decode": {
+      "baseline": 798872.2,
+      "candidate": 641119.9,
+      "predicted_range": [640478.8, 641761.0],
+      "expected_reduction_percent": 19.75
+    },
+    "same_session_baseline_full_session_auxiliary": {
+      "baseline": 12077850,
+      "candidate": 9530424,
+      "expected_reduction_percent": 21.09
+    }
+  },
+  "predicted_correctness": {
+    "frozen_sessions_token_exact": "12/12",
+    "tokens_weather_q06": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+    "record_mismatches": 0
+  },
+  "result_recording": {
+    "result_files_expected": [
+      "nano12/result.json",
+      "fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+      "report/measurements/a2_four_place_summary.json"
+    ],
+    "run_time_utc": null,
+    "run_status": "NOT_RUN_YET",
+    "rule": "Before committing any future revalidation result for this revision, record its UTC run time and result commit; verify_preregistration_chronology.py must show this prereg first-add commit time earlier than the result commit."
+  },
+  "future_code_change_requirements": {
+    "required_fields": [
+      "change_id",
+      "base_commit",
+      "change_description",
+      "prediction_formula",
+      "primary_metric (P3 full session)",
+      "three_times (first token, per-token, full session)",
+      "predicted_cycles_and_tolerance",
+      "comparison_conditions",
+      "correctness_predicate"
+    ],
+    "rule": "Any future CPU Nano code/firmware/ROM change must add a new committed preregistration file under report/measurements/ with concrete formula and numeric predictions before its first build/run, and record commit SHA and UTC run time."
+  }
+}

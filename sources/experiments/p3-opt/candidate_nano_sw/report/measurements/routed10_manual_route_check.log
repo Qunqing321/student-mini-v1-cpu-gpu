@@ -1,0 +1,9 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+CHECK_START
+DESIGN_IS_ROUTED=1
+NET=boundary_VexRiscv.dataCache_1._zz_ways_0_datasymbol_read\[1\] WIRE=_28a9766ba6580000_p_odb__dbWire
+NET=net1969 WIRE=_68df4072a6580000_p_odb__dbWire
+Design area 17243327 um^2 17% utilization.

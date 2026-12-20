@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "status": "PROMOTE",
+  "kind": "gpu-p3-software-candidate-results",
+  "platform": "gpu",
+  "operator": "p3",
+  "layer": "algorithm+runtime",
+  "candidate_id": "GPU-P3-A1-fast-rne-route-zero",
+  "source": "sources/experiments/gpu-p3-opt/candidate_gpu_p3",
+  "workspace_source": "D:/student-mini-v1-gpu-resign",
+  "hardware_changed": false,
+  "summary": {
+    "rtl_records_baseline": 1000,
+    "rtl_records_candidate": 1000,
+    "joined_records": 1000,
+    "per_operator": {
+      "p1": {
+        "n": 330,
+        "geomean_ratio": 1.0251303875321387,
+        "gain_percent": 2.51303875321387,
+        "geomean_ratio_ok": 1.0302853723132621,
+        "gain_percent_ok": 3.0285372313262116,
+        "geomean_instr_ratio": 1.0249261099235036,
+        "geomean_instr_gain_percent": 2.4926109923503637,
+        "total_baseline_cycles": 33787103,
+        "total_candidate_cycles": 32806772,
+        "total_cycle_ratio": 1.0298819707101936,
+        "max_slowdown_percent": 0.20896898821729515,
+        "min_speedup": 0.9979146678153943,
+        "max_speedup": 1.059520681375436,
+        "regressions_over_5_percent": 0
+      },
+      "p2": {
+        "n": 340,
+        "geomean_ratio": 1.0469399283317395,
+        "gain_percent": 4.693992833173954,
+        "geomean_ratio_ok": 1.0600651694498342,
+        "gain_percent_ok": 6.00651694498342,
+        "geomean_instr_ratio": 1.047667117258074,
+        "geomean_instr_gain_percent": 4.766711725807404,
+        "total_baseline_cycles": 40234833,
+        "total_candidate_cycles": 37999018,
+        "total_cycle_ratio": 1.0588387573594664,
+        "max_slowdown_percent": 0.6609062843760061,
+        "min_speedup": 0.9934343300813439,
+        "max_speedup": 1.1043822154755722,
+        "regressions_over_5_percent": 0
+      },
+      "p3": {
+        "n": 330,
+        "geomean_ratio": 1.8626902170667043,
+        "gain_percent": 86.26902170667043,
+        "geomean_ratio_ok": 2.2680099880133495,
+        "gain_percent_ok": 126.80099880133496,
+        "geomean_instr_ratio": 1.938089154097178,
+        "geomean_instr_gain_percent": 93.80891540971781,
+        "total_baseline_cycles": 90352037,
+        "total_candidate_cycles": 42409320,
+        "total_cycle_ratio": 2.1304759661319728,
+        "max_slowdown_percent": -0.6328860404566372,
+        "min_speedup": 1.006369169992341,
+        "max_speedup": 12.057577268195415,
+        "regressions_over_5_percent": 0
+      },
+      "all": {
+        "n": 1000,
+        "geomean_ratio": 1.2574100119615692,
+        "gain_percent": 25.741001196156923,
+        "geomean_ratio_ok": 1.3439969034503392,
+        "gain_percent_ok": 34.39969034503392,
+        "geomean_instr_ratio": 1.2742006083941,
+        "geomean_instr_gain_percent": 27.42006083941,
+        "total_baseline_cycles": 164373973,
+        "total_candidate_cycles": 113215110,
+        "total_cycle_ratio": 1.451873102450724,
+        "max_slowdown_percent": 0.6609062843760061,
+        "min_speedup": 0.9934343300813439,
+        "max_speedup": 12.057577268195415,
+        "regressions_over_5_percent": 0
+      }
+    },
+    "nano_rtl_exact_pass": 12,
+    "nano_rtl_geomean_cycle_speedup": 1.3968249843113167,
+    "gate_power_candidate_30_exact": true,
+    "candidate_block_energy_delta_percent": -24.49831135796481,
+    "candidate_block_average_power_delta_percent": 0.029447238757529526,
+    "gate_full_replay_exact": 2000,
+    "gate_full_replay_mismatched_cycles": 0,
+    "gate_full_replay_races": 0,
+    "nano_gate_exact_pass": 12,
+    "candidate_fullchip_power_30_avg_mw": 1005.4376863185774,
+    "candidate_fullchip_energy_30_total_mj": 30.64838237472062,
+    "paired3_fullchip_power_delta_percent": 0.029433251404253902,
+    "paired3_fullchip_total_energy_delta_percent": -24.498299554103475,
+    "paired3_fullchip_mean_energy_delta_percent": -17.184214372731812,
+    "candidate_block_power_summary": "evidence/official_latency2_evidence/power/power_paired3_summary.json",
+    "geomean_speedup_all_1000": 1.2574100119615692,
+    "arithmetic_mean_speedup_all_1000": 1.4032589035100003,
+    "speedup_metric_note": "geometric_mean_speedup 1.257410 (checklist D.1: geometric mean of per-record cycle ratios) is the headline speedup (+25.74%); arithmetic_mean_speedup 1.403259 is the arithmetic mean of per-record ratios and is reported only as a secondary statistic.",
+    "ablation_full_1000_exact_per_variant": 1000,
+    "ablation_full_1000_final_candidate_gain_percent": 25.741001196156923,
+    "variant_power_subset_exact_rows": 8,
+    "geometric_mean_speedup": 1.2574100119615692,
+    "arithmetic_mean_speedup": 1.4032589035100003
+  },
+  "latest_update": {
+    "date": "2026-12-19",
+    "kind": "official-latency-2-full-resignoff-and-replay-closure",
+    "report": "report/GPU_REPORT.md (section 2026-12-19)",
+    "evidence_dir": "evidence/official_latency2_evidence/",
+    "physical_signoff": {
+      "status": "GPU_FULLCHIP_SIGNOFF_PASS",
+      "setup_wns_ns": 0.02,
+      "hold_wns_ns": 0.055,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "drc": 0,
+      "antenna": 0,
+      "top_macros": 4,
+      "top_connected_signal_pins": 16442,
+      "completion": "evidence/official_latency2_evidence/completions/fullchip_sta.json"
+    },
+    "gate_replay_official_latency2": {
+      "baseline_exact": 1000,
+      "candidate_exact": 1000,
+      "total_exact": 2000,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "all_outputs_match_golden": true,
+      "total_cycles": 284412526,
+      "total_checked_cycles": 284396526,
+      "summary": "evidence/official_latency2_evidence/gate/replay_full_verified_summary.json",
+      "engine_validation": "evidence/official_latency2_evidence/gate/replay_engine_validation.json",
+      "samples_summary": "evidence/official_latency2_evidence/gate/replay_summary.json"
+    },
+    "nano_gate_replay_official_latency2": {
+      "expected_questions": 12,
+      "exact_questions": 12,
+      "total_cycles": 95290216,
+      "total_checked_cycles": 95290120,
+      "mismatched_cycles": 0,
+      "races": 0,
+      "all_tokens_match_rtl_summary": true,
+      "summary": "evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+      "engine_validation": "evidence/official_latency2_evidence/gate/replay_engine_nano_validation.json"
+    },
+    "power_official_latency2": {
+      "candidate_30_workloads_avg_block_power_mw": 1004.2290978507177,
+      "candidate_30_workloads_avg_top_glue_mw": 1.2085884678596652,
+      "candidate_30_workloads_avg_fullchip_power_mw": 1005.4376863185774,
+      "candidate_30_workloads_total_fullchip_energy_mj": 30.64838237472062,
+      "paired3_power_delta_percent": 0.029433251404253902,
+      "paired3_total_energy_delta_percent": -24.498299554103475,
+      "paired3_mean_energy_delta_percent": -17.184214372731812,
+      "scope": "full-chip hierarchical q0..q3 blocks + top/glue; OpenRAM SRAM internal_power excluded",
+      "summary": "evidence/official_latency2_evidence/power/power_fullchip_summary.json"
+    },
+    "open_questions_gate_replay": {
+      "all_exact": true,
+      "questions": [
+        "root5",
+        "tomorrow_weather"
+      ],
+      "summary": "evidence/nano_open_questions/open_question_gate_summary.json"
+    },
+    "version_binding": "version_binding.json",
+    "release_entry": "release-entry.json",
+    "b2_prediction_chronology": "B2_PREDICTION_CHRONOLOGY.md",
+    "d4_primary_metric": "D4_PRIMARY_METRIC.md",
+    "logs": {
+      "cleanroom": "evidence/logs/cleanroom_check.log",
+      "verify": "evidence/logs/reproduce_verify.log",
+      "official": "evidence/logs/official_reproduce_20261219.log",
+      "production_full_replay": "evidence/logs/production_full_replay.log",
+      "production_nano_full": "evidence/logs/production_nano_full.log",
+      "production_power30": "evidence/logs/production_power30.log",
+      "production_power_paired3": "evidence/logs/production_power_paired3.log",
+      "production_power_top": "evidence/logs/production_power_top.log",
+      "activity_traces_summary": "evidence/logs/activity_lat2_traces_complete_summary.json",
+      "variant_replays": "evidence/variant_power/replay_summary.json"
+    },
+    "ablation_full_1000": {
+      "source": "evidence/ablation_full_summary/summary.json",
+      "n_ordinals": 1000,
+      "all_variants_exact_pass": 1000,
+      "variants": {
+        "scale_only": {
+          "n": 1000,
+          "exact_pass": 1000,
+          "all_gain_pct": 13.164727198133841,
+          "all_ratio": 1.1316472719813384
+        },
+        "q22_only": {
+          "n": 1000,
+          "exact_pass": 1000,
+          "all_gain_pct": 6.384490094000395,
+          "all_ratio": 1.063844900940004
+        },
+        "route_only": {
+          "n": 1000,
+          "exact_pass": 1000,
+          "all_gain_pct": 2.4151223808766886,
+          "all_ratio": 1.0241512238087669
+        },
+        "runtime_inline": {
+          "n": 1000,
+          "exact_pass": 1000,
+          "all_gain_pct": 0.1280216784178556,
+          "all_ratio": 1.0012802167841786
+        },
+        "final_candidate_on_subset": {
+          "n": 1000,
+          "exact_pass": null,
+          "all_gain_pct": 25.741001196156923,
+          "all_ratio": 1.2574100119615692
+        }
+      },
+      "note": "4 single-define variants run on all 1000 matched records; 4 transient -11 exits rerun; final exact 1000/1000 each"
+    },
+    "variant_power_subset": {
+      "source": "evidence/variant_power/subset_power_summary.json",
+      "workloads": "ordinal 660 (P3-MINI-01 s1): base/scale_only/q22_only/runtime_inline/cand; ordinal 710 (P3-MINI-06 s1 route==0): base/route_only/cand",
+      "scope": "q0..q3 blocks, reference-gatesim exact SAIF, OpenRAM SRAM internal_power excluded",
+      "rows": 8,
+      "all_exact": true
+    }
+  },
+  "gates": {
+    "candidate_rtl_records_1000": true,
+    "candidate_nano_12_sessions_rtl": true,
+    "candidate_gate_level_samples_exact": true,
+    "candidate_full_postroute_replay_1000": true,
+    "candidate_gate_level_nano": true,
+    "candidate_block_power_30": true,
+    "candidate_top_level_power": true,
+    "candidate_official_latency2_resignoff": true,
+    "candidate_open_question_gate_replay": true,
+    "promote": true
+  },
+  "holds": [],
+  "evidence_manifest": "evidence_manifest.json",
+  "report": "report/GPU_REPORT.md",
+  "note": "Staged latest 2026-12-19 official latency-2 GPU candidate evidence and closure; candidate status PROMOTE; central baseline release.json/data/candidates.json remain untouched baseline package.",
+  "updated": "2026-12-19",
+  "historical_note": "Old Dec-15 latency-3 / old physical-view results (including evidence/candidate_power_30_summary.json) are historical diagnostics superseded by the official latency-2 re-signoff; results.json summary fields use official latency-2 values.",
+  "disclosures": [
+    "power measured on 30 candidate workloads + 3 paired seed-01 baseline/candidate workloads, not all 1000",
+    "OpenRAM SRAM internal_power excluded (macro leakage and pin capacitance retained)",
+    "compact replay engines gatesim_fast2/gatesim_fast3 validated 33/33 against reference engine; omit SAIF/toggle counters",
+    "gatesim_fast3 read-before-write macro scheduling applies only to same-macro same-address same-edge conflicts needed by Nano traces",
+    "external DRAM/host memory-request counters for candidate board not measured (output word count unchanged; instruction fetch reduced); 2026-12-20 addendum extracts full-1000 on-chip SRAM macro read/write access counters from exact gate replay (see full1000_d5_addendum)",
+    "old Dec-15 latency-3 / old-ECO-view results archived as historical diagnostics only"
+  ],
+  "full1000_d5_addendum": {
+    "date": "2026-12-20",
+    "status": "SUPPLEMENTAL_COUNTERS_AND_ESTIMATE_NOT_NEW_SAIF_POWER",
+    "memory_macro_counters_evidence": "evidence/official_latency2_evidence/gate/memory_request_counters_full1000.json",
+    "energy_estimate_evidence": "evidence/official_latency2_evidence/power/gpu_full1000_energy_estimate.json",
+    "generator_script": "scripts/build_gpu_full1000_addendum.py",
+    "records": 1000,
+    "scope_note": "On-chip SRAM macro read/write access counters cover all 1000 baseline + 1000 candidate exact gate replays; external DRAM/host memory-request counters remain not measured. Full-1000 energy is an estimate from exact gate durations x measured 30-workload/paired3 full-chip average power; measured SAIF power set remains 30 candidate + 3 paired baseline workloads.",
+    "memory_macro_reads_total": {
+      "baseline": 206413331,
+      "candidate": 149949475,
+      "delta_percent": -27.35475258620772
+    },
+    "memory_macro_writes_total": {
+      "baseline": 6458079,
+      "candidate": 6359027,
+      "delta_percent": -1.5337687879011699
+    },
+    "estimated_full1000_energy_mj": {
+      "baseline": 1686.5066740830118,
+      "candidate": 1172.6254884795042,
+      "delta_percent": -30.470154284027096
+    }
+  },
+  "d1_baseline_object_note": {
+    "headline_baseline": "matched local rebuilt RTL baseline evidence/raw/board_baseline/records/*.json",
+    "headline_baseline_total_cycles": 164373973,
+    "headline_baseline_ordinal0_cycles": 95699,
+    "headline_geomean_speedup": 1.2574100119615692,
+    "delivered_baseline_records": "data/records/gpu.jsonl",
+    "delivered_baseline_total_cycles": 179371840,
+    "delivered_baseline_ordinal0_cycles": 104582,
+    "delivered_baseline_instructions_match_count": 1000,
+    "delivered_baseline_cycles_differ_count": 1000,
+    "delivered_baseline_vs_candidate_geomean_speedup": 1.3673055306268773,
+    "note": "D.1 uses the matched rebuilt RTL baseline (same pinned harness as candidate); delivered data/records/gpu.jsonl is a different earlier baseline build object. Using delivered baseline cycles would give +36.73%, still >5%."
+  },
+  "release_entry": "release-entry.json",
+  "version_binding": "version_binding.json"
+}
