@@ -13,5 +13,5 @@
 
 对应 R2 工作包分支：`final-deliverable-20261220-r2`（commit `c6ed3931de1cfd5c75abf14df876691cbe9f2236`）。
 R2 压缩包（不纳入普通 git，因 GitHub 单文件 100 MB 限制）：
-`E:\student-mini-v1-final-package-deliverable-20261220-r2.zip`，1,382,176,240 bytes，
-SHA-256 `e13c23b49a502038a395d7ba2dd1c699e51507738e4f40caf38051c1ac5f0bfb`。
+`E:\student-mini-v1-final-package-deliverable-20261220-r2.zip`，1,382,176,327 bytes，
+SHA-256 `d81aaeb58c3097fe1c561d0b87b41f27d0a3080395daa9caa0422608e3112058`。
