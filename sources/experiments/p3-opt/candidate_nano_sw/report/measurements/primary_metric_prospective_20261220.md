@@ -18,3 +18,10 @@
 - 正确性前提：12 道冻结题 token 逐个一致，且给出 RTL 与布线后网表两处 token 记录（含开放问题则另列）；任何 bit/token 不等即失败，不进入速度计分。
 - 测量边界：记录是否使用 observation-only `mcycle` 插桩（baseline/candidate 使用相同插桩）、墙钟仅作调度元数据不计入主指标；功耗/能量若为估计值需标注估计依据。
 - 本文件提交时间由 git 首次提交记录；对后续构建，要求本文件（或其修订）的首次提交时间早于对应新构建首条日志/结果提交时间（可由 `scripts/verify_preregistration_chronology.py` 扩展核对）。
+
+## 2026-12-20 加固核验（机器可核对；不改变上述不追溯披露）
+
+- 审计清单：`report/measurements/b2_d4_hardening_audit.json`（生成脚本 `report/scripts/build_b2_d4_hardening_audit.py`，`status=PASS`）；校验日志：`report/logs/preregistration_chronology_verify.log`（`summary: PASS`）。
+- 审计明确记录 `historical_original_main_change.primary_metric_preselection_preserved_before_build = false`，即原主改动没有构建前独立主指标选定文件，本文件不把未来记录倒填为历史记录。
+- 现有 D.4 三个时间（仅复述 `results.json`/`nano12/result.json` 已报告值，不是新测量）：P3 完整会话 12,581,881 → 9,530,424 cycles（-24.25%，主指标）；P1 首个 token 4,088,885 → 3,118,971（-23.72%）；P2 每 token 798,872.2 → 641,119.9（-19.75%）。
+- 对本文件适用对象的强制流程（2026-12-20 起）：先提交本主指标选定记录（或修订），再构建/运行；并提交改动前预测（算式与预计数值）；二者首次 git 提交时间须早于对应新构建首条日志/结果提交，由 `verify_preregistration_chronology.py` 检查。

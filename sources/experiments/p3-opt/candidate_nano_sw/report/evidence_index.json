@@ -4771,8 +4771,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\b2_chronology_and_provenance.md",
       "rel": "measurements/b2_chronology_and_provenance.md",
       "exists": true,
-      "bytes": 3932,
-      "sha256": "bb0a83ce5f3ac79629779e398fa86fd2206645a78408e81d7a3c8587095d8ed4"
+      "bytes": 5799,
+      "sha256": "d3e8d4158b9944dc68ac9672d65c0a0a9d942516c24f1d6dcc6f887900570b78"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\b2_prediction_new_experiment.md",
@@ -5170,8 +5170,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\primary_metric_prospective_20261220.md",
       "rel": "measurements/primary_metric_prospective_20261220.md",
       "exists": true,
-      "bytes": 2737,
-      "sha256": "c424afad047a6020628976dc1c507c1edbfa5b0eb275d3bb53b4fdff01874ac0"
+      "bytes": 3904,
+      "sha256": "355f42d8af17f622d89208a1bdaee7aa9cfc88a6a27e78cfcb650e84bd985048"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\routed10_antenna_original_summary.json",
@@ -6320,6 +6320,27 @@
       "exists": true,
       "bytes": 1947,
       "sha256": "67dbe2d60b8fd3dba6825a75e403128142bdc23b07536b9c536ac74376bc66c1"
+    },
+    {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\b2_d4_hardening_audit.json",
+      "rel": "measurements/b2_d4_hardening_audit.json",
+      "exists": true,
+      "bytes": 7499,
+      "sha256": "a94918b2966ff12ec26df48b7cc123a236e9ae7d9c0d6821058dc14ed51d88a7"
+    },
+    {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\logs\\preregistration_chronology_verify.log",
+      "rel": "logs/preregistration_chronology_verify.log",
+      "exists": true,
+      "bytes": 4106,
+      "sha256": "4162701fd20cc7d7cbf63a67f180f4b3ef2ea7125a9e10374d298c2f1754f4bf"
+    },
+    {
+      "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\scripts\\build_b2_d4_hardening_audit.py",
+      "rel": "scripts/build_b2_d4_hardening_audit.py",
+      "exists": true,
+      "bytes": 14010,
+      "sha256": "84f791b79bd6fea5e922154e0e35af1fb1ec4bcfb61253bfd2ca622cd0c64e50"
     }
   ]
 }

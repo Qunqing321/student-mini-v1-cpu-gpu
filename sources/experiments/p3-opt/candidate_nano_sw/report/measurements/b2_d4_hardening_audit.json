@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "kind": "cpu-b2.1-d4-hardening-audit",
+  "generated_at_utc": "2026-12-20T05:00:50.722805+00:00",
+  "candidate": "cpu-p3-nano-sw",
+  "no_backdating": true,
+  "historical_original_main_change": {
+    "prediction_preserved_before_build": false,
+    "primary_metric_preselection_preserved_before_build": false,
+    "disclosure_files": [
+      {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_chronology_and_provenance.md",
+        "exists": true,
+        "bytes": 5799,
+        "sha256": "d3e8d4158b9944dc68ac9672d65c0a0a9d942516c24f1d6dcc6f887900570b78"
+      },
+      {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/primary_metric_prospective_20261220.md",
+        "exists": true,
+        "bytes": 3904,
+        "sha256": "355f42d8af17f622d89208a1bdaee7aa9cfc88a6a27e78cfcb650e84bd985048"
+      }
+    ],
+    "disclosure": "The original 2026-12-16/17 candidate_nano_sw main change has no standalone timestamped pre-build prediction or primary-metric preselection file; this audited record does not fabricate or backdate one. B2.1 relies on the genuine pre-registered supplementary experiments below; D.4 uses the checklist rule for a P3 candidate (P3 full-session time) and reports all three times."
+  },
+  "b2_1_preregistrations": [
+    {
+      "id": "CPU-v2-BIOS-ablation-power-prereg",
+      "prereg_file": {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_v2_preregistration.md",
+        "exists": true,
+        "bytes": 3807,
+        "sha256": "b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0"
+      },
+      "result_file": {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d3_ablation_results_v2.json",
+        "exists": true,
+        "bytes": 8906,
+        "sha256": "6c41ba18e2c050ed8d45301a8d26dbc6a61a714e32b30442712304c965e70e61"
+      },
+      "prereg_sha256_matches_expected": true,
+      "expected_prereg_sha256": "b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0",
+      "prereg_first_add": {
+        "commit": "3afbbf418027ef3b707ee463e31dda08d9f46fa0",
+        "author_time": "2026-12-17T09:09:38+08:00",
+        "subject": "cpu B2.1: pre-register v2 ablation and power predictions before replay",
+        "available": true
+      },
+      "result_first_add": {
+        "commit": "bb089dd830e781b6c34d1b4ca6a3748eb56c7358",
+        "author_time": "2026-12-17T11:07:07+08:00",
+        "subject": "cpu evidence: D.3 v2 ablation rerun, weather routed-gate PASS, B2.1 second preregistered prediction results",
+        "available": true
+      },
+      "prereg_committed_before_result": true,
+      "status": "PASS"
+    },
+    {
+      "id": "CPU-C2-fused-u2-prereg",
+      "prereg_file": {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_preregistration.md",
+        "exists": true,
+        "bytes": 3268,
+        "sha256": "e2d7bc46aaf7f6a714fdabbd6e8299ddf7e8d11db36531f0284dba73aa7af0fa"
+      },
+      "result_file": {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_experiment_results.json",
+        "exists": true,
+        "bytes": 5918,
+        "sha256": "509491c51ba02a098f951576688d93725b2b473b75141f3174703d29380b6ffc"
+      },
+      "prereg_sha256_matches_expected": true,
+      "expected_prereg_sha256": "e2d7bc46aaf7f6a714fdabbd6e8299ddf7e8d11db36531f0284dba73aa7af0fa",
+      "prereg_first_add": {
+        "commit": "8a398d874049f0e7aefa1032e0234d29a9e5961e",
+        "author_time": "2026-12-18T12:28:49+08:00",
+        "subject": "cpu C2: pre-register P3 fused-u2 bottleneck prediction before BIOS build/replay",
+        "available": true
+      },
+      "result_first_add": {
+        "commit": "4f4befac545ec90ef271e8c3267f3e3543577ba9",
+        "author_time": "2026-12-18T12:32:39+08:00",
+        "subject": "cpu C2: pre-registered P3 fused-u2 prediction vs RTL replay results, layout/scope analysis, verification",
+        "available": true
+      },
+      "prereg_committed_before_result": true,
+      "status": "PASS"
+    }
+  ],
+  "b2_1_supplemental_unversioned_note": {
+    "file": {
+      "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_prediction_new_experiment.md",
+      "exists": true,
+      "bytes": 5012,
+      "sha256": "b095ba634212a1453d5213f278e574b2e935bd9c1ba353ff7734430a23e6d633"
+    },
+    "note": "baseline_flags_on file states prediction time 2026-12-16 23:50:57, but first entered git with measured results; not used as sole chronological proof."
+  },
+  "d4_primary_metric": {
+    "primary_metric_selected": "P3 full session E2E",
+    "rule": "candidate primarily changes P3 -> primary metric is full-session hardware cycles",
+    "three_times_reported": true,
+    "all_three_times": {
+      "p1_first_token": {
+        "baseline_cycles": 4088885,
+        "candidate_cycles": 3118971,
+        "reduction_percent": 23.72
+      },
+      "p2_per_token_decode": {
+        "baseline_cycles": 798872.2,
+        "candidate_cycles": 641119.9,
+        "reduction_percent": 19.75
+      },
+      "p3_full_session_primary": {
+        "baseline_cycles": 12077850,
+        "candidate_cycles": 9530424,
+        "reduction_percent": 21.09
+      }
+    },
+    "established_baseline_cycles": 12581881,
+    "established_candidate_cycles": 9530424,
+    "established_reduction_percent": 24.25,
+    "sources": {
+      "results_json": {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/results.json",
+        "exists": true,
+        "bytes": 19139,
+        "sha256": "b0ba4cec65945cfd874c487b5131cda2cc2f1bc9e230ee29fb04cc186b69e6c0"
+      },
+      "nano12_result_json": {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/nano12/result.json",
+        "exists": true,
+        "bytes": 14127,
+        "sha256": "1c0f1c7fef47b8e8bbd4f100a6815fcf107ece699103992c802880505060392c"
+      },
+      "candidate_report": {
+        "path": "sources/experiments/p3-opt/candidate_nano_sw/report/candidate_nano_sw_report.md",
+        "exists": true,
+        "bytes": 21558,
+        "sha256": "cd740dd46b36269ddfc4026b4b56f83c2acba4672f539931b59b8342121d7dee"
+      }
+    },
+    "prospective_future_preselection_record": {
+      "path": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/primary_metric_prospective_20261220.md",
+      "exists": true,
+      "bytes": 3904,
+      "sha256": "355f42d8af17f622d89208a1bdaee7aa9cfc88a6a27e78cfcb650e84bd985048",
+      "git_first_add": {
+        "commit": "53dfbab913d253853584e0816e3585730d799665",
+        "author_time": "2026-12-20T12:28:06+08:00",
+        "subject": "Close checklist defensive items 3-5: 44-check clean CPU rerun, cleanroom full-chain log, prospective metric records",
+        "available": true
+      },
+      "applies_from": "2026-12-20 onward only; does not backdate 2026-12-16/17 original build"
+    }
+  },
+  "verification": {
+    "script": {
+      "path": "sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py",
+      "exists": true,
+      "bytes": 10939,
+      "sha256": "127ccc9935fc6813ccf6e8c0a301aa396d9793d57144655a105e46539289cddb"
+    },
+    "log": "report/logs/preregistration_chronology_verify.log"
+  },
+  "status": "PASS"
+}

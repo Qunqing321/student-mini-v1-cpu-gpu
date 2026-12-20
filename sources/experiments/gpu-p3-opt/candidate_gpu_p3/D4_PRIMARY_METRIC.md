@@ -46,3 +46,26 @@ discloses that it does NOT backdate the original 2026-12-15 build and that
 build's missing standalone pre-selection record remains disclosed unchanged.
 The CPU/GPU pre-registration chronology and SHA-256 bindings are checked by
 `sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py`.
+
+## 2026-12-20 machine-checkable D.4 audit (no backdating)
+
+- Audit file: `evidence/b2_preregistration/b2_d4_hardening_audit.json` (generator:
+  `sources/experiments/p3-opt/candidate_nano_sw/report/scripts/build_b2_d4_hardening_audit.py`,
+  `status=PASS`); verifier log:
+  `sources/experiments/p3-opt/candidate_nano_sw/report/logs/preregistration_chronology_verify.log`
+  (`summary: PASS`).
+- The audit explicitly records
+  `historical_original_main_change.primary_metric_preselection_preserved_before_build = false`
+  and `prediction_preserved_before_build = false`: the original 2026-12-15 GPU build has no
+  standalone timestamped primary-metric preselection file; `D4_PRIMARY_METRIC.md` first
+  entered git on 2026-12-19 and is a consolidation of existing measurements, not an old
+  pre-build record.
+- Re-stated measured D.4 three times (all from the same observation-only `mcycle`-instrumented
+  q00 RTL pair, tokens/state hash identical): primary P3 full-session 6,671,159 → 4,754,659
+  cycles (+40.31%); P1 first-token 3,652,275 → 2,423,879 (+50.68%); P2 mean inter-token
+  decode 970,739.3 → 741,613.7 (+30.90%). Uninstrumented full 12-question RTL remains
+  12/12 exact, total 132,751,799 → 95,244,669 cycles, geometric-mean +39.68%;
+  `evidence/nano_rtl_q00_summary.json` SHA-256 is bound in the audit JSON.
+- Future rule (2026-12-20 onward): commit the primary-metric preselection record (or revised
+  selection) before any new build/run; its first git-add time must precede the first log/result
+  commit of the new build, verified by `verify_preregistration_chronology.py`.

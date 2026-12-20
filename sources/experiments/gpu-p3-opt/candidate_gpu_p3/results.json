@@ -248,9 +248,33 @@
     "OpenRAM SRAM internal_power excluded (macro leakage and pin capacitance retained)",
     "compact replay engines gatesim_fast2/gatesim_fast3 validated 33/33 against reference engine; omit SAIF/toggle counters",
     "gatesim_fast3 read-before-write macro scheduling applies only to same-macro same-address same-edge conflicts needed by Nano traces",
-    "full memory-request counters for candidate board not measured (output word count unchanged; instruction fetch reduced)",
+    "external DRAM/host memory-request counters for candidate board not measured (output word count unchanged; instruction fetch reduced); 2026-12-20 addendum extracts full-1000 on-chip SRAM macro read/write access counters from exact gate replay (see full1000_d5_addendum)",
     "old Dec-15 latency-3 / old-ECO-view results archived as historical diagnostics only"
   ],
+  "full1000_d5_addendum": {
+    "date": "2026-12-20",
+    "status": "SUPPLEMENTAL_COUNTERS_AND_ESTIMATE_NOT_NEW_SAIF_POWER",
+    "memory_macro_counters_evidence": "evidence/official_latency2_evidence/gate/memory_request_counters_full1000.json",
+    "energy_estimate_evidence": "evidence/official_latency2_evidence/power/gpu_full1000_energy_estimate.json",
+    "generator_script": "scripts/build_gpu_full1000_addendum.py",
+    "records": 1000,
+    "scope_note": "On-chip SRAM macro read/write access counters cover all 1000 baseline + 1000 candidate exact gate replays; external DRAM/host memory-request counters remain not measured. Full-1000 energy is an estimate from exact gate durations x measured 30-workload/paired3 full-chip average power; measured SAIF power set remains 30 candidate + 3 paired baseline workloads.",
+    "memory_macro_reads_total": {
+      "baseline": 206413331,
+      "candidate": 149949475,
+      "delta_percent": -27.35475258620772
+    },
+    "memory_macro_writes_total": {
+      "baseline": 6458079,
+      "candidate": 6359027,
+      "delta_percent": -1.5337687879011699
+    },
+    "estimated_full1000_energy_mj": {
+      "baseline": 1686.5066740830118,
+      "candidate": 1172.6254884795042,
+      "delta_percent": -30.470154284027096
+    }
+  },
   "release_entry": "release-entry.json",
   "version_binding": "version_binding.json"
 }

@@ -1140,8 +1140,14 @@ and SimX is not used as a substitute for RTL cycles.
   traffic falls roughly with instruction count (e.g., P3-MINI-01 18,856 ->
   9,040 instructions; route-zero P3-MINI-06 1,990 instructions).  Exact
   2000/2000 gate replay confirms all memory handshake port traces; separate
-  full memory-request counters for the candidate board were not measured
-  (disclosed, not hidden).
+  full external DRAM/host memory-request counters for the candidate board were
+  not measured (disclosed, not hidden).  **2026-12-20 addendum**: full-1000
+  on-chip SRAM macro read/write access counters extracted from the exact
+  post-route gate replay are now provided (§4.9), together with a transparent
+  full-1000 energy estimate using measured per-operator full-chip average
+  power x exact gate durations; these are not a new 1000-workload SAIF power
+  measurement and external memory-request counters remain disclosed as not
+  measured.
 - **Regressions**: 20 records are slightly slower by 0.19%–0.66% (all 10
   seeds of P1-MINI-18 and P2-MINI-18, scale-max rows; max slowdown +0.661%),
   and **0 records** exceed the +5% threshold; P3 has no slower record (min
@@ -1301,6 +1307,42 @@ clock switching plus clock-internal power.  Transfer predictions from the frozen
 workload distribution are directly verified in the tables above (scale exponent,
 q22 significand, route-zero rows, P2 splits, P1/P2/P3 operator mix), and the
 design/process transfer predictions are stated with testable checks in §4.7.
+
+### 4.9 Full-1000 memory macro counters and energy estimate addendum (2026-12-20)
+
+To address the remaining D.5 measurement boundaries without fabricating a new
+SAIF power run, two supplemental evidence files were generated from the
+existing exact post-route gate replays (all 1000 baseline + 1000 candidate
+records; generator `scripts/build_gpu_full1000_addendum.py`):
+
+- **On-chip SRAM macro access counters (all 1000 records each side)**:
+  `evidence/official_latency2_evidence/gate/memory_request_counters_full1000.json`.
+  Extracted from every `evidence/raw/gate_full_replay/{base,cand}-XXXX/gatesim.json`
+  `windows[0].macro_reads` / `macro_writes` arrays (37 macro instances: 16
+  D-cache data, 16 I-cache data, 1 I-cache tag, 4 local-memory macros).
+  Totals: baseline **206,413,331 reads / 6,458,079 writes** vs candidate
+  **149,949,475 reads / 6,359,027 writes** (reads **-27.35%**, writes
+  **-1.53%**). Access-width byte estimates (width inferred from macro model
+  name) are included with the same caveat; these are on-chip SRAM macro port
+  request counts, **not** external DRAM/host memory-request counters, which
+  remain not measured and disclosed.
+- **Full-1000 energy estimate (clearly labelled estimate, not new SAIF
+  measurement)**: `evidence/official_latency2_evidence/power/gpu_full1000_energy_estimate.json`.
+  Method: exact gate-replay window `duration_ps` for each record x measured
+  official latency-2 full-chip average power for that operator (candidate:
+  30-workload measured per-operator mean over seeds 01-10; baseline: measured
+  paired3 base fullchip power at ordinals 0/330/660). Totals over the 1000
+  records: baseline **1686.506674 mJ**, candidate **1172.625488 mJ**
+  (**-30.470%** estimated energy delta). Validation of the same estimator on
+  the measured candidate-30 subset reproduces the measured total
+  **30.648382 mJ** to within **0.00019%** (paired3 too); the measured SAIF set
+  itself remains 30 candidate + 3 paired baseline workloads, OpenRAM
+  internal_power excluded, and per-workload 1000-run SAIF power was not run.
+- Machine-checkable B2.1/D.4 hardening audit (2026-12-20, no backdating):
+  `evidence/b2_preregistration/b2_d4_hardening_audit.json`;
+  `B2_PREDICTION_CHRONOLOGY.md` and `D4_PRIMARY_METRIC.md` record the audit
+  pointer and explicitly retain the original missing historical pre-build
+  prediction/primary-metric preselection disclosure.
 
 ## 5. Checklist evidence map (GPU items)
 
