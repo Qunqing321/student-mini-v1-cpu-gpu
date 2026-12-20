@@ -78,7 +78,7 @@ static void run_config_tests(const uint8_t *records, size_t count) {
      * records for each operator; all three are valid status=0 records. */
     static const mutation tests[] = {
         {"P1_valid_baseline", 0, 0, 0, 0},
-        {"P1_topk_2_invalid", 0, 10, 2, 1},
+        {"P1_page_size_2_invalid", 0, 10, 2, 1},
         {"P1_k_5_invalid", 0, 6, 5, 1},
         {"P1_rows_3_invalid", 0, 4, 3, 1},
         {"P1_n_9_invalid", 0, 5, 9, 1},
@@ -86,7 +86,7 @@ static void run_config_tests(const uint8_t *records, size_t count) {
         {"P2_valid_baseline", 330, 0, 0, 0},
         {"P2_split_3_invalid", 330, 7, 3, 1},
         {"P2_split_4_gt_n_invalid", 330, 7, 4, 1},
-        {"P2_topk_2_invalid", 330, 10, 2, 1},
+        {"P2_page_size_2_invalid", 330, 10, 2, 1},
         {"P2_scale_inf_invalid", 330, 21, 0x7f800000u, 1},
         {"P3_valid_baseline", 670, 0, 0, 0},
         {"P3_hidden_32_invalid", 670, 8, 32, 1},

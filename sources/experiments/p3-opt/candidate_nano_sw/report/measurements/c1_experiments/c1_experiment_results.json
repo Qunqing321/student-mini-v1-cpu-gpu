@@ -7,7 +7,7 @@
   "note": "Host/reference C1 experiment only; does not modify or replace RTL, BIOS, ROM, A2, D.1-D.5 evidence. Compiles candidate vpath scalar sources in a temp dir with library Q5/Q22 flags; baseline is bit-exact vs golden on delivered records.",
   "sources": {
     "harness": "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c1_experiments/c1_host_harness.c",
-    "harness_sha256": "6899914d79e4865cbc77b83b1c40918940f282534837402ed785176574d6ad1d",
+    "harness_sha256": "b1971eeb958ccdbb1364c2a962b16cef0cd79418148e783f10238d8216090815",
     "inputs": "sources/experiments/p3-opt/candidate_nano_sw/rtl_inputs/inputs.bin",
     "inputs_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
     "golden_records": "data/records/cpu.jsonl",
@@ -515,7 +515,7 @@
       "mutated_word_value": 826887757
     },
     {
-      "mutation": "P1_topk_2_invalid",
+      "mutation": "P1_page_size_2_invalid",
       "ordinal": 0,
       "baseline_status": 0,
       "baseline_status_name": "OK",
@@ -587,7 +587,7 @@
       "mutated_word_value": 4
     },
     {
-      "mutation": "P2_topk_2_invalid",
+      "mutation": "P2_page_size_2_invalid",
       "ordinal": 330,
       "baseline_status": 0,
       "baseline_status_name": "OK",

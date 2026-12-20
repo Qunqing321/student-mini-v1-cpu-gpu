@@ -15,14 +15,14 @@
 
 | 变异 | baseline | 变异后 status | 说明 |
 |---|---|---|---|
-| P1 topk=2 | OK | BAD_DESCRIPTOR (1) | topk 只允许 1 或 4 |
+| P1 page_size=2 | OK | BAD_DESCRIPTOR (1) | page_size 只允许 1 或 4 |
 | P1 k=5 | OK | BAD_DESCRIPTOR (1) | K ≤ 4 |
 | P1 rows=3 | OK | BAD_LENGTH (2) | rows ≤ 2 |
 | P1 n=9 | OK | BAD_LENGTH (2) | n ≤ 8 |
 | P1 scale=inf | OK | NUMERIC_ERROR (4) | scale 越界 |
 | P2 split=3 | OK | BAD_DESCRIPTOR (1) | split ∈ {1,2,4} |
 | P2 split=4, n=1 | OK | BAD_LENGTH (2) | split > n |
-| P2 topk=2 | OK | BAD_DESCRIPTOR (1) | topk 只允许 1 或 4 |
+| P2 page_size=2 | OK | BAD_DESCRIPTOR (1) | page_size 只允许 1 或 4 |
 | P2 scale=inf | OK | NUMERIC_ERROR (4) | scale 越界 |
 | P3 hidden=32 | OK | BAD_DESCRIPTOR (1) | 16×16 特化要求 hidden=16 |
 | P3 intermediate=32 | OK | BAD_DESCRIPTOR (1) | 要求 intermediate=16 |

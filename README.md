@@ -14,6 +14,7 @@
 
 > 统一报告 `REPORT.md` 按清单 A/B/C/D 逐项给出证据定位（48 个检查点表）；机器可读映射见 `checklist-evidence.json`。
 > 如实披露：CPU 与 GPU 的 √5 开放问题均返回天气模板（A3.2 按清单应记 0/1）；原主改动缺少历史 timestamped 事前预测/主指标文件（B2.1/D.4 已披露，不编造不倒填）；CPU v2final GDS/ODB 未随包（SHA 已记录）；GPU power 排除 OpenRAM internal_power；旧 latency-3 / v1canonical / baseline `report.html` 仅作历史，归档在 `history/baseline/`。
+> **评审口径补充（2026-12-20）**：B2.1 的 2 分依据是实测前提交的补充预注册（含算式与预计数值：CPU `3afbbf41` < 结果 `bb089dd8`、`8a398d87` < 结果 `4f4befac`，GPU `e697dcdf` < 运行；复核 `python provenance/verify_b2_d4_bundle.py` 当前 PASS），原主改动缺少历史 timestamped 事前预测/主指标文件仍如实披露、不倒填。D.4 主指标按清单规则分别取 CPU/GPU 的 P3 full session E2E，并同时列出三个时间。GPU D.1 主口径使用匹配重跑 RTL 基线（总 164,373,973 cycles，ordinal 0 = 95,699；1.257410× / +25.74%），交付 `data/records/gpu.jsonl` 为更早构建对象（总 179,371,840 cycles，ordinal 0 = 104,582）；配同一候选板为 1.367306×（+36.73%），详见 `sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md` §4.3。
 
 ## 目录导览
 

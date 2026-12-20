@@ -136,8 +136,8 @@
       "candidate_report": {
         "path": "sources/experiments/p3-opt/candidate_nano_sw/report/candidate_nano_sw_report.md",
         "exists": true,
-        "bytes": 21558,
-        "sha256": "cd740dd46b36269ddfc4026b4b56f83c2acba4672f539931b59b8342121d7dee"
+        "bytes": 21563,
+        "sha256": "975cc847e2d45279277c190498d0f286e1a0cced594ef6a692252eb4353d8e06"
       }
     },
     "prospective_future_preselection_record": {

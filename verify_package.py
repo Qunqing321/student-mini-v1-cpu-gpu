@@ -49,6 +49,13 @@ def raw_sha(path):
     return sha(path)
 
 
+def iter_package_files():
+    """All files under ROOT, excluding git metadata (.git) so a checkout verifies identically."""
+    for p in ROOT.rglob('*'):
+        if p.is_file() and '.git' not in p.relative_to(ROOT).parts:
+            yield p
+
+
 def load_json(rel):
     p = ROOT / rel
     if not p.is_file():
@@ -73,8 +80,8 @@ def check_manifest():
         digest, name = line.split('  ', 1)
         listed[name.replace('\\', '/')] = digest
     actual = {}
-    for p in ROOT.rglob('*'):
-        if p.is_file() and p.name != 'MANIFEST.sha256':
+    for p in iter_package_files():
+        if p.name != 'MANIFEST.sha256':
             rel = p.relative_to(ROOT).as_posix()
             actual[rel] = p
     for name in sorted(set(actual) - set(listed)):
@@ -248,7 +255,7 @@ ALL_FILES = None
 def resolve_citation(token):
     global ALL_FILES
     if ALL_FILES is None:
-        ALL_FILES = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file()]
+        ALL_FILES = [p.relative_to(ROOT).as_posix() for p in iter_package_files()]
     t = token.strip().strip('`').rstrip('.,;:)）')
     t = t.replace('\\', '/')
     if not t or ' ' in t:
@@ -332,7 +339,7 @@ def check_citations():
 
 def write_manifest():
     lines = []
-    for p in sorted((p for p in ROOT.rglob('*') if p.is_file() and p.name != 'MANIFEST.sha256'), key=lambda p: p.relative_to(ROOT).as_posix()):
+    for p in sorted((p for p in iter_package_files() if p.name != 'MANIFEST.sha256'), key=lambda p: p.relative_to(ROOT).as_posix()):
         rel = p.relative_to(ROOT).as_posix()
         lines.append(f'{sha(p)}  {rel}')
     (ROOT / 'MANIFEST.sha256').write_text('\n'.join(lines) + '\n', encoding='utf-8')
@@ -349,8 +356,8 @@ def main():
     nums = check_numbers()
     cites = check_citations()
     # No temporary build scripts / outputs may remain in package.
-    for p in ROOT.rglob('*'):
-        if p.is_file() and (p.name.startswith('_') and p.suffix in ('.py', '.sh', '.out', '.txt', '.tmp')):
+    for p in iter_package_files():
+        if p.name.startswith('_') and p.suffix in ('.py', '.sh', '.out', '.txt', '.tmp'):
             problems.append('temporary file left in package: ' + p.relative_to(ROOT).as_posix())
     out = {
         'package': 'student-mini-v1-final-package',

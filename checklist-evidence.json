@@ -286,7 +286,7 @@
       "checkpoint": "原始证据",
       "max": 2,
       "platform": "both",
-      "evidence": "CPU evidence_index 679 files + logs; GPU evidence_manifest + raw/ + logs/; new physical/cpu-v2final netlist/SPEF/DEF/SDC SHA checked 79 items 0 problems",
+      "evidence": "CPU evidence_index: 752 report_workspace_files + 130 core_files + 9 sha256-bound referenced_hints (891 sha256 bindings) + logs; GPU evidence_manifest + raw/ + logs/; new physical/cpu-v2final netlist/SPEF/DEF/SDC SHA checked 79 items 0 problems",
       "paths": [
         "sources/experiments/p3-opt/candidate_nano_sw/report/evidence_index.json",
         "sources/experiments/p3-opt/candidate_nano_sw/report/logs",
@@ -369,7 +369,7 @@
         "sources/experiments/gpu-p3-opt/candidate_gpu_p3/B2_PREDICTION_CHRONOLOGY.md",
         "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration"
       ],
-      "note": ""
+      "note": "Original main-change historical pre-file absent and disclosed; 2-point basis is committed-before-run prospective prereg with formula and predicted numbers (CPU 3afbbf41<bb089dd8 and 8a398d87<4f4befac; GPU e697dcdf<run; provenance/verify_b2_d4_bundle.py PASS); no backdating"
     },
     {
       "id": "B2.2",
@@ -642,7 +642,7 @@
         "sources/experiments/p3-opt/candidate_nano_sw/results.json",
         "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/primary_metric_prospective_20261220.md"
       ],
-      "note": ""
+      "note": "Original main-change pre-metric selection file absent and disclosed; primary metric P3 full-session E2E follows checklist rule for P3 change; all three times listed; prospective primary_metric_prospective_20261220.md is future-only and not backdated"
     },
     {
       "id": "D.4",
@@ -655,7 +655,7 @@
         "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/nano/nano_verified_summary.json",
         "sources/experiments/gpu-p3-opt/candidate_gpu_p3/D4_PRIMARY_METRIC.md"
       ],
-      "note": ""
+      "note": "Original main-change pre-metric selection file absent and disclosed; primary metric P3 full-session E2E follows checklist rule for P3 change; all three times listed; primary_metric_prospective_20261220.md is future-only and not backdated"
     },
     {
       "id": "D.5",

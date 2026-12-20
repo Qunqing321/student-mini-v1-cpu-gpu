@@ -1782,8 +1782,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\candidate_nano_sw_report.md",
       "rel": "candidate_nano_sw_report.md",
       "exists": true,
-      "bytes": 21558,
-      "sha256": "cd740dd46b36269ddfc4026b4b56f83c2acba4672f539931b59b8342121d7dee"
+      "bytes": 21563,
+      "sha256": "975cc847e2d45279277c190498d0f286e1a0cced594ef6a692252eb4353d8e06"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\CPU_SCORECARD.md",
@@ -4834,22 +4834,22 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\c1_experiments\\c1_experiment_results.json",
       "rel": "measurements/c1_experiments/c1_experiment_results.json",
       "exists": true,
-      "bytes": 17688,
-      "sha256": "e916c0557b08f289454ee1b8e607a8b933c9b710863dcc5c794b1ee03b79608f"
+      "bytes": 17698,
+      "sha256": "03efe50da1522c697e1c10939a365fd7c7955dabc2df26e0ea012efb8f06a662"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\c1_experiments\\c1_experiment_summary.md",
       "rel": "measurements/c1_experiments/c1_experiment_summary.md",
       "exists": true,
-      "bytes": 6014,
-      "sha256": "b6a2231d1e2e9080c7c1b8b764d287200228c1b9a505683f0c1b195fe192b050"
+      "bytes": 6034,
+      "sha256": "001ccf4fe6c8c951d459062e7a5220561d4cb658b6ea9aea4ae44540223bfb51"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\c1_experiments\\c1_host_harness.c",
       "rel": "measurements/c1_experiments/c1_host_harness.c",
       "exists": true,
-      "bytes": 5312,
-      "sha256": "6899914d79e4865cbc77b83b1c40918940f282534837402ed785176574d6ad1d"
+      "bytes": 5322,
+      "sha256": "b1971eeb958ccdbb1364c2a962b16cef0cd79418148e783f10238d8216090815"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\c1_experiments\\c1_preregistration_round2.md",
@@ -5625,8 +5625,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\report_sections_b3_c.md",
       "rel": "report_sections_b3_c.md",
       "exists": true,
-      "bytes": 22710,
-      "sha256": "c45f231f2505bfc3f82678e9fd1bcb7c96b0be311946689326fe14cfea85a317"
+      "bytes": 22715,
+      "sha256": "f1c78c026eb6562cd2fea589b5ed1a1fad980f4b1987ce01fe6729241cb5899d"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\repro_assets\\ASSETS.json",
