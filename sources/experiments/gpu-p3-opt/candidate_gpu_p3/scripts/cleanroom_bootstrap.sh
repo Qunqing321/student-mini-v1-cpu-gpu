@@ -34,6 +34,8 @@ for arg in "$@"; do
   esac
 done
 R="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$R/../../../.." 2>/dev/null && pwd || true)"
+PKG_OPENROAD_DEB="$REPO_ROOT/vendor/openroad_26Q2-1164-g08f67ee5ec_amd64.deb"
 CANON=/mnt/d/student-mini-v1-gpu-resign
 if [ "$R" != "$CANON" ]; then
   echo "NOTE: helper Python scripts use the canonical workspace path $CANON; bind-mount or clone there." >&2
@@ -70,7 +72,7 @@ say() { echo "[cleanroom] $*"; }
 die() { echo "[cleanroom][ERROR] $*" >&2; exit 1; }
 
 install_system_packages() {
-  local pkgs="build-essential git python3 python3-pip curl wget unzip bzip2 xz-utils ca-certificates tcl8.6 libtcl8.6 tk8.6"
+  local pkgs="build-essential git python3 python3-pip curl wget unzip bzip2 xz-utils ca-certificates tcl8.6 libtcl8.6 tk8.6 libbz2-1.0 libgomp1 libopengl0 libpython3.12t64 libqt5charts5 libqt5core5t64 libqt5gui5t64 libqt5widgets5t64 libyaml-cpp0.8 tcl-tclreadline"
   if [ "$INSTALL_SYSTEM" != 1 ] && [ "$(id -u)" != 0 ]; then
     return 0
   fi
@@ -122,6 +124,7 @@ ensure_openroad() {
   if [ ! -x "$openroad" ] || [ ! -x "$sta" ]; then
     if [ "$MODE" = "check" ]; then die "OpenROAD/OpenSTA missing under $OPENROAD_DEB_DIR"; fi
     local deb=${OPENROAD_DEB:-}
+    if [ -z "$deb" ] && [ -f "$PKG_OPENROAD_DEB" ]; then deb="$PKG_OPENROAD_DEB"; fi
     if [ -z "$deb" ] && [ -f /home/qunqing/openroad.deb ]; then deb=/home/qunqing/openroad.deb; fi
     if [ -z "$deb" ] && [ -n "${OPENROAD_DEB_URL:-}" ]; then
       deb=/tmp/openroad.deb

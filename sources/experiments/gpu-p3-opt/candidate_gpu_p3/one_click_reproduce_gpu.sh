@@ -12,6 +12,8 @@
 # GPU_WORKSPACE=<workspace> can still override the hydrated workspace.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$HERE/../../../.." && pwd)"
+LOCAL_OPENROAD_DEB="$REPO_ROOT/vendor/openroad_26Q2-1164-g08f67ee5ec_amd64.deb"
 PY="${PYTHON:-python3}"
 if ! command -v "$PY" >/dev/null 2>&1; then
   echo "[setup] python3 is required for GPU evidence verification" >&2
@@ -137,6 +139,10 @@ if [ "$FULL_MODE" != "0" ]; then
     exit 3
   fi
   echo "[GPU full] using full workspace: $FULL_WS"
+  if [ -f "$LOCAL_OPENROAD_DEB" ] && [ -z "${OPENROAD_DEB:-}" ]; then
+    export OPENROAD_DEB="$LOCAL_OPENROAD_DEB"
+    echo "[GPU full] using package-bundled OpenROAD deb: $OPENROAD_DEB (sha256 f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3)"
+  fi
   if [ "$FULL_MODE" = "check" ]; then
     bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check
     echo "[GPU full-check] cleanroom tools/inputs/final views check PASS"
@@ -144,6 +150,21 @@ if [ "$FULL_MODE" != "0" ]; then
     if [ "${GPU_BOOTSTRAP:-auto}" = "0" ]; then
       bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check
     else
+      if [ -f "$LOCAL_OPENROAD_DEB" ] && command -v dpkg >/dev/null 2>&1 && command -v apt-get >/dev/null 2>&1; then
+        OR_DEPS="libbz2-1.0 libgomp1 libopengl0 libpython3.12t64 libqt5charts5 libqt5core5t64 libqt5gui5t64 libqt5widgets5t64 libyaml-cpp0.8 tcl-tclreadline libtcl8.6 tcl8.6"
+        OR_MISSING=""
+        for p in $OR_DEPS; do dpkg -s "$p" >/dev/null 2>&1 || OR_MISSING="$OR_MISSING $p"; done
+        if [ -n "$OR_MISSING" ]; then
+          echo "[GPU full] installing OpenROAD runtime deps:$OR_MISSING"
+          if [ "$(id -u)" = 0 ]; then
+            apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $OR_MISSING
+          elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+            sudo apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $OR_MISSING
+          else
+            echo "[GPU full][WARN] cannot auto-install OpenROAD runtime deps (need root or passwordless sudo):$OR_MISSING" >&2
+          fi
+        fi
+      fi
       if ! bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" check; then
         echo "[GPU full] cleanroom check found missing pinned tools; running bootstrap --install-system (set GPU_BOOTSTRAP=0 to disable auto-install)"
         bash "$FULL_WS/scripts/cleanroom_bootstrap.sh" bootstrap --install-system

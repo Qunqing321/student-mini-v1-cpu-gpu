@@ -271,8 +271,12 @@ missing Vortex source/toolchain split parts are downloaded from the pinned Vorte
 `7fe19369587c087f902c3e2bc2add612aa910a95` and prebuilt toolchain commit
 `203a9ec5a05930e126338e4d411913844d861b35` and SHA-1-verified against the mirrored manifests in
 `scripts/cleanroom_manifests/`; the OpenROAD deb is SHA-256-verified against
-`f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3` when supplied via
-`OPENROAD_DEB`/`OPENROAD_DEB_URL`; `--rebuild-physical` runs the locked ORFS top/q0..q3 flows before
+`f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3`; a copy is bundled at
+`vendor/openroad_26Q2-1164-g08f67ee5ec_amd64.deb` and is auto-selected by
+`one_click_reproduce_gpu.sh --full` (exported as `OPENROAD_DEB`) and by
+`cleanroom_bootstrap.sh` when `OPENROAD_DEB`/`OPENROAD_DEB_URL` are not supplied,
+with its apt runtime dependencies installed automatically on clean machines
+(`OPENROAD_DEB`/`OPENROAD_DEB_URL` overrides still take precedence); `--rebuild-physical` runs the locked ORFS top/q0..q3 flows before
 the official chain.  `scripts/reproduce_gpu_optimization.sh` supports:
 - `env` — checks/prints tool and input availability;
 - `verify` — runs the self-contained `scripts/verify_gpu_deliverables.py` (works offline in a
@@ -1000,6 +1004,19 @@ input image, same pinned simulator/runtime and one-case-per-process protocol
 per-record seed, input SHA-256, cycle counts, output verification and
 instruction counts).  Both boards are bit-exact against golden:
 **baseline 1000/1000, candidate 1000/1000**.
+
+**Baseline object disclosure (numeric reconciliation).**  The baseline column above
+is the matched local rebuilt RTL board (`evidence/raw/board_baseline/records/*.json`,
+1000 records, total **164,373,973** cycles; ordinal 0 = 95,699 cycles).  The delivered
+baseline records `data/records/gpu.jsonl` are a different earlier build/harness object:
+total **179,371,840** cycles (ordinal 0 = 104,582 cycles); instructions match on
+1000/1000 records but cycles differ on all 1000 records.  D.1 deliberately uses the
+rebuilt baseline because baseline and candidate must share the same pinned local
+harness.  For completeness, pairing the delivered `data/records/gpu.jsonl` cycles with
+the same candidate board gives a per-record geometric mean of **1.3673x (+36.73%)**,
+still above the 5% threshold; the headline 1.257410x (+25.74%) remains the matched
+rebuilt-baseline result.  Machine-readable copy: `results.json`
+`d1_baseline_object_note`.
 
 | operator | n | exact baseline / candidate | geo cycle ratio | cycle gain | geo ratio (valid OK only) | gain (valid OK) | total cycles baseline -> candidate | total ratio | max slowdown |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|

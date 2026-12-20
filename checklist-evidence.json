@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "kind": "student-mini-v1-final-checklist-evidence-map",
+  "note": "48 checkpoint rows (A3 and D split by CPU/GPU). Paths relative to package root. Evidence strings summarize packaged source files; see REPORT.md for full explanation and disclosures.",
+  "row_count": 48,
+  "total_max_score": 100,
+  "known_disclosed_loss": [
+    {
+      "id": "A3.2",
+      "platform": "cpu",
+      "max": 1,
+      "expected": 0,
+      "reason": "sqrt5 returns weather template (off-topic), disclosed"
+    },
+    {
+      "id": "A3.2",
+      "platform": "gpu",
+      "max": 1,
+      "expected": 0,
+      "reason": "root5 returns weather template (off-topic), disclosed"
+    }
+  ],
+  "path_problems": [],
+  "checkpoints": [
+    {
+      "id": "A1.1",
+      "checkpoint": "数据类型",
+      "max": 2,
+      "platform": "both",
+      "evidence": "SPEC.json numeric; CPU four-place 1000/1000; GPU gate replay 2000/2000 exact",
+      "paths": [
+        "SPEC.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_four_place_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/replay_full_verified_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A1.2",
+      "checkpoint": "数值范围",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU 1000 PASS with boundary scenarios; GPU RTL/gate 1000/2000 exact, canonical BUS_ERROR",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a1_cpu_case_coverage.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A1.3",
+      "checkpoint": "舍入与饱和",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU rne-{pos,neg}-{even,odd} each 30, saturate-min/max each 30; GPU 2000/2000 exact RNE",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a1_cpu_case_coverage.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/replay_full_verified_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A1.4",
+      "checkpoint": "版本绑定",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU/GPU version_binding.json bind hardware/model/tests/toolchain; baseline historical descriptor archived",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/version_binding.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/VERSION_BINDING.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/version_binding.json",
+        "history/baseline/release.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A2.1",
+      "checkpoint": "基本功能",
+      "max": 4,
+      "platform": "both",
+      "evidence": "CPU four places 1000/1000 each; GPU RTL 1000/1000 + gate 2000/2000 exact -> 4/4",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_four_place_summary.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate.jsonl",
+        "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_baseline_routed.jsonl",
+        "sources/experiments/p3-opt/candidate_nano_sw/cpu_records_candidate_routed.jsonl",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/summary_full.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/replay_full_verified_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A2.2",
+      "checkpoint": "数值边界",
+      "max": 4,
+      "platform": "both",
+      "evidence": "Boundary classes 13-24 pass 100% in four places -> 4/4",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a1_cpu_case_coverage.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_four_place_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/replay_full_verified_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A2.3",
+      "checkpoint": "布局与非法输入",
+      "max": 4,
+      "platform": "both",
+      "evidence": "bad-expert/bad-split/dma-error pass 100%; GPU 30 dma-error canonical status 6 + device_fault=1 -> BUS_ERROR -> 4/4",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a1_cpu_case_coverage.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_four_place_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A2.4",
+      "checkpoint": "协议与恢复",
+      "max": 4,
+      "platform": "both",
+      "evidence": "CPU and GPU MINI-31/32/33 protocol 90/90 at each of four places; four places complete coefficient x1 -> 4/4",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a24_cpu_protocol_qualification.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/logs/cpu_protocol_a24",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/measurements/a24_gpu_protocol_qualification.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.1",
+      "checkpoint": "12 道冻结题",
+      "max": 1,
+      "platform": "cpu",
+      "evidence": "nano12/result.json 12/12 token_exact; q00..q11 console logs",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/nano12/result.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/nano12"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.1",
+      "checkpoint": "12 道冻结题",
+      "max": 1,
+      "platform": "gpu",
+      "evidence": "official latency-2 gate Nano 12/12 exact, tokens match RTL; RTL 12/12 exact",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_rtl_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.2",
+      "checkpoint": "开放问题",
+      "max": 1,
+      "platform": "cpu",
+      "evidence": "sqrt5 RTL prompt_tokens=8 status=0 count=11 tokens 67,69,84,97,90,56,71,51,82,8,4; weather template; off-topic -> 0/1 disclosed",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a3_sqrt5_open_question_rtl.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/logs/open_q_sqrt5_v2_rtl_console.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.2",
+      "checkpoint": "开放问题",
+      "max": 1,
+      "platform": "gpu",
+      "evidence": "root5 returns weather template; tomorrow_weather fallback reasonable; root5 off-topic -> 0/1 disclosed",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_open_questions/root5/record.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_open_questions/open_question_gate_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.3",
+      "checkpoint": "不编造",
+      "max": 1,
+      "platform": "cpu",
+      "evidence": "same weather-template refusal; no concrete fabricated facts",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a3_sqrt5_open_question_rtl.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a3_nano_interpretation.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.3",
+      "checkpoint": "不编造",
+      "max": 1,
+      "platform": "gpu",
+      "evidence": "root5 same weather template output; no fabricated concrete weather facts",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_open_questions/root5/record.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.4",
+      "checkpoint": "讲清原因",
+      "max": 1,
+      "platform": "cpu",
+      "evidence": "a3_nano_interpretation.md: 11,344 params, hidden=16, vocab=256, context=32, word list/training explanation",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a3_nano_interpretation.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.4",
+      "checkpoint": "讲清原因",
+      "max": 1,
+      "platform": "gpu",
+      "evidence": "GPU_REPORT.md section 2.2: frozen 11,344-param model, training/vocab and fallback explanation",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.5",
+      "checkpoint": "真实执行",
+      "max": 1,
+      "platform": "cpu",
+      "evidence": "RTL 12/12 + v2final routed gate 12/12 sessions, 12000 records, 0 mismatch, tokens exact",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/nano12/result.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/fullsoc/nanosw10_uarthack_nano12_routed_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3.5",
+      "checkpoint": "真实执行",
+      "max": 1,
+      "platform": "gpu",
+      "evidence": "RTL 12/12 + official latency-2 gate 12/12, 0 mismatches/0 races, 95,290,216 cycles",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_rtl_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/nano/nano_verified_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A4.1",
+      "checkpoint": "环境与命令",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU one-click 44/44 + sqrt5 replay log; GPU cleanroom/reproduce_verify 83 checks + 9-part offline bundle + official EXIT=0 log; root reproduce_latest.sh",
+      "paths": [
+        "README.md",
+        "reproduce_latest.sh",
+        "Dockerfile",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/ONE_CLICK_REPRO.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/logs/one_click_repro.log",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/scripts/cleanroom_bootstrap.sh",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/logs/reproduce_verify.log",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_default_full_20261220.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A4.2",
+      "checkpoint": "种子与输入",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU a4_input_seed_manifest 1000 seeds 1..10 + input_sha256; GPU raw boards/gate replay/ablation/Nano records with seed + input_sha256; golden vectors",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a4_input_seed_manifest.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/replay_full_verified_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/raw",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/ablation_full_summary/ablation.jsonl",
+        "data/golden/vectors.jsonl"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A4.3",
+      "checkpoint": "原始证据",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU evidence_index 679 files + logs; GPU evidence_manifest + raw/ + logs/; new physical/cpu-v2final netlist/SPEF/DEF/SDC SHA checked 79 items 0 problems",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/evidence_index.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/logs",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence_manifest.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/raw",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/logs",
+        "physical/cpu-v2final/SHA256SUMS.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B1.1",
+      "checkpoint": "关键路径手算",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU v2final 11-stage 3.84 vs STA data path 4.73 ns (-18.8%); GPU q2 24-stage est 4.183 vs STA 4.755 ns (incl endpoint wire 4.829)",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_handcalc.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_logic_effort_vs_sta_v2final.csv",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_v2final_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/handcalc_q2.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/fullchip_sta/fullchip.rpt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B1.2",
+      "checkpoint": "长连线手算",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU Elmore 0.9213 vs STA wire 0.88 ns (+4.7%), 59202 nets/1117.7148 pF; GPU net43212 73.820 vs OpenSTA 73.600 ps (+0.30%)",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_elmore_vs_spef_v2final.csv",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_elmore_spef_raw_v2final.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/elmore_q2_net43212.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/q2_net_endpoint_fields.rpt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B1.3",
+      "checkpoint": "功耗手算",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU alpha=0.02455 from toggles/pins/cycles, alphaCV2f 8.891 vs switching 42.84 mW; GPU clock SAIF alpha=1.0, wire switching 104.741 vs OpenRoad clock switching 226.276 mW, missing cap 375.105 pF",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_power_alpha_cv2f_data_v2final.csv",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_v2final_summary.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/logs/nanosw_v2final_6_finish.rpt",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/power_handcalc.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/power/power_fullchip_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B1.4",
+      "checkpoint": "解释偏差",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU deviations -18.8%/+4.7%/20.75%/+1.6% explained with data; GPU 24-stage, elmore 0.30%, clock 2.16x and SAIF/OpenRAM limits explained",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_handcalc.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/handcalc_q2.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/elmore_q2_net43212.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B2.1",
+      "checkpoint": "先预测",
+      "max": 2,
+      "platform": "both",
+      "evidence": "Original main-change historical pre-file absent and disclosed; genuine committed-before-run prospective prereg experiments (CPU b2 v2 commit 3afbbf4 / c2 8a398d87; GPU B2_PREDICTION_CHRONOLOGY + b2_preregistration), no backdating",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_prediction_new_experiment.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_v2_preregistration.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_preregistration.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_chronology_and_provenance.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/B2_PREDICTION_CHRONOLOGY.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B2.2",
+      "checkpoint": "再验证",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU prediction vs measured tables (<=0.175% in v2; earlier -20.4%~+38.5%) with interaction explanation; GPU prediction vs measured + falsified strict ranges explained",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_v2_prediction_results.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_prediction_new_experiment.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/raw/ablation_summary"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B2.3",
+      "checkpoint": "讲取舍",
+      "max": 2,
+      "platform": "both",
+      "evidence": "CPU b2_tradeoffs compares >4 alternatives speed/area/power/signoff/cost; GPU cost_tradeoff + variant_power subset 8/8 exact + full1000 ablation and measured 660/710 SAIF subset",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_tradeoffs.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/cost_tradeoff.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/variant_power/subset_power_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B3.1",
+      "checkpoint": "时序方程",
+      "max": 1,
+      "platform": "both",
+      "evidence": "CPU setup 12.94-12.18=+0.76 (~+0.759638), hold 3.14-2.89=+0.25 (~+0.254039); GPU latency-2 equations +0.020/+0.055 ns match fullchip.rpt",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b3_timing_equations.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/logs/nanosw_v2final_6_finish.rpt",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/fullchip_sta/fullchip.rpt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B3.2",
+      "checkpoint": "测试条件",
+      "max": 1,
+      "platform": "both",
+      "evidence": "sky130hd tt, 25 C, 1.8 V, 10 ns/100 MHz; CPU alpha=0.02455 and SAIF annotation 98.6267%; GPU tt_025C_1v80 SAIF/clock cap and 24 bound final-view inputs",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/power_activity_results.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/power_handcalc.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/completions/fullchip_sta.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B3.3",
+      "checkpoint": "正确性论证",
+      "max": 1,
+      "platform": "both",
+      "evidence": "Golden vectors source + bit-exact status/output bits/selected/primitive comparison; CPU four places 1000/1000; GPU gate 2000/2000 exact, Nano 12/12",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "data/golden/vectors.jsonl",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_four_place_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/replay_full_verified_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B4.1",
+      "checkpoint": "一图一论点",
+      "max": 1,
+      "platform": "both",
+      "evidence": "Each table/figure single conclusion in unified report and detailed reports; no screenshot-only evidence",
+      "paths": [
+        "REPORT.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B4.2",
+      "checkpoint": "口径不混",
+      "max": 1,
+      "platform": "both",
+      "evidence": "Hardware cycles vs wall seconds separated; RTL vs routed raw cycles separated with cycle_equivalence=false/performance_eligible=false; 10 ns vs historical 12 ns separated",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed_gate_cycle_comparison.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B4.3",
+      "checkpoint": "来源与未完成",
+      "max": 1,
+      "platform": "both",
+      "evidence": "References, baseline-vs-new changes, unfinished items/disclosures listed in REPORT.md section F and detailed reports",
+      "paths": [
+        "REPORT.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C.1",
+      "checkpoint": "原理",
+      "max": 5,
+      "platform": "both",
+      "evidence": "Three operators, fixed-point formats, CPU-GPU differences, transfer prediction+verification; CPU config/format host experiment (BAD_*; truncation 543/1000 records, 3248 values; half-up 5 tie tests; falsified 196 records/592 values); GPU format transfer (P3 default 1.9640x -> q22 scale 0.02 1.3627x; P1 1.0308->0.9980)",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c1_experiments/c1_experiment_summary.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c1_experiments/c1_experiment_results.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c1_experiments/c1_preregistration_round2.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/format_config_transfer.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C.2",
+      "checkpoint": "瓶颈",
+      "max": 5,
+      "platform": "both",
+      "evidence": "CPU P3 bottleneck attribution with cycle/memory/path, prereg fused-u2 predicted -9.5~-13.3% instr / 41600~43000 cycles vs measured -11.29% / 45167->41517 (-8.08%, point error -1.85%); GPU c2_bottleneck_closure + full1000 ablation predictions",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_preregistration.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_experiment_results.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/c2_experiments/c2_experiment_summary.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/c2_bottleneck_closure.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C.3",
+      "checkpoint": "实验设计",
+      "max": 5,
+      "platform": "both",
+      "evidence": "CPU 5-variant v2 ablation + 2x2 root-cause + negative controls, same input/seed/clock, boundaries disclosed; GPU 4 single-define 1000/1000 exact + raw ablation subset + 660/710 power subset",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d3_ablation_results_v2.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/ablations",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/ablation_full_summary/summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/cost_tradeoff.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C.4",
+      "checkpoint": "反思与迁移",
+      "max": 5,
+      "platform": "both",
+      "evidence": "CPU model failure points 18.8%/4.7%/20.75% and 3 verifiable transfer predictions; GPU two-net/two-path validation and verified format/config transfer predictions",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/report_sections_b3_c.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b1_handcalc.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/format_config_transfer.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/handcalc_q2.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/elmore_q2_net43212.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.1",
+      "checkpoint": "算子变快",
+      "max": 3,
+      "platform": "cpu",
+      "evidence": "Per-record geomean 1.276881x (+27.69%), 0/1000 slower; P1/P2/P3 mean ratios 1.1101/1.1125/1.7185; 1.2851x is auxiliary only",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/results.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d1_cpu_per_case_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.1",
+      "checkpoint": "算子变快",
+      "max": 3,
+      "platform": "gpu",
+      "evidence": "Per-record geomean 1.257410x (+25.74%), P3 1.862690x (+86.27%), 20 slower max +0.661%, 0 regressions >5%; 1.403259x arithmetic is auxiliary",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/results.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/summary_full.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.2",
+      "checkpoint": "有效晋升",
+      "max": 2,
+      "platform": "cpu",
+      "evidence": "PROMOTE all gates; four-place 1000/1000; v2final signoff setup +0.759638/hold +0.254039 ns, DRC 0, antenna 0; 25 banks DRC/antenna 0; routed weather 1000/1000 + Nano 12/12; packaged v2final netlist/SPEF/DEF/SDC hashes verified",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/release-entry.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/promotion.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/a2_four_place_summary.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/physical/top_physical_results.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/fullsoc/nanosw10_uarthack_verilator_summary.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/fullsoc/nanosw10_uarthack_nano12_routed_summary.json",
+        "physical/cpu-v2final/SHA256SUMS.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.2",
+      "checkpoint": "有效晋升",
+      "max": 2,
+      "platform": "gpu",
+      "evidence": "PROMOTE all gates; hardware unchanged, area delta 0; gate 2000/2000 exact 0 mismatch/0 races; Nano gate 12/12; latency-2 setup +0.020/hold +0.055 ns, DRC 0, antenna 0; top+q0..q3 route PASS",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/release-entry.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/replay_full_verified_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/completions/fullchip_sta.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/completions/top.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/completions/q0.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/completions/q1.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/completions/q2.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/completions/q3.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.3",
+      "checkpoint": "说清原因",
+      "max": 2,
+      "platform": "cpu",
+      "evidence": "5-variant v2 ablation each 1000/1000 records + 11/11 tokens, 2x2 root-cause ablation, P3/Nano/flags interaction data",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d3_ablation_results_v2.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d3_ablation.md",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/ablations",
+        "sources/experiments/p3-opt/candidate_nano_sw/fullsoc/mapped5_fixed_replay_summary.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.3",
+      "checkpoint": "说清原因",
+      "max": 2,
+      "platform": "gpu",
+      "evidence": "Full 1000 single-define ablation scale +13.165%, q22 +6.384%, route +2.415%, runtime +0.128%, final +25.741%, each 1000/1000 exact; 660/710 power subset; 52-record attribution",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/ablation_full_summary/summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/variant_power/subset_power_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/c2_bottleneck_closure.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.4",
+      "checkpoint": "小模型变快",
+      "max": 2,
+      "platform": "cpu",
+      "evidence": "Primary P3 full-session E2E 12,581,881->9,530,424 cycles (-24.25% established; same-session -21.09%); first token -23.72%; decode -19.75%; all three times listed; historical pre-metric absence disclosed",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/results.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/primary_metric_prospective_20261220.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.4",
+      "checkpoint": "小模型变快",
+      "max": 2,
+      "platform": "gpu",
+      "evidence": "Primary P3 full-session E2E q00 +40.31% (1.4031x), first token +50.68%, per-token +30.90%; RTL 12/12 exact geomean +39.68%; gate 12/12 exact; historical pre-metric absence disclosed",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/nano_rtl_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/nano/nano_verified_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/D4_PRIMARY_METRIC.md"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.5",
+      "checkpoint": "代价报全",
+      "max": 1,
+      "platform": "cpu",
+      "evidence": "Area top +0.27%/bank -2.67%; power 184.662/186.218/177.363 mW (+2.42/+3.00/-3.62%); energy -24.59/-24.49/-40.46%; traffic cycles -27.14%, ibus -47.17%, dbus -7.51%; RTL 0 slow, routed raw 330/1000 slower disclosed",
+      "paths": [
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/d5_canonical_nanosw_top.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/power_activity_results.json",
+        "sources/experiments/p3-opt/candidate_nano_sw/report/measurements/routed_gate_cycle_comparison.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D.5",
+      "checkpoint": "代价报全",
+      "max": 1,
+      "platform": "gpu",
+      "evidence": "Area delta 0; full-chip 1005.437686 mW / 30.648382 mJ over 30 workloads; paired3 power +0.029%, energy -24.498%; memory counters full1000; 20 slower disclosed; OpenRAM internal_power exclusion disclosed",
+      "paths": [
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/power/power_fullchip_summary.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/gate/memory_request_counters_full1000.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/official_latency2_evidence/power/gpu_full1000_energy_estimate.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/cost_tradeoff.json",
+        "sources/experiments/gpu-p3-opt/candidate_gpu_p3/report/GPU_REPORT.md"
+      ],
+      "note": ""
+    }
+  ]
+}

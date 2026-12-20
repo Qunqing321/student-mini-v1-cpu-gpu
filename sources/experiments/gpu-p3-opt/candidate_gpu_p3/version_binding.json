@@ -308,8 +308,8 @@
   "evidence_bindings": {
     "evidence_index": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\evidence.json",
-      "bytes": 243185,
-      "sha256": "03915a5a8f54f9466c136123a857565fc7fd326bd31777936e638ba5f6ba4e62"
+      "bytes": 237426,
+      "sha256": "73471d5d112d50903c8eb71da23076ad73d138750daaa4572d72446ad74abf0d"
     },
     "gate_power_evidence": {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\gpu-p3-opt\\candidate_gpu_p3\\evidence\\gate_power_evidence.json",

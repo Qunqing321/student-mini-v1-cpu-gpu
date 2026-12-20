@@ -1,68 +1,74 @@
-# student-mini-v1-cpu-gpu：CPU + GPU 课程最小 baseline 工作包
+# student-mini-v1 CPU + GPU 最终整合工作包（NanoChat 小模型设计课程）
 
-> **最新交付状态（先看这里，避免误读旧 baseline）**
-> - **CPU 优化候选**：`sources/experiments/p3-opt/candidate_nano_sw` 为 **`PROMOTE`**（v2final；A2 四格 + 11,344 参数 Nano RTL/网表 + D.3/D.5 闭环），以该目录 `release-entry.json`、`results.json`、`report/candidate_nano_sw_report.md` 为准。
-> - **GPU 优化候选（最新，官方 latency-2，2026-12-19）**：`sources/experiments/gpu-p3-opt/candidate_gpu_p3` 为 **`PROMOTE`**，以该目录 `release-entry.json`、`results.json`、`version_binding.json`、`report/GPU_REPORT.md` 为准；含 full-chip 10 ns STA setup +0.020/hold +0.055 ns、1000×2 门级重放 2000/2000 exact、Nano 12/12 门级重放、全芯片功耗、`evidence/raw/` 逐题原始记录日志、`scripts/` 脚本归档与 `evidence/logs/official_reproduce_20261219.log`（官方链 1/9–9/9 完整运行，83 检查，`EXIT=0`）。
-> - **一键入口**：`bash reproduce_latest.sh` 默认 `GPU_FULL_CHAIN=auto`（CPU + GPU；检测到 canonical 完整 workspace 或**随包交付的离线 workspace bundle**（`sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/parts/` 下 9 个 <100MB 分片，`gpu_offline_bundle.py ensure`/一键脚本自动重组成 `gpu_official_latency2_workspace_bundle.tar.gz`，759,102,796 bytes，SHA-256 `a8b8524c...d2166`）时自动校验/解压并执行 cleanroom check/bootstrap + official latency-2 全链，再执行 staged 校验；`--full` 强制完整链；缺 pinned 工具时默认自动 `bootstrap --install-system`，`GPU_BOOTSTRAP=0` 可禁用）；GPU 单独 `python sources/experiments/gpu-p3-opt/candidate_gpu_p3/verify_staging.py` / `bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh`；CPU 单独 `bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh`（`--with-sqrt5` 可复现 √5，或根 `Dockerfile`）；CPU 25 bank/top 物理重建一键入口 `bash sources/experiments/p3-opt/candidate_nano_sw/report/scripts/rebuild_candidate_nano_sw_physical.sh check|bootstrap|rebuild|all`（随包 25 bank 源/top 配置/collect 脚本，`check` 已验证 PASS）；CPU √5 开放问题布线后门级 replay 入口 `bash sources/experiments/p3-opt/candidate_nano_sw/report/scripts/run_open_q_sqrt5_routed.sh`；B2.1/D.4 预注册与主指标时间线加固见 `CPU/report/measurements/b2_chronology_and_provenance.md`、`GPU/evidence/b2_preregistration/primary_metric_prospective_20261220.md` 与 `CPU/report/scripts/verify_preregistration_chronology.py`。
-> - **注意**：本文件其余内容、根 `release.json` / `report.html` / `data/candidates.json` 仍是 **baseline 工作包**（`PARTIAL_NOT_RELEASED`，candidate 表为 `NOT_RUN`），不代表最新候选状态；根 `verify_release.py` 的 `problem_count=0` 只校验 baseline 包完整性。
+本目录是根据课程交付要求整合的**单一工作包**：**一份统一报告 `REPORT.md` + 一个可校验工作包（代码、脚本、结果、日志、物理/功耗证据）**。
+当前状态以本文件、`REPORT.md`、`release.json`、`PACKAGE.json`、`checklist-evidence.json` 为准。
 
-> **说明**：本文件、根目录 `release.json` / `report.html` 描述的是 **baseline 工作包**（`status=PARTIAL_NOT_RELEASED`）。CPU 优化候选（`sources/experiments/p3-opt/candidate_nano_sw`）的最终交付状态为 `PROMOTE`，以 `sources/experiments/p3-opt/candidate_nano_sw/release-entry.json`、`results.json` 和 `report/CPU_SCORECARD.md` 为准；根 `verify_release.py` 的 `problem_count=0` 只校验 baseline 包完整性。
-> **最新 CPU+GPU 一键复现（推荐）**：`bash reproduce_latest.sh`（默认自动完整链：CPU candidate_nano_sw v2final + GPU candidate_gpu_p3 官方 latency-2；完整实跑日志 `sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_default_full_20261220.log`）；CPU 单独入口 `bash sources/experiments/p3-opt/candidate_nano_sw/report/one_click_reproduce_cpu.sh`（`--with-sqrt5` 可复现 √5 日志；或根 `Dockerfile`；详见 `report/ONE_CLICK_REPRO.md`）；GPU 单独入口 `bash sources/experiments/gpu-p3-opt/candidate_gpu_p3/one_click_reproduce_gpu.sh`（含 `scripts/` 脚本归档、`evidence/raw/` 逐题 RTL board/Nano 原始记录日志与 83 项 staged 校验器）。
->
-> **GPU 优化候选（最新）**：`sources/experiments/gpu-p3-opt/candidate_gpu_p3` 已同步为 **`PROMOTE`**，以该目录 `release-entry.json`、`results.json`、`version_binding.json`、`report/GPU_REPORT.md` 为准；含官方 latency-2 完整 1000×2 门级重放、Nano 12/12 门级重放、全芯片功耗、B2/D4 说明文档和实际运行日志 `evidence/logs/`。校验入口：`python sources/experiments/gpu-p3-opt/candidate_gpu_p3/verify_staging.py`。根 `data/candidates.json` 仍是 baseline 的 `NOT_RUN` 记录，不代表候选状态。
+## 当前权威状态（2026-12-20）
 
-本包是 `student-mini-v1` 中 **CPU + GPU** 课程（`SPEC.json` 的 route B）的白名单交付：
-CPU（VexRiscv RV32IM）与 GPU（Vortex）× P1/P2/P3 共 **六个 baseline** 的全部输入、golden、实际执行结果、
-逐元素差值、事件、**两份物理实现**证据（CPU 顶层 + 25 个硬化 ROM bank；GPU 层次化实现 = 顶层 + 4 个硬化象限
-block q0_LL/q1_LR/q2_UL/q3_UR，时序以拼装后网表的全芯片 STA 签核，附分区）、逐 seed 功耗、CPU 与 GPU 的
-NanoChat 会话、受限资源运行记录和 SPEC。
+| 组件 | 状态 | 入口 |
+|---|---|---|
+| baseline（交付原始六个 baseline 算子） | 六个 baseline PASS；baseline 原始数据/物理/功耗保留并校验 | `history/baseline/release.json`（历史描述 `PARTIAL_NOT_RELEASED`，不代表当前包状态）、`data/`、`physical/cpu/`、`physical/gpu/`、`power/` |
+| CPU 最新候选 `cpu-p3-nano-sw`（v2final 完整物理闭环） | **PROMOTE**；RTL 1000/1000、四处 A2 各 1000/1000、Nano 12/12、routed gate 1000+12/12；v2final setup +0.759638 ns / hold +0.254039 ns / DRC 0 / antenna 0；D.1 逐题几何 **1.276881×（+27.69%）** | `sources/experiments/p3-opt/candidate_nano_sw/`（`release-entry.json`、`results.json`、`report/candidate_nano_sw_report.md`、`report/report_sections_b3_c.md`） |
+| GPU 最新候选 `GPU-P3-A1-fast-rne-route-zero`（official latency-2） | **PROMOTE**；RTL 1000/1000、official latency-2 gate replay 2000/2000 exact、Nano RTL/gate 12/12；full-chip setup +0.020 ns / hold +0.055 ns / DRC 0 / antenna 0；D.1 逐题几何 **1.257410×（+25.74%）** | `sources/experiments/gpu-p3-opt/candidate_gpu_p3/`（`release-entry.json`、`results.json`、`report/GPU_REPORT.md`、`evidence/official_latency2_evidence/`） |
+| 新增 v2final 物理对象 | top + 25 bank 的 `6_final.v.gz/.spef.gz/.def.gz/.sdc`，哈希与候选结果 JSON 一致（79 项核对 problem_count=0） | `physical/cpu-v2final/`、`SHA256SUMS.json`、`verify_v2final_artifacts.py` |
 
-**专用加速器不属于本课程。** 加速器 P1/P2/P3 的 baseline、物理实现、功耗和 NanoChat 会话属于另一门
-**CPU + 专用加速器** 课程（route A），在该课程的工作包中交付；本包中加速器既不是“缺失”，也不是“PASS”。
+> 统一报告 `REPORT.md` 按清单 A/B/C/D 逐项给出证据定位（48 个检查点表）；机器可读映射见 `checklist-evidence.json`。
+> 如实披露：CPU 与 GPU 的 √5 开放问题均返回天气模板（A3.2 按清单应记 0/1）；原主改动缺少历史 timestamped 事前预测/主指标文件（B2.1/D.4 已披露，不编造不倒填）；CPU v2final GDS/ODB 未随包（SHA 已记录）；GPU power 排除 OpenRAM internal_power；旧 latency-3 / v1canonical / baseline `report.html` 仅作历史，归档在 `history/baseline/`。
 
-**发布状态以 `release.json` 为准**（`COMPLETE` 或 `PARTIAL_NOT_RELEASED`，列出每个发布门、
-`course`（包含的平台与实现）以及 `disclosures`（全部 HOLD 与披露事项及其真实原因））。
-一小时目标的计时起点、实际耗时与是否达成写在 `release.json` 的 `one_hour` 中；该目标**未达成**，如实报告。
+## 目录导览
 
-## 查看
-
-- 打开 `report.html`（离线单文件，无需网络）：六个 baseline 汇总 → 每个 case → 每个 seed 的输入、
-  golden 位模式/数值、actual 位模式/数值、signed delta、事件证据与计数器。
-- 原始数据：`data/records/{cpu,gpu}.jsonl`、`data/arrays/{cpu,gpu}.npz`、
-  `data/summary/*.csv`（case、baseline、逐 seed 功耗）、`data/golden/vectors.jsonl`（冻结输入与 golden）。
-- 物理实现：`physical/cpu/top`、`physical/cpu/rom-bank-00..24`；`physical/gpu/top`、
-  `physical/gpu/vortex_physical_top_q0..q3`（4 个象限 block；以 `--eco-from` 续跑的 block 附 `eco-from/` 前序运行与
-  `eco-context/` 芯片时序上下文 SDC）、`physical/gpu/fullchip-sta`、`physical/gpu/partition`。
-- 四层候选结构：`data/candidates.json`（runtime/algorithm/microarchitecture/physical，全部 `NOT_RUN`，无 PROMOTE）。
-- NanoChat：`data/nano/sessions.json`（12 个冻结测试问题 × CPU/GPU，逐 token 对比），`data/nano/model-card.json`（模型卡）。
-- 资源：`data/resources/`（每个受限任务的 guard 记录：2 vCPU / 8 GiB、峰值内存、耗时；`resource-measurements.json`
-  为软件依赖与重建临时空间的单独实测）。
-
-## 校验（无需 EDA 工具，仅需 Python 3 标准库）
-
-```bash
-python3 verify_release.py
+```text
+REPORT.md                     统一主报告（A/B/C/D + 48 检查点证据表）
+PACKAGE.json                  整合包元数据（组件/版本/门禁/披露/校验入口）
+release.json                  顶层发布状态（baseline + 两个 PROMOTE）
+checklist-evidence.json       48 检查点机器可读证据映射
+MANIFEST.sha256               全包文件哈希清单
+verify_package.py             顶层总校验（清单/路径/数字一致性/子校验）
+verify_release.py             baseline 数据/证据完整性校验（已适配历史描述路径）
+reproduce_latest.sh           CPU + GPU 一键复现入口
+Dockerfile                    最小环境一键复现
+SPEC.json, data/              课程 SPEC、冻结 golden、baseline 记录、Nano 会话
+physical/, power/             baseline 物理实现与功耗证据；physical/cpu-v2final/ 为新增 CPU v2final 物理文件
+sources/                      原始交付源码/脚本，以及两个最新候选完整目录
+history/baseline/             根目录旧 baseline README/release/report/candidates 归档
 ```
 
-它逐文件核对 `MANIFEST.sha256` 与 `evidence-index.json`（含 gzip 前 SHA-256 及功耗记录与网表/SPEF 的绑定，
-GPU 功耗记录同时绑定顶层与每个 block 的网表/SPEF），并从原始 BF16 位模式独立重新比较每条记录与 golden；
-课程包只检查本课程平台，并确认不含被排除平台的记录。
+## 校验与复现
 
-## 内容边界
+```bash
+# 1) 顶层总校验（Python 3 标准库，无需 EDA）
+python verify_package.py
 
-- 功耗：SKY130HD tt 25 °C 1.8 V，100 MHz；活动来自布线后网表本身的逐周期重放（与 RTL 端口逐周期比对），
-  寄生参数来自最终 SPEF。GPU 为核心 die（顶层 + 4 个象限 block），不含主机、外部 DRAM 与板级功耗；
-  OpenRAM 宏的访问能量因其模型无有效表征而不计入（保留宏漏电与引脚电容，并报告逐宏访问次数）。
-- CPU 与 GPU 的 P1/P2/P3 各自共享同一物理网表，但每个算子、每个 seed 的功耗各自由其负载活动计算。
-- 协议用例（MINI-31/32/33）在各平台真实的握手接口上施加：GPU 为 `vortex_physical_top` 的存储请求/响应端口与
-  主机命令响应；CPU 为 UART 结果流与 `asic_reset_i`（DFI 为固定时延接口，无握手）。具体映射见 `SPEC.json` 的
-  `protocol_interfaces`。
-- 不包含：软件安装包、Python 环境、容器镜像、编译缓存、中间 ODB、训练优化器状态。依赖通过
-  `sources/third_party/sources.lock.json`、`sources/requirements-lock.txt`、`sources/requirements-bootstrap-lock.txt`
-  与 `sources/sbom.spdx.json` 锁定；OpenROAD 补丁见 `sources/third_party/patches/`。
+# 1b) B2.1/D.4 预注册时间线离线复核（过滤 git bundle，需本机 git）
+python provenance/verify_b2_d4_bundle.py
 
-## 重跑
+# 2) baseline 原始记录 / golden / 物理功耗哈希
+python verify_release.py
 
-安装依赖后（`sources/scripts/install_and_run_p1_p4.sh`），各阶段入口脚本位于 `sources/scripts/`，
-其输入/输出 SHA 绑定记录在各阶段证据中；所有重跑均在 2 vCPU / 8 GiB 限制下执行
-（`sources/scripts/student_mini_resource_guard.py`）。
+# 3) CPU 最新候选（44 项校验 + 数字校验 + 预注册时间线）
+python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_all.py
+python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_candidate_numbers.py
+python sources/experiments/p3-opt/candidate_nano_sw/report/scripts/verify_preregistration_chronology.py
+python physical/cpu-v2final/verify_v2final_artifacts.py
+
+# 4) GPU 最新候选（staged 校验 83 项）
+python sources/experiments/gpu-p3-opt/candidate_gpu_p3/verify_staging.py
+python sources/experiments/gpu-p3-opt/candidate_gpu_p3/scripts/verify_gpu_deliverables_staged.py
+
+# 5) 一键复现入口（推荐在 WSL/Linux 下执行）
+bash reproduce_latest.sh --full-check       # CPU 一键 + GPU staged + 环境检查
+GPU_FULL_CHAIN=0 bash reproduce_latest.sh   # 快速 staged 验证（不触发多小时 EDA 链）
+bash reproduce_latest.sh --full             # 完整 CPU + GPU official latency-2 链（需固定工具/离线 bundle 水合）
+```
+
+- 离线 GPU workspace bundle 随包提供 9 个 <100 MB 分片：`sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/parts/`；`gpu_offline_bundle.py ensure` / `one_click_reproduce_gpu.sh` / `reproduce_latest.sh` 自动重组并校验（759,102,796 bytes，SHA-256 `a8b8524c...d2166`）。
+- pinned OpenROAD/OpenSTA deb 随包提供：`vendor/openroad_26Q2-1164-g08f67ee5ec_amd64.deb`（63,800,256 bytes，SHA-256 `f3f1eeaa...168a3`）；`--full` 一键链自动导出 `OPENROAD_DEB` 并在 apt 干净机安装其运行库依赖，`cleanroom_bootstrap.sh` 也内置同一回退（见 `vendor/README.md`）。
+- 完整实跑日志：`sources/experiments/p3-opt/candidate_nano_sw/report/logs/reproduce_latest_default_full_20261220.log`（CPU 44/44 + GPU official 1/9–9/9 + 83/83，EXIT=0）。
+- 本整合包内的快速端到端实跑日志：`logs/reproduce_latest_staged_integrated_20261220.log`（`GPU_FULL_CHAIN=0`，CPU 44/44 + C.1 host 重编 + q06 RTL 重放 byte-identical + GPU staged 83/83 + 离线 bundle 9 片拼装哈希 PASS，`ALL LATEST CPU+GPU CHECKS PASSED`）；各项校验日志见 `logs/baseline_verify_release.log`、`logs/cpu_verify_all.log`、`logs/cpu_verify_candidate_numbers.log`、`logs/cpu_v2final_artifacts_verify.log`、`logs/gpu_verify_staging.log`、`logs/gpu_verify_deliverables_83.log`、`logs/package_verify.log`。
+
+## 口径提醒
+
+- CPU D.1 主口径是逐题比值几何平均 **1.276881×（+27.69%）**；1.2851× 是三算子均值比的几何平均（辅助口径）。
+- GPU D.1 主口径是逐题几何平均 **1.257410×（+25.74%）**；1.403259× 是算术平均（辅助统计，非清单口径）。
+- CPU Nano P3 full session 同时给出 established baseline −24.25% 与 same-session RTL −21.09%；GPU 主指标 P3 full session q00 +40.31%。
+- 所有历史/被取代材料（`*_HISTORY.md`、`HISTORICAL_INDEX.md`、旧 latency-3、旧 v1canonical、旧 baseline 文档）仅作对照，不参与当前评分口径。

@@ -1,0 +1,29 @@
+﻿{
+  "integrated_package_status": "INTEGRATED_LATEST_PROMOTE",
+  "baseline_historical_release_status": "PARTIAL_NOT_RELEASED",
+  "record_status": {
+    "cpu": {
+      "PASS": 1000
+    },
+    "gpu": {
+      "PASS": 1000
+    }
+  },
+  "evidence": {
+    "files": 2572,
+    "aliases": 1145,
+    "power_bindings_checked": 480,
+    "power_bindings_without_packaged_view": 0,
+    "missing_at_packaging": [],
+    "omitted_files": 0,
+    "omitted_bytes": 0
+  },
+  "problems": [],
+  "problem_count": 0,
+  "course": "cpu-gpu",
+  "platforms": [
+    "cpu",
+    "gpu"
+  ],
+  "candidates": 24
+}

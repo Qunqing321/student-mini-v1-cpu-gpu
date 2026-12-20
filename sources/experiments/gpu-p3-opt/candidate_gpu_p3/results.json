@@ -275,6 +275,19 @@
       "delta_percent": -30.470154284027096
     }
   },
+  "d1_baseline_object_note": {
+    "headline_baseline": "matched local rebuilt RTL baseline evidence/raw/board_baseline/records/*.json",
+    "headline_baseline_total_cycles": 164373973,
+    "headline_baseline_ordinal0_cycles": 95699,
+    "headline_geomean_speedup": 1.2574100119615692,
+    "delivered_baseline_records": "data/records/gpu.jsonl",
+    "delivered_baseline_total_cycles": 179371840,
+    "delivered_baseline_ordinal0_cycles": 104582,
+    "delivered_baseline_instructions_match_count": 1000,
+    "delivered_baseline_cycles_differ_count": 1000,
+    "delivered_baseline_vs_candidate_geomean_speedup": 1.3673055306268773,
+    "note": "D.1 uses the matched rebuilt RTL baseline (same pinned harness as candidate); delivered data/records/gpu.jsonl is a different earlier baseline build object. Using delivered baseline cycles would give +36.73%, still >5%."
+  },
   "release_entry": "release-entry.json",
   "version_binding": "version_binding.json"
 }

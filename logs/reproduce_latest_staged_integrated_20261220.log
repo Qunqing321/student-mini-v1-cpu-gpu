@@ -1,0 +1,318 @@
+[latest 1/2] CPU candidate_nano_sw one-click reproduction
+[setup] python=python3 gcc=gcc work=/tmp/cpu-oneclick.mi5Ngv
+[1/5] verify packaged baseline + candidate evidence
+{
+  "integrated_package_status": "INTEGRATED_LATEST_PROMOTE",
+  "baseline_historical_release_status": "PARTIAL_NOT_RELEASED",
+  "record_status": {
+    "cpu": {
+      "PASS": 1000
+    },
+    "gpu": {
+      "PASS": 1000
+    }
+  },
+  "evidence": {
+    "files": 2572,
+    "aliases": 1145,
+    "power_bindings_checked": 480,
+    "power_bindings_without_packaged_view": 0,
+    "missing_at_packaging": [],
+    "omitted_files": 0,
+    "omitted_bytes": 0
+  },
+  "problems": [],
+  "problem_count": 0,
+  "course": "cpu-gpu",
+  "platforms": [
+    "cpu",
+    "gpu"
+  ],
+  "candidates": 24
+}
+PASS exists README.md
+PASS exists candidate_nano_sw_report.md
+PASS exists report_sections_b3_c.md
+PASS exists evidence_index.json
+PASS exists evidence_map.md
+PASS exists measurements/b1_handcalc.md
+PASS exists measurements/b1_logic_effort_vs_sta.csv
+PASS exists measurements/b1_elmore_vs_spef.csv
+PASS exists measurements/b1_power_alpha_cv2f_data.csv
+PASS exists measurements/routed10_b1_handcalc.md
+PASS exists measurements/routed10_b3_timing_equations.md
+PASS exists measurements/routed10_eco_status.md
+PASS exists measurements/routed10_hold_after.rpt
+PASS exists measurements/routed10_hold_eco.log
+PASS exists measurements/routed10_spef_stats.json
+PASS exists measurements/routed10_power_summary.json
+PASS exists measurements/routed10_logic_effort_vs_sta.csv
+PASS exists measurements/routed10_elmore_vs_spef.csv
+PASS exists measurements/b2_tradeoffs.md
+PASS exists measurements/b2_predictions.md
+PASS exists measurements/b2_prediction_new_experiment.md
+PASS exists measurements/b3_timing_equations.md
+PASS exists measurements/d3_ablation.md
+PASS exists measurements/d3_ablation_results.json
+PASS exists measurements/d3_ablation_results.csv
+PASS exists scripts/verify_candidate_numbers.py
+PASS exists scripts/reproduce_candidate_nano_sw.sh
+--- candidate numbers ---
+PASS release status PROMOTE PROMOTE
+PASS release gates all true 
+PASS promotion PROMOTE 
+PASS results PROMOTE and CPU score 10 
+PASS RTL records 1000/1000 
+PASS Nano 12/12 
+PASS Nano record checks 12000, 0 mismatch 
+PASS operator geomean 1.2851 
+PASS candidate RTL per-case geo 1.2769 1.2768813003173476
+PASS Nano E2E reduction 24.25 
+PASS v2 BIOS/sim_rom hashes 
+PASS baseline 12558 / candidate 12428 / headroom 372 
+PASS v2final top netlist sha bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15
+PASS v2final top GDS sha/bytes 
+PASS v2final top timing/DRC/antenna/PSM 
+PASS v2final bank phys 25/25 DRC/antenna 0 
+PASS bank functional sweep 12800 words 0 mismatch 
+PASS GDS bank frame audit PASS 25 populated/placed 
+PASS v2final closure manifest PASS and hashes 
+PASS routed weather summary PASS 1000/0 tokens 
+PASS routed weather packaged console sha matches 
+PASS routed q12 12/12 12000 records 0 mismatch 
+PASS A2 four places PASS 
+PASS routed_gate block PASS 
+PASS D5 v2final power 30-record PASS 
+PASS D5 records bound to v2final top netlist/spef 
+PASS D5 summary matches results/d5/release 
+PASS D5 annotation and output mismatches 
+PASS D5 constraints within promotion limits 
+PASS D5 area consistency 
+PASS v2 rebind manifest PASS 
+PASS candidate RTL records from v2 q00 console 
+PASS mapped5_fixed mapped gate replay PASS 134101816 cycles/1000 records 
+PASS old fullsoc correction retained 
+PASS routed cycle disclosure matches records 
+PASS final status historical markers consistent 
+PASS version_binding d5 hash current 
+PASS evidence_index binds routed disclosure and current d5 
+PASS C1 host format/config experiment matches current sources 
+PASS A3 sqrt5 routed-gate replay verified (when present) 
+PASS A3 sqrt5 v2 RTL open-question log verified 
+PASS B1 v2final handcalc matches packaged v2final report 
+PASS C2 pre-registered fused-u2 RTL experiment verified 
+PASS one-click replay assets match ASSETS.json 
+summary: 44/44 checks passed
+--- ablation results ---
+PASS ablation full_check (45167.45, 9530424)
+PASS ablation p3_only (52400.78, 10575856)
+PASS ablation nano_only (79956.12, 9218161)
+PASS ablation flags_off (58320.28, 13057905)
+PASS ablation baseline_flags_on (89366.72, 10911729)
+--- ablation correctness ---
+full_check records 1000 tokens 11
+p3_only records 1000 tokens 11
+nano_only records 1000 tokens 11
+flags_off records 1000 tokens 11
+baseline_flags_on records 1000 tokens 11
+p3_only vs full_check mismatched record payloads: 0 tokens equal: True
+nano_only vs full_check mismatched record payloads: 0 tokens equal: True
+flags_off vs full_check mismatched record payloads: 0 tokens equal: True
+baseline_flags_on vs full_check mismatched record payloads: 0 tokens equal: True
+--- preregistration chronology / prospective metric record ---
+PASS CPU provenance disclosure doc exists /mnt/e/student-mini-v1-final-package/sources/experiments/p3-opt/candidate_nano_sw/report/measurements/b2_chronology_and_provenance.md
+PASS CPU doc states original main prediction missing / no backdating 
+PASS v2 prereg SHA-256 b0a02d55edcebbc8aee9394f8ecfa0a6a57c6b8367e13f3245f368942a055cb0
+PASS C2 prereg SHA-256 e2d7bc46aaf7f6a714fdabbd6e8299ddf7e8d11db36531f0284dba73aa7af0fa
+PASS v2 prereg SHA matches results JSON 
+PASS C2 prereg SHA matches results JSON 
+PASS GPU prereg SHA-256 
+PASS GPU prospective primary-metric record exists /mnt/e/student-mini-v1-final-package/sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/b2_preregistration/primary_metric_prospective_20261220.md
+PASS GPU prospective record explicitly not backdated 
+PASS GPU D4 still discloses original no timestamped pre-selection 
+PASS CPU next-revision prospective prereg files exist 
+PASS GPU next-revision prospective prereg files exist 
+PASS CPU next-revision prereg is prospective and not run yet 
+PASS GPU next-revision prereg is prospective and not run yet 
+PASS CPU next-revision prereg has formula and measured-bound numbers 
+PASS GPU next-revision prereg has formula and measured-bound numbers 
+PASS CPU prereg SHA/time chronology record exists 
+PASS GPU prereg SHA/time chronology record exists 
+PASS CPU chronology records commit SHA/time and pending run time 
+PASS GPU chronology records commit SHA/time and pending run time 
+PASS CPU preregistration template files exist 
+PASS GPU preregistration template files exist 
+PASS CPU preregistration template is explicitly a template (not a preregistration) 
+PASS CPU preregistration template requires P3 full-session primary metric + three times + formula 
+PASS GPU preregistration template is explicitly a template (not a preregistration) 
+PASS GPU preregistration template requires P3 full-session primary metric + three times + formula 
+PASS CPU v2 prereg before v2 results (git history unavailable; checked disclosure only) skipped time comparison
+PASS CPU C2 prereg before C2 results (git history unavailable; checked disclosure only) skipped time comparison
+PASS GPU prereg before verification (git history unavailable; checked disclosure only) skipped time comparison
+summary: PASS
+--- evidence index ---
+index keys: ['build_artifacts', 'candidate', 'core_files', 'kind', 'referenced_hints', 'repo', 'report_workspace_files', 'schema_version']
+work files indexed: 752
+summary: PASS
+PASS release status PROMOTE PROMOTE
+PASS release gates all true 
+PASS promotion PROMOTE 
+PASS results PROMOTE and CPU score 10 
+PASS RTL records 1000/1000 
+PASS Nano 12/12 
+PASS Nano record checks 12000, 0 mismatch 
+PASS operator geomean 1.2851 
+PASS candidate RTL per-case geo 1.2769 1.2768813003173476
+PASS Nano E2E reduction 24.25 
+PASS v2 BIOS/sim_rom hashes 
+PASS baseline 12558 / candidate 12428 / headroom 372 
+PASS v2final top netlist sha bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15
+PASS v2final top GDS sha/bytes 
+PASS v2final top timing/DRC/antenna/PSM 
+PASS v2final bank phys 25/25 DRC/antenna 0 
+PASS bank functional sweep 12800 words 0 mismatch 
+PASS GDS bank frame audit PASS 25 populated/placed 
+PASS v2final closure manifest PASS and hashes 
+PASS routed weather summary PASS 1000/0 tokens 
+PASS routed weather packaged console sha matches 
+PASS routed q12 12/12 12000 records 0 mismatch 
+PASS A2 four places PASS 
+PASS routed_gate block PASS 
+PASS D5 v2final power 30-record PASS 
+PASS D5 records bound to v2final top netlist/spef 
+PASS D5 summary matches results/d5/release 
+PASS D5 annotation and output mismatches 
+PASS D5 constraints within promotion limits 
+PASS D5 area consistency 
+PASS v2 rebind manifest PASS 
+PASS candidate RTL records from v2 q00 console 
+PASS mapped5_fixed mapped gate replay PASS 134101816 cycles/1000 records 
+PASS old fullsoc correction retained 
+PASS routed cycle disclosure matches records 
+PASS final status historical markers consistent 
+PASS version_binding d5 hash current 
+PASS evidence_index binds routed disclosure and current d5 
+PASS C1 host format/config experiment matches current sources 
+PASS A3 sqrt5 routed-gate replay verified (when present) 
+PASS A3 sqrt5 v2 RTL open-question log verified 
+PASS B1 v2final handcalc matches packaged v2final report 
+PASS C2 pre-registered fused-u2 RTL experiment verified 
+PASS one-click replay assets match ASSETS.json 
+summary: 44/44 checks passed
+[2/5] rebuild and run C.1 host format/config experiment
+PASS C1 host experiment: baseline 1000/1000; bf16_trunc 543/3248; bf16_half_up 196/592; tie tests matched
+[3/5] verify pinned replay assets
+PASS replay asset SHA-256 manifest: 4 assets
+[4/5] replay v2final q06 weather (1000 records + Nano) on packaged RTL assets
+PASS q06 weather RTL replay byte-identical to packaged console: 225323 bytes 0a328b140a3de7a6edcec9370c13349a2d4c20656772c36a45e434ee51550263
+[5/5] skipped A3 sqrt5 replay (pass --with-sqrt5 to run it too)
+ALL CHECKS PASSED (one-click CPU reproduction). Work dir: /tmp/cpu-oneclick.mi5Ngv
+[latest 2/2] GPU candidate_gpu_p3 one-click checks (staged raw/seed/input + optional full EDA mode=0)
+[GPU setup] reassembling in-tree split bundle from evidence/offline_bundle/parts
+{
+  "status": "REASSEMBLED",
+  "bundle": "/mnt/e/student-mini-v1-final-package/sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/gpu_official_latency2_workspace_bundle.tar.gz",
+  "parts": 9,
+  "bytes": 759102796,
+  "sha256": "a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166"
+}
+[GPU 1/5] verify staged manifest, promotion gates, version binding and key numbers
+{
+  "files_checked": 11373,
+  "errors": [],
+  "status": "PASS"
+}
+[GPU 2/5] run staged-layout 83-check deliverable verifier
+PASS fullchip STA status: GPU_FULLCHIP_SIGNOFF_PASS
+PASS fullchip STA setup WNS: setup 0.02 TNS 0.0
+PASS fullchip STA hold WNS: hold 0.055 TNS 0.0
+PASS fullchip STA binding count: 24 bindings
+PASS STA report worst setup slack +0.020
+PASS STA report worst hold slack +0.055
+PASS STA report setup critical endpoint
+PASS STA report hold critical path
+PASS official gate program undriven nets 0: 0
+PASS official gate program inventory
+PASS gatesim_fast2 canonical 33/33 validation: validated=33 failures={}
+PASS gatesim_fast2 canonical 33/33 validation engine SHA-256
+PASS gatesim_fast3 canonical 33/33 validation: validated=33 failures={}
+PASS gatesim_fast3 canonical 33/33 validation engine SHA-256
+PASS full replay all_exact: errors=0
+PASS full replay 2000/2000 exact: exact=2000/2000
+PASS full replay zero mismatches/races
+PASS full replay cycles/checked
+PASS full replay source trace checks
+PASS full replay engine SHA-256
+PASS Nano gate all_exact
+PASS Nano gate 12/12 exact
+PASS Nano gate cycles/checked
+PASS Nano gate tokens match RTL 12/12
+PASS Nano gate engine SHA-256
+PASS power30 candidate average block power
+PASS power30 candidate total block energy
+PASS fullchip power all_exact
+PASS fullchip candidate 30 avg power: 1005.4376863185774
+PASS fullchip candidate 30 total energy
+PASS fullchip blocks/top split
+PASS paired3 fullchip power/energy deltas
+PASS top unannotated pins all antenna diodes
+PASS power handcalc official clock cap total
+PASS power handcalc hand wire switching
+PASS power handcalc OpenROAD clock breakdown
+PASS power handcalc ratio/effective cap
+PASS power handcalc labels official view
+PASS cost tradeoff has 5 options: ['final_candidate', 'q22_only', 'route_only', 'runtime_inline', 'scale_only']
+PASS cost tradeoff 52-record subset
+PASS cost tradeoff final geomean speedup
+PASS cost tradeoff area 0 for all
+PASS cleanroom bootstrap pinned commits/versions
+PASS cleanroom manifests present
+PASS q2 logical-effort handcalc stages/totals: stages=24 sta=4.755 est=4.1833892360164615
+PASS q2 logical-effort table complete cells
+PASS q2 Elmore net43212 vs OpenSTA +0.30%: hand=73.82019625160217 sta=73.599999999999 err%=0.2991796896782306
+PASS format/config scale-exponent prediction verified
+PASS format/config route-zero and split predictions verified
+PASS q22-only ablation P3 positive / P1 P2 near noise
+PASS new-format RTL experiment complete and bit-exact
+PASS new-format q22 non-power-of-two prediction verified
+PASS new-format non-pow2 gate scale and P1/P2 scale predictions verified
+PASS C2 bottleneck closure totals/predictions
+PASS q2 OpenSTA endpoint fields report present
+PASS evidence.json official section present
+PASS evidence.json all official all_exact
+PASS evidence.json status post-route 1000 PASS
+PASS evidence.json status Nano gate PASS
+PASS evidence.json holds only historical note
+PASS evidence.json open-question gate replay all_exact
+PASS gate_power_evidence official section and historical holds
+PASS open question root5 complete: complete=True output_complete=True rc=-11
+PASS open question root5 tokens: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+PASS open question root5 non-empty decoded text: 我无法获知实时天气。
+PASS open question root5 teardown disclosed if signal
+PASS open question root5 log/image hashes
+PASS open question tomorrow_weather complete: complete=True output_complete=True rc=-11
+PASS open question tomorrow_weather tokens: [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]
+PASS open question tomorrow_weather non-empty decoded text: 我无法获知实时天气。
+PASS open question tomorrow_weather teardown disclosed if signal
+PASS open question tomorrow_weather log/image hashes
+PASS open-question post-route gate replay all exact: {'root5': (True, 10548674, 10548666), 'tomorrow_weather': (True, 13361364, 13361356)}
+PASS open-question gate replay record root5
+PASS open-question gate replay record tomorrow_weather
+PASS GPU_REPORT.md contains current official numbers: missing=[]
+PASS GPU_REPORT.md no stale 1,344-parameter typo
+PASS SIGNOFF.md contains current official numbers: missing=[]
+PASS SIGNOFF.md no stale 1,344-parameter typo
+PASS SIGNOFF.md no current HOLD section
+PASS STATUS.md contains current official numbers: missing=[]
+PASS STATUS.md no stale 1,344-parameter typo
+PASS STATUS.md no current HOLD section
+{"checks": 83, "errors": [], "ok": true}
+[GPU 3/5] verify official latency-2 run log
+PASS official_reproduce_20261219.log ends with EXIT=0
+[GPU 4/5] check raw per-record RTL board/Nano + gate replay evidence presence
+PASS raw evidence: board=2000 nano=48 gate_traces=2000 nano_gate=12 ablation_rows=4000; seed/input_sha256 bound
+[GPU 5/5] check optional full workspace / full official chain (mode=0)
+PASS in-tree GPU offline workspace bundle: 759102796 bytes a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166
+[GPU full] full workspace detected at /mnt/d/student-mini-v1-gpu-resign; use --full (or --full-check) to run cleanroom bootstrap/check + official chain
+ALL GPU STAGED CHECKS PASSED (one-click GPU reproduction).
+ALL LATEST CPU+GPU CHECKS PASSED (reproduce_latest.sh).

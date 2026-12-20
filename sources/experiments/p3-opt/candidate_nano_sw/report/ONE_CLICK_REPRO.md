@@ -21,7 +21,7 @@ docker run --rm cpu-candidate-repro
 
 - 打包文件：`sources/experiments/gpu-p3-opt/candidate_gpu_p3/evidence/offline_bundle/parts/` 下 9 个 <100MB 分片（`gpu_offline_bundle.py ensure`/`one_click_reproduce_gpu.sh` 自动重组成 `gpu_official_latency2_workspace_bundle.tar.gz`），759,102,796 bytes，SHA-256 `a8b8524c9cf77b871b92f26eed337e1f94126be8f77dbf1c652ed1673d6d2166`；manifest `workspace_bundle_manifest.json` 逐文件绑定。
 - `bash reproduce_latest.sh --full` / `one_click_reproduce_gpu.sh --full` 自动检测该 in-tree bundle，若 canonical `/mnt/d/student-mini-v1-gpu-resign` 不存在则先 `verify`（大小/SHA/成员）再 `hydrate`，随后 `cleanroom_bootstrap.sh check`；若缺失 pinned 工具则自动执行 `bootstrap --install-system`（可用 `GPU_BOOTSTRAP=0` 禁止），然后跑完整 official latency-2 链。
-- 根 `Dockerfile` 默认 `GPU_FULL_CHAIN=0`（最小工具 CPU 重放 + GPU staged 校验 + in-tree bundle 哈希校验，离线可跑）；需要容器内跑完整 EDA 链时 `docker build --build-arg GPU_FULL_CHAIN=auto`（按 `GPU_REPORT.md` §1.3 提供工具/网络与 `OPENROAD_DEB_URL`）。
+- 根 `Dockerfile` 默认 `GPU_FULL_CHAIN=0`（最小工具 CPU 重放 + GPU staged 校验 + in-tree bundle 哈希校验，离线可跑）；需要容器内跑完整 EDA 链时 `docker build --build-arg GPU_FULL_CHAIN=auto`（按 `GPU_REPORT.md` §1.3 提供工具/网络）。pinned OpenROAD/OpenSTA deb 已随包提供于 `vendor/openroad_26Q2-1164-g08f67ee5ec_amd64.deb`（63,800,256 bytes，SHA-256 `f3f1eeaa...168a3`），`one_click_reproduce_gpu.sh --full` 会自动导出 `OPENROAD_DEB`，在 apt 干净机上自动安装其运行库依赖，不再要求手工提供 `OPENROAD_DEB_URL`。
 - 实测/校验日志：`GPU/evidence/logs/offline_bundle_verify_20261220.log`（已放入；本机 `gpu_offline_bundle.py verify` 对 in-tree archive 返回 PASS）。
 
 ## CPU 25 bank/top 物理重建一键入口（A4.1 修复）

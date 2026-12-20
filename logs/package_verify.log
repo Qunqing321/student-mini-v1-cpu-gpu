@@ -1,0 +1,22 @@
+﻿{
+  "package": "student-mini-v1-final-package",
+  "status": "INTEGRATED_LATEST_PROMOTE",
+  "manifest": {
+    "listed": 16050,
+    "actual": 16050
+  },
+  "v2final_artifacts_checked": 79,
+  "numbers": {
+    "cpu_d1_geomean_recomputed": 1.2768813003173478,
+    "gpu_d1_geomean_recomputed": 1.2574100119615683,
+    "cpu_records": 1000,
+    "gpu_records": 1000
+  },
+  "citations": {
+    "citations_checked": 518,
+    "unique_ok": 335,
+    "missing": []
+  },
+  "problem_count": 0,
+  "problems": []
+}

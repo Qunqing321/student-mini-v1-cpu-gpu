@@ -67,8 +67,8 @@
     },
     "evidence/evidence.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/evidence.json",
-      "sha256": "03915a5a8f54f9466c136123a857565fc7fd326bd31777936e638ba5f6ba4e62",
-      "bytes": 243185
+      "sha256": "73471d5d112d50903c8eb71da23076ad73d138750daaa4572d72446ad74abf0d",
+      "bytes": 237426
     },
     "evidence/format_config_transfer.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/format_config_transfer.json",
@@ -51247,8 +51247,8 @@
     },
     "one_click_reproduce_gpu.sh": {
       "source": "staged:one_click_reproduce_gpu.sh",
-      "sha256": "395a3d48994cf733579798b4b1e35bc8e101e7ec6cf13ce600de1bd2fa6fd796",
-      "bytes": 8850
+      "sha256": "bc0b98e7c9c3e2806f186ece5d6f460c79d2da05a3bd239a32c05ed14e83b9e7",
+      "bytes": 10305
     },
     "release-entry.json": {
       "source": "generated: latest latency-2 GPU promotion record",
@@ -51257,8 +51257,8 @@
     },
     "report/GPU_REPORT.md": {
       "source": "staged:report/GPU_REPORT.md",
-      "sha256": "9d4550bf21eadb3fe7e07308a41f6b350be702b2c1541b2ef905adfc0ead3a40",
-      "bytes": 128717
+      "sha256": "2ae3b04f77177237dc1d771000753435c22ecbe309d44a04c473281066fa886d",
+      "bytes": 130014
     },
     "report/SIGNOFF.md": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/SIGNOFF.md",
@@ -51282,8 +51282,8 @@
     },
     "results.json": {
       "source": "staged:results.json",
-      "sha256": "394ee310f02759f5ef76263c7feb21a56a779263337a74670138054299a2bb9e",
-      "bytes": 13265
+      "sha256": "f7cba9605e184d5d2aa1487a1322b4bad3a43aef929f66cc1f4702e78e7c8526",
+      "bytes": 14147
     },
     "scripts/add_O0_real_build.py": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/add_O0_real_build.py",
@@ -51547,8 +51547,8 @@
     },
     "scripts/cleanroom_bootstrap.sh": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/cleanroom_bootstrap.sh",
-      "sha256": "6f839f55a801d9b3ba4d08eccde3dd312991126839139b0ad4743c4c169304a1",
-      "bytes": 17552
+      "sha256": "6b296b63514993c329f5e51e75c1919e58808a9fe8ad4355edf450a4bfc29af8",
+      "bytes": 17917
     },
     "scripts/cleanroom_manifests/all-sha.txt": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/scripts/cleanroom_manifests/all-sha.txt",
@@ -53987,8 +53987,8 @@
     },
     "version_binding.json": {
       "source": "staged:version_binding.json",
-      "sha256": "2004da63fb0c68ab1bbde51df3656e6426c244595bdc08a1ebfce192884176db",
-      "bytes": 19283
+      "sha256": "b4a6f0e2e3592f597e2d8d54d4eb6ff377513440fda37589f82bc446b4541b2a",
+      "bytes": 18853
     },
     "report/logs/gpu_protocol_a24/baseline_routed/0300/gate_record.json": {
       "source": "/mnt/d/student-mini-v1-gpu-resign/work/optimization/report/logs/gpu_protocol_a24/baseline_routed/0300/gate_record.json",

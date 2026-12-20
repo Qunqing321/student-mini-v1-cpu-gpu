@@ -1,0 +1,640 @@
+{
+  "kind": "cpu-v2final-packaged-physical-artifacts",
+  "note": "gzip members decompress to the source SHA-256 recorded in top_physical_results.json / bank_physical_results.json; DEF bank hashes are recorded as packaged (not present in source JSON).",
+  "problem_count": 0,
+  "problems": [],
+  "files": [
+    {
+      "path": "physical/cpu-v2final/top/6_final.v.gz",
+      "kind": "top",
+      "sha256": "c11899926f5e5a466dfb5258620816e870e41173448a435c2684064f9e535b70",
+      "source_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+      "expected_sha256": "bf20c2f478c4d75166674f5c43c8462cb06cd4bc954da990552443adeed1ac15",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/top/6_final.spef.gz",
+      "kind": "top",
+      "sha256": "cbc417a0dda4e7dd85de2ebd473af78e4de0a7a8288af78d7856646d3fae29de",
+      "source_sha256": "1c9aeabf9ca72f3d5b549559efe547aa81b806005f50f981ef485abd2a531bef",
+      "expected_sha256": "1c9aeabf9ca72f3d5b549559efe547aa81b806005f50f981ef485abd2a531bef",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/top/6_final.def.gz",
+      "kind": "top",
+      "sha256": "c65910cf3913056474fbcbf773eb53199af86ddb6982416c7f3bd7c8fd25b242",
+      "source_sha256": "0eada6ab3edcb55868e6a5900046b6ac9148f8a30b3cde4745db76269703fb3d",
+      "expected_sha256": "0eada6ab3edcb55868e6a5900046b6ac9148f8a30b3cde4745db76269703fb3d",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/top/6_final.sdc",
+      "kind": "top",
+      "sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f",
+      "source_sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f",
+      "expected_sha256": "27c0ce337f21a5c6fa8ff1f2cb803fb8c3a810fbeb55cadd757d4e1425addd6f",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_00/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "90acae9a5f522d68a1fe51329c21a69e03e31048750c5528c123ea50cac1f1f6",
+      "source_sha256": "dc87563d48ba27ea1e2a559e8b95c8c0d979c93a980f92680ed92a282be08ccb",
+      "expected_sha256": "dc87563d48ba27ea1e2a559e8b95c8c0d979c93a980f92680ed92a282be08ccb",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_00/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "3325a6c796ddda5a31b81770320206b3dfa718fc65be9bbc811227fdc01a4078",
+      "source_sha256": "2d15c8bf022e03e7c1715fc9778d5d909760fdb96a616a90267145a449799e2c",
+      "expected_sha256": "2d15c8bf022e03e7c1715fc9778d5d909760fdb96a616a90267145a449799e2c",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_00/6_final.sdc",
+      "kind": "bank",
+      "sha256": "2e0ee4ce5d1b7835b6ac0e399ce830fd2ff2a016aa61053cd8571a2417b121b4",
+      "source_sha256": "2e0ee4ce5d1b7835b6ac0e399ce830fd2ff2a016aa61053cd8571a2417b121b4",
+      "expected_sha256": "2e0ee4ce5d1b7835b6ac0e399ce830fd2ff2a016aa61053cd8571a2417b121b4",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_01/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "c3aa4828b31b3cbea4d012dacc7776c76f01d4989432e1f67a46d18c832a2225",
+      "source_sha256": "dd864611ee87f8873644a0898d6a36dcc0c563c13def37e8de2cae2e9714222e",
+      "expected_sha256": "dd864611ee87f8873644a0898d6a36dcc0c563c13def37e8de2cae2e9714222e",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_01/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "7229682ab9ec49f5fbcab4b69912880bf20da068ebae32f2c2e4d8254898098a",
+      "source_sha256": "95f62728fa995e982431f3708563887fc8ae66d3a0ac79762aa2cac6f263bdd4",
+      "expected_sha256": "95f62728fa995e982431f3708563887fc8ae66d3a0ac79762aa2cac6f263bdd4",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_01/6_final.sdc",
+      "kind": "bank",
+      "sha256": "47ac3dfece633ee93c5918d8efae6250bb3ac117a78a5c60576de31dd7780987",
+      "source_sha256": "47ac3dfece633ee93c5918d8efae6250bb3ac117a78a5c60576de31dd7780987",
+      "expected_sha256": "47ac3dfece633ee93c5918d8efae6250bb3ac117a78a5c60576de31dd7780987",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_02/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "c27bf7d838d137e822b803e34662e31fe9718374ee7da9a57f3da8e9e6e4130b",
+      "source_sha256": "be792a1ea36b4a9f6bbaa7481bc01850a12aefe015f9bb366411881b169249fe",
+      "expected_sha256": "be792a1ea36b4a9f6bbaa7481bc01850a12aefe015f9bb366411881b169249fe",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_02/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "c9c6c9d2781cfb6ebf4c6bf3655ac91d60d9fd82ba05ee9ade5f2a37d8c7cbe8",
+      "source_sha256": "3c07343fcc395d264637a20f5e1c15131528dbfded2f81597bc110dcc36d5ede",
+      "expected_sha256": "3c07343fcc395d264637a20f5e1c15131528dbfded2f81597bc110dcc36d5ede",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_02/6_final.sdc",
+      "kind": "bank",
+      "sha256": "45cef8d44098ceb857c66e0014e638ad7bf7a39fb258669b327dd4ee2b60953b",
+      "source_sha256": "45cef8d44098ceb857c66e0014e638ad7bf7a39fb258669b327dd4ee2b60953b",
+      "expected_sha256": "45cef8d44098ceb857c66e0014e638ad7bf7a39fb258669b327dd4ee2b60953b",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_03/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "4caf8923f9b4a4c825c582cdc13b62424b0f0be261d3e9a822e9637bacb450d9",
+      "source_sha256": "586cbb357f6fb9fafd11d24280bf8044555fcf925feacbc42ce0b952edd353d5",
+      "expected_sha256": "586cbb357f6fb9fafd11d24280bf8044555fcf925feacbc42ce0b952edd353d5",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_03/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "512a22aaf992ad37b1e0e4f9564a4ec19315c4c349daa39a7b1ce67132540ba8",
+      "source_sha256": "e1e726ab069d254aef14e2f2481a637f44da691deb0dc5ce60fe9ca7c293c000",
+      "expected_sha256": "e1e726ab069d254aef14e2f2481a637f44da691deb0dc5ce60fe9ca7c293c000",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_03/6_final.sdc",
+      "kind": "bank",
+      "sha256": "639ae651c7aa8c1408f1ef523674fe7c6550ad53d5f6110094550ef2be99e5ed",
+      "source_sha256": "639ae651c7aa8c1408f1ef523674fe7c6550ad53d5f6110094550ef2be99e5ed",
+      "expected_sha256": "639ae651c7aa8c1408f1ef523674fe7c6550ad53d5f6110094550ef2be99e5ed",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_04/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "88986ea3fd9310b4e99829adb13995f08efac06a714e62d2df1c9a1a60c1bd7e",
+      "source_sha256": "4ebbd1749e40c12749e44ffbb897b47f9ab5dc3964e54613ad52b05b66951d29",
+      "expected_sha256": "4ebbd1749e40c12749e44ffbb897b47f9ab5dc3964e54613ad52b05b66951d29",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_04/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "f8257550b6cdbb8e573757bfdd64fb5c9911890fa12fe3881c8598104d4239dd",
+      "source_sha256": "98fb1793574b925c4376bad97a835bf5571effeb936d3b0126e073067267475f",
+      "expected_sha256": "98fb1793574b925c4376bad97a835bf5571effeb936d3b0126e073067267475f",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_04/6_final.sdc",
+      "kind": "bank",
+      "sha256": "2406ad9e94997c6184f9717b2dcf2ea69a578a624c0a0e457a3b317463896572",
+      "source_sha256": "2406ad9e94997c6184f9717b2dcf2ea69a578a624c0a0e457a3b317463896572",
+      "expected_sha256": "2406ad9e94997c6184f9717b2dcf2ea69a578a624c0a0e457a3b317463896572",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_05/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "b84b0a55d60a4a407904014d15f2b2060f2b06bd1fe84465ae5004a03d448a46",
+      "source_sha256": "cb73bc86cd2b133a6877ca6579777d152bf0ee0b4d47bdcebb53024f5a7ecb43",
+      "expected_sha256": "cb73bc86cd2b133a6877ca6579777d152bf0ee0b4d47bdcebb53024f5a7ecb43",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_05/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "5ef1ae13a73a97c3d38ab329bdb670fd6ebced4d1c9cc251fd949df9b46970d1",
+      "source_sha256": "65d509593f3a6297bbb364c0e830c6ac4cccb128fcf127d1c12879fc74953f10",
+      "expected_sha256": "65d509593f3a6297bbb364c0e830c6ac4cccb128fcf127d1c12879fc74953f10",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_05/6_final.sdc",
+      "kind": "bank",
+      "sha256": "61d80178acc5e62d96859a555b7f0e9aaa1781155702c0af9e054c591410080f",
+      "source_sha256": "61d80178acc5e62d96859a555b7f0e9aaa1781155702c0af9e054c591410080f",
+      "expected_sha256": "61d80178acc5e62d96859a555b7f0e9aaa1781155702c0af9e054c591410080f",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_06/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "5ca2d657357c2a1e4e96a38d5beb31dc9de45a8908bfaf6912912cb3e3a152bf",
+      "source_sha256": "d665dd0e10d0d17094f93df2d5b31abd0193e5e060e663edad45af3de7eaf021",
+      "expected_sha256": "d665dd0e10d0d17094f93df2d5b31abd0193e5e060e663edad45af3de7eaf021",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_06/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "de131559e26eec0980eaabde0fb4c5a94a812d9932bde93b3c738a78c4f76086",
+      "source_sha256": "8fc471c73b8e3d67b14979d69f938f3ad6a214b449a656fb729f52c7377d6861",
+      "expected_sha256": "8fc471c73b8e3d67b14979d69f938f3ad6a214b449a656fb729f52c7377d6861",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_06/6_final.sdc",
+      "kind": "bank",
+      "sha256": "e5fa3d04012652afc0ace0c942686b99969d4f1298777ef1d6f94c9a76ba2c35",
+      "source_sha256": "e5fa3d04012652afc0ace0c942686b99969d4f1298777ef1d6f94c9a76ba2c35",
+      "expected_sha256": "e5fa3d04012652afc0ace0c942686b99969d4f1298777ef1d6f94c9a76ba2c35",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_07/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "9012f0ad3604cca72eb5f22bc304471d4b7902dfcb8c9160cc292af262ffb184",
+      "source_sha256": "fac5ac82f133f9e23dbac43ca64dbed697ba1c79bff898f90e106df3fe0cf851",
+      "expected_sha256": "fac5ac82f133f9e23dbac43ca64dbed697ba1c79bff898f90e106df3fe0cf851",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_07/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "08d251755d021d000dc5a1798fde89f330af216a457ecbbd12345a4e2e7d3bfa",
+      "source_sha256": "73d249f5d2f71c9124c38f31b9a67cde96bf3806ea80132a99765e759a1e6493",
+      "expected_sha256": "73d249f5d2f71c9124c38f31b9a67cde96bf3806ea80132a99765e759a1e6493",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_07/6_final.sdc",
+      "kind": "bank",
+      "sha256": "91cf41cee5baf78361e262a099a30ccad4ce12baba8488dfe3ed40260ca8523a",
+      "source_sha256": "91cf41cee5baf78361e262a099a30ccad4ce12baba8488dfe3ed40260ca8523a",
+      "expected_sha256": "91cf41cee5baf78361e262a099a30ccad4ce12baba8488dfe3ed40260ca8523a",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_08/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "923408e5f91395a4d05c4db761246ffd74eceb95fb632d3673a1ceb5834bb62a",
+      "source_sha256": "8e5ea105ea347c94d1c71258a42b02811bc17db8f800283a4ecc1992582bf8a0",
+      "expected_sha256": "8e5ea105ea347c94d1c71258a42b02811bc17db8f800283a4ecc1992582bf8a0",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_08/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "af6cfcd92b2a02a4f31d4b1c1fcb898c00b42d1dfc97e0c496c8ec4788734093",
+      "source_sha256": "728e5b5856ec39770bb15813d6983de2e35eaeaf286df15a9d087821497ba277",
+      "expected_sha256": "728e5b5856ec39770bb15813d6983de2e35eaeaf286df15a9d087821497ba277",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_08/6_final.sdc",
+      "kind": "bank",
+      "sha256": "8f06602677d77a199abb7e3f092ab561aaff4b7c1914846b7f06469b283129a0",
+      "source_sha256": "8f06602677d77a199abb7e3f092ab561aaff4b7c1914846b7f06469b283129a0",
+      "expected_sha256": "8f06602677d77a199abb7e3f092ab561aaff4b7c1914846b7f06469b283129a0",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_09/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "a7e200573f1aa3c10411f1475f43fdaf5d30dfe84535f97eef01f7086610b3c7",
+      "source_sha256": "22ed756816ae2db424259316066d6797aa80723fd545843372ac57bac9e5ad47",
+      "expected_sha256": "22ed756816ae2db424259316066d6797aa80723fd545843372ac57bac9e5ad47",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_09/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "c4c4a9b314a35cbe319fe8440d29272dea9a9912e176984331662360b1fce6f4",
+      "source_sha256": "715c21eb5ab7f7df8482b3485ec6784aaa8104f26b19057d774855eaa5db3be0",
+      "expected_sha256": "715c21eb5ab7f7df8482b3485ec6784aaa8104f26b19057d774855eaa5db3be0",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_09/6_final.sdc",
+      "kind": "bank",
+      "sha256": "1fb10023bc21516c77af8dd85fdb6860ef890a38770747673719f0c30f60b0cb",
+      "source_sha256": "1fb10023bc21516c77af8dd85fdb6860ef890a38770747673719f0c30f60b0cb",
+      "expected_sha256": "1fb10023bc21516c77af8dd85fdb6860ef890a38770747673719f0c30f60b0cb",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_10/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "1ab245847134242780784192e89863cbcc340043fe59dcc5c60d76a4aedc99c2",
+      "source_sha256": "69d846b7a5c77bc2625089ab61253373d3bee20f41c8722caf0774d6d16b55a5",
+      "expected_sha256": "69d846b7a5c77bc2625089ab61253373d3bee20f41c8722caf0774d6d16b55a5",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_10/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "a4e99296459a7c29b73bd3b9394b2cbc299b1b0a3708f3283d40bae61c85df57",
+      "source_sha256": "656f3412b6b886d2332ea95993ebc9c628d69e8e6e933c2bb95b803540c5b85d",
+      "expected_sha256": "656f3412b6b886d2332ea95993ebc9c628d69e8e6e933c2bb95b803540c5b85d",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_10/6_final.sdc",
+      "kind": "bank",
+      "sha256": "880fa1594263d5198f50a703afc4af556b69f817fd4f214c1621756c2c28e7c6",
+      "source_sha256": "880fa1594263d5198f50a703afc4af556b69f817fd4f214c1621756c2c28e7c6",
+      "expected_sha256": "880fa1594263d5198f50a703afc4af556b69f817fd4f214c1621756c2c28e7c6",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_11/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "d19826ac2b521588d338e420800a94c3a5a1d87a944df7d0f962bb16ecde3c20",
+      "source_sha256": "7cba2cff22fe6848f132f73702f05e323cbb15497b7b4773c495c314a84a9231",
+      "expected_sha256": "7cba2cff22fe6848f132f73702f05e323cbb15497b7b4773c495c314a84a9231",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_11/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "aa8197af0a16455557e6e4460057171d3da5adc5d85535ea334a8bf2919b346c",
+      "source_sha256": "3feda178412789f7abd1de0f006861ce58039a9689ad46c0d67a0b4f9a6d4b7d",
+      "expected_sha256": "3feda178412789f7abd1de0f006861ce58039a9689ad46c0d67a0b4f9a6d4b7d",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_11/6_final.sdc",
+      "kind": "bank",
+      "sha256": "f74eb23a063a1a104be0500207db06eaa5a73209633ea11dc450476fc0544872",
+      "source_sha256": "f74eb23a063a1a104be0500207db06eaa5a73209633ea11dc450476fc0544872",
+      "expected_sha256": "f74eb23a063a1a104be0500207db06eaa5a73209633ea11dc450476fc0544872",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_12/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "5d4f7615c3e8a8d08f2a52a6496da39e9e541a63bc49fdf6846e2dbe93ef37b2",
+      "source_sha256": "12d71af1cedd075eb1b004213acb9ed9d2f2f6dbac35aa69f445cb391908e53f",
+      "expected_sha256": "12d71af1cedd075eb1b004213acb9ed9d2f2f6dbac35aa69f445cb391908e53f",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_12/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "b9077a1cfdc24db1c6515d717a4f08864b28ee456aeaaefea358f884c4f6e6f6",
+      "source_sha256": "f92aed54f58b6dd78432616ff3ef4d1864d7cb2fad76fd8ba49f796f4c27c8d0",
+      "expected_sha256": "f92aed54f58b6dd78432616ff3ef4d1864d7cb2fad76fd8ba49f796f4c27c8d0",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_12/6_final.sdc",
+      "kind": "bank",
+      "sha256": "44f0063bc9ad89da7cf46173f105d84339df741628be5b04b85c745e2d7118ca",
+      "source_sha256": "44f0063bc9ad89da7cf46173f105d84339df741628be5b04b85c745e2d7118ca",
+      "expected_sha256": "44f0063bc9ad89da7cf46173f105d84339df741628be5b04b85c745e2d7118ca",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_13/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "5c7b3c0ec6de9c5549a37c8948e5b6cda6c064cd6754033702134b97494cf251",
+      "source_sha256": "9b8d8bb364fc5277b576c01a3d911d0f430155ba9e2269c16233e5e9e4c801f3",
+      "expected_sha256": "9b8d8bb364fc5277b576c01a3d911d0f430155ba9e2269c16233e5e9e4c801f3",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_13/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "2476c5414d0ff0435ff693288e659e7f9b6b3b262f583e4bb97e60d2ef067d41",
+      "source_sha256": "2bd5219c5c93fd68ea7954cf1129d0c74c720964789f148160ac81af88ef3618",
+      "expected_sha256": "2bd5219c5c93fd68ea7954cf1129d0c74c720964789f148160ac81af88ef3618",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_13/6_final.sdc",
+      "kind": "bank",
+      "sha256": "da4f652dc86af64b30cea9d617a3acf22ca6f04a62817a741e8a60c0856c5738",
+      "source_sha256": "da4f652dc86af64b30cea9d617a3acf22ca6f04a62817a741e8a60c0856c5738",
+      "expected_sha256": "da4f652dc86af64b30cea9d617a3acf22ca6f04a62817a741e8a60c0856c5738",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_14/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "26bca4502da0f7290c56568913be6af4579ddf90f2d692ff89b2496bf8bf2478",
+      "source_sha256": "de6fffb5fa2489beb581729f4060072fd5a4ec018cc03147ee255954b519be63",
+      "expected_sha256": "de6fffb5fa2489beb581729f4060072fd5a4ec018cc03147ee255954b519be63",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_14/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "ae2140f39d10c7bd4d6fb43d610ae8daba3fda14745b3bc9792de627bd368745",
+      "source_sha256": "e4a3af87a1805614b7e9e5015389b6ba789e1f3e8359e5eb990e77abed863420",
+      "expected_sha256": "e4a3af87a1805614b7e9e5015389b6ba789e1f3e8359e5eb990e77abed863420",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_14/6_final.sdc",
+      "kind": "bank",
+      "sha256": "b657d92902f0730e9d5c6a0e65b173ec88faf56a99474c89ee2f21527af6bea3",
+      "source_sha256": "b657d92902f0730e9d5c6a0e65b173ec88faf56a99474c89ee2f21527af6bea3",
+      "expected_sha256": "b657d92902f0730e9d5c6a0e65b173ec88faf56a99474c89ee2f21527af6bea3",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_15/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "cfefa8fca4afd4ce69ee682215ba96ecf4be5e44a849ad5319fe45fbf25d6839",
+      "source_sha256": "039ae78bb29fb5546f286ceb2a83e1c8c57baafc90a6a4311ebae369035c6004",
+      "expected_sha256": "039ae78bb29fb5546f286ceb2a83e1c8c57baafc90a6a4311ebae369035c6004",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_15/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "29318b3912733f726e9043ef6e6a66e459244c1298e3c1e735226c3df0f49f9f",
+      "source_sha256": "759b041cfb06f9150d96c78c060b9bf8dde1d7f66b379f1b2304263d0c8bbf30",
+      "expected_sha256": "759b041cfb06f9150d96c78c060b9bf8dde1d7f66b379f1b2304263d0c8bbf30",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_15/6_final.sdc",
+      "kind": "bank",
+      "sha256": "22f8892b8f58e0baad17b5f9321035fd3593ccd425cbcee3dcb0c38791c4714e",
+      "source_sha256": "22f8892b8f58e0baad17b5f9321035fd3593ccd425cbcee3dcb0c38791c4714e",
+      "expected_sha256": "22f8892b8f58e0baad17b5f9321035fd3593ccd425cbcee3dcb0c38791c4714e",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_16/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "72ec5120b1afe8b1f49af50b3e51b53743de6b0cfa219eb2da9f6195a74e7ce6",
+      "source_sha256": "b50bfb311dc2d694663e47c16be8a4b11b0b61eef459a9664a3a01dced7f53d6",
+      "expected_sha256": "b50bfb311dc2d694663e47c16be8a4b11b0b61eef459a9664a3a01dced7f53d6",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_16/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "20a6b12fedf5e3e8dad9f36d82977387121515d4e92691c5216c7398d37bd62d",
+      "source_sha256": "70cb298262d95ef64664e82490a9dc40dfa28acb2a2283a851417553fa4fd99a",
+      "expected_sha256": "70cb298262d95ef64664e82490a9dc40dfa28acb2a2283a851417553fa4fd99a",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_16/6_final.sdc",
+      "kind": "bank",
+      "sha256": "99b0c212455f6be1241e2165a84cb2c71cec3d4b5176295124479086ef8341dc",
+      "source_sha256": "99b0c212455f6be1241e2165a84cb2c71cec3d4b5176295124479086ef8341dc",
+      "expected_sha256": "99b0c212455f6be1241e2165a84cb2c71cec3d4b5176295124479086ef8341dc",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_17/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "fe0f0eb9a7db6ac596f9b7af2394d383cb070a661129bf319013ae3eebc70197",
+      "source_sha256": "b5c716813fd46a3dd248e71fbf4672a4796519dd55901a3ae2e50753f7dffef1",
+      "expected_sha256": "b5c716813fd46a3dd248e71fbf4672a4796519dd55901a3ae2e50753f7dffef1",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_17/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "5ec7a933dd3e8c4f19f9b2b9f9d0e52f9f30bcfec4d88a67ff6560bd6e55f9ee",
+      "source_sha256": "de7647b3ff374cd29d07da0d0c90901ad6850e88ccb9cc67fdc92b404ddc6585",
+      "expected_sha256": "de7647b3ff374cd29d07da0d0c90901ad6850e88ccb9cc67fdc92b404ddc6585",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_17/6_final.sdc",
+      "kind": "bank",
+      "sha256": "fa04c7274b509801dc02cda1a56f3e1398e24de6175f93f78783153f56825b50",
+      "source_sha256": "fa04c7274b509801dc02cda1a56f3e1398e24de6175f93f78783153f56825b50",
+      "expected_sha256": "fa04c7274b509801dc02cda1a56f3e1398e24de6175f93f78783153f56825b50",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_18/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "7a14fc6f11295315b673abcb843ed6f9bc7890baf1c70edccdbb003e3b0bb5db",
+      "source_sha256": "6d92c23bd243bc6837c332828996344645166b5f021a5435546e59d8a6692644",
+      "expected_sha256": "6d92c23bd243bc6837c332828996344645166b5f021a5435546e59d8a6692644",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_18/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "4f50f5fb6638c1f30870c6d6522bd9ce5638fc4fadac5afb1baed1e5329726b1",
+      "source_sha256": "964ce01e5d91a942f521af903e93bb719c955b09ff4b9ba6b834d20d7174496d",
+      "expected_sha256": "964ce01e5d91a942f521af903e93bb719c955b09ff4b9ba6b834d20d7174496d",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_18/6_final.sdc",
+      "kind": "bank",
+      "sha256": "8fdb3dda2c5542bace5fb1552de630c600903d5ade779de679627a9102774436",
+      "source_sha256": "8fdb3dda2c5542bace5fb1552de630c600903d5ade779de679627a9102774436",
+      "expected_sha256": "8fdb3dda2c5542bace5fb1552de630c600903d5ade779de679627a9102774436",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_19/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "0fc9173e694b7cd4392856003ee7dce8af63297f06db8bc9a16c52b7dff461c7",
+      "source_sha256": "38df27d20afae15382e1b5fe5e0e3196b592c5a6a3798d6edc9b2e15e6ccfd2a",
+      "expected_sha256": "38df27d20afae15382e1b5fe5e0e3196b592c5a6a3798d6edc9b2e15e6ccfd2a",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_19/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "80734ba7e998fd114a03c85f7626999de55708f54f989fd818cc9c7419852a71",
+      "source_sha256": "e8ae6c43e4163da8757c18fe7d67f1c329b61d78b97e9a64242baffa8caffb57",
+      "expected_sha256": "e8ae6c43e4163da8757c18fe7d67f1c329b61d78b97e9a64242baffa8caffb57",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_19/6_final.sdc",
+      "kind": "bank",
+      "sha256": "44cc98500c8607a0fd03bab193532b6a5fa6528686a4695318a00b9c04be5870",
+      "source_sha256": "44cc98500c8607a0fd03bab193532b6a5fa6528686a4695318a00b9c04be5870",
+      "expected_sha256": "44cc98500c8607a0fd03bab193532b6a5fa6528686a4695318a00b9c04be5870",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_20/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "b2783bc6c944ba3dac2a5a10610522bc1e72592a9a4649619b42f6bd29f148f2",
+      "source_sha256": "ee1685662d76b43f47156b6fa8c37713a63997f9432198be6e9e9469c1bd3e52",
+      "expected_sha256": "ee1685662d76b43f47156b6fa8c37713a63997f9432198be6e9e9469c1bd3e52",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_20/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "5e87e780825d95da99997f61303d8105c69d002ec6dbb31a5f12fbfdae6aca94",
+      "source_sha256": "5a90e1f15223a4b1775c872713d90c5e395e46f840e10aeb9bbfe285dab084ad",
+      "expected_sha256": "5a90e1f15223a4b1775c872713d90c5e395e46f840e10aeb9bbfe285dab084ad",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_20/6_final.sdc",
+      "kind": "bank",
+      "sha256": "296a73724a090303962fafda1741b02cd5b9ebd2256531ca3800e58b4ccad0d2",
+      "source_sha256": "296a73724a090303962fafda1741b02cd5b9ebd2256531ca3800e58b4ccad0d2",
+      "expected_sha256": "296a73724a090303962fafda1741b02cd5b9ebd2256531ca3800e58b4ccad0d2",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_21/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "803d24df373866af68231540c4e98762b81c0fcb4e4560d23c086d298d24469d",
+      "source_sha256": "1208c5193109f33c183531c5e4fce48b51c4a956dbc791411b560448e4864479",
+      "expected_sha256": "1208c5193109f33c183531c5e4fce48b51c4a956dbc791411b560448e4864479",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_21/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "5923fbe1ec67c818784c1fdc99ab5443e8ad97854e1ceacac0a47769422a1d72",
+      "source_sha256": "e1a8896122504fce0a2886c1c0db77bf713b04d0054615ec62781fe65c1bf6fe",
+      "expected_sha256": "e1a8896122504fce0a2886c1c0db77bf713b04d0054615ec62781fe65c1bf6fe",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_21/6_final.sdc",
+      "kind": "bank",
+      "sha256": "a1d2e101ff4bd7d552cc575154fccb3f169f95b4717ec60838be09a8c10142e1",
+      "source_sha256": "a1d2e101ff4bd7d552cc575154fccb3f169f95b4717ec60838be09a8c10142e1",
+      "expected_sha256": "a1d2e101ff4bd7d552cc575154fccb3f169f95b4717ec60838be09a8c10142e1",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_22/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "6f8c7cae0c6ac98240757e5a57c8bc4b36d36aacc8b1af5cd8b28e997ed53841",
+      "source_sha256": "f1300f06ee90e4e30755ab2cb5d45a689a6b7d0aba336fc65ad15948121188d3",
+      "expected_sha256": "f1300f06ee90e4e30755ab2cb5d45a689a6b7d0aba336fc65ad15948121188d3",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_22/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "031933bce187461a76623b9eabc5170a023f68b66774b63fc6f062b0f119d68c",
+      "source_sha256": "be76ba3926ac39087ca270cfd82d480f5b51fba32a0a47d91f3d558d6ca56922",
+      "expected_sha256": "be76ba3926ac39087ca270cfd82d480f5b51fba32a0a47d91f3d558d6ca56922",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_22/6_final.sdc",
+      "kind": "bank",
+      "sha256": "19dcce4f95ca06acb25ee7a9b72f9d4e09a428bd8a350887b55ed9d299e20339",
+      "source_sha256": "19dcce4f95ca06acb25ee7a9b72f9d4e09a428bd8a350887b55ed9d299e20339",
+      "expected_sha256": "19dcce4f95ca06acb25ee7a9b72f9d4e09a428bd8a350887b55ed9d299e20339",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_23/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "482adeb35249b26251ef6a412b723fa1548380d4243eec55fa471eb45681571a",
+      "source_sha256": "290d116b13e090af229c00f5f1b7eb178e4ca2c67beb81d0867263a34f1b1b8f",
+      "expected_sha256": "290d116b13e090af229c00f5f1b7eb178e4ca2c67beb81d0867263a34f1b1b8f",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_23/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "45400aeff216d39879ec62a4f875283eb52215f7cf92c1507281472987f053e7",
+      "source_sha256": "fc3b8343a5c633dad64c1ff788df7776d647babc799eaeb0e2d52712a68eed34",
+      "expected_sha256": "fc3b8343a5c633dad64c1ff788df7776d647babc799eaeb0e2d52712a68eed34",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_23/6_final.sdc",
+      "kind": "bank",
+      "sha256": "276e08dcc85c01bb50c5aebdee0ec66d76f4657fdd69237d844e04368b4511f0",
+      "source_sha256": "276e08dcc85c01bb50c5aebdee0ec66d76f4657fdd69237d844e04368b4511f0",
+      "expected_sha256": "276e08dcc85c01bb50c5aebdee0ec66d76f4657fdd69237d844e04368b4511f0",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_24/6_final.v.gz",
+      "kind": "bank",
+      "sha256": "e401c1edd8431669fcee0125446ec16f81ccfa69c16ecdbfe79e915fb79ebdf6",
+      "source_sha256": "b37fe0cacbdb3c3eacaa044d973f4d7440f13aeec2af6fe3343c4b8afba37fa0",
+      "expected_sha256": "b37fe0cacbdb3c3eacaa044d973f4d7440f13aeec2af6fe3343c4b8afba37fa0",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_24/6_final.spef.gz",
+      "kind": "bank",
+      "sha256": "fcd70627403d3e96d4bce3931c16444b45c3eea3e84fd1094a3c4bd1db5731c1",
+      "source_sha256": "6f7ff17934e959048b7141f4f81100e55a02252175dbe9e23b38782857ebf55c",
+      "expected_sha256": "6f7ff17934e959048b7141f4f81100e55a02252175dbe9e23b38782857ebf55c",
+      "match": true
+    },
+    {
+      "path": "physical/cpu-v2final/banks/student_mini_cpu_rom_bank_24/6_final.sdc",
+      "kind": "bank",
+      "sha256": "be1b9ef7ab20da73f8fd7c717ab40caee8b7d5ff0afd4dc96f0bddc78d173b6a",
+      "source_sha256": "be1b9ef7ab20da73f8fd7c717ab40caee8b7d5ff0afd4dc96f0bddc78d173b6a",
+      "expected_sha256": "be1b9ef7ab20da73f8fd7c717ab40caee8b7d5ff0afd4dc96f0bddc78d173b6a",
+      "match": true
+    }
+  ]
+}

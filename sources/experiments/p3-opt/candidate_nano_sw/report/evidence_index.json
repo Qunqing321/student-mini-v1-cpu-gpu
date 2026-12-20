@@ -477,8 +477,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\cpu_records_candidate_summary.json",
       "rel": "cpu_records_candidate_summary.json",
       "exists": true,
-      "bytes": 2134,
-      "sha256": "7ce9783aacd8b4dcfa0e1d7ac4397ec275433868a8997f26296b1417d635e7e7"
+      "bytes": 2201,
+      "sha256": "47468c8d8721f88ee1bde16fc78c44e32c77fa4493e00f7c42d4bd957de58602"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\routed10_physical_status.md",
@@ -1789,8 +1789,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\CPU_SCORECARD.md",
       "rel": "CPU_SCORECARD.md",
       "exists": true,
-      "bytes": 14236,
-      "sha256": "56031fde8eac312f2e49997c5244a87cb5a20acf1ca10c19e99c8b5cda118335"
+      "bytes": 14315,
+      "sha256": "87dff05fb32ee853cffb4ad7e4c104833ae02a85ac1c443ddcf096e67d2ef114"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\evidence_map.md",
@@ -4904,8 +4904,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\d1_cpu_per_case_summary.json",
       "rel": "measurements/d1_cpu_per_case_summary.json",
       "exists": true,
-      "bytes": 1813,
-      "sha256": "b1cdd57bad934de9986bc3dfddca356e533f3715836a86defd156a502f0bbf9f"
+      "bytes": 1880,
+      "sha256": "d314da8e57e47218372e79919b4795b4ba1d445b6c86cc9c29c70d9fec0e69f9"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\measurements\\d3_ablation.md",
@@ -5604,8 +5604,8 @@
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\ONE_CLICK_REPRO.md",
       "rel": "ONE_CLICK_REPRO.md",
       "exists": true,
-      "bytes": 9852,
-      "sha256": "0a340758c0ad9389633b0e7210af183b3eeb2580e4d252199e448150500264e4"
+      "bytes": 10148,
+      "sha256": "bf31edf2e5e90eb207d79cddbabfac050ed3546adfc6368b50f8f06c7aa30c31"
     },
     {
       "path": "D:\\student-mini-v1-cpu-gpu\\sources\\experiments\\p3-opt\\candidate_nano_sw\\report\\one_click_reproduce_cpu.sh",
